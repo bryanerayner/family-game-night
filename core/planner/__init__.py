@@ -24,10 +24,19 @@ from core.planner.order import (
     plan_order,
     plan_to_json,
 )
+from core.planner.solve import (
+    default_constraints,
+    render_json,
+    render_markdown,
+    score_schedule,
+    solve_show,
+    stars_of,
+)
 
 __all__ = [
     "catalog_path",
     "check_catalog",
+    "default_constraints",
     "format_plan",
     "game_duration_s",
     "list_games",
@@ -35,5 +44,10 @@ __all__ = [
     "pick_span",
     "plan_order",
     "plan_to_json",
+    "render_json",
+    "render_markdown",
     "schema_path",
+    "score_schedule",
+    "solve_show",
+    "stars_of",
 ]

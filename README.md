@@ -84,4 +84,34 @@ Each `order` row has `kind` of `game` or `interlude`.
 
 `constraints` booleans: `withinBudget`, `lockedGamesIncluded`, `blocksKeptTogether`, `energyCurveOk`, `mobilityMixOk`, `onHoldExcluded`, `messWithinCap`, `targetCountMet`.
 
-A 3600-second midpoint plan currently keeps the first three blocks (9 games, 3547 seconds, about $136.10 of props) and reports `targetCountMet: false`, because the catalog's own times plus interludes are longer than the "12 to 16 games in an hour" note. Raise `--budget-s` for a longer night. Tests: `python3 -m unittest core.planner.test_api`.
+A 3600-second midpoint call to `plan_order` keeps the first three blocks (9 games, 3547 seconds). That helper does not search. The solver below does.
+
+Tests: `python3 -m unittest core.planner.test_api core.planner.test_solve`.
+
+Schema tests need `pip install -r requirements.txt` (`jsonschema`). The planner command itself is the Python standard library only. Run it from the repo root with Python 3.11 or newer. No install step is required for the CLI.
+
+## Planning command
+
+`solve_show` searches prop-block orders, drops lower-value games until the time budget fits, and scores every candidate. Games that share a prop block stay together and are set up once. A non-physical interlude is inserted before each later block and stretched so it covers that block's setup. Candy Cane Grab opens when it is locked first. Pass the Present is appended after the game budget, so the hour of games still ends with the finale.
+
+```bash
+python3 -m core.planner plan --out plans/2026-christmas
+```
+
+That writes `plans/2026-christmas.md` and `plans/2026-christmas.json` for this year: 60 minutes of games, players 5–8, minimum rating 4, on-hold games excluded, Candy Cane Grab first, finale last.
+
+```python
+from core.planner import default_constraints, load_catalog, solve_show
+
+catalog = load_catalog()
+constraints = default_constraints(catalog)
+constraints["totalTimeS"] = 60 * 60
+constraints["minRating"] = 4
+plan = solve_show(catalog, constraints)
+```
+
+Useful flags: `--minutes`, `--players-min`, `--players-max`, `--min-rating`, `--lock`, `--lock-first`, `--exclude`, `--exclude-status`, `--finale`, `--no-finale`, `--pace`, `--catalog`, `--label`, `--out`, `--json`.
+
+An IN game passes any minimum rating. Locked games are kept even when the player window would filter them out. With 8 or fewer prop groups the search is exhaustive over block order, then a deterministic drop-and-repair pass. More groups fall back to catalog order.
+
+The markdown run of show has minutes and a cumulative clock. The JSON has the same rows in `runOfShow`, plus `pullList` (what to buy once, and what to set out per block) and `scoreBreakdown`. `score` is the solver's preference, not team points.
