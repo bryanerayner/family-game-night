@@ -1,0 +1,860 @@
+{
+  "label": "2026 Christmas family fun night",
+  "constraints": {
+    "totalTimeS": 3600,
+    "pace": "midpoint",
+    "playersMin": 5,
+    "playersMax": 8,
+    "lockedIds": [
+      "candy-cane-grab"
+    ],
+    "lockFirstId": "candy-cane-grab",
+    "excludedIds": [],
+    "excludeStatuses": [
+      "on_hold"
+    ],
+    "minRating": 4,
+    "finaleId": "pass-the-present",
+    "countFinaleInBudget": false,
+    "label": "2026 Christmas family fun night"
+  },
+  "score": 2505,
+  "scoreBreakdown": {
+    "games": 440,
+    "ratings": 1530,
+    "openStrong": 72,
+    "buildEnding": 80,
+    "energyRise": 0,
+    "propGroups": 140,
+    "formatRepeats": -84,
+    "energyVariation": 27,
+    "heavyRuns": 0,
+    "interludeCovers": 40,
+    "formatMix": 30,
+    "wholeRoom": 50,
+    "finale": 80,
+    "lockFirst": 100,
+    "lockedMissing": 0,
+    "overBudget": 0,
+    "excluded": 0
+  },
+  "runOfShow": [
+    {
+      "kind": "setup",
+      "id": "setup-block-1",
+      "title": "Set out Candy canes, hooks, and ornaments",
+      "blockId": "block-1",
+      "blockName": "Candy canes, hooks, and ornaments",
+      "durationS": 63,
+      "coversSetupS": 63,
+      "format": null,
+      "energy": null,
+      "cumulativeS": 63,
+      "index": 1,
+      "durationMin": 1.1,
+      "cumulativeMin": 1.1
+    },
+    {
+      "kind": "game",
+      "id": "candy-cane-grab",
+      "title": "Candy Cane Grab",
+      "blockId": "block-1",
+      "blockName": "Candy canes, hooks, and ornaments",
+      "durationS": 285,
+      "coversSetupS": 0,
+      "format": "solo",
+      "energy": 4,
+      "physicalDemand": 3,
+      "fun": 5,
+      "wholeRoom": false,
+      "userRating": 5,
+      "propGroup": "canes-ornaments-hooks",
+      "cumulativeS": 348,
+      "index": 2,
+      "durationMin": 4.8,
+      "cumulativeMin": 5.8
+    },
+    {
+      "kind": "game",
+      "id": "hook-the-ornaments",
+      "title": "Hook the Ornaments",
+      "blockId": "block-1",
+      "blockName": "Candy canes, hooks, and ornaments",
+      "durationS": 237,
+      "coversSetupS": 0,
+      "format": "solo",
+      "energy": 3,
+      "physicalDemand": 2,
+      "fun": 4,
+      "wholeRoom": false,
+      "userRating": 5,
+      "propGroup": "canes-ornaments-hooks",
+      "cumulativeS": 585,
+      "index": 3,
+      "durationMin": 4.0,
+      "cumulativeMin": 9.8
+    },
+    {
+      "kind": "game",
+      "id": "squat-a-duck",
+      "title": "Squat a Duck",
+      "blockId": "block-1",
+      "blockName": "Candy canes, hooks, and ornaments",
+      "durationS": 336,
+      "coversSetupS": 0,
+      "format": "solo",
+      "energy": 5,
+      "physicalDemand": 5,
+      "fun": 5,
+      "wholeRoom": false,
+      "userRating": 5,
+      "propGroup": "canes-ornaments-hooks",
+      "cumulativeS": 921,
+      "index": 4,
+      "durationMin": 5.6,
+      "cumulativeMin": 15.3
+    },
+    {
+      "kind": "interlude",
+      "id": "interlude-a-trivia",
+      "title": "Christmas trivia, short set",
+      "blockId": "block-4",
+      "blockName": "Team passing",
+      "durationS": 210,
+      "coversSetupS": 63,
+      "questionCount": 4,
+      "songCount": 0,
+      "format": null,
+      "energy": null,
+      "cumulativeS": 1131,
+      "index": 5,
+      "durationMin": 3.5,
+      "cumulativeMin": 18.9
+    },
+    {
+      "kind": "game",
+      "id": "pass-the-snowballs",
+      "title": "Pass the Snowballs",
+      "blockId": "block-4",
+      "blockName": "Team passing",
+      "durationS": 234,
+      "coversSetupS": 0,
+      "format": "team",
+      "energy": 3,
+      "physicalDemand": 2,
+      "fun": 5,
+      "wholeRoom": true,
+      "userRating": 5,
+      "propGroup": "team-passing",
+      "cumulativeS": 1365,
+      "index": 6,
+      "durationMin": 3.9,
+      "cumulativeMin": 22.8
+    },
+    {
+      "kind": "game",
+      "id": "snow-sponge-pass",
+      "title": "Snow Sponge Pass",
+      "blockId": "block-4",
+      "blockName": "Team passing",
+      "durationS": 237,
+      "coversSetupS": 0,
+      "format": "team",
+      "energy": 3,
+      "physicalDemand": 3,
+      "fun": 4,
+      "wholeRoom": true,
+      "userRating": 4,
+      "propGroup": "team-passing",
+      "cumulativeS": 1602,
+      "index": 7,
+      "durationMin": 4.0,
+      "cumulativeMin": 26.7
+    },
+    {
+      "kind": "interlude",
+      "id": "interlude-d-singalong",
+      "title": "Christmas karaoke or sing-along",
+      "blockId": "block-6",
+      "blockName": "Plates, wrap, lights, and dunk",
+      "durationS": 240,
+      "coversSetupS": 42,
+      "questionCount": 0,
+      "songCount": 2,
+      "format": null,
+      "energy": null,
+      "cumulativeS": 1842,
+      "index": 8,
+      "durationMin": 4.0,
+      "cumulativeMin": 30.7
+    },
+    {
+      "kind": "game",
+      "id": "snowball-on-a-plate",
+      "title": "Snowball on a Plate",
+      "blockId": "block-6",
+      "blockName": "Plates, wrap, lights, and dunk",
+      "durationS": 234,
+      "coversSetupS": 0,
+      "format": "solo",
+      "energy": 3,
+      "physicalDemand": 2,
+      "fun": 4,
+      "wholeRoom": false,
+      "userRating": 4,
+      "propGroup": "plates-wrap-lights-dunk",
+      "cumulativeS": 2076,
+      "index": 9,
+      "durationMin": 3.9,
+      "cumulativeMin": 34.6
+    },
+    {
+      "kind": "game",
+      "id": "spaced-out-snowflakes",
+      "title": "Spaced-Out Snowflakes",
+      "blockId": "block-6",
+      "blockName": "Plates, wrap, lights, and dunk",
+      "durationS": 246,
+      "coversSetupS": 0,
+      "format": "solo",
+      "energy": 2,
+      "physicalDemand": 1,
+      "fun": 3,
+      "wholeRoom": false,
+      "userRating": 4,
+      "propGroup": "plates-wrap-lights-dunk",
+      "cumulativeS": 2322,
+      "index": 10,
+      "durationMin": 4.1,
+      "cumulativeMin": 38.7
+    },
+    {
+      "kind": "game",
+      "id": "pop-the-wrap",
+      "title": "Pop the Wrap",
+      "blockId": "block-6",
+      "blockName": "Plates, wrap, lights, and dunk",
+      "durationS": 199,
+      "coversSetupS": 0,
+      "format": "solo",
+      "energy": 3,
+      "physicalDemand": 1,
+      "fun": 5,
+      "wholeRoom": false,
+      "userRating": 5,
+      "propGroup": "plates-wrap-lights-dunk",
+      "cumulativeS": 2521,
+      "index": 11,
+      "durationMin": 3.3,
+      "cumulativeMin": 42.0
+    },
+    {
+      "kind": "game",
+      "id": "let-there-be-light",
+      "title": "Let There Be Light",
+      "blockId": "block-6",
+      "blockName": "Plates, wrap, lights, and dunk",
+      "durationS": 168,
+      "coversSetupS": 0,
+      "format": "solo",
+      "energy": 2,
+      "physicalDemand": 1,
+      "fun": 3,
+      "wholeRoom": false,
+      "userRating": 4,
+      "propGroup": "plates-wrap-lights-dunk",
+      "cumulativeS": 2689,
+      "index": 12,
+      "durationMin": 2.8,
+      "cumulativeMin": 44.8
+    },
+    {
+      "kind": "interlude",
+      "id": "interlude-e-trivia",
+      "title": "More Christmas trivia",
+      "blockId": "block-3",
+      "blockName": "Gift boxes, ribbon, and rope",
+      "durationS": 210,
+      "coversSetupS": 48,
+      "questionCount": 6,
+      "songCount": 0,
+      "format": null,
+      "energy": null,
+      "cumulativeS": 2899,
+      "index": 13,
+      "durationMin": 3.5,
+      "cumulativeMin": 48.3
+    },
+    {
+      "kind": "game",
+      "id": "present-curling",
+      "title": "Present Curling",
+      "blockId": "block-3",
+      "blockName": "Gift boxes, ribbon, and rope",
+      "durationS": 282,
+      "coversSetupS": 0,
+      "format": "solo",
+      "energy": 3,
+      "physicalDemand": 2,
+      "fun": 5,
+      "wholeRoom": false,
+      "userRating": 5,
+      "propGroup": "boxes-ribbon-rope",
+      "cumulativeS": 3181,
+      "index": 14,
+      "durationMin": 4.7,
+      "cumulativeMin": 53.0
+    },
+    {
+      "kind": "game",
+      "id": "lasso-the-gift",
+      "title": "Lasso the Gift",
+      "blockId": "block-3",
+      "blockName": "Gift boxes, ribbon, and rope",
+      "durationS": 264,
+      "coversSetupS": 0,
+      "format": "pair",
+      "energy": 3,
+      "physicalDemand": 3,
+      "fun": 5,
+      "wholeRoom": false,
+      "userRating": 5,
+      "propGroup": "boxes-ribbon-rope",
+      "cumulativeS": 3445,
+      "index": 15,
+      "durationMin": 4.4,
+      "cumulativeMin": 57.4
+    },
+    {
+      "kind": "finale",
+      "id": "pass-the-present",
+      "title": "Pass the Present",
+      "blockId": null,
+      "blockName": "Finale",
+      "durationS": 615,
+      "coversSetupS": 0,
+      "format": "team",
+      "energy": 4,
+      "cumulativeS": 4060,
+      "index": 16,
+      "durationMin": 10.2,
+      "cumulativeMin": 67.7
+    }
+  ],
+  "pullList": {
+    "blocks": [
+      {
+        "blockId": "block-1",
+        "name": "Candy canes, hooks, and ornaments",
+        "gameIds": [
+          "candy-cane-grab",
+          "hook-the-ornaments",
+          "squat-a-duck"
+        ],
+        "setOut": [
+          {
+            "id": "baskets",
+            "name": "Small baskets or gift bags",
+            "quantity": 6,
+            "unit": "count"
+          },
+          {
+            "id": "candy-canes",
+            "name": "Candy canes",
+            "quantity": 5,
+            "unit": "count"
+          },
+          {
+            "id": "folding-tables",
+            "name": "Folding tables",
+            "quantity": 1,
+            "unit": "count"
+          },
+          {
+            "id": "hook-poles",
+            "name": "Hooked poles, 18–24 in",
+            "quantity": 6,
+            "unit": "count"
+          },
+          {
+            "id": "ornaments",
+            "name": "Looped plastic ornaments",
+            "quantity": 18,
+            "unit": "count"
+          },
+          {
+            "id": "paperclip-hooks",
+            "name": "Blunt paperclip hooks",
+            "quantity": 6,
+            "unit": "count"
+          },
+          {
+            "id": "towels",
+            "name": "Towels or floor cloths",
+            "quantity": 6,
+            "unit": "count"
+          },
+          {
+            "id": "waist-hooks",
+            "name": "Large plastic waist hooks",
+            "quantity": 6,
+            "unit": "count"
+          },
+          {
+            "id": "waist-ribbons",
+            "name": "Waist ribbons, 3–4 ft",
+            "quantity": 6,
+            "unit": "count"
+          }
+        ]
+      },
+      {
+        "blockId": "block-4",
+        "name": "Team passing",
+        "gameIds": [
+          "pass-the-snowballs",
+          "snow-sponge-pass"
+        ],
+        "setOut": [
+          {
+            "id": "bins",
+            "name": "Bins or laundry baskets",
+            "quantity": 2,
+            "unit": "count"
+          },
+          {
+            "id": "bowls",
+            "name": "Large bowls or buckets",
+            "quantity": 2,
+            "unit": "count"
+          },
+          {
+            "id": "cardboard-yokes",
+            "name": "Cardboard pieces with arm holes",
+            "quantity": 2,
+            "unit": "count"
+          },
+          {
+            "id": "chairs",
+            "name": "Sanctuary chairs",
+            "quantity": 6,
+            "unit": "count"
+          },
+          {
+            "id": "cotton-balls",
+            "name": "Cotton balls",
+            "quantity": 80,
+            "unit": "count"
+          },
+          {
+            "id": "plastic-cups",
+            "name": "Plastic cups",
+            "quantity": 2,
+            "unit": "count"
+          },
+          {
+            "id": "sponges",
+            "name": "Dry sponges or washcloths",
+            "quantity": 12,
+            "unit": "count"
+          }
+        ]
+      },
+      {
+        "blockId": "block-6",
+        "name": "Plates, wrap, lights, and dunk",
+        "gameIds": [
+          "snowball-on-a-plate",
+          "spaced-out-snowflakes",
+          "pop-the-wrap",
+          "let-there-be-light"
+        ],
+        "setOut": [
+          {
+            "id": "batteries",
+            "name": "AA batteries",
+            "quantity": 12,
+            "unit": "count"
+          },
+          {
+            "id": "bubble-sheets",
+            "name": "Bubble-wrap sheets, 12×16 in",
+            "quantity": 6,
+            "unit": "count"
+          },
+          {
+            "id": "curling-stones",
+            "name": "Medium wrapped curling boxes",
+            "quantity": 1,
+            "unit": "count"
+          },
+          {
+            "id": "flashlights",
+            "name": "Matching flashlights",
+            "quantity": 6,
+            "unit": "count"
+          },
+          {
+            "id": "folding-tables",
+            "name": "Folding tables",
+            "quantity": 1,
+            "unit": "count"
+          },
+          {
+            "id": "magnets",
+            "name": "Large fridge magnets",
+            "quantity": 48,
+            "unit": "count"
+          },
+          {
+            "id": "painters-tape",
+            "name": "Painter's tape rolls",
+            "quantity": 1,
+            "unit": "count"
+          },
+          {
+            "id": "paper-plates",
+            "name": "Paper plates",
+            "quantity": 6,
+            "unit": "count"
+          },
+          {
+            "id": "ping-pong-balls",
+            "name": "White ping-pong balls",
+            "quantity": 6,
+            "unit": "count"
+          }
+        ]
+      },
+      {
+        "blockId": "block-3",
+        "name": "Gift boxes, ribbon, and rope",
+        "gameIds": [
+          "present-curling",
+          "lasso-the-gift"
+        ],
+        "setOut": [
+          {
+            "id": "curling-stones",
+            "name": "Medium wrapped curling boxes",
+            "quantity": 3,
+            "unit": "count"
+          },
+          {
+            "id": "lasso-ropes",
+            "name": "Soft lasso ropes, 8–10 ft",
+            "quantity": 3,
+            "unit": "count"
+          },
+          {
+            "id": "painters-tape",
+            "name": "Painter's tape rolls",
+            "quantity": 1,
+            "unit": "count"
+          }
+        ]
+      },
+      {
+        "blockId": "finale",
+        "name": "Pass the Present",
+        "gameIds": [
+          "pass-the-present"
+        ],
+        "setOut": [
+          {
+            "id": "finale-wrap",
+            "name": "Extra wrapping paper rolls",
+            "quantity": 3,
+            "unit": "count"
+          },
+          {
+            "id": "finale-tape",
+            "name": "Extra tape for parcels",
+            "quantity": 2,
+            "unit": "count"
+          },
+          {
+            "id": "finale-boxes",
+            "name": "Parcel base boxes",
+            "quantity": 2,
+            "unit": "count"
+          },
+          {
+            "id": "finale-prizes",
+            "name": "Center prizes",
+            "quantity": 2,
+            "unit": "count"
+          },
+          {
+            "id": "finale-chocolates",
+            "name": "Wrapped chocolates for layers",
+            "quantity": 24,
+            "unit": "count"
+          }
+        ]
+      }
+    ],
+    "buy": [
+      {
+        "id": "baskets",
+        "name": "Small baskets or gift bags",
+        "quantity": 6,
+        "unit": "count",
+        "lineCostUsd": 7.5,
+        "category": "prop"
+      },
+      {
+        "id": "batteries",
+        "name": "AA batteries",
+        "quantity": 24,
+        "unit": "count",
+        "lineCostUsd": 10.8,
+        "category": "prop"
+      },
+      {
+        "id": "bins",
+        "name": "Bins or laundry baskets",
+        "quantity": 2,
+        "unit": "count",
+        "lineCostUsd": 8.0,
+        "category": "prop"
+      },
+      {
+        "id": "bowls",
+        "name": "Large bowls or buckets",
+        "quantity": 2,
+        "unit": "count",
+        "lineCostUsd": 4.0,
+        "category": "prop"
+      },
+      {
+        "id": "bubble-sheets",
+        "name": "Bubble-wrap sheets, 12×16 in",
+        "quantity": 8,
+        "unit": "count",
+        "lineCostUsd": 8.0,
+        "category": "prop"
+      },
+      {
+        "id": "candy-canes",
+        "name": "Candy canes",
+        "quantity": 24,
+        "unit": "count",
+        "lineCostUsd": 3.6,
+        "category": "prop"
+      },
+      {
+        "id": "cardboard-yokes",
+        "name": "Cardboard pieces with arm holes",
+        "quantity": 2,
+        "unit": "count",
+        "lineCostUsd": 0.0,
+        "category": "prop"
+      },
+      {
+        "id": "chairs",
+        "name": "Sanctuary chairs",
+        "quantity": 40,
+        "unit": "count",
+        "lineCostUsd": 0.0,
+        "category": "borrow"
+      },
+      {
+        "id": "cotton-balls",
+        "name": "Cotton balls",
+        "quantity": 200,
+        "unit": "count",
+        "lineCostUsd": 4.0,
+        "category": "prop"
+      },
+      {
+        "id": "curling-stones",
+        "name": "Medium wrapped curling boxes",
+        "quantity": 3,
+        "unit": "count",
+        "lineCostUsd": 4.5,
+        "category": "prop"
+      },
+      {
+        "id": "finale-boxes",
+        "name": "Parcel base boxes",
+        "quantity": 2,
+        "unit": "count",
+        "lineCostUsd": 2.0,
+        "category": "finale"
+      },
+      {
+        "id": "finale-chocolates",
+        "name": "Wrapped chocolates for layers",
+        "quantity": 24,
+        "unit": "count",
+        "lineCostUsd": 6.0,
+        "category": "finale"
+      },
+      {
+        "id": "finale-prizes",
+        "name": "Center prizes",
+        "quantity": 2,
+        "unit": "count",
+        "lineCostUsd": 30.0,
+        "category": "finale"
+      },
+      {
+        "id": "finale-tape",
+        "name": "Extra tape for parcels",
+        "quantity": 2,
+        "unit": "count",
+        "lineCostUsd": 5.0,
+        "category": "finale"
+      },
+      {
+        "id": "finale-wrap",
+        "name": "Extra wrapping paper rolls",
+        "quantity": 3,
+        "unit": "count",
+        "lineCostUsd": 12.0,
+        "category": "finale"
+      },
+      {
+        "id": "flashlights",
+        "name": "Matching flashlights",
+        "quantity": 6,
+        "unit": "count",
+        "lineCostUsd": 9.0,
+        "category": "prop"
+      },
+      {
+        "id": "folding-tables",
+        "name": "Folding tables",
+        "quantity": 3,
+        "unit": "count",
+        "lineCostUsd": 0.0,
+        "category": "borrow"
+      },
+      {
+        "id": "hook-poles",
+        "name": "Hooked poles, 18–24 in",
+        "quantity": 6,
+        "unit": "count",
+        "lineCostUsd": 9.0,
+        "category": "prop"
+      },
+      {
+        "id": "lasso-ropes",
+        "name": "Soft lasso ropes, 8–10 ft",
+        "quantity": 3,
+        "unit": "count",
+        "lineCostUsd": 9.0,
+        "category": "prop"
+      },
+      {
+        "id": "magnets",
+        "name": "Large fridge magnets",
+        "quantity": 48,
+        "unit": "count",
+        "lineCostUsd": 14.4,
+        "category": "prop"
+      },
+      {
+        "id": "ornaments",
+        "name": "Looped plastic ornaments",
+        "quantity": 24,
+        "unit": "count",
+        "lineCostUsd": 12.0,
+        "category": "prop"
+      },
+      {
+        "id": "painters-tape",
+        "name": "Painter's tape rolls",
+        "quantity": 2,
+        "unit": "count",
+        "lineCostUsd": 9.0,
+        "category": "prop"
+      },
+      {
+        "id": "paper-plates",
+        "name": "Paper plates",
+        "quantity": 12,
+        "unit": "count",
+        "lineCostUsd": 1.8,
+        "category": "prop"
+      },
+      {
+        "id": "paperclip-hooks",
+        "name": "Blunt paperclip hooks",
+        "quantity": 20,
+        "unit": "count",
+        "lineCostUsd": 0.4,
+        "category": "prop"
+      },
+      {
+        "id": "ping-pong-balls",
+        "name": "White ping-pong balls",
+        "quantity": 12,
+        "unit": "count",
+        "lineCostUsd": 4.2,
+        "category": "prop"
+      },
+      {
+        "id": "plastic-cups",
+        "name": "Plastic cups",
+        "quantity": 40,
+        "unit": "count",
+        "lineCostUsd": 3.2,
+        "category": "prop"
+      },
+      {
+        "id": "sponges",
+        "name": "Dry sponges or washcloths",
+        "quantity": 12,
+        "unit": "count",
+        "lineCostUsd": 6.0,
+        "category": "prop"
+      },
+      {
+        "id": "towels",
+        "name": "Towels or floor cloths",
+        "quantity": 6,
+        "unit": "count",
+        "lineCostUsd": 6.0,
+        "category": "added"
+      },
+      {
+        "id": "waist-hooks",
+        "name": "Large plastic waist hooks",
+        "quantity": 6,
+        "unit": "count",
+        "lineCostUsd": 3.6,
+        "category": "prop"
+      },
+      {
+        "id": "waist-ribbons",
+        "name": "Waist ribbons, 3–4 ft",
+        "quantity": 6,
+        "unit": "count",
+        "lineCostUsd": 2.4,
+        "category": "prop"
+      }
+    ]
+  },
+  "totals": {
+    "gamesDurationS": 3445,
+    "showDurationS": 4060,
+    "gameCount": 11,
+    "interludeCount": 3,
+    "finaleDurationS": 615,
+    "gameIds": [
+      "candy-cane-grab",
+      "hook-the-ornaments",
+      "squat-a-duck",
+      "pass-the-snowballs",
+      "snow-sponge-pass",
+      "snowball-on-a-plate",
+      "spaced-out-snowflakes",
+      "pop-the-wrap",
+      "let-there-be-light",
+      "present-curling",
+      "lasso-the-gift"
+    ]
+  }
+}
