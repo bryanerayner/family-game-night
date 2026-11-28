@@ -158,6 +158,6 @@ test('single screen: present, peek at script, act from peek, wheel/click/right-c
   await page.getByTestId('present').click({ position: { x: 300, y: 300 } })
   await page.getByTestId('present').click({ button: 'right', position: { x: 300, y: 300 } })
   await page.mouse.move(300, 300); await page.mouse.wheel(0, 150)
-  await page.keyboard.press('h'); await page.keyboard.press('h')
-  assert.equal(await page.getByTestId('peek').count(), 0)
+  await page.keyboard.press('h'); await page.getByTestId('peek').waitFor()
+  await page.keyboard.press('h'); await page.getByTestId('peek').waitFor({ state: 'detached' })
 })
