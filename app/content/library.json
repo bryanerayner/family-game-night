@@ -1,0 +1,902 @@
+{
+  "segments": {
+    "candy-cane-grab": {
+      "type": "elimination",
+      "kind": "active",
+      "title": "Candy Cane Grab",
+      "emoji": "🍬",
+      "who": "5–8 players",
+      "notes": "This is Candy Cane Grab. I will put candy canes on this table, always one fewer than the people playing. When I say go, grab one cane and hold it up. If you do not get one, you are out of this game only. You are not out of the night. We put the canes back, take one away, and the rest of you play again, all the way down to a one-on-one. No pushing, no diving on the table, and no pulling someone else's cane. Ready? Go!\n\nWIN: The player who takes the last cane wins. The other finalist is the runner-up. Everyone already out scores 0.\n\nSAFETY:\n• Canes stay on the table. A helper picks up any cane that hits the floor.\n• No sticky unwrapped candy on the carpet. Wrappers go in the trash.\n\nRESET:\n• Between rounds, return the canes to the center and remove 1 cane.\n• A 6-player heat runs 5 rounds, down to 2 players and 1 cane.\n• After the heat, box the canes. Wrappers go in the trash bag, not on the carpet.",
+      "helpers": "SET UP:\n• Set one 6 ft by 2.5 ft table in the middle of the chair circle, 3 ft clear of the chair fronts.\n• Lay out one fewer candy cane than the number of players. For 6 players, put 5 canes in the center, spread so nobody has to climb.\n• Everyone starts one step back, about 2 ft, with both hands at their sides.",
+      "props": "24 Candy canes · 3 Folding tables",
+      "minutes": 3.5,
+      "eyebrow": "Solo · 5–8 players",
+      "rules": [
+        "Start with 6 players and 5 canes. Each grab lasts 10 to 15 seconds.",
+        "The player without a cane is out of this game. Reset with one fewer player and one fewer cane.",
+        "Continue until 2 players and 1 cane. That grab decides the winner and the runner-up.",
+        "If more than 8 people want to play, run another heat and score that heat the same way.",
+        "No running start. Hands stay at the sides until the host says go."
+      ],
+      "itemName": "candy cane",
+      "itemEmoji": "🍬",
+      "defaultPlayers": 6,
+      "placements": [
+        2,
+        1
+      ]
+    },
+    "hook-the-ornaments": {
+      "type": "contest",
+      "kind": "active",
+      "title": "Hook the Ornaments",
+      "emoji": "🎣",
+      "who": "5–8 players",
+      "notes": "This is Hook the Ornaments. You each have a candy-cane pole and a basket. On the table are ornaments with loops. Hook three ornaments, one at a time, and drop them in your own basket. No hands on the ornaments, and please do not hook your neighbor. If one falls, hook it again. Last to get three in the basket scores no points this round. Ready? Go!\n\nWIN: Everyone except the last player to land 3 ornaments scores 1 team point. Last scores 0.\n\nSAFETY:\n• Dry plastic ornaments only. A helper picks up anything that leaves the table.\n• Hooks stay blunt. Tape over any paperclip point.\n\nRESET:\n• Collect poles to the side of the table.\n• Keep the 24-ornament pool and the 6 baskets for Squat a Duck.\n• A helper picks up any ornament that slides off. No water and no glass.",
+      "helpers": "SET UP:\n• Clear the grab canes off the same center table.\n• Spread 18 looped plastic ornaments on the table, 3 per player.\n• Give each player one blunt hooked pole and one basket at their edge of the table.",
+      "props": "6 Hooked poles, 18–24 in · 20 Blunt paperclip hooks · 24 Looped plastic ornaments · 6 Small baskets or gift bags · 3 Folding tables",
+      "minutes": 3,
+      "eyebrow": "Solo · 5–8 players",
+      "format": "solo",
+      "rules": [
+        "All 6 players go at once. The target is 3 ornaments in your own basket.",
+        "Hands may not touch an ornament. The hook must be blunt, with no metal point.",
+        "If two players are still going when the heat drags, the one with fewer ornaments in the basket is last.",
+        "If those two are tied, the next ornament into a basket decides it.",
+        "Color does not matter. Any 3 ornaments count."
+      ],
+      "scoring": {
+        "mode": "last",
+        "others": 1
+      },
+      "perPerson": true,
+      "timerSeconds": 180,
+      "defaultSideSize": 4
+    },
+    "squat-a-duck": {
+      "type": "contest",
+      "kind": "active",
+      "title": "Squat a Duck",
+      "emoji": "🦆",
+      "who": "5–8 players",
+      "notes": "This is Squat a Duck, with a Christmas hook. You have a candy-cane hook hanging from a ribbon at your waist. Using only that hook, no hands, pick up three ornaments from the floor and drop them in your basket. You may squat, bend, or sit and lean, whatever is comfortable. If an ornament falls, hook it again. Last to get all three in the basket scores no points this round. Ready? Go!\n\nWIN: Everyone except the last player to land 3 ornaments scores 1 team point.\n\nSAFETY:\n• No water, no glass, no running. Ornaments sit on a towel so they do not vanish in the pile.\n• Keep baskets out of the walkways. This is the highest-bending game in the block, safety score 3.\n\nRESET:\n• Untie waist ribbons as soon as the game ends.\n• Pick up ornaments, hooks, and towels before anyone walks the circle.\n• This reset is what Interlude A covers, about 3 to 4 minutes, while mitts and bells come out.",
+      "helpers": "SET UP:\n• Tie a 3 to 4 ft ribbon at each waist so the hook reaches a floor ornament when the player squats, but does not drag.\n• Set 3 ornaments on a towel in front of each player and place that player's basket one step, about 3 ft, to the side.\n• Clear poles from the previous game off the walking lanes.",
+      "props": "6 Waist ribbons, 3–4 ft · 6 Large plastic waist hooks · 24 Looped plastic ornaments · 6 Small baskets or gift bags · 6 Towels or floor cloths",
+      "minutes": 4,
+      "eyebrow": "Solo · 5–8 players",
+      "format": "solo",
+      "rules": [
+        "All 6 play at once. The target is 3 ornaments in the basket.",
+        "Hands may hold the ribbon so it does not slip. They may not steer the hook like a fishing rod.",
+        "Little kids may use one finger to steady the hook, and their target is 2 ornaments.",
+        "Anyone who should not squat sits in a chair and hooks ornaments off a low stack instead of the floor.",
+        "No prize for going deeper than is comfortable."
+      ],
+      "scoring": {
+        "mode": "last",
+        "others": 1
+      },
+      "perPerson": true,
+      "timerSeconds": 240,
+      "defaultSideSize": 4
+    },
+    "jingle-bell-sort": {
+      "type": "contest",
+      "kind": "active",
+      "title": "Jingle Bell Sort",
+      "emoji": "🔔",
+      "who": "5–8 players",
+      "notes": "This is Jingle Bell Sort. Mitts on, and they stay on. Sort your bells by color into the matching cups. If a wrong-color bell goes in a cup, that whole cup goes back into your pile and you start that color over. Last to finish with every cup correct scores no points this round. Ready? Go!\n\nWIN: Everyone except the last player with three correct cups scores 1 team point.\n\nSAFETY:\n• All bells stay on the table or a plate. A dropped bell is picked up by a helper.\n• No tiny bells. Keep the pile away from toddlers who are only watching. Mess score 2 because bells hide in carpet.\n\nRESET:\n• Leave the mitts on. The next game uses them.\n• Sweep bells back into the three color bags and move cups aside.\n• Count bells before the next block. Large bells only, none left on the floor.",
+      "helpers": "SET UP:\n• At each of 6 places: a mixed pile of 15 large bells (5 red, 5 green, 5 gold), 3 labeled cups, and a pair of mitts.\n• Bells stay on a paper plate so they cannot roll.\n• Show the penalty once: a wrong-color bell empties that whole cup back into the pile.",
+      "props": "6 Oven mitts, adult pairs · 2 Child winter mittens, pairs · 120 Large jingle bells, 3 colors · 40 Plastic cups · 12 Paper plates · 3 Folding tables",
+      "minutes": 3.5,
+      "eyebrow": "Solo · 5–8 players",
+      "format": "solo",
+      "rules": [
+        "Each player sorts 15 bells, 5 of each of 3 colors, into 3 cups.",
+        "Hands stay inside the mitts. Bare fingers are not allowed.",
+        "One wrong-color bell empties that cup back into the pile.",
+        "Children under 8 sort 9 bells, 3 of each color, or they may sort only 2 colors.",
+        "A parent may steady the cups and may not touch the bells."
+      ],
+      "scoring": {
+        "mode": "last",
+        "others": 1
+      },
+      "perPerson": true,
+      "timerSeconds": 240,
+      "defaultSideSize": 4
+    },
+    "oven-mitt-unwrap": {
+      "type": "contest",
+      "kind": "active",
+      "title": "Oven-Mitt Unwrap",
+      "emoji": "🎁",
+      "who": "5–8 players",
+      "notes": "Mitts stay on. This is Oven-Mitt Unwrap. Unwrap your little gift all the way and hold up what is inside. You may not take your hands out of the mitts, and no one may unwrap it for you, unless you are a little kid with a parent only steadying the box. Last to hold the gift up scores no points this round. Ready? Go!\n\nWIN: Everyone except the last player to hold the gift up scores 1 team point.\n\nSAFETY:\n• Wrapping stays on the table. Helpers bag paper and ribbon before Block 3.\n• Nothing edible and unwrapped goes inside the boxes.\n\nRESET:\n• Keep every scrap of paper and ribbon on the table, then bag it before the next block.\n• Collect mitts. Do not leave bells or paper on the carpet.\n• Interlude B is the long reset: boxes, curling stones, and the tape target come out next.",
+      "helpers": "SET UP:\n• Set one pre-wrapped box at each place. Kids' boxes get one piece of tape and a bow. Two or three teen and adult boxes get a tighter wrap.\n• Mitts stay on from Jingle Bell Sort.\n• The inside of the box is a paper star, a wrapped candy cane, or a joke card. No loose food.",
+      "props": "6 Oven mitts, adult pairs · 6 Small gift boxes · 6 Bows · 1 Wrapping paper roll · 1 Clear tape roll · 3 Folding tables",
+      "minutes": 3,
+      "eyebrow": "Solo · 5–8 players",
+      "format": "solo",
+      "rules": [
+        "All 6 unwrap at once. The finish is the gift held up in the air.",
+        "Hands stay in the mitts, including when picking at a tape corner.",
+        "A parent of a little kid may only steady the box.",
+        "Paper stays on the table.",
+        "If mitts are already on, setup can be almost 0 seconds. The listed setup/reset tops out at 60 seconds."
+      ],
+      "scoring": {
+        "mode": "last",
+        "others": 1
+      },
+      "perPerson": true,
+      "timerSeconds": 180,
+      "defaultSideSize": 4
+    },
+    "bottom-up-gift-tower": {
+      "type": "contest",
+      "kind": "active",
+      "title": "Bottom-Up Gift Tower",
+      "emoji": "🏗️",
+      "who": "3–6 players",
+      "notes": "This is Bottom-Up Gift Tower. You have eight empty gift boxes. Build a tower, but every new box goes on the bottom, not the top. Lift the stack, slide the next box under it, and keep going until all eight are in one tower and it stands on its own. If it falls, start over. Last to finish a standing tower scores no points this round. Ready? Go!\n\nWIN: In each heat, everyone except the last standing tower scores 1 team point. Both heats score.\n\nSAFETY:\n• Empty lightweight boxes only. Do not kick boxes across the room.\n• Restack them as soon as the heat ends so the curling lane is clear.\n\nRESET:\n• Between the 2 heats, restack each station into a loose pile of 8. That reset is the 60 second setup/reset figure.\n• After both heats, flatten or restack the boxes so the curling lane is clear.\n• Empty boxes only. No drinks and no heavy objects inside.",
+      "helpers": "SET UP:\n• Build 3 stations of 8 empty boxes, in a loose pile, not already stacked. Two heats of 3 players use the same 24 boxes.\n• Leave enough room that a falling tower cannot hit a person. Stay 4 ft off the chair fronts.\n• Demo the rule: every new box is added at the bottom, so the player lifts the tower and slides a box under it.",
+      "props": "24 Empty lightweight gift boxes",
+      "minutes": 5.5,
+      "eyebrow": "Solo · 3–6 players",
+      "format": "solo",
+      "rules": [
+        "The planning run is 2 heats of 3, because 24 boxes make 3 stations of 8.",
+        "Each heat's play time is 3 to 4 minutes. The planner's playHeatS is both heats, 6 to 8 minutes, and that total is estimated.",
+        "A tower counts when it stands for 1 second after the player lets go. That 1 second is the estimated reading of 'stands on its own.'",
+        "If the tower leans toward a person, stop and reset. Do not race it into a collapse.",
+        "Children use 5 boxes. Grandparents may use 6 boxes at a table instead of the floor."
+      ],
+      "scoring": {
+        "mode": "last",
+        "others": 1
+      },
+      "perPerson": true,
+      "timerSeconds": 480,
+      "defaultSideSize": 4
+    },
+    "present-curling": {
+      "type": "contest",
+      "kind": "active",
+      "title": "Present Curling",
+      "emoji": "🥌",
+      "who": "5–8 players",
+      "notes": "This is Present Curling. From this start line, slide your wrapped gift toward the target. Push it, do not throw it, and never toward a person. Each of you gets one slide. Then the two or three farthest from the center slide again. Whoever ends up farthest from the center scores no points this round. Ready? First slider, go!\n\nWIN: Closest to the center in the playoff is the individual winner. Farthest in the playoff scores 0. Everyone else scores 1.\n\nSAFETY:\n• Painter's tape only. Test a corner of the carpet first and pull the tape the same night.\n• Slide, do not throw. No ice, no water, no dirty box bottoms. Helpers keep feet out of the lane.\n\nRESET:\n• A helper returns each stone. Players do not chase it into the chairs.\n• Leave the tape if Reel in the Gift or Lasso the Gift still needs lines.\n• Pull every strip the same night. Boxes stay dry and their bottoms stay clean.",
+      "helpers": "SET UP:\n• Tape a center X and 2 or 3 larger rings on the carpet, plus a start line 8 to 12 ft away. The planning line is 10 ft.\n• Press the painter's tape down. Test one slide so the stuffed box moves and then stops.\n• The target can be taped during Interlude B, which drops this game's own setup toward the low end of the split.",
+      "props": "3 Medium wrapped curling boxes · 2 Painter's tape rolls",
+      "minutes": 3.5,
+      "eyebrow": "Solo · 5–8 players",
+      "format": "solo",
+      "rules": [
+        "Six players each take 1 slide. A slide that is touched after it leaves the hand does not count, and that player goes again.",
+        "Measure from the closest edge of the box to the center X, by eye or with a leftover ribbon.",
+        "The 2 or 3 farthest slide a playoff. The farthest box in that playoff is last.",
+        "Everyone else scores 1 team point, including players who did not reach the playoff.",
+        "No running start and no sweeping the carpet."
+      ],
+      "scoring": {
+        "mode": "last",
+        "others": 1
+      },
+      "perPerson": true,
+      "timerSeconds": 240,
+      "defaultSideSize": 4
+    },
+    "reel-in-the-gift": {
+      "type": "contest",
+      "kind": "active",
+      "title": "Reel in the Gift",
+      "emoji": "🎣",
+      "who": "4–8 players",
+      "notes": "This is Reel in the Gift, a pairs game. Your present is at the end of a ribbon. Together, wind that ribbon onto your spool until the gift crosses this tape line. You may only turn the spool. No pulling the ribbon with your hands, and no picking up the gift. If the ribbon comes off, start it again and keep winding. The last pair to get their gift across the line scores no points this round. Ready? Go!\n\nWIN: The first two pairs score. The last pair to pull the gift across the line scores 0.\n\nSAFETY:\n• The gift is light and clean if the lane is on the floor. No running the gift in.\n• Ribbon stays out of the aisle and off anyone's neck.\n\nRESET:\n• Wind the ribbons off or coil them. Park the gifts if Lasso the Gift will reuse the boxes.\n• Move spools to the side table.\n• Keep ribbon off necks. All winding happens at the spool.",
+      "helpers": "SET UP:\n• Three pairs. Each gift sits at the far end of an 8 to 12 ft ribbon. The planning length is 10 ft.\n• The near end of the ribbon is started on a spool or empty wrapping tube so it will catch.\n• Pairs stand at the spool. A parent and child, siblings, a couple, or two willing teens.",
+      "props": "3 Empty wrapping-paper tubes · 3 Long ribbons, 8–12 ft · 6 Small gift boxes · 2 Painter's tape rolls · 3 Folding tables",
+      "minutes": 3.5,
+      "eyebrow": "Pairs · 4–8 players",
+      "format": "pair",
+      "rules": [
+        "Three pairs go at once. Only the spool may move the gift.",
+        "The first two pairs each score 2 team points per person. The last pair scores 0.",
+        "There is no 1-point middle pair in this game. That 1-point rule is only for a third line in a line game.",
+        "A child may turn the spool while a parent keeps it on the table. A shorter ribbon, planning 6 ft, is the under-8 distance.",
+        "Grandparents may sit and wind. Pairs with very different heights sit side by side."
+      ],
+      "scoring": {
+        "mode": "last",
+        "others": 2
+      },
+      "perPerson": true,
+      "timerSeconds": 180,
+      "defaultSideSize": 4
+    },
+    "lasso-the-gift": {
+      "type": "contest",
+      "kind": "active",
+      "title": "Lasso the Gift",
+      "emoji": "🤠",
+      "who": "4–8 players",
+      "notes": "This is Lasso the Gift, also pairs. As a team, toss this soft loop underhand over your gift box, then pull the box all the way back across this line. You may not throw toward a person, and you may not walk over and drop the loop on by hand. It has to land from your line. If you miss, reel it in and try again. The last pair to get their box across the line scores no points this round. Ready? Go!\n\nWIN: The last pair to get the box back across the line scores 0. The other two pairs score.\n\nSAFETY:\n• Soft rope only. No heavy hardware, no overhead spinning, nothing thrown at a person.\n• Clear chairs out of the lane. Boxes stay clean and not sharp.\n\nRESET:\n• Coil the ropes and retire any rope that frays.\n• Stack boxes out of the circle. This is the start of the 5 to 7 minute Interlude C reset.\n• Pull leftover tape you no longer need.",
+      "helpers": "SET UP:\n• Set each wrapped box on a tape spot 6 to 8 ft from the start line. The planning gap is 7 ft.\n• Each soft rope already has a loose loop big enough to drop over the box.\n• Pairs stand behind the line. Demo one underhand toss, then a pull that drags the box back.",
+      "props": "3 Soft lasso ropes, 8–10 ft · 3 Medium wrapped curling boxes · 2 Painter's tape rolls",
+      "minutes": 3.5,
+      "eyebrow": "Pairs · 4–8 players",
+      "format": "pair",
+      "rules": [
+        "Three pairs at once. One partner may toss while the other holds the spare rope, and they may switch after misses.",
+        "Each toss attempt is capped at 10 seconds of wind-up so nobody spins the rope overhead. That cap is estimated.",
+        "The first two pairs score 2 points per person. The last pair scores 0.",
+        "The spoken kid rule, which the host must announce, lets a child pair take one step over the line or walk the loop on together. Their planning gap is 4 ft.",
+        "Grandparents may toss from a chair. Their planning gap is 5 ft."
+      ],
+      "scoring": {
+        "mode": "last",
+        "others": 2
+      },
+      "perPerson": true,
+      "timerSeconds": 180,
+      "defaultSideSize": 4
+    },
+    "pass-the-snowballs": {
+      "type": "contest",
+      "kind": "active",
+      "title": "Pass the Snowballs",
+      "emoji": "☃️",
+      "who": "6–24 players",
+      "notes": "This is Pass the Snowballs. You are two teams, seated in a line. The person in front scoops cotton-ball snowballs into a cup and passes them back, overhead or side to side, all the way to the last person, who dumps them into the bowl. Fill to the tape mark. If snowballs fall, pick them up and keep going. Do not leave them in the carpet. The last team to fill its bowl scores no points this round. Ready? Go!\n\nWIN: The first line to the 40-ball mark wins. Each person on that line scores 2. The last line scores 0.\n\nSAFETY:\n• Cotton balls only. Helpers sweep strays immediately so they do not grind into the carpet.\n• Do not throw cotton balls at people. Mess score is 2.\n\nRESET:\n• Sweep every cotton ball as soon as the race ends.\n• Leave the open floor if Snow Sponge Pass will use standing lines instead of these chairs.\n• No popcorn and no food. The 200-ball buy covers two bowls of 40 plus spares.",
+      "helpers": "SET UP:\n• Two seated lines. A short heat is 2 lines of 3. A whole-room heat can grow to about 24 players, footprint about 240 sq ft.\n• Front player gets the cotton pile and a cup. Back player gets a bowl with a tape mark planned at 40 cotton balls.\n• Mix ages so a child sits between adults. Demo one pass. Side-to-side is allowed if overhead would twist someone.",
+      "props": "200 Cotton balls · 2 Large bowls or buckets · 40 Plastic cups · 40 Sanctuary chairs",
+      "minutes": 3,
+      "eyebrow": "Teams · 6–24 players",
+      "format": "team",
+      "rules": [
+        "The last line to reach 40 cotton balls scores 0. Each person on a winning line scores 2 team points.",
+        "Points follow the name on the tag, Reindeer or Snow Leopards, not the pickup line.",
+        "If you run three named teams, the middle line scores 1 point per person. middleApplies is true for that case.",
+        "For a whole-room play you may instead award 2 points once to each named team that was not last. That option is not the default in these numbers.",
+        "No standing on chairs. Little kids sit in the middle of the line."
+      ],
+      "scoring": {
+        "mode": "ranks",
+        "ranks": [
+          2,
+          1
+        ]
+      },
+      "perPerson": true,
+      "timerSeconds": 180,
+      "defaultSideSize": 4
+    },
+    "snow-sponge-pass": {
+      "type": "contest",
+      "kind": "active",
+      "title": "Snow Sponge Pass",
+      "emoji": "🧽",
+      "who": "6–24 players",
+      "notes": "This is Snow Sponge Pass. Hands through the cardboard, both hands, and they stay there. Pass these dry sponges down the line and into your bin. We need six in the bin. No water, and no taking your hands out to grab a dropped sponge. A helper can set a dropped sponge back on the start pile. The last team to get six in the bin scores no points this round. Ready? Go!\n\nWIN: The first line to land 6 dry sponges in its bin wins. The last line scores 0.\n\nSAFETY:\n• No water. Cardboard edges have no staples sticking out.\n• Do not run the line sideways. Pick up any sponge that lands on the carpet.\n\nRESET:\n• Pick up every sponge immediately.\n• Park the cardboard and the cotton balls.\n• Interlude D covers moving to the can-and-cup table and pre-stretching a few balloons.",
+      "helpers": "SET UP:\n• Pre-cut arm holes during Interlude C. For 3 people per line, 6 holes in that cardboard. Hole diameter about 4 in, higher holes for grandparents, lower holes for children.\n• Each line stands side by side with both hands through the holes.\n• Pile of dry sponges at the start, bin at the end. The target is 6 sponges.",
+      "props": "2 Cardboard pieces with arm holes · 12 Dry sponges or washcloths · 2 Bins or laundry baskets",
+      "minutes": 3,
+      "eyebrow": "Teams · 6–24 players",
+      "format": "team",
+      "rules": [
+        "Same line scoring as Pass the Snowballs: 2 points per person on a winning line, 1 per person on a middle line, 0 on the last line.",
+        "Both hands stay through the holes. A helper replaces a dropped sponge on the start pile.",
+        "Anyone who cannot stand in the line sits out with no penalty, and the line plays one person short.",
+        "If a whole-room line is too long, play 6 at a time in two short lines.",
+        "Bone-dry sponges only. The show used wet sponges. This night does not."
+      ],
+      "scoring": {
+        "mode": "ranks",
+        "ranks": [
+          2,
+          1
+        ]
+      },
+      "perPerson": true,
+      "timerSeconds": 180,
+      "defaultSideSize": 4
+    },
+    "balloon-cup-carry": {
+      "type": "contest",
+      "kind": "active",
+      "title": "Balloon Cup Carry",
+      "emoji": "🎈",
+      "who": "5–8 players",
+      "notes": "This is Balloon Cup Carry. You may not touch the cups with your hands. Inflate your balloon inside the cup just enough to lift it, carry it to the other table, set it down, and go back for the next one. Move four cups. If a cup falls, pick the cup up with the balloon, not your fingers. If a balloon pops, grab a spare and keep going. Last to get all four cups on the far table scores no points this round. Ready? Go!\n\nWIN: Everyone except the last player to land 4 cups on the far table scores 1 team point.\n\nSAFETY:\n• Air balloons only. No water balloons. Popped pieces are a slip and a toddler hazard.\n• No running with a balloon. A helper may hand a fallen cup back to the table edge.\n\nRESET:\n• Pick up popped balloon pieces immediately.\n• Leave the cups out for No Mean Feet.\n• Park spare balloons away from toddlers.",
+      "helpers": "SET UP:\n• Two tables a few steps apart. The planning walk is 8 ft per trip, 4 trips, 32 ft.\n• Put 4 cups per player at the start table. Pre-stretch balloons during Interlude D. Do not inflate them all yet.\n• Demo: balloon inside the cup, inflate just enough to grip, carry, set down, release, repeat. No hands on the cups.",
+      "props": "50 Balloons, air only · 40 Plastic cups · 3 Folding tables",
+      "minutes": 4,
+      "eyebrow": "Solo · 5–8 players",
+      "format": "solo",
+      "rules": [
+        "The target is 4 cups. The show used 6. Four is the church number.",
+        "Each cup is one round, estimated at 45 to 60 seconds, inside a 3 to 4 minute heat.",
+        "If the tables are short, run two heats of 3. The stored playHeatS is still one 6-player heat.",
+        "Children under 8 move 3 cups. A parent may help the first inflate only.",
+        "Anyone who should not blow up a balloon may take a starter puff from a helper, or sit out with no penalty."
+      ],
+      "scoring": {
+        "mode": "last",
+        "others": 1
+      },
+      "perPerson": true,
+      "timerSeconds": 240,
+      "defaultSideSize": 4
+    },
+    "no-mean-feet": {
+      "type": "contest",
+      "kind": "active",
+      "title": "No Mean Feet",
+      "emoji": "👣",
+      "who": "5–8 players",
+      "notes": "This is No Mean Feet. Stay in your chair. Using only your feet, stack five cups into a tower that stands on its own. Hands may not touch the cups. If the tower falls, start over. Last to finish a standing tower scores no points this round. If this is not a game your legs want to do today, just wave me off and watch. No penalty. Ready? Go!\n\nWIN: Everyone except the last standing 5-cup tower scores 1 team point.\n\nSAFETY:\n• Clean indoor shoes or clean socks only. No muddy treads and no bare sticky feet.\n• Cups are clean and dry. A towel under each set keeps the pile from marking the carpet.\n\nRESET:\n• Stack the cups and lift the towels.\n• Return any chair that was pulled out of the circle.\n• Do not leave cups in the aisle.",
+      "helpers": "SET UP:\n• Six chairs with a clear patch of floor in front. Indoor shoes only.\n• Set 5 cups on a towel within reach of the feet.\n• Demo a two-cup stack. Hands stay on the chair or in the lap.",
+      "props": "40 Plastic cups · 40 Sanctuary chairs · 6 Towels or floor cloths",
+      "minutes": 3.5,
+      "eyebrow": "Solo · 5–8 players",
+      "format": "solo",
+      "rules": [
+        "The tower must stand for 1 second after the feet let go. The game list says 'a beat.' The 1 second is that estimate.",
+        "Children stack 3 cups. Clean socks are allowed if shoes are clumsy.",
+        "Grandparents, and anyone with knee, hip, or back trouble, are offered a pass. Do not tease a sit-out.",
+        "A hand-and-foot helper is for little kids only, and the host says so.",
+        "No kicking cups across the circle."
+      ],
+      "scoring": {
+        "mode": "last",
+        "others": 1
+      },
+      "perPerson": true,
+      "timerSeconds": 240,
+      "defaultSideSize": 4
+    },
+    "cocoa-can-tower": {
+      "type": "contest",
+      "kind": "active",
+      "title": "Cocoa Can Tower",
+      "emoji": "☕",
+      "who": "3–6 players",
+      "notes": "This is Cocoa Can Tower. Stack four empty cans into a tower, using only your ruler. No hands on the cans. If it falls, start over. The tower has to stand by itself. Last to finish a standing stack of four scores no points this round. Ready? Go!\n\nWIN: Everyone except the last standing 4-can stack scores 1 team point.\n\nSAFETY:\n• Everything stays on the table. A rolling can is caught before it hits the floor.\n• No leftover cocoa and no sticky soda. Safety score 2 is for rims and rolling metal.\n\nRESET:\n• A helper stops any can before it rolls off the table.\n• Clear cans, rulers, and leftover balloons. This is the start of Interlude E.\n• Count cans back into their box. No cocoa powder left inside.",
+      "helpers": "SET UP:\n• At each place, 4 empty clean dry cans and 1 ruler. Tape any rough rim before the night.\n• With 24 cans, all 6 play at once. With only 12 cans, run 2 heats of 3. The stored heat assumes 24 cans and 1 round.\n• Demo: the ruler is the only thing that touches a can.",
+      "props": "24 Empty clean cocoa or coffee cans · 6 12-inch rulers · 3 Folding tables",
+      "minutes": 3.5,
+      "eyebrow": "Solo · 3–6 players",
+      "format": "solo",
+      "rules": [
+        "Hands never touch the cans. The stack of 4 must stand for 1 second. That hold is the estimate of 'stand by itself.'",
+        "Children may stack 3 cans, or use one finger to steady the first can only.",
+        "Grandparents play seated, with cans already close.",
+        "Cans are empty, clean, and dry. Tape a sharp rim.",
+        "Do not throw cans and do not slam them together."
+      ],
+      "scoring": {
+        "mode": "last",
+        "others": 1
+      },
+      "perPerson": true,
+      "timerSeconds": 240,
+      "defaultSideSize": 4
+    },
+    "christmas-domino-run": {
+      "type": "contest",
+      "kind": "active",
+      "title": "Christmas Domino Run",
+      "emoji": "🁢",
+      "who": "6–8 players",
+      "notes": "This is Christmas Domino Run. You are two teams of three. One teammate at a time: place one domino and go to the back of your line. Keep going until your run is built, then tip the first domino. You need a clean fall all the way to the last one. If they fall while you are still building, rebuild from where it broke. The last team to get a complete run scores no points this round. Ready? Go!\n\nWIN: The first team to complete a clean tip-to-end run wins. The other team scores 0.\n\nSAFETY:\n• Dominos stay on the table. A helper picks up any tile that falls.\n• No bumping the table on purpose.\n\nRESET:\n• Pick up any domino on the floor. They disappear in carpet and can hurt a bare foot.\n• Clear the table for plates and ping-pong balls.\n• Do not throw dominos.",
+      "helpers": "SET UP:\n• Two teams of 3. Two tables pushed together, or one long table. Planning footprint is two 6 ft tables.\n• Each team gets a stack of 20 to 24 dominos. The planning line is 22. Two double-six sets are 56 tiles, so both lines fit with spares.\n• Tape a start mark so the two runs do not collide. The master shopping list forgot dominos. They are in this catalog as an added item.",
+      "props": "2 Double-six domino sets · 3 Folding tables · 2 Painter's tape rolls",
+      "minutes": 3.5,
+      "eyebrow": "Teams · 6–8 players",
+      "format": "team",
+      "rules": [
+        "One teammate places one domino, then goes to the back of the line.",
+        "After the line is built, they tip the first domino and need a clean run to the end.",
+        "A fall while building means rebuild from the break. A failed tip can be reset and tipped again.",
+        "Each person on the winning team scores 2 team points. Each person on the last team scores 0.",
+        "Children may place every other domino with a parent. Grandparents can be the tipper so they do not have to hurry around the table. The walk back to the line is about 12 ft."
+      ],
+      "scoring": {
+        "mode": "ranks",
+        "ranks": [
+          2
+        ]
+      },
+      "perPerson": true,
+      "timerSeconds": 240,
+      "defaultSideSize": 4
+    },
+    "snowball-on-a-plate": {
+      "type": "contest",
+      "kind": "active",
+      "title": "Snowball on a Plate",
+      "emoji": "🍽️",
+      "who": "5–8 players",
+      "notes": "This is Snowball on a Plate. Carry your ping-pong snowball on a paper plate down this path and set the ball onto the gift box at the end. If it falls, pick it up, put it back on the plate, and keep going. No hands holding the ball on the plate. Last to get their snowball to stay on the box scores no points this round. Ready? Go!\n\nWIN: Everyone except the last player to leave the ball sitting on the box scores 1 team point.\n\nSAFETY:\n• Ping-pong balls only. A helper gets any ball under a chair.\n• Tape comes up the same night.\n\nRESET:\n• Collect balls and plates.\n• Pull the path tape the same night unless Stocking Dunk still needs a throw line.\n• A helper fetches any ball that rolls under a chair.",
+      "helpers": "SET UP:\n• A clear 8 to 12 ft walk, planned at 10 ft, from a start line to one wrapped box. Skip extra tape if the circle already gives you that lane.\n• The box lid is open or has a shallow dent so the ball can rest. One shared box is enough.\n• Send 2 or 3 walkers at a time if the path is narrow. Three waves of a 6-player heat are the estimated round count.",
+      "props": "12 White ping-pong balls · 12 Paper plates · 3 Medium wrapped curling boxes · 2 Painter's tape rolls",
+      "minutes": 3,
+      "eyebrow": "Solo · 5–8 players",
+      "format": "solo",
+      "rules": [
+        "A drop does not send you back to the start. Put the ball back on the plate and keep walking.",
+        "The ball must stay on the box for 1 second. That hold is estimated.",
+        "If the path only holds 2 or 3 people, watch all waves for the last finisher among the 6.",
+        "Children and grandparents use a 6 ft path. Children may use a slightly cupped plate.",
+        "No running. No food on the plates. Ping-pong balls only, no glass ornaments."
+      ],
+      "scoring": {
+        "mode": "last",
+        "others": 1
+      },
+      "perPerson": true,
+      "timerSeconds": 180,
+      "defaultSideSize": 4
+    },
+    "spaced-out-snowflakes": {
+      "type": "contest",
+      "kind": "active",
+      "title": "Spaced-Out Snowflakes",
+      "emoji": "❄️",
+      "who": "3–6 players",
+      "notes": "This is Spaced-Out Snowflakes. You each have a plate and a pile of magnets. Separate them on the plate so none of them snap together. They have to stay apart. If two click back, pull them apart again. Last to get every magnet sitting apart on the plate scores no points this round. Ready? Go!\n\nWIN: Everyone except the last player to keep every magnet apart scores 1 team point.\n\nSAFETY:\n• Magnets stay on the plates, on the table.\n• Count them back into a bag the moment the game ends.\n\nRESET:\n• Count every magnet back into a bag before anyone leaves the table.\n• Keep magnets off the sound equipment, phones, and watches.\n• Toddlers do not handle the magnets. A swallowed magnet is a medical emergency. Safety score 3.",
+      "helpers": "SET UP:\n• Each place gets a plate and 8 large magnets stuck together. 48 magnets is 8 times 6 players. A 36-magnet buy is the other source option: heats of 3 with 12 each. This catalog buys 48.\n• Christmas shapes are fine. No tiny magnets.\n• Demo one pull-apart. They must stay apart for a beat, scored here as 1 second.",
+      "props": "48 Large fridge magnets · 12 Paper plates · 3 Folding tables",
+      "minutes": 3,
+      "eyebrow": "Solo · 3–6 players",
+      "format": "solo",
+      "rules": [
+        "The planning target is 8 magnets per player. The game list allows 8 to 12.",
+        "The host looks: if two magnets still touch, that player is not done.",
+        "Children get 6 to 8 magnets. The stored under-8 target is 7, the midpoint.",
+        "Grandparents play seated and may use a wider plate or fewer magnets. The stored senior target stays 8.",
+        "The show used 13 magnets. This night does not, and it does not use small magnets."
+      ],
+      "scoring": {
+        "mode": "last",
+        "others": 1
+      },
+      "perPerson": true,
+      "timerSeconds": 180,
+      "defaultSideSize": 4
+    },
+    "pop-the-wrap": {
+      "type": "contest",
+      "kind": "active",
+      "title": "Pop the Wrap",
+      "emoji": "🫧",
+      "who": "5–8 players",
+      "notes": "This is Pop the Wrap. You each have the same size sheet of bubble wrap. Pop every single bubble with your fingers. No sitting on it, no shoes, no pens. Hold the finished sheet up when you think you are done, and I will check. Last to pop every bubble scores no points this round. Ready? Go!\n\nWIN: Everyone except the last fully popped sheet scores 1 team point.\n\nSAFETY:\n• Play at the table. Large-bubble wrap only.\n• No packing peanuts, no glitter wrap, and no tiny foam beads.\n\nRESET:\n• Bag every sheet when the game ends so scraps do not travel.\n• This reset is short, 30 to 45 seconds combined with setup.\n• Do not play this next to a nursery without a door. Noise score is 5.",
+      "helpers": "SET UP:\n• Pre-cut 8 equal sheets, 12 by 16 inches, large bubbles. Six are in play and two are spares.\n• The 80-bubble count is an estimate for that sheet size, not a number from the game list. Cut the sheets so they match each other.\n• Bubble side up. Edges are not taped down. Fingers only.",
+      "props": "8 Bubble-wrap sheets, 12×16 in · 3 Folding tables",
+      "minutes": 2.5,
+      "eyebrow": "Solo · 5–8 players",
+      "format": "solo",
+      "rules": [
+        "Every bubble on that player's sheet must pop. A half-popped bubble still counts as unfinished.",
+        "The host checks a sheet before calling it done.",
+        "Children can get a shorter strip. The stored under-8 target is 40 bubbles, half of the adult estimate.",
+        "Anyone with sore fingers or hearing sensitivity may sit out with no penalty.",
+        "The show stuffed a long tube of bubble wrap. This night pops a matched sheet instead."
+      ],
+      "scoring": {
+        "mode": "last",
+        "others": 1
+      },
+      "perPerson": true,
+      "timerSeconds": 120,
+      "defaultSideSize": 4
+    },
+    "let-there-be-light": {
+      "type": "contest",
+      "kind": "active",
+      "title": "Let There Be Light",
+      "emoji": "💡",
+      "who": "5–8 players",
+      "notes": "This is Let There Be Light. In front of you is a flashlight in pieces. Put the batteries in the right way, put it back together, and turn it on. First light is great. Last light on scores no points this round. We are leaving the room lights up, so watch your step and do not rush into anyone. Ready? Go!\n\nWIN: Everyone except the last working light scores 1 team point.\n\nSAFETY:\n• Batteries and caps stay on a tray or the table.\n• The room lights stay on. No blackout and no running.\n\nRESET:\n• Count batteries and caps back into a bag. They vanish in carpet and are a toddler hazard.\n• Do not leave a single cell on the table.\n• Safety score 3 is for batteries and for lights aimed at eyes, not for the room going dark.",
+      "helpers": "SET UP:\n• Six matching flashlights, taken apart the same way: batteries out, cap off, parts in a pile.\n• The buy is 24 AA batteries. Planning use is 2 per light, 12 in the lights and 12 as a spare set. The game list allows 2 or 3 per light. Two is the count that makes 24 a full spare set.\n• Test every light before the night. The room stays lit. This is not a blackout.",
+      "props": "6 Matching flashlights · 24 AA batteries · 3 Folding tables",
+      "minutes": 2.5,
+      "eyebrow": "Solo · 5–8 players",
+      "format": "solo",
+      "rules": [
+        "All 6 assemble at once. The finish is a working light.",
+        "A dead cell is the host's problem. Swap it and let that player keep going.",
+        "Children may use a larger light, 2 batteries, with a small plus sticker. A helper may say which way the plus faces and may not assemble it for them unless the child is very young.",
+        "Grandparents play seated, with pieces on a tray.",
+        "Do not shine a light in anyone's eyes."
+      ],
+      "scoring": {
+        "mode": "last",
+        "others": 1
+      },
+      "perPerson": true,
+      "timerSeconds": 120,
+      "defaultSideSize": 4
+    },
+    "stocking-dunk": {
+      "type": "contest",
+      "kind": "active",
+      "title": "Stocking Dunk",
+      "emoji": "🧦",
+      "who": "4–8 players",
+      "notes": "This is Stocking Dunk, a pairs game. One of you wears this bag on your back. The other underhand-tosses a soft ball into it from this line. Never at anyone's head, and never at the people in the chairs. You may talk and take as many tries as you need. The last pair to land one ball in the bag scores no points this round. If you would rather not have a ball tossed near you, sit this out or switch to a drop-in from one step away. Ready? Go!\n\nWIN: The last pair to land one ball scores 0. The other pairs score 2 per person.\n\nSAFETY:\n• Soft foam only. No basketballs, no hard rubber, no hard bouncing, nothing aimed at a person.\n• Tape comes up the same night.\n\nRESET:\n• A helper retrieves balls. Players do not dive into the chair rows.\n• Pull the throw-line tape the same night.\n• Then do the end-of-night sweep: all tape, magnets, batteries, bubble wrap, and balloon scraps.",
+      "helpers": "SET UP:\n• One partner wears the tote on their back, a step past a tape line. The other stands 4 to 6 ft away, planned at 5 ft, facing the wearer's back.\n• Soft foam balls only. Have 12 so a pair can retry without diving after a miss.\n• If the circle is tight, run one or two pairs at a time, or sit the wearer in a chair and drop the ball in from one step.",
+      "props": "6 Strap totes or gift bags · 12 Soft foam balls · 2 Painter's tape rolls",
+      "minutes": 4,
+      "eyebrow": "Pairs · 4–8 players",
+      "format": "pair",
+      "rules": [
+        "Three pairs if the floor allows. The target is 1 ball in the tote, not a high score.",
+        "The first two pairs score 2 points per person. The last pair scores 0.",
+        "Partners may switch after a few misses. They still only need one landed ball.",
+        "Children and grandparents use a 3 ft line, a larger bag, and an underhand toss or a drop. No bounce is required.",
+        "The show was a solo bounce of a small basketball into a back net. This night is pairs, foam, and an underhand toss."
+      ],
+      "scoring": {
+        "mode": "last",
+        "others": 2
+      },
+      "perPerson": true,
+      "timerSeconds": 240,
+      "defaultSideSize": 4
+    },
+    "pizza-stack": {
+      "type": "contest",
+      "kind": "active",
+      "title": "Pizza Stack",
+      "emoji": "🍕",
+      "who": "4–8 players",
+      "notes": "Pizza Stack is on hold. I am not going to explain a finish line until we decide the stack height, the path, what counts as a crushed box, and whether the last pair splits into a one-on-one.\n\nWIN: No winner is defined until the rules are rewritten. Score buckets are 0.\n\nSAFETY:\n• Leave it off the carpet until the rules are clear.\n• Empty boxes only, if it is ever approved. No food stacks.\n\nRESET:\n• No reset, because it is not on the floor plan.\n• If it is ever played, restack the boxes before anyone walks the lane.",
+      "helpers": "SET UP:\n• Do not set this up. The rules are not locked.\n• If you revisit it, it would reuse empty gift boxes from Block 3, a stack of 3 or 4 per pair, on a short taped path.",
+      "props": "24 Empty lightweight gift boxes · 2 Painter's tape rolls",
+      "minutes": 3,
+      "eyebrow": "Pairs · 4–8 players",
+      "format": "pair",
+      "rules": [
+        "Status is on_hold. The planner will not schedule it.",
+        "The only written church version is: pairs carry a short stack of empty pizza or gift boxes along a path without dropping or crushing the stack, and the last pair can be split into a one-on-one.",
+        "The show then splits that last pair and those two players face off. The church notes do not say how the one-on-one is played.",
+        "Open questions: stack of 3 or 4, path length, what 'crush' means, whether a drop is a restart, and whether lightweight gift boxes are strong enough.",
+        "Explain and play times are from the older timing sheet for about 6 players, not from the approved game list."
+      ],
+      "scoring": {
+        "mode": "ranks",
+        "ranks": [
+          0
+        ]
+      },
+      "perPerson": true,
+      "timerSeconds": 180,
+      "defaultSideSize": 4,
+      "optional": true
+    },
+    "interlude-a-trivia": {
+      "type": "quiz",
+      "kind": "sit",
+      "minutes": 3.5,
+      "notes": "Teams, huddle and agree on one answer. First team to hold up a hand and get it right scores 1 point. If a question feels too hard, we will skip it. We will stop when the mitt table is ready.",
+      "optional": true,
+      "title": "Christmas trivia, short set",
+      "emoji": "🎄",
+      "mode": "trivia",
+      "eyebrow": "Team huddle · first correct hand scores",
+      "rounds": [
+        {
+          "questions": [
+            {
+              "q": "In the Gospel of Luke, who tells Mary she will have a son?",
+              "a": "The angel Gabriel."
+            },
+            {
+              "q": "Where is Jesus born?",
+              "a": "Bethlehem."
+            },
+            {
+              "q": "What gifts do the wise men bring?",
+              "a": "Gold, frankincense, and myrrh."
+            },
+            {
+              "q": "In Silent Night, what is calm and bright?",
+              "a": "All is calm, all is bright."
+            },
+            {
+              "q": "What did the shepherds do after the angels appeared?",
+              "a": "They went to Bethlehem to find the child."
+            },
+            {
+              "q": "In Joy to the World, who is come?",
+              "a": "The Lord."
+            }
+          ]
+        }
+      ],
+      "perCorrect": 1,
+      "winBonus": 0
+    },
+    "interlude-b-name-that-tune": {
+      "type": "quiz",
+      "kind": "sit",
+      "minutes": 4.5,
+      "notes": "I will play 8 to 10 seconds of a carol or a Christmas-movie tune. Teams huddle. First team to name the song scores 1 point. If nobody has it, I will play 5 more seconds. We stay with songs grandparents know.",
+      "optional": true,
+      "title": "Name That Christmas Tune",
+      "emoji": "🎵",
+      "mode": "tune",
+      "eyebrow": "Name that tune",
+      "rounds": [
+        {
+          "questions": [
+            {
+              "q": "🎵 Tune #1: name that song!",
+              "a": "Jingle Bells"
+            },
+            {
+              "q": "🎵 Tune #2: name that song!",
+              "a": "Silent Night"
+            },
+            {
+              "q": "🎵 Tune #3: name that song!",
+              "a": "Joy to the World"
+            },
+            {
+              "q": "🎵 Tune #4: name that song!",
+              "a": "O Come, All Ye Faithful"
+            },
+            {
+              "q": "🎵 Tune #5: name that song!",
+              "a": "The First Noel"
+            },
+            {
+              "q": "🎵 Tune #6: name that song!",
+              "a": "Hark! The Herald Angels Sing"
+            },
+            {
+              "q": "🎵 Tune #7: name that song!",
+              "a": "We Wish You a Merry Christmas"
+            },
+            {
+              "q": "🎵 Tune #8: name that song!",
+              "a": "Frosty the Snowman"
+            },
+            {
+              "q": "🎵 Tune #9: name that song!",
+              "a": "Rudolph the Red-Nosed Reindeer"
+            }
+          ]
+        }
+      ],
+      "perCorrect": 1,
+      "winBonus": 0
+    },
+    "interlude-d-singalong": {
+      "type": "cards",
+      "kind": "break",
+      "minutes": 4,
+      "notes": "If someone wants to sing, one familiar carol is enough. If nobody wants a solo, we all sing Silent Night, Joy to the World, or O Come, All Ye Faithful. This is not scored. If you want a playful point, give 1 point to every team that sings the chorus. Stop when the cup table is ready.",
+      "optional": true,
+      "title": "Christmas karaoke or sing-along",
+      "emoji": "🎤",
+      "eyebrow": "Break",
+      "heading": "Sing along!",
+      "lede": "Grab your cocoa and sing",
+      "cards": [
+        {
+          "emoji": "🎶",
+          "title": "Silent Night"
+        },
+        {
+          "emoji": "🎶",
+          "title": "Joy to the World"
+        },
+        {
+          "emoji": "🎶",
+          "title": "O Come, All Ye Faithful"
+        }
+      ]
+    },
+    "interlude-e-trivia": {
+      "type": "quiz",
+      "kind": "sit",
+      "minutes": 3.5,
+      "notes": "A few more questions, same rules: one team answer, first correct hand scores 1 point. Then we go to the last block.",
+      "optional": true,
+      "title": "More Christmas trivia",
+      "emoji": "🎄",
+      "mode": "trivia",
+      "eyebrow": "Team huddle · first correct hand scores",
+      "rounds": [
+        {
+          "questions": [
+            {
+              "q": "How many angels speak to the shepherds in Luke: one, or a whole host?",
+              "a": "A host, after one angel first appears."
+            },
+            {
+              "q": "What is Emmanuel often translated to mean?",
+              "a": "God with us."
+            },
+            {
+              "q": "In O Little Town of Bethlehem, what lies still?",
+              "a": "The little town."
+            },
+            {
+              "q": "What lights the way in We Three Kings as they travel?",
+              "a": "The star."
+            },
+            {
+              "q": "Who was Jesus laid in, because there was no room in the inn?",
+              "a": "A manger."
+            },
+            {
+              "q": "Name any two reindeer other than Rudolph.",
+              "a": "Any two of Dasher, Dancer, Prancer, Vixen, Comet, Cupid, Donner, and Blitzen."
+            }
+          ]
+        }
+      ],
+      "perCorrect": 1,
+      "winBonus": 0
+    },
+    "pass-the-present": {
+      "type": "race",
+      "kind": "finale",
+      "title": "Pass the Present",
+      "emoji": "🎁",
+      "who": "Whole teams",
+      "minutes": 10.3,
+      "eyebrow": "The finale · 20 points",
+      "notes": "Each team sits in a circle with one giant present. When the music plays, pass the present. Do not throw it. When the music stops, the person holding it tears off one layer only. If you find a wrapped chocolate, it is yours. First team to the prize in the middle wins 20 points. I stop the music for both teams at the same time, every 5 to 10 seconds, so the kids get turns.\n• Wrap two parcels ahead of time. The planning stack is 14 layers. PLAN.md allows 12 to 15.\n• Music plays 5 to 10 seconds, then stops. The holder tears exactly one layer.\n• Chocolates between layers are wrapped. No loose crumbs on the carpet.\n• Add 20 points once to the winning team's column. Do not multiply 20 by the number of players.\n• Each player on the winning side also gets 1 family star. Individual point buckets are 0 because the center prize is the individual reward.\n• If both teams open the center on the same stop, split the 20 into 10 and 10.",
+      "props": "2 giant wrapped parcels, 14 layers each, chocolates between layers",
+      "rules": [
+        "Wrap two parcels ahead of time. The planning stack is 14 layers. PLAN.md allows 12 to 15.",
+        "Music plays 5 to 10 seconds, then stops. The holder tears exactly one layer.",
+        "Chocolates between layers are wrapped. No loose crumbs on the carpet."
+      ],
+      "layers": 14,
+      "treats": [
+        3,
+        6,
+        9,
+        12
+      ],
+      "prize": "The prize in the middle!",
+      "points": 20
+    },
+    "welcome": {
+      "type": "hero",
+      "kind": "mingle",
+      "title": "Welcome",
+      "emoji": "🎄",
+      "minutes": 20,
+      "eyebrow": "Family Christmas Game Night",
+      "heading": "The Reindeer Games",
+      "lede": "Reindeer vs. Snow Leopards",
+      "footnote": "Grab a name tag · fill a mug · ask everyone four questions",
+      "notes": "Leave this up while people arrive (about 20 minutes). Greeters hand out name tags (name, family, team). Point people to the hot chocolate."
+    },
+    "mingle": {
+      "type": "cards",
+      "kind": "mingle",
+      "title": "Get to know you",
+      "emoji": "🗣️",
+      "minutes": 2,
+      "eyebrow": "Ask everyone!",
+      "heading": "Ask everyone!",
+      "lede": "Remember what people tell you. It’s worth points later!",
+      "cards": [
+        {
+          "emoji": "🎵",
+          "label": "Ask",
+          "title": "Favorite Christmas song?"
+        },
+        {
+          "emoji": "🎬",
+          "label": "Ask",
+          "title": "Favorite Christmas movie?"
+        },
+        {
+          "emoji": "🍪",
+          "label": "Ask",
+          "title": "Favorite Christmas food?"
+        },
+        {
+          "emoji": "🎁",
+          "label": "Ask",
+          "title": "What is the best gift you ever got for Christmas?"
+        }
+      ],
+      "notes": "Say it out loud: “Remember what people tell you! We’ll ask the crowd about the players, and if you know their answer your team scores.”\nEveryone gives the SAME answer to everyone who asks."
+    },
+    "how-you-win": {
+      "type": "steps",
+      "kind": "info",
+      "title": "How you win",
+      "emoji": "🏆",
+      "minutes": 3,
+      "eyebrow": "Three ways to win",
+      "heading": "Three ways to win tonight",
+      "steps": [
+        "YOU: win a game, pick a prize from the prize table",
+        "YOUR FAMILY: a ⭐ for every family member who scores",
+        "YOUR TEAM: points on the big board!"
+      ],
+      "cards": [
+        {
+          "label": "Most games",
+          "text": "1–2 points per player"
+        },
+        {
+          "label": "Remember Me",
+          "text": "2 points"
+        },
+        {
+          "label": "The finale",
+          "text": "20 points"
+        }
+      ],
+      "notes": "Individuals: small prize from the prize table. Families: gold star on the family poster, most stars wins the family gift card. Teams: points on the big board."
+    },
+    "teams": {
+      "type": "teams",
+      "kind": "info",
+      "title": "Teams",
+      "emoji": "🦌",
+      "minutes": 2,
+      "eyebrow": "Check your name tag",
+      "heading": "Tonight’s teams",
+      "blurbs": {
+        "reindeer": "Red name tags · this side of the room",
+        "snow-leopards": "Blue name tags · that side of the room"
+      },
+      "notes": "Have each team cheer when their name is called. Point to which side of the circle each team sits on."
+    },
+    "remember": {
+      "type": "remember",
+      "kind": "remember",
+      "title": "Remember Me?",
+      "emoji": "🧠",
+      "minutes": 1.5,
+      "points": 2,
+      "notes": "Pick a player who just played. The app picks one of the four questions. First correct hand scores 2 for their team. Players (and their families) can’t answer about themselves."
+    },
+    "board": {
+      "type": "board",
+      "kind": "info",
+      "title": "Big board",
+      "emoji": "📊",
+      "minutes": 1.5,
+      "eyebrow": "Where we stand",
+      "heading": "The Big Board",
+      "notes": "Read the score out loud with energy. Pause for the cheers."
+    },
+    "awards": {
+      "type": "awards",
+      "kind": "finale",
+      "title": "Awards",
+      "emoji": "🏆",
+      "minutes": 5,
+      "teamPrize": "First in line for dessert + bragging rights",
+      "familyPrize": "Family gift card",
+      "notes": "Read slowly for drama: team champions, then family of the night, then best memory."
+    },
+    "goodnight": {
+      "type": "hero",
+      "kind": "info",
+      "title": "Goodnight",
+      "emoji": "🌟",
+      "minutes": 2,
+      "eyebrow": "Thanks for coming",
+      "heading": "Merry Christmas!",
+      "lede": "“For unto us a child is born, unto us a son is given.”",
+      "footnote": "Isaiah 9:6",
+      "notes": "Thank the helpers and whoever brought cookies. Invite everyone to one last hot chocolate and ask for hands to put the chairs back."
+    }
+  }
+}

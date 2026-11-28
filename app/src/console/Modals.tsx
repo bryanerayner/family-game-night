@@ -7,7 +7,9 @@ export function PromptModal({ prompt, onSubmit, onCancel }: { prompt: ActionProm
   const [v, setV] = useState(prompt.initial ?? '')
   const ref = useRef<HTMLInputElement & HTMLTextAreaElement>(null)
   useEffect(() => { ref.current?.focus(); ref.current?.select() }, [])
-  const matches = (prompt.suggestions ?? []).filter((s) => s.toLowerCase().includes(v.toLowerCase()) && s !== v).slice(0, 8)
+  // Untouched prefill => show every suggestion; once the host types, narrow them.
+  const untouched = v === (prompt.initial ?? '')
+  const matches = (prompt.suggestions ?? []).filter((s) => untouched || (s.toLowerCase().includes(v.toLowerCase()) && s !== v)).slice(0, 10)
   const submit = () => { if (v.trim() || prompt.optional) onSubmit(v.trim()) }
   return (
     <div className="scrim" onMouseDown={onCancel} data-testid="prompt">

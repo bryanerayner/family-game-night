@@ -1,80 +1,96 @@
-# Reindeer Games: Host UI
+# Reindeer Games: Host App
 
-React + Vite + TypeScript. This is the **UI only**: the host console, the projector stage, input handling, motion, sound and effects. Game rules and state live in the engine (separate), behind the contract in [`src/contract.ts`](src/contract.ts).
+The night's control surface and projector display. React + Vite + TypeScript, built to a **fully static site** (GitHub Pages) that keeps working with **no network**.
 
 ```bash
 npm install
-npm run dev          # http://localhost:5173  (host console)
-npm test             # unit tests (vitest)
-npm run e2e          # keyboard / clicker / mouse / two-window tests (needs Chromium)
-npm run build
+npm run dev        # http://localhost:5173
+npm test           # unit + engine tests + show validation + fuzz (what CI runs before deploy)
+npm run e2e        # real-browser tests: keyboard, clicker, mouse, projector window, offline
+npm run build      # validates all show files, type-checks, builds to dist/
 ```
 
-## How the host runs the night
+## How it fits together
 
-| Surface | What it is |
+```
+content/library.json      every game/slide the night could use (generated from the catalog, hand-editable)
+shows/*.json              a night = an ordered list of library ids (+ overrides)
+src/engine/schema.ts      the data format (Zod). Build fails if a file breaks it
+src/engine/games/*.ts     the rules: one pure module per game type
+src/engine/engine.ts      runs a show; saves state to the browser; undo
+src/contract.ts           engine <-> UI contract
+src/{stage,scenes,console}  the UI (projector stage, host console, input)
+```
+
+- **Definitions ship with the build. Only the night's state is saved in the browser** (`localStorage`): scores, stars, which game you're on, each game's progress, undo history, the roster you pasted. A refresh mid-game resumes exactly where you were. Reset (palette) keeps a backup copy.
+- **Nothing can break the night from the data side**: every show/library file is validated at build time and in CI (`npm run validate` runs before `build`); a bad edit fails the deploy instead of the party. If one somehow loaded, the app shows a readable error listing every problem.
+- **Nothing can break from the code side**: rules are pure functions, time and randomness are injected, every action runs inside a safety net that restores state on failure, saved state is sanity-checked on load, and a seeded fuzz test throws thousands of random inputs at every game type and fails if the safety net ever has to fire.
+- **Offline**: a service worker caches the whole app on first visit; fonts are bundled; the test suite fails if the app ever requests another origin.
+
+## Changing the night
+
+### Re-order / swap games
+Edit `shows/2026-christmas.json`, the `run` list:
+
+```json
+"run": [
+  "welcome", "mingle", "how-you-win", "teams",
+  "candy-cane-grab", "hook-the-ornaments", "squat-a-duck",
+  { "use": "remember", "id": "remember-1" },
+  "interlude-a-trivia",
+  { "use": "pass-the-snowballs", "points": 3 },
+  "..."
+]
+```
+- A string is a library id. Repeats need their own id: `{ "use": "remember", "id": "remember-2" }`.
+- Extra keys override the library entry for that slot (`minutes`, `notes`, `rules`, `perPerson`, …).
+- All 21 catalog games, 5 interludes and the finale are in the library already. Use any of them.
+- Make another night: add `shows/<name>.json`; open it at `/?show=<id>`.
+
+### Edit or add a game
+Edit `content/library.json`. Every entry has `type` plus fields for that type (see `src/engine/schema.ts` for the exact shape):
+
+| type | what it is |
 |---|---|
-| **Host console** (default) | Stage preview, giant Next/Back, labelled action buttons with their key, your script, "helpers: set up now", up-next + props, score nudgers, run-of-show timeline with pacing |
-| **Present** (`P`) | **The main mode for one screen.** Stage fills the window; nothing host-only is visible to the room. `H` peeks the script + buttons over the stage (auto-hides after ~14s). `Esc` never leaves present mode; `P`/`C` toggles back to the console |
-| **Projector window** (`O`, or `?view=stage`) | Optional, if you ever get a second screen: a clean stage that mirrors the console live |
+| `hero` `steps` `cards` `teams` `board` `awards` | slides (steps/cards reveal one at a time) |
+| `quiz` | trivia / buzzer / name-that-tune with rounds, `perCorrect`, `winBonus` |
+| `contest` | any solo / pair / team game: rules → who's playing → clock → mark results → points. Scoring is data: `{ "mode": "last", "others": 1 }` (everyone but the last scores) or `{ "mode": "ranks", "ranks": [2, 1] }` |
+| `elimination` | Candy Cane Grab style down-to-one (musical chairs) |
+| `race` | Pass the Present: first team through the layers |
+| `remember` | "Remember Me?" bonus round |
 
-Every input is reachable by **keyboard only**, **presenter clicker** (PgDn/PgUp, `.` = blank) or **mouse only** (buttons, click stage = next, right-click = back, wheel).
+Run `npm test` after editing: it tells you exactly what's wrong, with the path to the problem.
+
+`npm run import-catalog` regenerates `content/library.json` and the 2026 show from `data/reindeer-games.json` + `plans/2026-christmas.json` (it overwrites hand edits).
+
+### A brand-new kind of game
+Add `src/engine/games/<name>.ts` (a pure module: `init`, `actions`, `reduce`, `scene`, `done`), register it in `games/index.ts`, add its schema to `schema.ts`. If it needs a new picture, add a scene to `src/contract.ts` and a component in `src/scenes/`.
+
+## Running the night
+
+**One screen (the normal case):** press **`P`** to present. Nothing host-only is visible. **`H`** peeks your script, buttons and the helpers cue over the stage (auto-hides). `Esc` never leaves present mode. **`P`/`C`** returns to the console.
+**Two screens:** **`O`** opens a projector window that mirrors the console.
 
 | Key | Does |
 |---|---|
-| `Space` `→` `PgDn` | Next step (the engine's primary action; moves to the next game when a game is done) |
-| `←` `PgUp` `⌫` | Undo / back |
-| `[` `]` `Home` `End` | Previous / skip game, first / last |
-| `1` `2` etc. | Game actions (shown on each button) |
-| `Q` `W` (`⇧` = −1) | ±1 point Reindeer / Leopards |
+| `Space` `→` `PgDn` | Next step (runs the game's primary action, or moves to the next game when done). Never skips a game that still needs a decision |
+| `←` `PgUp` `⌫` | Undo (including scores) |
+| `1` `2` … | Game actions, shown on each button |
+| `Q` `W` (`⇧` −1) | ±1 point Reindeer / Leopards |
 | `G` | Winner → name → family ⭐ + "pick a prize" |
-| `Tab` / `S` | Big scoreboard on projector |
-| `B` / `.` | Blank projector |
-| `T` / `⇧T` · `R` | Timer · private random music-stop cue |
-| `Ctrl+K` / `/` | Command palette: jump to any game, run any command |
+| `[` `]` `Home` `End` | Previous / skip game · first / last |
+| `Tab` `S` | Big scoreboard |
+| `B` `.` | Blank the screen (clicker "blank") |
+| `T` `⇧T` · `R` | Timer · private random music-stop cue |
+| `Ctrl+K` `/` | Command palette: jump anywhere, paste the name-tag roster, reset |
 | `?` | Cheat-sheet |
 
-Typing into a prompt or the palette never triggers hotkeys (tested).
+Everything is also reachable with a mouse: buttons, click stage = next, right-click = back, wheel. Prompts offer clickable suggestions (player counts, who just played).
 
-## Plugging in the real engine
+**Scoring** follows the catalog: each game's points are in its `scoring`; per-person points multiply by people in the entry (pairs = 2, a team side = its players); every scoring player on the roster earns their family a ⭐. Paste the roster (`Ctrl+K` → roster: `Name, Family, Team` per line) to automate stars and team lookup.
 
-The UI talks to an `Engine` (`getSnapshot`, `subscribe`, `dispatch`), shaped for `useSyncExternalStore`:
+## Deploying to GitHub Pages
 
-```ts
-interface Engine {
-  getSnapshot(): Snapshot            // everything the UI renders
-  subscribe(l: () => void): () => void
-  dispatch(cmd: Command): void       // everything the UI can ask for
-}
-```
+`.github/workflows/pages.yml` tests, builds and deploys on every push to `main`. One-time setup: repo **Settings → Pages → Build and deployment → Source: GitHub Actions**. The site lives at `https://<user>.github.io/<repo>/`. (The build uses relative paths, so it works under any sub-path.) Open it once with wifi; after that it runs offline.
 
-1. Implement `Engine` against your rules/state.
-2. In `src/main.tsx` replace `createMockEngine()` with your engine.
-3. `src/engine/mockEngine.ts` is a disposable stand-in. Delete it when done.
-
-**The engine decides; the UI renders.** A `Snapshot` carries a `scene` (what the projector shows), `actions` (what the host can do right now, with key bindings and which one is `primary`), scores, stars, roster, `helpers`, `next`, a private `cue`, and a stream of `fx` (`sfx` / `confetti` / `toast` / `score`) with monotonic ids so each plays exactly once.
-
-Scene types: `hero` `steps` `cards` `teams` `question` `elimination` `race` `tally` `heat` `knockout` `versus` `remember` `board` `awards`. See the contract for each shape.
-
-### Engine requirements the UI relies on
-- `advance` runs the current `primary` action, or moves to the next game when the game is finished.
-- `back` undoes the last step **including scores**, and goes to the previous game when there's nothing to undo.
-- Persist state (a refresh mid-night must not lose the game).
-- `fx` ids must increase; the UI ignores fx present at load so a refresh doesn't replay confetti.
-- Countdowns are epoch-ms (`endsAt`); the UI ticks them itself.
-
-### Visual QA without an engine
-`/?fixture=<name>` (add `&view=stage` for the bare stage) renders any scene state from [`src/engine/fixtures.ts`](src/engine/fixtures.ts), e.g. `?fixture=question-buzzed`, `elim-grab`, `race-won`, `awards-3`. Use it as the reference for what to emit in each game state.
-
-## Layout
-
-```
-src/contract.ts        engine <-> UI contract
-src/App.tsx            keyboard, modals, palette, window modes
-src/console/           host console, prompt/palette/help, key map (+ unit tests)
-src/stage/             projector: backdrop, HUD, effects, scene router
-src/scenes/            one component per scene type
-src/lib/               sound (WebAudio synth, no assets), two-window sync, hooks
-src/engine/            mock engine + fixtures (disposable / QA only)
-e2e/                   Playwright tests
-```
+Visual QA without playing a game: `/?fixture=<name>` (e.g. `question-buzzed`, `elim-grab`, `race-won`) renders any scene state from `src/engine/fixtures.ts`.

@@ -1,0 +1,94 @@
+{
+  "id": "2026-christmas",
+  "title": "The Reindeer Games",
+  "subtitle": "Family Christmas Game Night",
+  "teams": [
+    {
+      "id": "reindeer",
+      "name": "Reindeer",
+      "emoji": "🦌",
+      "color": "#d1414b"
+    },
+    {
+      "id": "snow-leopards",
+      "name": "Snow Leopards",
+      "emoji": "❄️",
+      "color": "#3b82d6"
+    }
+  ],
+  "mingle": [
+    {
+      "id": "song",
+      "label": "favorite Christmas song",
+      "emoji": "🎵",
+      "prompt": "What is your favorite Christmas song?"
+    },
+    {
+      "id": "movie",
+      "label": "favorite Christmas movie",
+      "emoji": "🎬",
+      "prompt": "What is your favorite Christmas movie?"
+    },
+    {
+      "id": "food",
+      "label": "favorite Christmas food",
+      "emoji": "🍪",
+      "prompt": "What is your favorite Christmas food?"
+    },
+    {
+      "id": "gift",
+      "label": "best Christmas gift ever",
+      "emoji": "🎁",
+      "prompt": "What is the best gift you ever got for Christmas?"
+    }
+  ],
+  "roster": [],
+  "run": [
+    "welcome",
+    "mingle",
+    "how-you-win",
+    "teams",
+    "candy-cane-grab",
+    "hook-the-ornaments",
+    "squat-a-duck",
+    {
+      "use": "remember",
+      "id": "remember-1"
+    },
+    "interlude-a-trivia",
+    "pass-the-snowballs",
+    "snow-sponge-pass",
+    {
+      "use": "remember",
+      "id": "remember-2"
+    },
+    "interlude-d-singalong",
+    "snowball-on-a-plate",
+    "spaced-out-snowflakes",
+    "pop-the-wrap",
+    "let-there-be-light",
+    {
+      "use": "remember",
+      "id": "remember-3"
+    },
+    {
+      "use": "board",
+      "id": "board-mid"
+    },
+    "interlude-e-trivia",
+    "present-curling",
+    "lasso-the-gift",
+    {
+      "use": "remember",
+      "id": "remember-4"
+    },
+    "pass-the-present",
+    {
+      "use": "remember",
+      "id": "remember-5"
+    },
+    "board",
+    "awards",
+    "goodnight"
+  ]
+}

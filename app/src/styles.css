@@ -132,14 +132,14 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
 .col.win .prize { animation: pulse .7s infinite; }
 
 /* tally / heat / knockout cards */
-.tiles { display: grid; gap: 26px; flex: 1; min-height: 0; align-content: start; }
-.tile { --t: #888; position: relative; background: var(--cream); color: var(--ink); border-radius: 36px; padding: 22px 28px; text-align: center; box-shadow: 0 14px 0 rgba(0,0,0,.25); border-top: 18px solid var(--t); transition: all .5s var(--spring); }
+.tiles { display: grid; gap: 30px 26px; flex: 1; min-height: 0; align-content: start; grid-auto-rows: minmax(0, 300px); }
+.tile { display: flex; flex-direction: column; justify-content: center; min-height: 0; --t: #888; position: relative; background: var(--cream); color: var(--ink); border-radius: 36px; padding: 22px 28px; text-align: center; box-shadow: 0 14px 0 rgba(0,0,0,.25); border-top: 18px solid var(--t); transition: all .5s var(--spring); }
 .tile .nm { font-family: var(--font-d); font-weight: 700; font-size: 56px; line-height: 1.05; }
 .tile .ct { font-family: var(--font-d); font-weight: 700; font-size: 150px; line-height: 1; color: var(--red); font-variant-numeric: tabular-nums; }
 .tile .un { font-weight: 900; letter-spacing: 4px; text-transform: uppercase; font-size: 24px; color: var(--soft); }
 .tile .key { position: absolute; top: -4px; left: 18px; background: var(--ink); color: var(--cream); font-family: var(--font-d); font-weight: 700; font-size: 44px; width: 64px; height: 64px; border-radius: 16px; display: grid; place-items: center; transform: translateY(-34px); }
 .tile.out { filter: grayscale(1); opacity: .25; transform: scale(.88); }
-.tile.win { transform: scale(1.06); outline: 14px solid var(--gold); box-shadow: 0 0 120px var(--gold); }
+.tile.win { outline: 12px solid var(--gold); outline-offset: -2px; box-shadow: 0 0 90px var(--gold); }
 .tile .crown { position: absolute; top: -70px; left: 50%; transform: translateX(-50%); font-size: 100px; }
 .banner { font-family: var(--font-d); font-weight: 700; font-size: 84px; background: var(--gold); color: var(--ink); border-radius: 30px; padding: 6px 40px; align-self: flex-start; box-shadow: 0 10px 0 rgba(0,0,0,.28); margin-bottom: 30px; }
 .clock-ring { font-family: var(--font-d); font-weight: 700; font-size: 200px; line-height: 1; color: var(--gold); font-variant-numeric: tabular-nums; text-align: center; }
@@ -270,3 +270,6 @@ textarea.input { min-height: 180px; resize: vertical; font-size: 16px; }
 .peek-nav .btn { flex: 0 0 auto; justify-content: center; }
 .peek-nav .next { flex: 1; background: linear-gradient(180deg, #f7c65c, #e0a22c); color: #2a1c02; font-size: 18px; }
 .peek .actions { grid-template-columns: 1fr 1fr; }
+
+.tile .rank { position: absolute; top: -4px; right: 18px; transform: translateY(-34px); background: var(--gold); color: var(--ink); font-family: var(--font-d); font-weight: 700; font-size: 34px; padding: 4px 18px; border-radius: 16px; box-shadow: 0 6px 0 rgba(0,0,0,.25); }
+.tile .pts { position: absolute; top: -4px; right: 18px; transform: translateY(-34px); background: var(--red); color: #fff; font-family: var(--font-d); font-weight: 700; font-size: 38px; padding: 2px 20px; border-radius: 16px; box-shadow: 0 6px 0 rgba(0,0,0,.25); }

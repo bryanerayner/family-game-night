@@ -78,7 +78,7 @@ export default function App({ engine, view }: { engine: Engine; view: 'host' | '
       if (c === 'ctrl+k' || c === '/') return go(cmd.palette)
       if (c === 'ctrl+z') return go(cmd.back)
       if (e.ctrlKey || e.metaKey || e.altKey) return
-      if (ADVANCE.has(c)) { const p = snap.actions.find((a) => a.primary); return go(() => (p ? fire(p) : cmd.advance())) }
+      if (ADVANCE.has(c)) { const p = snap.actions.find((a) => a.primary); return go(() => (p?.prompt ? fire(p) : cmd.advance())) }
       if (BACK.has(c)) return go(cmd.back)
       const a = matchAction(snap.actions, c)
       if (a) return go(() => fire(a))
@@ -124,8 +124,6 @@ export default function App({ engine, view }: { engine: Engine; view: 'host' | '
     { id: 'winner', label: 'Winner! family star + prize', group: 'Score', emoji: '🏆', run: cmd.winner },
     { id: 'star', label: 'Give a family a ⭐', group: 'Score', emoji: '⭐', run: () => setModal({ kind: 'prompt', prompt: { title: 'Which family gets a ⭐?', suggestions: [...new Set([...Object.keys(snap.stars ?? {}), ...(snap.roster ?? []).map((p) => p.family ?? '').filter(Boolean)])] }, then: (family) => { setModal(null); d({ type: 'star', family }) } }) },
     { id: 'roster', label: 'Paste name-tag roster (Name, Family, Team)', group: 'Setup', emoji: '📋', run: () => setModal({ kind: 'prompt', prompt: { title: 'Paste roster: one per line, "Name, Family, Team"', multiline: true }, then: (text) => { setModal(null); d({ type: 'roster', text }) } }) },
-    { id: 'reloadGame', label: 'Reload this game (hot reload)', group: 'Dev', emoji: '🔄', run: () => d({ type: 'reloadGame' }) },
-    { id: 'reloadShow', label: 'Reload the whole show file', group: 'Dev', emoji: '🔁', run: () => d({ type: 'reloadShow' }) },
     { id: 'reset', label: 'Reset the show (new night)', group: 'Dev', emoji: '🧨', run: () => { if (confirm('Reset all scores and progress?')) d({ type: 'resetShow' }) } },
   ], [snap.segments, snap.actions, snap.stars, snap.roster, cmd, fire, d])
 

@@ -197,22 +197,36 @@ export interface AwardsScene {
   type: 'awards'
   step: number
   /** Revealed progressively. */
-  team?: { winner: TeamId; prize?: string }
+  team?: { winner?: TeamId; tie?: boolean; prize?: string }
   family?: { name: string; stars: number; prize?: string }
   bestMemory?: { name: string; count: number }
 }
 
-/** Generic "N contestants, pick the winner" (Blindfold Feeding couples, any heat). */
+/** A head-to-head or many-way contest: rules, who's playing, live clock, results. */
 export interface HeatScene {
   type: 'heat'
   eyebrow?: string
   title: string
   round?: string
-  phase: 'setup' | 'ready' | 'live' | 'result'
-  contestants: { name: string; team?: TeamId; emoji?: string }[]
+  phase: 'rules' | 'setup' | 'ready' | 'live' | 'pick' | 'result'
+  /** House rules, revealed progressively in the 'rules' phase. */
+  rules?: string[]
+  revealed?: number
+  contestants: {
+    name: string
+    team?: TeamId
+    emoji?: string
+    /** People in this entry (pair = 2). */
+    size?: number
+    /** 1-based finishing place, or 'last'. */
+    rank?: number | 'last'
+    /** Team points this entry earned (per person). */
+    points?: number
+  }[]
   endsAt?: number
   winner?: number
-  prompt?: string
+  /** Big banner, e.g. "Tap the LAST player to finish". */
+  banner?: string
 }
 
 export type Scene =
@@ -359,8 +373,6 @@ export type Command =
   | { type: 'cue'; op: 'random-stop' | 'cancel'; minSec?: number; maxSec?: number }
   | { type: 'roster'; text: string }
   | { type: 'timer'; op: 'toggle' | 'reset' | 'cycle' }
-  | { type: 'reloadGame' }
-  | { type: 'reloadShow' }
   | { type: 'resetShow' }
 
 /** What an engine must implement. Shaped for useSyncExternalStore. */

@@ -17,7 +17,7 @@ export function Hud({ pops }: { pops: Fx[] }) {
       </div>
       <AnimatePresence>
         {pops.filter((p) => p.team === t.id).map((p) => (
-          <motion.div key={p.id} className="pop" style={{ [right ? 'left' : 'right']: 200 }}
+          <motion.div key={p.id} className="pop" style={{ [right ? 'right' : 'left']: 330 }}
             initial={{ y: 30, opacity: 0, scale: 0.6 }} animate={{ y: -50, opacity: 1, scale: 1.1 }} exit={{ y: -110, opacity: 0 }} transition={{ type: 'spring', stiffness: 260, damping: 14 }}>
             {(p.points ?? 0) > 0 ? '+' : ''}{p.points}
           </motion.div>

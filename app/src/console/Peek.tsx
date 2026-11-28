@@ -18,7 +18,7 @@ export function Peek({ snap, fire, onClose, onBack, onNext }: { snap: Snapshot; 
       {snap.hint && <div className="hint">{snap.hint}</div>}
       <div className="peek-nav">
         <button className="btn" onClick={onBack} disabled={!snap.canBack}>◀ Back</button>
-        <button className="btn next" onClick={() => (primary ? fire(primary) : onNext())}>{primary?.label ?? 'Next ▶'}</button>
+        <button className="btn next" onClick={() => (primary?.prompt ? fire(primary) : onNext())} disabled={primary?.disabled}>{primary?.label ?? 'Next ▶'}</button>
       </div>
       <div className="actions">
         {snap.actions.filter((a) => !a.primary).map((a, i) => {
