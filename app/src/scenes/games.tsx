@@ -1,0 +1,268 @@
+import { AnimatePresence, motion } from 'motion/react'
+import { useEffect, useState } from 'react'
+import type { AwardsScene, BoardScene, EliminationScene, HeatScene, KnockoutScene, RaceScene, RememberScene, TallyScene, VersusScene } from '../contract'
+import { useNow } from '../lib/hooks'
+import { AnimatedNumber } from '../stage/AnimatedNumber'
+import { teamStyle, useSnap, useTeam } from '../stage/ctx'
+import { Countdown, Eyebrow, pop, spring } from './common'
+
+/* ---------- Candy Cane Grab / musical chairs ---------- */
+export function Elimination({ s }: { s: EliminationScene }) {
+  const win = useTeam(s.winner)
+  const seats = Array.from({ length: s.startPlayers }, (_, i) => {
+    const a = (i / s.startPlayers) * Math.PI * 2 - Math.PI / 2
+    return { x: 300 + Math.cos(a) * 250, y: 300 + Math.sin(a) * 250, alive: i < s.players }
+  })
+  return (
+    <div className="scene">
+      <Eyebrow>{s.eyebrow}</Eyebrow>
+      <h2 className="h2" style={{ marginBottom: 10 }}>{s.title}{s.heat && <span className="gold"> · {s.heat}</span>}</h2>
+      <div className="elim">
+        <div className="ring">
+          {seats.map((p, i) => (
+            <div key={i} className={`seat ${p.alive ? '' : 'out'} ${s.phase === 'music' && p.alive ? 'bounce' : ''}`} style={{ left: p.x, top: p.y, animationDelay: `${(i % 4) * 0.12}s` }}>{['🧑‍🎄', '🦌', '⛄', '🤶'][i % 4]}</div>
+          ))}
+          <div className="ring-table"><div><div className="n">{s.items}</div><div className="u">{s.itemEmoji} {s.itemName}s</div></div></div>
+        </div>
+        <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: 34 }}>
+          <AnimatePresence mode="wait">
+            {s.phase === 'setup' && <motion.div key="s" className="phase-banner" {...pop}>Get ready to walk! 🚶</motion.div>}
+            {s.phase === 'music' && <motion.div key="m" className="phase-banner" {...pop}>🎵 Music playing…<div className="lede" style={{ marginTop: 14 }}>Hands behind your backs!</div></motion.div>}
+            {s.phase === 'grab' && <motion.div key="g" className="phase-banner grab" initial={{ scale: 0.4 }} animate={{ scale: 1 }} transition={spring}>🛑 GRAB ONE!</motion.div>}
+            {s.phase === 'won' && <motion.div key="w" className="phase-banner" {...pop}>🏆 We have a winner!{s.winner && <div className="lede" style={{ color: win.color, marginTop: 10 }}>{win.emoji} {win.name}</div>}</motion.div>}
+          </AnimatePresence>
+          <div className="stat"><b><AnimatedNumber value={s.players} duration={0.4} /></b><span>{s.players === 1 ? 'player left' : 'players left'}</span></div>
+          <div className="stat"><b>{s.round}</b><span>round</span></div>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+/* ---------- Pass the Present race ---------- */
+export function Race({ s }: { s: RaceScene }) {
+  const snap = useSnap()
+  return (
+    <div className="scene">
+      <Eyebrow>{s.eyebrow}</Eyebrow>
+      <h2 className="h2" style={{ marginBottom: 14 }}>{s.title}</h2>
+      <div className="race">
+        {snap.show.teams.slice(0, 2).map((t) => {
+          const done = s.peeled[t.id] ?? 0
+          return (
+            <div key={t.id} className={`col ${s.winner === t.id ? 'win' : ''}`} style={teamStyle(t)}>
+              <div className="col-head"><span className="em">{t.emoji}</span>{t.name}<span style={{ marginLeft: 'auto', color: 'var(--gold)' }}>{done}/{s.layers}</span></div>
+              <div className="layers">
+                {Array.from({ length: s.layers }, (_, i) => (
+                  <div key={i} className={`layer ${i < done ? 'peeled' : ''}`}>{s.treats.includes(i + 1) ? <span className="treat">🍫</span> : i + 1}</div>
+                ))}
+              </div>
+              <div className="prize">{s.winner === t.id ? '🎉 ' : '🎁 '}{s.prize}</div>
+            </div>
+          )
+        })}
+      </div>
+    </div>
+  )
+}
+
+/* ---------- Snowball Scramble ---------- */
+export function Tally({ s }: { s: TallyScene }) {
+  const n = s.entries.length
+  const cols = n <= 4 ? Math.max(2, n) : n <= 6 ? 3 : 4
+  return (
+    <div className="scene">
+      <Eyebrow>{s.eyebrow}</Eyebrow>
+      <h2 className="h2" style={{ marginBottom: 10 }}>{s.title}</h2>
+      {s.phase === 'ready' && <div className="banner">Ready… set…</div>}
+      {s.phase === 'running' && <div style={{ position: 'absolute', top: 100, right: 130 }}><Countdown endsAt={s.endsAt} /></div>}
+      {s.phase === 'counting' && <div className="banner">Count them out loud! 🔢</div>}
+      {s.phase === 'result' && s.leader && <motion.div className="banner" {...pop}>👑 Most {s.unit}: {s.leader}!</motion.div>}
+      <div className="tiles" style={{ gridTemplateColumns: `repeat(${cols}, 1fr)`, paddingTop: 10 }}>
+        {s.entries.map((e, i) => (
+          <motion.div key={i} className={`tile ${s.phase === 'result' && e.name === s.leader ? 'win' : ''}`} style={{ ['--t' as string]: ['#d1414b', '#3b82d6', '#f5bd4f', '#4cb782'][i % 4] }} {...pop}>
+            {s.phase === 'result' && e.name === s.leader && <span className="crown">👑</span>}
+            <div className="nm">{e.name}</div>
+            <div className="ct"><AnimatedNumber value={e.count} duration={0.4} /></div>
+            <div className="un">{s.unit}</div>
+          </motion.div>
+        ))}
+      </div>
+      {s.phase === 'result' && s.footnote && <p className="lede" style={{ textAlign: 'center', marginTop: 20 }}>{s.footnote}</p>}
+    </div>
+  )
+}
+
+/* ---------- Blindfold Feeding / generic heat ---------- */
+export function Heat({ s }: { s: HeatScene }) {
+  const snap = useSnap()
+  return (
+    <div className="scene">
+      <Eyebrow>{s.eyebrow}</Eyebrow>
+      <h2 className="h2" style={{ marginBottom: 10 }}>{s.title}{s.round && <span className="gold"> · {s.round}</span>}</h2>
+      {s.phase === 'ready' && <div className="banner">Ready… set…</div>}
+      {s.phase === 'live' && <div className="banner" style={{ background: 'var(--red)', color: '#fff' }}>GO GO GO! 🏃</div>}
+      {s.phase === 'result' && s.winner !== undefined && <motion.div className="banner" {...pop}>🏆 {s.contestants[s.winner]?.name} wins!</motion.div>}
+      {s.phase === 'live' && <div style={{ position: 'absolute', top: 100, right: 130 }}><Countdown endsAt={s.endsAt} /></div>}
+      <div className="tiles" style={{ gridTemplateColumns: `repeat(${Math.min(4, s.contestants.length)}, 1fr)` }}>
+        {s.contestants.map((c, i) => {
+          const t = snap.show.teams.find((x) => x.id === c.team)
+          return (
+            <motion.div key={i} className={`tile ${s.winner === i ? 'win' : s.winner !== undefined ? 'out' : ''}`} style={{ ['--t' as string]: t?.color ?? '#999' }} {...pop} transition={{ ...spring, delay: i * 0.08 }}>
+              <span className="key">{i + 1}</span>
+              {s.winner === i && <span className="crown">👑</span>}
+              <div style={{ fontSize: 100 }}>{c.emoji ?? t?.emoji ?? '🎄'}</div>
+              <div className="nm">{c.name}</div>
+              {t && <div className="un" style={{ marginTop: 8 }}>{t.name}</div>}
+            </motion.div>
+          )
+        })}
+      </div>
+    </div>
+  )
+}
+
+/* ---------- Last One Standing ---------- */
+export function Knockout({ s }: { s: KnockoutScene }) {
+  const snap = useSnap()
+  const left = s.players.filter((p) => !p.out).length
+  return (
+    <div className="scene">
+      <Eyebrow>{s.eyebrow}</Eyebrow>
+      <h2 className="h2" style={{ marginBottom: 10 }}>{s.title}</h2>
+      {s.winner === undefined
+        ? <motion.div key={s.challengeIndex} className="banner" {...pop}>Challenge {s.challengeIndex + 1}: {s.challenge} <span style={{ opacity: 0.6, fontSize: 52 }}>· {left} left</span></motion.div>
+        : <motion.div className="banner" {...pop}>🏆 {s.players[s.winner].name} is the last one standing!</motion.div>}
+      <div className="tiles" style={{ gridTemplateColumns: 'repeat(4, 1fr)', paddingTop: 30 }}>
+        {s.players.map((p, i) => {
+          const t = snap.show.teams.find((x) => x.id === p.team)
+          return (
+            <div key={i} className={`tile ${p.out ? 'out' : ''} ${s.winner === i ? 'win' : ''}`} style={{ ['--t' as string]: t?.color ?? '#999' }}>
+              <span className="key">{i + 1}</span>
+              {s.winner === i && <span className="crown">👑</span>}
+              <div style={{ fontSize: 56, lineHeight: 1.1 }}>{p.out ? '💨' : t?.emoji}</div>
+              <div className="nm">{p.name}</div>
+            </div>
+          )
+        })}
+      </div>
+    </div>
+  )
+}
+
+/* ---------- Don't-Laugh Karaoke ---------- */
+export function Versus({ s }: { s: VersusScene }) {
+  const snap = useSnap()
+  const [a, b] = snap.show.teams
+  const side = (t: typeof a) => (
+    <motion.div className={`vs-side ${s.phase === 'result' && s.winner !== t.id ? 'lose' : ''}`} style={teamStyle(t)} initial={{ x: t === a ? -200 : 200, opacity: 0 }} animate={{ x: 0, opacity: 1 }} transition={spring} data-testid={`vs-${t.id}`}>
+      <span className="em">{s.phase === 'result' ? (s.winner === t.id ? '🏆' : '😂') : t.emoji}</span>
+      <div className="nm">{s.names[t.id] || 'Volunteer'}</div>
+      <div className="tm">{t.name}</div>
+    </motion.div>
+  )
+  return (
+    <div className="scene">
+      <Eyebrow>{s.eyebrow}</Eyebrow>
+      <h2 className="h2" style={{ marginBottom: 20 }}>{s.title}<span className="gold"> · Round {s.round}/{s.rounds}</span></h2>
+      <div className="versus">
+        {side(a)}
+        <div className="vs-mid">
+          <div className="vs-badge">VS</div>
+          {s.song && <div className="song">🎤 {s.song}</div>}
+          {s.phase === 'live' && <Countdown endsAt={s.endsAt} className="clock-ring" />}
+          {s.phase === 'live' && <div className="lede" style={{ fontSize: 40, textAlign: 'center' }}>Don’t laugh! 😐</div>}
+          {s.phase === 'decide' && <div className="lede" style={{ fontSize: 44, textAlign: 'center' }}>Crowd decides! 📣</div>}
+          {s.phase === 'result' && <div className="lede" style={{ fontSize: 40, textAlign: 'center' }}>{s.how}</div>}
+        </div>
+        {side(b)}
+      </div>
+    </div>
+  )
+}
+
+/* ---------- Remember Me ---------- */
+export function Remember({ s }: { s: RememberScene }) {
+  const now = useNow(90)
+  const spinning = s.phase === 'spinning' && s.spunAt && now - s.spunAt < 1400
+  const reel = spinning ? s.categories[Math.floor(now / 90) % s.categories.length] : s.category
+  const [seen, setSeen] = useState(false)
+  useEffect(() => { setSeen(true) }, [])
+  return (
+    <div className="scene">
+      <div className="rem">
+        <div>
+          <Eyebrow>Bonus round · after every game</Eyebrow>
+          <motion.h2 className="h1" style={{ fontSize: 150 }} {...pop}>Remember Me?</motion.h2>
+          {seen && s.phase === 'pick' && <p className="lede" style={{ marginTop: 30 }}>Who just played? Let’s see who was listening…</p>}
+          {s.who && (
+            <>
+              <div className="reel"><div className="reel-box" data-testid="reel">{reel?.emoji ?? '❓'}</div></div>
+              {!spinning && s.category && (
+                <motion.div {...pop}>
+                  <div className="ask">What is <span className="who" data-testid="who">{s.who}</span>’s<br />{s.category.label}?</div>
+                  <div className="pts-badge">First hand up · {s.points} points</div>
+                </motion.div>
+              )}
+            </>
+          )}
+        </div>
+      </div>
+    </div>
+  )
+}
+
+/* ---------- Big board ---------- */
+export function BoardView({ title, eyebrow }: { title?: string; eyebrow?: string }) {
+  const snap = useSnap()
+  const max = Math.max(10, ...Object.values(snap.scores))
+  const families = Object.entries(snap.stars).sort((x, y) => y[1] - x[1]).slice(0, 6)
+  return (
+    <div className="scene">
+      <Eyebrow>{eyebrow}</Eyebrow>
+      <h2 className="h2" style={{ marginBottom: 20 }}>{title ?? 'The Big Board'}</h2>
+      <div className="board">
+        {snap.show.teams.map((t) => {
+          const v = snap.scores[t.id] ?? 0
+          const top = Math.max(...Object.values(snap.scores))
+          const lead = v === top && v > 0 && Object.values(snap.scores).filter((x) => x === top).length === 1
+          return (
+            <div key={t.id} className="bar-col" style={teamStyle(t)}>
+              <div className="bar-score" data-testid={`board-${t.id}`}>{lead && '👑 '}<AnimatedNumber value={v} /></div>
+              <div className="bar" style={{ height: `${Math.max(6, (v / max) * 62)}%` }} />
+              <div className="bar-name">{t.emoji} {t.name}</div>
+            </div>
+          )
+        })}
+      </div>
+      {families.length > 0 && <div className="stars-row" style={{ marginTop: 18 }}>{families.map(([f, n]) => <span key={f} className="star-chip">⭐ {f} · {n}</span>)}</div>}
+    </div>
+  )
+}
+export function Board({ s }: { s: BoardScene }) { return <BoardView title={s.title} eyebrow={s.eyebrow} /> }
+
+/* ---------- Awards ---------- */
+export function Awards({ s }: { s: AwardsScene }) {
+  const win = useTeam(s.team?.winner)
+  const slots = [
+    { k: 'Team champions', tr: '🏆', name: s.team ? `${win.emoji} ${win.name}` : undefined, pz: s.team?.prize },
+    { k: 'Family of the night', tr: '⭐', name: s.family ? `${s.family.name}` : undefined, pz: s.family ? `${s.family.stars} stars · ${s.family.prize ?? ''}` : undefined },
+    { k: 'Best memory', tr: '🧠', name: s.bestMemory?.name, pz: s.bestMemory ? `${s.bestMemory.count} Remember Me answers!` : undefined },
+  ]
+  return (
+    <div className="scene">
+      <Eyebrow>And the winners are…</Eyebrow>
+      <h2 className="h2">Awards</h2>
+      <div className="awards">
+        {slots.map((x, i) => (
+          <motion.div key={i} className={`card award ${x.name ? '' : 'hidden'}`} layout initial={{ y: 80, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ ...spring, delay: i * 0.1 }}>
+            <div className="label">{x.k}</div>
+            <div className="tr">{x.name ? x.tr : '🎁'}</div>
+            {x.name ? <motion.div className="nm" {...pop} style={i === 0 ? { color: win.color } : undefined}>{x.name}</motion.div> : <div className="nm" style={{ color: 'var(--cream)', opacity: 0.5 }}>???</div>}
+            {x.pz && <div className="pz">{x.pz}</div>}
+          </motion.div>
+        ))}
+      </div>
+    </div>
+  )
+}

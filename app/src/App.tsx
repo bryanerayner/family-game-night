@@ -1,0 +1,142 @@
+import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react'
+import { AnimatePresence } from 'motion/react'
+import { flushSync } from 'react-dom'
+import type { ActionPrompt, Engine, HostAction } from './contract'
+import { Console } from './console/Console'
+import { Help, Palette, PromptModal, type PalItem } from './console/Modals'
+import { BACK, ADVANCE, combo, matchAction } from './console/keys'
+import { useSnapshot } from './lib/hooks'
+import { setMuted } from './lib/sfx'
+import { hostBridge, overlayStore } from './lib/sync'
+import { Stage } from './stage/Stage'
+
+const overlays = overlayStore()
+type Modal = null | { kind: 'prompt'; prompt: ActionPrompt; then: (t: string) => void; id?: number } | { kind: 'palette'; id?: number } | { kind: 'help'; id?: number }
+
+export default function App({ engine, view }: { engine: Engine; view: 'host' | 'stage' }) {
+  const snap = useSnapshot(engine)
+  const overlay = useSyncExternalStore(overlays.subscribe, overlays.get)
+  const [modal, setModalRaw] = useState<Modal>(null)
+  // Every open gets a fresh id so a re-opened modal never reuses a stale (exiting) instance.
+  // flushSync: the input must exist and hold focus before the host's next keystroke lands.
+  const setModal = useCallback((m: Modal) => flushSync(() => setModalRaw(m && { ...m, id: Date.now() + Math.random() })), [])
+  const [present, setPresent] = useState(view === 'stage')
+  const [muted, setMute] = useState(false)
+  const [stageOpen, setStageOpen] = useState(false)
+  const popup = useRef<Window | null>(null)
+  const stageView = view === 'stage'
+
+  useEffect(() => (stageView ? undefined : hostBridge(engine, setStageOpen)), [engine, stageView])
+  useEffect(() => { document.title = `${snap.show?.title ?? 'Game Night'} · ${stageView ? 'Projector' : 'Host Console'}` }, [snap.show?.title, stageView])
+
+  const d = engine.dispatch
+  const fire = useCallback((a: HostAction) => {
+    if (a.prompt) setModal({ kind: 'prompt', prompt: a.prompt, then: (text) => { setModal(null); d({ type: 'action', id: a.id, arg: a.arg, text }) } })
+    else d({ type: 'action', id: a.id, arg: a.arg })
+  }, [d])
+
+  const cmd = useMemo(() => {
+    const names = [...new Set([...(snap.recent ?? []), ...(snap.roster ?? []).map((p) => p.name)])]
+    return {
+      advance: () => d({ type: 'advance' }), back: () => d({ type: 'back' }), goto: (i: number) => d({ type: 'goto', index: i }),
+      board: () => overlays.set({ board: !overlays.get().board }), black: () => overlays.set({ black: !overlays.get().black }),
+      present: () => setPresent((p) => !p),
+      popout: () => {
+        if (popup.current && !popup.current.closed) { popup.current.focus(); return }
+        popup.current = window.open(`${location.pathname}?view=stage`, 'gn-stage', 'popup,width=1280,height=720')
+      },
+      mute: () => setMute((m) => { setMuted(!m); return !m }),
+      help: () => setModal({ kind: 'help' }), palette: () => setModal({ kind: 'palette' }),
+      winner: () => setModal({ kind: 'prompt', prompt: { title: 'Who won? 🏆', placeholder: 'Name', suggestions: names }, then: (name) => {
+        setModal(null); d({ type: 'winner', name, family: snap.roster?.find((p) => p.name === name)?.family })
+      } }),
+      nudge: (team: string, delta: number) => d({ type: 'score', team, delta, reason: 'Manual' }),
+      timer: (op: 'toggle' | 'reset' | 'cycle') => d({ type: 'timer', op }),
+      cue: () => d({ type: 'cue', op: 'random-stop', minSec: 5, maxSec: 10 }),
+    }
+  }, [d, snap.recent, snap.roster])
+
+  /* ---------------- keyboard ---------------- */
+  const stateRef = useRef({ snap, modal, cmd, fire })
+  stateRef.current = { snap, modal, cmd, fire }
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      const { snap, modal, cmd, fire } = stateRef.current
+      const tag = (e.target as HTMLElement).tagName
+      const typing = tag === 'INPUT' || tag === 'TEXTAREA'
+      if (e.key === 'Escape') { if (modal) setModal(null); else if (overlays.get().board || overlays.get().black) overlays.set({ board: false, black: false }); else if (!stageView) setPresent(false); return }
+      if (modal || typing) return
+      if (!snap.actions) return
+      if (e.repeat && (ADVANCE.has(e.key.toLowerCase()) || BACK.has(e.key.toLowerCase()))) return
+      const c = combo(e)
+      const go = (fn: () => void) => { e.preventDefault(); fn() }
+      if (c === 'ctrl+k' || c === '/') return go(cmd.palette)
+      if (c === 'ctrl+z') return go(cmd.back)
+      if (e.ctrlKey || e.metaKey || e.altKey) return
+      if (ADVANCE.has(c)) { const p = snap.actions.find((a) => a.primary); return go(() => (p ? fire(p) : cmd.advance())) }
+      if (BACK.has(c)) return go(cmd.back)
+      const a = matchAction(snap.actions, c)
+      if (a) return go(() => fire(a))
+      const t0 = snap.show.teams[0]?.id; const t1 = snap.show.teams[1]?.id
+      switch (c) {
+        case '[': return go(() => cmd.goto(snap.cursor - 1))
+        case ']': return go(() => cmd.goto(snap.cursor + 1))
+        case 'home': return go(() => cmd.goto(0))
+        case 'end': return go(() => cmd.goto(snap.segments.length - 1))
+        case 'tab': case 's': return go(cmd.board)
+        case 'b': case '.': return go(cmd.black)
+        case 'p': return go(cmd.present)
+        case 'o': return go(cmd.popout)
+        case 'f': return go(() => { if (document.fullscreenElement) void document.exitFullscreen(); else void document.documentElement.requestFullscreen?.() })
+        case 'm': return go(cmd.mute)
+        case 'g': return go(cmd.winner)
+        case '?': case 'shift+?': case 'shift+/': return go(cmd.help)
+        case 'q': return go(() => cmd.nudge(t0, 1))
+        case 'shift+q': return go(() => cmd.nudge(t0, -1))
+        case 'w': return go(() => cmd.nudge(t1, 1))
+        case 'shift+w': return go(() => cmd.nudge(t1, -1))
+        case 't': return go(() => cmd.timer('toggle'))
+        case 'shift+t': return go(() => cmd.timer('reset'))
+        case 'r': return go(cmd.cue)
+      }
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [stageView])
+
+  /* ---------------- palette items ---------------- */
+  const palItems: PalItem[] = useMemo(() => [
+    ...(snap.segments ?? []).map((s, i): PalItem => ({ id: `seg-${s.id}`, label: `${i + 1}. ${s.title}`, group: 'Jump', emoji: s.emoji, run: () => cmd.goto(i) })),
+    ...(snap.actions ?? []).map((a, i): PalItem => ({ id: `act-${a.id}-${i}`, label: a.label, group: 'Do', emoji: '⚡', run: () => fire(a) })),
+    { id: 'board', label: 'Toggle big scoreboard', group: 'Show', emoji: '📊', run: cmd.board },
+    { id: 'black', label: 'Blank / un-blank projector', group: 'Show', emoji: '⬛', run: cmd.black },
+    { id: 'present', label: 'Present in this window', group: 'Show', emoji: '🖥', run: cmd.present },
+    { id: 'popout', label: 'Open projector window', group: 'Show', emoji: '📽', run: cmd.popout },
+    { id: 'winner', label: 'Winner! family star + prize', group: 'Score', emoji: '🏆', run: cmd.winner },
+    { id: 'star', label: 'Give a family a ⭐', group: 'Score', emoji: '⭐', run: () => setModal({ kind: 'prompt', prompt: { title: 'Which family gets a ⭐?', suggestions: [...new Set([...Object.keys(snap.stars ?? {}), ...(snap.roster ?? []).map((p) => p.family ?? '').filter(Boolean)])] }, then: (family) => { setModal(null); d({ type: 'star', family }) } }) },
+    { id: 'roster', label: 'Paste name-tag roster (Name, Family, Team)', group: 'Setup', emoji: '📋', run: () => setModal({ kind: 'prompt', prompt: { title: 'Paste roster: one per line, "Name, Family, Team"', multiline: true }, then: (text) => { setModal(null); d({ type: 'roster', text }) } }) },
+    { id: 'reloadGame', label: 'Reload this game (hot reload)', group: 'Dev', emoji: '🔄', run: () => d({ type: 'reloadGame' }) },
+    { id: 'reloadShow', label: 'Reload the whole show file', group: 'Dev', emoji: '🔁', run: () => d({ type: 'reloadShow' }) },
+    { id: 'reset', label: 'Reset the show (new night)', group: 'Dev', emoji: '🧨', run: () => { if (confirm('Reset all scores and progress?')) d({ type: 'resetShow' }) } },
+  ], [snap.segments, snap.actions, snap.stars, snap.roster, cmd, fire, d])
+
+  const modalEl = (
+    <AnimatePresence>
+      {modal?.kind === 'prompt' && <PromptModal key={`p${modal.id}`} prompt={modal.prompt} onSubmit={modal.then} onCancel={() => setModal(null)} />}
+      {modal?.kind === 'palette' && <Palette key={`pal${modal.id}`} items={palItems} onClose={() => setModal(null)} />}
+      {modal?.kind === 'help' && <Help key={`h${modal.id}`} onClose={() => setModal(null)} />}
+    </AnimatePresence>
+  )
+
+  if (snap.rev < 0) return <div style={{ display: 'grid', placeItems: 'center', height: '100%', fontFamily: 'var(--font-d)', fontSize: 28 }}>Waiting for the host window… 🎄</div>
+
+  if (present || stageView) {
+    return (
+      <div style={{ height: '100%' }} onClick={cmd.advance} onContextMenu={(e) => { e.preventDefault(); cmd.back() }} data-testid="present">
+        <Stage snap={snap} overlay={overlay} audible />
+        {modalEl}
+      </div>
+    )
+  }
+  return (<><Console snap={snap} overlay={overlay} stageOpen={stageOpen} muted={muted} fire={fire} cmd={cmd} />{modalEl}</>)
+}
