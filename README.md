@@ -115,3 +115,31 @@ Useful flags: `--minutes`, `--players-min`, `--players-max`, `--min-rating`, `--
 An IN game passes any minimum rating. Locked games are kept even when the player window would filter them out. With 8 or fewer prop groups the search is exhaustive over block order, then a deterministic drop-and-repair pass. More groups fall back to catalog order.
 
 The markdown run of show has minutes and a cumulative clock. The JSON has the same rows in `runOfShow`, plus `pullList` (what to buy once, and what to set out per block) and `scoreBreakdown`. `score` is the solver's preference, not team points.
+
+## Host app
+
+`host/` is the laptop app for the night: plan the hour, run it on a projector, and keep score. It reads `data/reindeer-games.json` and calls `core.planner.solve_show`. It does not carry its own game list or its own planner. State (the run of show, names, and scores) stays in the browser on that computer.
+
+From the repo root:
+
+```bash
+python3 host/serve.py
+```
+
+Open http://127.0.0.1:8787/host/
+
+The page is static HTML, CSS, and JavaScript. No install and no network after that. `serve.py` is a small local file server so the Plan button can call `solve_show`. Any other static server can open the same page (`python3 -m http.server 8787`, then http://127.0.0.1:8787/host/), but Run planner will not be available there. In that case, generate a plan and import the file:
+
+```bash
+python3 -m core.planner plan --minutes 60 --json > plan.json
+```
+
+Checkboxes, the player window, the rating floor, and who opens the night are honored only through `serve.py`. The command above uses the solver defaults.
+
+On the night, use two windows on the same laptop. The host window is Plan, Live, and Scores. **Open projector** puts the current game, the read-aloud script, and the timer on the sanctuary screen. Answers stay off that screen until you reveal them. Scores and the run of show sync through the browser’s local storage.
+
+Print the host sheet from Plan. It includes the order, the time total, the props for each block, and the scripts.
+
+`host/NOTES.md` records how the page calls the planner and what it does not change in `core/` or `data/`.
+
+Checks: `node --test host/test/host.test.js` and `python3 host/test_serve.py`.

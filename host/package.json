@@ -1,0 +1,5 @@
+{
+  "name": "reindeer-host",
+  "private": true,
+  "type": "module"
+}
