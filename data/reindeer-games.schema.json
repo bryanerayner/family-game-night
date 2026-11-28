@@ -1,0 +1,753 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "reindeer-games.schema.json",
+  "title": "Quantified Reindeer Games catalog",
+  "description": "Approved 99 to Beat games for a church Christmas family fun night. Every quantity is a number with a unit and a confidence of source or estimated. There is no clock-time schedule.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "$schema",
+    "meta",
+    "event",
+    "planner",
+    "scoringModel",
+    "teams",
+    "nameTags",
+    "mingle",
+    "blocks",
+    "games",
+    "interludes",
+    "finale",
+    "shoppingList",
+    "assumptions"
+  ],
+  "properties": {
+    "$schema": { "type": "string" },
+    "meta": { "$ref": "#/$defs/meta" },
+    "event": { "$ref": "#/$defs/event" },
+    "planner": { "$ref": "#/$defs/planner" },
+    "scoringModel": { "$ref": "#/$defs/scoringModel" },
+    "teams": {
+      "type": "array",
+      "minItems": 2,
+      "items": { "$ref": "#/$defs/team" }
+    },
+    "nameTags": { "$ref": "#/$defs/nameTags" },
+    "mingle": { "$ref": "#/$defs/mingle" },
+    "blocks": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/block" }
+    },
+    "games": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/game" }
+    },
+    "interludes": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/interlude" }
+    },
+    "finale": { "$ref": "#/$defs/finale" },
+    "shoppingList": { "$ref": "#/$defs/shoppingList" },
+    "assumptions": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/assumption" }
+    }
+  },
+  "$defs": {
+    "confidence": { "enum": ["source", "estimated"] },
+    "unit": {
+      "enum": [
+        "count",
+        "in",
+        "ft",
+        "sq_ft",
+        "s",
+        "usd",
+        "oz",
+        "lb",
+        "percent",
+        "point",
+        "rating",
+        "score"
+      ]
+    },
+    "measure": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["value", "unit", "confidence"],
+      "properties": {
+        "value": { "type": "number" },
+        "unit": { "$ref": "#/$defs/unit" },
+        "confidence": { "$ref": "#/$defs/confidence" },
+        "sourceMin": { "type": "number" },
+        "sourceMax": { "type": "number" }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "unit": { "const": "rating" } }, "required": ["unit"] },
+          "then": { "properties": { "value": { "type": "integer", "minimum": 1, "maximum": 5 } } }
+        },
+        {
+          "if": { "properties": { "unit": { "const": "score" } }, "required": ["unit"] },
+          "then": { "properties": { "value": { "type": "integer", "minimum": 0, "maximum": 5 } } }
+        },
+        {
+          "if": { "properties": { "unit": { "const": "percent" } }, "required": ["unit"] },
+          "then": { "properties": { "value": { "type": "number", "minimum": 0, "maximum": 100 } } }
+        },
+        {
+          "if": { "properties": { "unit": { "const": "point" } }, "required": ["unit"] },
+          "then": { "properties": { "value": { "type": "number", "minimum": 0 } } }
+        },
+        {
+          "if": { "properties": { "unit": { "const": "usd" } }, "required": ["unit"] },
+          "then": { "properties": { "value": { "type": "number", "minimum": 0 } } }
+        },
+        {
+          "if": { "properties": { "unit": { "const": "s" } }, "required": ["unit"] },
+          "then": { "properties": { "value": { "type": "number", "minimum": 0 } } }
+        },
+        {
+          "if": { "properties": { "unit": { "const": "count" } }, "required": ["unit"] },
+          "then": { "properties": { "value": { "type": "number", "minimum": 0 } } }
+        }
+      ]
+    },
+    "span": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["min", "max", "unit", "confidence"],
+      "properties": {
+        "min": { "type": "number", "minimum": 0 },
+        "max": { "type": "number", "minimum": 0 },
+        "unit": { "$ref": "#/$defs/unit" },
+        "confidence": { "$ref": "#/$defs/confidence" }
+      }
+    },
+    "meta": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "title",
+        "kind",
+        "primarySource",
+        "gapSources",
+        "hasClockSchedule",
+        "baselinePlayers",
+        "gameCount",
+        "notes"
+      ],
+      "properties": {
+        "title": { "type": "string", "minLength": 1 },
+        "kind": { "const": "menu" },
+        "primarySource": { "type": "string" },
+        "gapSources": { "type": "array", "items": { "type": "string" } },
+        "hasClockSchedule": { "const": false },
+        "baselinePlayers": { "$ref": "#/$defs/measure" },
+        "gameCount": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["approved", "onHold"],
+          "properties": {
+            "approved": { "type": "integer", "minimum": 0 },
+            "onHold": { "type": "integer", "minimum": 0 }
+          }
+        },
+        "notes": { "type": "string" }
+      }
+    },
+    "event": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "setting",
+        "host",
+        "indoorsOnly",
+        "ages",
+        "contestantsPerHeat",
+        "playCircleDiameterFt",
+        "carpet",
+        "throwingAtPeople",
+        "foodAndDrink",
+        "sitOutWithoutPenalty"
+      ],
+      "properties": {
+        "name": { "type": "string" },
+        "setting": { "type": "string" },
+        "host": { "type": "string" },
+        "indoorsOnly": { "const": true },
+        "ages": { "type": "string" },
+        "contestantsPerHeat": { "$ref": "#/$defs/span" },
+        "playCircleDiameterFt": { "$ref": "#/$defs/measure" },
+        "carpet": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["mustStayClean", "maxMessScore"],
+          "properties": {
+            "mustStayClean": { "const": true },
+            "maxMessScore": { "$ref": "#/$defs/measure" }
+          }
+        },
+        "throwingAtPeople": { "const": false },
+        "foodAndDrink": { "type": "array", "items": { "type": "string" } },
+        "sitOutWithoutPenalty": { "const": true }
+      }
+    },
+    "planner": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "defaultTimeBudgetS",
+        "targetGameCount",
+        "pace",
+        "maxConsecutiveHighEnergy",
+        "highEnergyAtLeast",
+        "mobilityWindowGames",
+        "lowDemandAtMost",
+        "keepBlocksTogether",
+        "lockedGameIds",
+        "excludeStatuses"
+      ],
+      "properties": {
+        "defaultTimeBudgetS": { "$ref": "#/$defs/measure" },
+        "targetGameCount": { "$ref": "#/$defs/span" },
+        "pace": { "enum": ["midpoint", "max"] },
+        "maxConsecutiveHighEnergy": { "$ref": "#/$defs/measure" },
+        "highEnergyAtLeast": { "$ref": "#/$defs/measure" },
+        "mobilityWindowGames": { "$ref": "#/$defs/measure" },
+        "lowDemandAtMost": { "$ref": "#/$defs/measure" },
+        "keepBlocksTogether": { "const": true },
+        "lockedGameIds": { "type": "array", "items": { "type": "string" } },
+        "excludeStatuses": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "scoringModel": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["team", "individual", "family", "sitOut"],
+      "properties": {
+        "team": { "type": "string" },
+        "individual": { "type": "string" },
+        "family": { "type": "string" },
+        "sitOut": { "type": "string" }
+      }
+    },
+    "team": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "nameTagColor", "roomSide"],
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "nameTagColor": { "type": "string" },
+        "roomSide": { "type": "string" }
+      }
+    },
+    "nameTags": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["fields", "fieldCount"],
+      "properties": {
+        "fields": { "type": "array", "minItems": 3, "items": { "type": "string" } },
+        "fieldCount": { "$ref": "#/$defs/measure" }
+      }
+    },
+    "mingleQuestion": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "prompt"],
+      "properties": {
+        "id": { "type": "string" },
+        "prompt": { "type": "string" }
+      }
+    },
+    "mingle": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["questionCount", "sameAnswerRequired", "questions"],
+      "properties": {
+        "questionCount": { "$ref": "#/$defs/measure" },
+        "sameAnswerRequired": { "const": true },
+        "questions": {
+          "type": "array",
+          "minItems": 4,
+          "maxItems": 4,
+          "items": { "$ref": "#/$defs/mingleQuestion" }
+        }
+      }
+    },
+    "block": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "order", "name", "gameIds", "interludeAfter"],
+      "properties": {
+        "id": { "type": "string" },
+        "order": { "type": "integer", "minimum": 1 },
+        "name": { "type": "string" },
+        "gameIds": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+        "interludeAfter": { "type": ["string", "null"] }
+      }
+    },
+    "material": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "perPlayer",
+        "perStation",
+        "total",
+        "lengthIn",
+        "widthIn",
+        "heightIn",
+        "weightOz",
+        "reusable",
+        "consumable",
+        "reusedByGameIds",
+        "unitCostUsd",
+        "lineCostUsd"
+      ],
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "perPlayer": { "$ref": "#/$defs/measure" },
+        "perStation": { "$ref": "#/$defs/measure" },
+        "total": { "$ref": "#/$defs/measure" },
+        "lengthIn": { "$ref": "#/$defs/measure" },
+        "widthIn": { "$ref": "#/$defs/measure" },
+        "heightIn": { "$ref": "#/$defs/measure" },
+        "weightOz": { "$ref": "#/$defs/measure" },
+        "reusable": { "type": "boolean" },
+        "consumable": { "type": "boolean" },
+        "reusedByGameIds": { "type": "array", "items": { "type": "string" } },
+        "unitCostUsd": { "$ref": "#/$defs/measure" },
+        "lineCostUsd": { "$ref": "#/$defs/measure" }
+      }
+    },
+    "people": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "minPlayers",
+        "maxPlayers",
+        "idealPlayers",
+        "helpers",
+        "judges",
+        "spectatorFriendly"
+      ],
+      "properties": {
+        "minPlayers": { "$ref": "#/$defs/measure" },
+        "maxPlayers": { "$ref": "#/$defs/measure" },
+        "idealPlayers": { "$ref": "#/$defs/measure" },
+        "helpers": { "$ref": "#/$defs/measure" },
+        "judges": { "$ref": "#/$defs/measure" },
+        "spectatorFriendly": { "$ref": "#/$defs/measure" }
+      }
+    },
+    "space": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "footprintSqFt",
+        "footprintAtMaxSqFt",
+        "startLineDistanceFt",
+        "tableCount",
+        "tableLengthFt",
+        "tableWidthFt",
+        "clearanceFromChairsFt"
+      ],
+      "properties": {
+        "footprintSqFt": { "$ref": "#/$defs/measure" },
+        "footprintAtMaxSqFt": { "$ref": "#/$defs/measure" },
+        "startLineDistanceFt": { "$ref": "#/$defs/measure" },
+        "tableCount": { "$ref": "#/$defs/measure" },
+        "tableLengthFt": { "$ref": "#/$defs/measure" },
+        "tableWidthFt": { "$ref": "#/$defs/measure" },
+        "clearanceFromChairsFt": { "$ref": "#/$defs/measure" }
+      }
+    },
+    "time": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "explainS",
+        "setupS",
+        "playPerRoundS",
+        "rounds",
+        "playHeatS",
+        "resetS",
+        "attemptLimitS"
+      ],
+      "properties": {
+        "explainS": { "$ref": "#/$defs/span" },
+        "setupS": { "$ref": "#/$defs/span" },
+        "playPerRoundS": { "$ref": "#/$defs/span" },
+        "rounds": { "$ref": "#/$defs/span" },
+        "playHeatS": { "$ref": "#/$defs/span" },
+        "resetS": { "$ref": "#/$defs/span" },
+        "attemptLimitS": { "$ref": "#/$defs/span" }
+      }
+    },
+    "success": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["under8", "age8to12", "teens", "adults", "seniors65"],
+      "properties": {
+        "under8": { "$ref": "#/$defs/measure" },
+        "age8to12": { "$ref": "#/$defs/measure" },
+        "teens": { "$ref": "#/$defs/measure" },
+        "adults": { "$ref": "#/$defs/measure" },
+        "seniors65": { "$ref": "#/$defs/measure" }
+      }
+    },
+    "target": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "threshold", "holdS", "difficulty", "successPercent"],
+      "properties": {
+        "name": { "type": "string" },
+        "threshold": { "$ref": "#/$defs/measure" },
+        "holdS": { "$ref": "#/$defs/measure" },
+        "difficulty": { "$ref": "#/$defs/measure" },
+        "successPercent": { "$ref": "#/$defs/success" }
+      }
+    },
+    "load": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "physicalDemand",
+        "requiresStanding",
+        "requiresBending",
+        "walkingDistanceFt",
+        "noise",
+        "mess",
+        "safety",
+        "energy",
+        "fun"
+      ],
+      "properties": {
+        "physicalDemand": { "$ref": "#/$defs/measure" },
+        "requiresStanding": { "type": "boolean" },
+        "requiresBending": { "type": "boolean" },
+        "walkingDistanceFt": { "$ref": "#/$defs/measure" },
+        "noise": { "$ref": "#/$defs/measure" },
+        "mess": { "$ref": "#/$defs/measure" },
+        "safety": { "$ref": "#/$defs/measure" },
+        "energy": { "$ref": "#/$defs/measure" },
+        "fun": { "$ref": "#/$defs/measure" }
+      }
+    },
+    "points": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["first", "nonLast", "middle", "last", "middleApplies"],
+      "properties": {
+        "first": { "$ref": "#/$defs/measure" },
+        "nonLast": { "$ref": "#/$defs/measure" },
+        "middle": { "$ref": "#/$defs/measure" },
+        "last": { "$ref": "#/$defs/measure" },
+        "middleApplies": { "type": "boolean" }
+      }
+    },
+    "tieBreak": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["order", "metric", "better", "value"],
+      "properties": {
+        "order": { "type": "integer", "minimum": 1 },
+        "metric": { "type": "string" },
+        "better": { "enum": ["higher", "lower"] },
+        "value": { "$ref": "#/$defs/measure" }
+      }
+    },
+    "scoring": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["individualPoints", "familyPoints", "teamPoints", "tieBreakers"],
+      "properties": {
+        "individualPoints": { "$ref": "#/$defs/points" },
+        "familyPoints": { "$ref": "#/$defs/points" },
+        "teamPoints": { "$ref": "#/$defs/points" },
+        "tieBreakers": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/tieBreak" }
+        }
+      }
+    },
+    "ageAdjustments": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "under8Threshold",
+        "seniorThreshold",
+        "under8StartLineFt",
+        "seniorStartLineFt",
+        "seniorMaySit"
+      ],
+      "properties": {
+        "under8Threshold": { "$ref": "#/$defs/measure" },
+        "seniorThreshold": { "$ref": "#/$defs/measure" },
+        "under8StartLineFt": { "$ref": "#/$defs/measure" },
+        "seniorStartLineFt": { "$ref": "#/$defs/measure" },
+        "seniorMaySit": { "type": "boolean" }
+      }
+    },
+    "suggestion": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "why"],
+      "properties": {
+        "id": { "type": "string" },
+        "why": { "type": "string" }
+      }
+    },
+    "original": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "episode",
+        "episodeTitle",
+        "airDate",
+        "showType",
+        "showDescription",
+        "elimination",
+        "howThisNightDiffers"
+      ],
+      "properties": {
+        "name": { "type": "string" },
+        "episode": { "type": "string" },
+        "episodeTitle": { "type": "string" },
+        "airDate": { "type": "string" },
+        "showType": { "type": "string" },
+        "showDescription": { "type": "string" },
+        "elimination": { "type": "string" },
+        "howThisNightDiffers": { "type": "string" }
+      }
+    },
+    "userRating": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["mark", "stars"],
+      "properties": {
+        "mark": { "enum": ["IN", "4", "5", "MAYBE"] },
+        "stars": {
+          "oneOf": [
+            { "$ref": "#/$defs/measure" },
+            { "type": "null" }
+          ]
+        }
+      }
+    },
+    "game": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "catalogOrder",
+        "status",
+        "lockedIn",
+        "blockId",
+        "orderInBlock",
+        "propGroup",
+        "christmasName",
+        "format",
+        "wholeRoom",
+        "userRating",
+        "people",
+        "space",
+        "time",
+        "target",
+        "load",
+        "scoring",
+        "ageAdjustments",
+        "materials",
+        "setupSteps",
+        "resetSteps",
+        "hostScript",
+        "rules",
+        "winCondition",
+        "carpetAndSafety",
+        "interludeSuggestions",
+        "original",
+        "holdNote"
+      ],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" },
+        "catalogOrder": { "type": ["integer", "null"] },
+        "status": { "enum": ["approved", "on_hold"] },
+        "lockedIn": { "type": "boolean" },
+        "blockId": { "type": ["string", "null"] },
+        "orderInBlock": { "type": ["integer", "null"] },
+        "propGroup": { "type": "string" },
+        "christmasName": { "type": "string" },
+        "format": { "enum": ["solo", "pair", "team", "head-to-head"] },
+        "wholeRoom": { "type": "boolean" },
+        "userRating": { "$ref": "#/$defs/userRating" },
+        "people": { "$ref": "#/$defs/people" },
+        "space": { "$ref": "#/$defs/space" },
+        "time": { "$ref": "#/$defs/time" },
+        "target": { "$ref": "#/$defs/target" },
+        "load": { "$ref": "#/$defs/load" },
+        "scoring": { "$ref": "#/$defs/scoring" },
+        "ageAdjustments": { "$ref": "#/$defs/ageAdjustments" },
+        "materials": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/material" }
+        },
+        "setupSteps": { "type": "array", "minItems": 2, "items": { "type": "string" } },
+        "resetSteps": { "type": "array", "minItems": 2, "items": { "type": "string" } },
+        "hostScript": { "type": "string", "minLength": 40 },
+        "rules": { "type": "array", "minItems": 3, "items": { "type": "string" } },
+        "winCondition": { "type": "string" },
+        "carpetAndSafety": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+        "interludeSuggestions": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/suggestion" }
+        },
+        "original": { "$ref": "#/$defs/original" },
+        "holdNote": { "type": ["string", "null"] }
+      }
+    },
+    "interlude": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "letter",
+        "name",
+        "kind",
+        "afterBlockId",
+        "physical",
+        "durationS",
+        "questionCount",
+        "songCount",
+        "teamPointsPerCorrect",
+        "hostScript",
+        "sampleQuestions",
+        "songTitles"
+      ],
+      "properties": {
+        "id": { "type": "string" },
+        "letter": { "type": "string" },
+        "name": { "type": "string" },
+        "kind": {
+          "enum": ["trivia", "name-that-tune", "mingle-answers", "karaoke-or-singalong"]
+        },
+        "afterBlockId": { "type": "string" },
+        "physical": { "const": false },
+        "durationS": { "$ref": "#/$defs/span" },
+        "questionCount": { "$ref": "#/$defs/span" },
+        "songCount": { "$ref": "#/$defs/span" },
+        "teamPointsPerCorrect": { "$ref": "#/$defs/measure" },
+        "hostScript": { "type": "string" },
+        "sampleQuestions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["n", "prompt", "answer"],
+            "properties": {
+              "n": { "type": "integer" },
+              "prompt": { "type": "string" },
+              "answer": { "type": "string" }
+            }
+          }
+        },
+        "songTitles": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "finale": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "format",
+        "wholeRoom",
+        "outsideGameHourBudget",
+        "people",
+        "space",
+        "time",
+        "target",
+        "load",
+        "scoring",
+        "materials",
+        "hostScript",
+        "rules",
+        "winCondition"
+      ],
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "format": { "const": "team" },
+        "wholeRoom": { "const": true },
+        "outsideGameHourBudget": { "const": true },
+        "people": { "$ref": "#/$defs/people" },
+        "space": { "$ref": "#/$defs/space" },
+        "time": { "$ref": "#/$defs/time" },
+        "target": { "$ref": "#/$defs/target" },
+        "load": { "$ref": "#/$defs/load" },
+        "scoring": { "$ref": "#/$defs/scoring" },
+        "materials": { "type": "array", "items": { "$ref": "#/$defs/material" } },
+        "hostScript": { "type": "string" },
+        "rules": { "type": "array", "items": { "type": "string" } },
+        "winCondition": { "type": "string" }
+      }
+    },
+    "shopLine": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "category", "total", "unitCostUsd", "lineCostUsd", "reusable", "consumable"],
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "category": { "type": "string" },
+        "total": { "$ref": "#/$defs/measure" },
+        "unitCostUsd": { "$ref": "#/$defs/measure" },
+        "lineCostUsd": { "$ref": "#/$defs/measure" },
+        "reusable": { "type": "boolean" },
+        "consumable": { "type": "boolean" },
+        "usedBy": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "shoppingList": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "quantityBasisPlayers",
+        "items",
+        "propCostUsd",
+        "finaleCostUsd",
+        "hospitalityCostUsd",
+        "grandTotalUsd"
+      ],
+      "properties": {
+        "quantityBasisPlayers": { "$ref": "#/$defs/measure" },
+        "items": { "type": "array", "items": { "$ref": "#/$defs/shopLine" } },
+        "propCostUsd": { "$ref": "#/$defs/measure" },
+        "finaleCostUsd": { "$ref": "#/$defs/measure" },
+        "hospitalityCostUsd": { "$ref": "#/$defs/measure" },
+        "grandTotalUsd": { "$ref": "#/$defs/measure" }
+      }
+    },
+    "assumption": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "topic", "what"],
+      "properties": {
+        "id": { "type": "string" },
+        "topic": { "type": "string" },
+        "what": { "type": "string" }
+      }
+    }
+  }
+}
