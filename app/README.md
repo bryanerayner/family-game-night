@@ -15,8 +15,8 @@ npm run build
 | Surface | What it is |
 |---|---|
 | **Host console** (default) | Stage preview, giant Next/Back, labelled action buttons with their key, your script, "helpers: set up now", up-next + props, score nudgers, run-of-show timeline with pacing |
-| **Projector window** (`O`, or `?view=stage`) | Clean 1920×1080 stage, scaled to fit. Mirrors the host live. Keys pressed here still drive the show |
-| **Present** (`P`) | Stage fills this window (single-screen setups) |
+| **Present** (`P`) | **The main mode for one screen.** Stage fills the window; nothing host-only is visible to the room. `H` peeks the script + buttons over the stage (auto-hides after ~14s). `Esc` never leaves present mode; `P`/`C` toggles back to the console |
+| **Projector window** (`O`, or `?view=stage`) | Optional, if you ever get a second screen: a clean stage that mirrors the console live |
 
 Every input is reachable by **keyboard only**, **presenter clicker** (PgDn/PgUp, `.` = blank) or **mouse only** (buttons, click stage = next, right-click = back, wheel).
 

@@ -3,6 +3,7 @@ import { AnimatePresence } from 'motion/react'
 import { flushSync } from 'react-dom'
 import type { ActionPrompt, Engine, HostAction } from './contract'
 import { Console } from './console/Console'
+import { Peek } from './console/Peek'
 import { Help, Palette, PromptModal, type PalItem } from './console/Modals'
 import { BACK, ADVANCE, combo, matchAction } from './console/keys'
 import { useSnapshot } from './lib/hooks'
@@ -21,9 +22,11 @@ export default function App({ engine, view }: { engine: Engine; view: 'host' | '
   // flushSync: the input must exist and hold focus before the host's next keystroke lands.
   const setModal = useCallback((m: Modal) => flushSync(() => setModalRaw(m && { ...m, id: Date.now() + Math.random() })), [])
   const [present, setPresent] = useState(view === 'stage')
+  const [peek, setPeek] = useState(false)
   const [muted, setMute] = useState(false)
   const [stageOpen, setStageOpen] = useState(false)
   const popup = useRef<Window | null>(null)
+  const lastWheel = useRef(0)
   const stageView = view === 'stage'
 
   useEffect(() => (stageView ? undefined : hostBridge(engine, setStageOpen)), [engine, stageView])
@@ -57,6 +60,8 @@ export default function App({ engine, view }: { engine: Engine; view: 'host' | '
   }, [d, snap.recent, snap.roster])
 
   /* ---------------- keyboard ---------------- */
+  const peekRef = useRef(false)
+  peekRef.current = peek
   const stateRef = useRef({ snap, modal, cmd, fire })
   stateRef.current = { snap, modal, cmd, fire }
   useEffect(() => {
@@ -64,7 +69,7 @@ export default function App({ engine, view }: { engine: Engine; view: 'host' | '
       const { snap, modal, cmd, fire } = stateRef.current
       const tag = (e.target as HTMLElement).tagName
       const typing = tag === 'INPUT' || tag === 'TEXTAREA'
-      if (e.key === 'Escape') { if (modal) setModal(null); else if (overlays.get().board || overlays.get().black) overlays.set({ board: false, black: false }); else if (!stageView) setPresent(false); return }
+      if (e.key === 'Escape') { if (modal) setModal(null); else if (overlays.get().board || overlays.get().black) overlays.set({ board: false, black: false }); else if (peekRef.current) setPeek(false); return } // Esc never leaves present mode: too easy to hit in front of the room
       if (modal || typing) return
       if (!snap.actions) return
       if (e.repeat && (ADVANCE.has(e.key.toLowerCase()) || BACK.has(e.key.toLowerCase()))) return
@@ -85,7 +90,8 @@ export default function App({ engine, view }: { engine: Engine; view: 'host' | '
         case 'end': return go(() => cmd.goto(snap.segments.length - 1))
         case 'tab': case 's': return go(cmd.board)
         case 'b': case '.': return go(cmd.black)
-        case 'p': return go(cmd.present)
+        case 'p': case 'c': return go(cmd.present)
+        case 'h': return go(() => setPeek((v) => !v))
         case 'o': return go(cmd.popout)
         case 'f': return go(() => { if (document.fullscreenElement) void document.exitFullscreen(); else void document.documentElement.requestFullscreen?.() })
         case 'm': return go(cmd.mute)
@@ -103,6 +109,9 @@ export default function App({ engine, view }: { engine: Engine; view: 'host' | '
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
   }, [stageView])
+
+  // Peek hides itself after a quiet spell so it never lingers in front of the room.
+  useEffect(() => { if (!peek) return; const t = setTimeout(() => setPeek(false), 14000); return () => clearTimeout(t) }, [peek, snap.rev])
 
   /* ---------------- palette items ---------------- */
   const palItems: PalItem[] = useMemo(() => [
@@ -132,8 +141,10 @@ export default function App({ engine, view }: { engine: Engine; view: 'host' | '
 
   if (present || stageView) {
     return (
-      <div style={{ height: '100%' }} onClick={cmd.advance} onContextMenu={(e) => { e.preventDefault(); cmd.back() }} data-testid="present">
+      <div style={{ height: '100%' }} onClick={cmd.advance} onContextMenu={(e) => { e.preventDefault(); cmd.back() }}
+        onWheel={(e) => { const n = Date.now(); if (n - lastWheel.current < 450) return; lastWheel.current = n; if (e.deltaY > 0) cmd.advance(); else cmd.back() }} data-testid="present">
         <Stage snap={snap} overlay={overlay} audible />
+        <AnimatePresence>{peek && <Peek key="peek" snap={snap} fire={fire} onClose={() => setPeek(false)} onBack={cmd.back} onNext={cmd.advance} />}</AnimatePresence>
         {modalEl}
       </div>
     )

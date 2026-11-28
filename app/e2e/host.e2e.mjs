@@ -120,7 +120,9 @@ test('board overlay, help, blackout, present mode', async () => {
   await page.keyboard.press('?'); await page.getByTestId('help').waitFor(); await page.keyboard.press('Escape')
   await page.keyboard.press('p'); await page.getByTestId('present').waitFor()
   await page.keyboard.press('ArrowRight')
-  await page.keyboard.press('Escape'); await page.getByTestId('console').waitFor()
+  await page.keyboard.press('Escape')
+  assert.equal(await page.getByTestId('present').count(), 1, 'Esc must not leave present mode')
+  await page.keyboard.press('p'); await page.getByTestId('console').waitFor()
   assert.equal(await cur(), 'How you win', 'advanced in present mode and kept state')
 })
 
@@ -140,5 +142,22 @@ test('a second (projector) window mirrors state and shares control', async () =>
 
 test('state survives nothing weird: rapid key mashing does not crash', async () => {
   for (const k of 'qwertyuiopasdfghjklzxcvbnm1234567890'.split('')) { if (k === 'p') continue; await page.keyboard.press(k); if (await page.getByTestId('prompt').count()) await page.keyboard.press('Escape') }
-  assert.equal(await page.getByTestId('console').count(), 1)
+  assert.equal((await page.getByTestId('console').count()) + (await page.getByTestId('present').count()), 1, 'app still renders')
+})
+
+test('single screen: present, peek at script, act from peek, wheel/click/right-click, Esc keeps presenting', async () => {
+  await page.keyboard.press('p'); await page.getByTestId('present').waitFor()
+  assert.equal(await page.getByTestId('peek').count(), 0, 'nothing host-only visible to the room by default')
+  await page.keyboard.press('h'); await page.getByTestId('peek').waitFor()
+  assert.match(await page.getByTestId('peek-notes').innerText(), /Leave this up/)
+  await page.keyboard.press(']'); await page.keyboard.press(']'); await page.keyboard.press(']')
+  await page.getByTestId('peek').getByRole('button', { name: /Reindeer \+10/ }).click()
+  await page.waitForFunction(() => document.querySelector('[data-testid=score-reindeer]')?.textContent === '10', null, { timeout: 4000 })  // HUD counts up
+  await page.keyboard.press('Escape'); await page.getByTestId('peek').waitFor({ state: 'detached' })
+  assert.equal(await page.getByTestId('present').count(), 1)
+  await page.getByTestId('present').click({ position: { x: 300, y: 300 } })
+  await page.getByTestId('present').click({ button: 'right', position: { x: 300, y: 300 } })
+  await page.mouse.move(300, 300); await page.mouse.wheel(0, 150)
+  await page.keyboard.press('h'); await page.keyboard.press('h')
+  assert.equal(await page.getByTestId('peek').count(), 0)
 })
