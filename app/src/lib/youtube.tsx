@@ -7,6 +7,7 @@ interface YTPlayer {
   playVideo(): void
   pauseVideo(): void
   getCurrentTime(): number
+  getDuration(): number
   getPlayerState(): number
   destroy(): void
   loadVideoById(o: { videoId: string; startSeconds?: number }): void
@@ -31,7 +32,7 @@ function loadApi(): Promise<YTNamespace> {
 }
 
 /** The clip-tuner in the console reads the live player time through this. */
-export const ytLive: { player: YTPlayer | null; clipKey?: string } = { player: null }
+export const ytLive: { player: YTPlayer | null; clipKey?: string; resolvedStop?: number } = { player: null }
 export const ytTime = (): number | null => { try { return ytLive.player ? Math.round(ytLive.player.getCurrentTime() * 100) / 100 : null } catch { return null } }
 
 /**
@@ -72,8 +73,12 @@ export function YouTubeClip({ clip, active }: { clip: VideoClip; active: boolean
     setPaused(false)
     try {
       if (clip.mode === 'idle') { p.seekTo(clip.start, true); p.pauseVideo(); return }
-      const from = clip.mode === 'clip' ? clip.start : clip.stop
-      const until = clip.mode === 'clip' ? clip.stop : clip.end
+      // negative stop = seconds before the end (the slogan is almost always last)
+      const dur = p.getDuration() || 0
+      const stop = clip.stop < 0 ? Math.max(clip.start + 1, dur + clip.stop) : clip.stop
+      ytLive.resolvedStop = stop
+      const from = clip.mode === 'clip' ? clip.start : stop
+      const until = clip.mode === 'clip' ? stop : clip.end
       p.seekTo(from, true); p.playVideo()
       const tick = () => {
         try {

@@ -110,6 +110,7 @@ export interface VideoClip {
   /** YouTube video id. */
   id: string
   start: number
+  /** Negative = seconds before the end of the video (resolved by the player). */
   stop: number
   end?: number
   /** idle = cued, clip = play start->stop, answer = play stop->end. */
