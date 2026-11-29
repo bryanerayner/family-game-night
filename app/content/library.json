@@ -597,7 +597,7 @@
               "a": "Sheep (their flocks)"
             },
             {
-              "q": "What do we call the four weeks before Christmas?",
+              "q": "What is the church season of the four Sundays before Christmas called?",
               "a": "Advent"
             },
             {
@@ -645,11 +645,11 @@
             },
             {
               "q": "🎵 Tune #4: name that song!",
-              "a": "O Come, All Ye Faithful"
+              "a": "O Come, All Ye Faithful (Adeste Fideles)"
             },
             {
               "q": "🎵 Tune #5: name that song!",
-              "a": "The First Noel"
+              "a": "The First Noel (Nowell)"
             },
             {
               "q": "🎵 Tune #6: name that song!",
@@ -734,7 +734,7 @@
             },
             {
               "q": "Name any two of Santa’s reindeer, not Rudolph.",
-              "a": "Dasher, Dancer, Prancer, Vixen, Comet, Cupid, Donner, Blitzen"
+              "a": "Dasher, Dancer, Prancer, Vixen, Comet, Cupid, Donner (or Donder), Blitzen"
             }
           ]
         }
@@ -925,13 +925,13 @@
             },
             {
               "video": {
-                "youtube": "uNLakTmnvq4",
+                "youtube": "JZQ5raBEER4",
                 "start": 0,
                 "stop": -4,
                 "tuned": false
               },
-              "q": "“Melts in your mouth…”",
-              "a": "Not in your hands! (M&M’s)"
+              "q": "“Nationwide is…”",
+              "a": "On your side!"
             },
             {
               "video": {
@@ -990,13 +990,13 @@
             },
             {
               "video": {
-                "youtube": "JZQ5raBEER4",
+                "youtube": "uNLakTmnvq4",
                 "start": 0,
                 "stop": -4,
                 "tuned": false
               },
-              "q": "“Nationwide is…”",
-              "a": "On your side!"
+              "q": "“Melts in your mouth…”",
+              "a": "Not in your hand! (M&M’s)"
             },
             {
               "video": {
@@ -1036,7 +1036,7 @@
             },
             {
               "q": "What brought Frosty the Snowman to life?",
-              "a": "A magic hat"
+              "a": "A magic hat (an old silk hat)"
             },
             {
               "q": "What did the Grinch use as a reindeer?",
@@ -1048,7 +1048,7 @@
             },
             {
               "q": "What does Santa leave for naughty kids?",
-              "a": "Coal"
+              "a": "A lump of coal"
             }
           ]
         }
@@ -1069,28 +1069,28 @@
         {
           "questions": [
             {
-              "q": "At the Council of Nicaea, who did St. Nicholas famously slap?",
+              "q": "Legend says St. Nicholas slapped a heretic at the Council of Nicaea. Who?",
               "a": "Arius"
             },
             {
-              "q": "Which country started the Christmas tree tradition?",
+              "q": "Which country is usually credited with starting the Christmas tree tradition?",
               "a": "Germany"
             },
             {
-              "q": "“Silent Night” was first written in what language?",
-              "a": "German"
+              "q": "“Silent Night” was first sung in 1818 in which country?",
+              "a": "Austria"
             },
             {
-              "q": "How many gifts in total in “The Twelve Days of Christmas”?",
+              "q": "Add up every gift on all twelve days of “The Twelve Days of Christmas”, repeats included. How many?",
               "a": "364"
             },
             {
-              "q": "What is the best-selling single of all time?",
-              "a": "“White Christmas”"
+              "q": "Guinness calls it the best-selling single of all time. What song is it?",
+              "a": "“White Christmas” (Bing Crosby)"
             },
             {
               "q": "In Elf, what are the four main food groups?",
-              "a": "Candy, candy canes, candy corn, and syrup"
+              "a": "Candy, candy canes, candy corns, and syrup"
             }
           ]
         }
@@ -1195,15 +1195,15 @@
               "a": "It’s a Wonderful Life"
             },
             {
-              "q": "“Keep the change, ya filthy animal.”",
-              "a": "Home Alone"
+              "q": "“I never thought it was such a bad little tree… Maybe it just needs a little love.”",
+              "a": "A Charlie Brown Christmas"
             },
             {
-              "q": "“Maybe Christmas doesn’t come from a store.”",
-              "a": "How the Grinch Stole Christmas"
+              "q": "“Maybe Christmas… doesn’t come from a store.”",
+              "a": "How the Grinch Stole Christmas (accept The Grinch)"
             },
             {
-              "q": "“Seeing is believing… but sometimes the most real things are the things we can’t see.”",
+              "q": "“Seeing is believing, but sometimes the most real things in the world are the things we can’t see.”",
               "a": "The Polar Express"
             },
             {
@@ -1211,8 +1211,8 @@
               "a": "A Christmas Carol (Scrooge)"
             },
             {
-              "q": "“I just like to smile, smiling’s my favorite.”",
-              "a": "Elf"
+              "q": "“Christmas isn’t just a day, it’s a frame of mind.”",
+              "a": "Miracle on 34th Street"
             }
           ]
         }
@@ -1238,16 +1238,16 @@
               "a": "…all is bright"
             },
             {
-              "q": "“Joy to the world, the Lord is come! Let earth…”",
-              "a": "…receive her King"
+              "q": "“We three kings of Orient are, bearing gifts we traverse…”",
+              "a": "…afar"
             },
             {
-              "q": "“Hark! The herald angels sing, glory to…”",
-              "a": "…the newborn King"
+              "q": "“O little town of Bethlehem, how still we see thee…”",
+              "a": "…lie"
             },
             {
-              "q": "“O come, all ye faithful, joyful and…”",
-              "a": "…triumphant"
+              "q": "“Oh, the weather outside is frightful, but the fire is so…”",
+              "a": "…delightful"
             },
             {
               "q": "“Away in a manger, no crib for a…”",
@@ -1262,12 +1262,12 @@
               "a": "…holly"
             },
             {
-              "q": "“Go tell it on the…”",
-              "a": "…mountain"
+              "q": "“Go tell it on the mountain, over the hills and…”",
+              "a": "…everywhere"
             },
             {
-              "q": "“Angels we have heard on…”",
-              "a": "…high"
+              "q": "“Angels we have heard on high, sweetly singing o’er the…”",
+              "a": "…plains"
             }
           ]
         }
@@ -1294,7 +1294,7 @@
             },
             {
               "q": "Which Roman emperor ordered the census?",
-              "a": "Caesar Augustus"
+              "a": "Caesar Augustus (Augustus)"
             },
             {
               "q": "Joseph was from the family line of which king?",
@@ -1319,6 +1319,10 @@
             {
               "q": "Who was Mary’s relative, the mother of John the Baptist?",
               "a": "Elizabeth"
+            },
+            {
+              "q": "Why did Mary lay baby Jesus in a manger?",
+              "a": "There was no room in the inn"
             }
           ]
         }
@@ -1341,7 +1345,7 @@
           "questions": [
             {
               "q": "In which country do children set out shoes for Sinterklaas?",
-              "a": "The Netherlands"
+              "a": "The Netherlands (accept Belgium)"
             },
             {
               "q": "What is the Mexican tradition of nine nights of processions called?",
@@ -1395,28 +1399,28 @@
               "a": "Rudolph the Red-Nosed Reindeer"
             },
             {
-              "q": "👦 🏠 ✈️ 👨‍👩‍👧‍👦",
-              "a": "Home Alone"
+              "q": "⭐ 👑 👑 👑 🐫",
+              "a": "We Three Kings"
             },
             {
-              "q": "🧝 🍝 🍬",
-              "a": "Elf"
+              "q": "🥁 👦 👶",
+              "a": "The Little Drummer Boy"
             },
             {
-              "q": "🚂 🎅 ❄️",
-              "a": "The Polar Express"
+              "q": "🥜 🩰 🐭 👑",
+              "a": "The Nutcracker"
             },
             {
-              "q": "💚 😠 🎄",
-              "a": "The Grinch"
+              "q": "🌰 🔥",
+              "a": "The Christmas Song (Chestnuts Roasting…)"
             },
             {
               "q": "🔔 🔔 🔔 🛷",
               "a": "Jingle Bells"
             },
             {
-              "q": "👻 👻 👻 💰",
-              "a": "A Christmas Carol"
+              "q": "👀 👩 💋 🎅",
+              "a": "I Saw Mommy Kissing Santa Claus"
             }
           ]
         }
@@ -1443,7 +1447,7 @@
             },
             {
               "q": "How many reindeer are named in “’Twas the Night Before Christmas”?",
-              "a": "8"
+              "a": "8 (no Rudolph!)"
             },
             {
               "q": "On the fifth day of Christmas, what did my true love give to me?",
@@ -1454,8 +1458,8 @@
               "a": "6"
             },
             {
-              "q": "How many days of Christmas are there?",
-              "a": "12"
+              "q": "How many swans are a-swimming in “The Twelve Days of Christmas”?",
+              "a": "7"
             },
             {
               "q": "How many candles are on an Advent wreath?",
@@ -1481,7 +1485,7 @@
         {
           "questions": [
             {
-              "q": "Which reindeer shares a name with the angel of love?",
+              "q": "Which reindeer shares a name with the little archer on Valentine’s cards?",
               "a": "Cupid"
             },
             {
@@ -1490,7 +1494,7 @@
             },
             {
               "q": "Which reindeer’s name means “thunder”?",
-              "a": "Donner"
+              "a": "Donner (accept Donder)"
             },
             {
               "q": "Which reindeer shares a name with a space snowball with a tail?",
@@ -1498,7 +1502,7 @@
             },
             {
               "q": "Name any three of Santa’s reindeer.",
-              "a": "Dasher, Dancer, Prancer, Vixen, Comet, Cupid, Donner, Blitzen, Rudolph"
+              "a": "Dasher, Dancer, Prancer, Vixen, Comet, Cupid, Donner (Donder), Blitzen, Rudolph"
             },
             {
               "q": "Who leads the sleigh on a foggy Christmas Eve?",

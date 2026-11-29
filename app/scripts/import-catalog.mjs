@@ -63,13 +63,17 @@ for (const i of cat.interludes) {
 const INTERLUDE_QUESTIONS = {
   'interlude-a-trivia': [
     { q: 'What was the name of Mary’s husband?', a: 'Joseph' }, { q: 'What animals were the shepherds watching at night?', a: 'Sheep (their flocks)' },
-    { q: 'What do we call the four weeks before Christmas?', a: 'Advent' }, { q: 'Which plant do people kiss under at Christmas?', a: 'Mistletoe' },
+    { q: 'What is the church season of the four Sundays before Christmas called?', a: 'Advent' }, { q: 'Which plant do people kiss under at Christmas?', a: 'Mistletoe' },
     { q: 'In the song, what wouldn’t the other reindeer let Rudolph join in?', a: 'Any reindeer games' }, { q: 'What color are holly berries?', a: 'Red' },
   ],
   'interlude-e-trivia': [
     { q: 'What does the name “Emmanuel” mean?', a: 'God with us' }, { q: 'Which two Gospels tell the story of Jesus’ birth?', a: 'Matthew and Luke' },
     { q: 'On the first day of Christmas, what did my true love give to me?', a: 'A partridge in a pear tree' }, { q: 'What is the name of the town the Grinch looks down on?', a: 'Whoville' },
-    { q: 'Which red-and-green Christmas flower comes from Mexico?', a: 'The poinsettia' }, { q: 'Name any two of Santa’s reindeer, not Rudolph.', a: 'Dasher, Dancer, Prancer, Vixen, Comet, Cupid, Donner, Blitzen' },
+    { q: 'Which red-and-green Christmas flower comes from Mexico?', a: 'The poinsettia' }, { q: 'Name any two of Santa’s reindeer, not Rudolph.', a: 'Dasher, Dancer, Prancer, Vixen, Comet, Cupid, Donner (or Donder), Blitzen' },
+  ],
+  // Same songs as the catalog, with the accepted alternate titles on the reveal.
+  'interlude-b-name-that-tune': [
+    { q: '🎵 Tune #1: name that song!', a: 'Jingle Bells' }, { q: '🎵 Tune #2: name that song!', a: 'Silent Night' }, { q: '🎵 Tune #3: name that song!', a: 'Joy to the World' }, { q: '🎵 Tune #4: name that song!', a: 'O Come, All Ye Faithful (Adeste Fideles)' }, { q: '🎵 Tune #5: name that song!', a: 'The First Noel (Nowell)' }, { q: '🎵 Tune #6: name that song!', a: 'Hark! The Herald Angels Sing' }, { q: '🎵 Tune #7: name that song!', a: 'We Wish You a Merry Christmas' }, { q: '🎵 Tune #8: name that song!', a: 'Frosty the Snowman' }, { q: '🎵 Tune #9: name that song!', a: 'Rudolph the Red-Nosed Reindeer' },
   ],
 }
 for (const [id, questions] of Object.entries(INTERLUDE_QUESTIONS)) if (segments[id]) segments[id].rounds = [{ questions }]
@@ -90,16 +94,16 @@ Object.assign(segments, {
   'finish-the-jingle': { type: 'quiz', kind: 'sit', title: 'Finish the Jingle', emoji: '📺', minutes: 4, mode: 'rotate', eyebrow: 'Family trivia · +1 for your family', heading: 'Finish the Jingle!', perCorrect: 1, notes: 'Families take turns. Play the clip (V): it stops right before the slogan. The family finishes it. Space = right, N = wrong (anyone can steal). No clip loaded? Read the line out loud. To load a clip: paste a YouTube link in the clip tuner (console) and set where it should stop.', rounds: [
     { label: 'Round 1: the classics', intro: 'We play the ad. You finish the jingle!', questions: [
       { video: { youtube: 'S7LXSQ85jpw', start: 0, stop: -4, tuned: false }, q: '“The best part of wakin’ up is…”', a: 'Folgers in your cup!' }, { video: { youtube: 'qBBYI4AaIPE', start: 0, stop: -4, tuned: false }, q: '“Easy, breezy, beautiful…”', a: 'CoverGirl!' }, { video: { youtube: 'RL-5acsOA8A', start: 0, stop: -4, tuned: false }, q: '“Like a good neighbor…”', a: 'State Farm is there!' },
-      { video: { youtube: 'nFmkL8TqN4c', start: 0, stop: -4, tuned: false }, q: '“Plop, plop, fizz, fizz…”', a: 'Oh, what a relief it is! (Alka-Seltzer)' }, { video: { youtube: 'uNLakTmnvq4', start: 0, stop: -4, tuned: false }, q: '“Melts in your mouth…”', a: 'Not in your hands! (M&M’s)' }, { video: { youtube: '5uDeH0HBTnA', start: 0, stop: -4, tuned: false }, q: '“Every kiss begins with…”', a: 'Kay!' } ] },
+      { video: { youtube: 'nFmkL8TqN4c', start: 0, stop: -4, tuned: false }, q: '“Plop, plop, fizz, fizz…”', a: 'Oh, what a relief it is! (Alka-Seltzer)' }, { video: { youtube: 'JZQ5raBEER4', start: 0, stop: -4, tuned: false }, q: '“Nationwide is…”', a: 'On your side!' }, { video: { youtube: '5uDeH0HBTnA', start: 0, stop: -4, tuned: false }, q: '“Every kiss begins with…”', a: 'Kay!' } ] },
     { label: 'Round 2: snack attack', questions: [
       { video: { youtube: 'N8mr4EONAwE', start: 0, stop: -4, tuned: false }, q: '“Ba da ba ba ba…”', a: 'I’m lovin’ it! (McDonald’s)' }, { video: { youtube: 'fRM8aoMXhh8', start: 0, stop: -4, tuned: false }, q: '“Gimme a break, gimme a break…”', a: 'Break me off a piece of that Kit Kat bar!' }, { video: { youtube: '8RBlqjEEm1s', start: 0, stop: -4, tuned: false }, q: '“Silly rabbit…”', a: 'Trix are for kids!' },
-      { video: { youtube: 'Bhnr0C98ct4', start: 0, stop: -4, tuned: false }, q: '“Snap! Crackle!…”', a: 'Pop! (Rice Krispies)' }, { video: { youtube: 'JZQ5raBEER4', start: 0, stop: -4, tuned: false }, q: '“Nationwide is…”', a: 'On your side!' }, { video: { youtube: 'TXB1o7H7ENs', start: 0, stop: -4, tuned: false }, q: '“They’re…” (Tony the Tiger)', a: 'Gr-r-reat! (Frosted Flakes)' } ] } ] },
+      { video: { youtube: 'Bhnr0C98ct4', start: 0, stop: -4, tuned: false }, q: '“Snap! Crackle!…”', a: 'Pop! (Rice Krispies)' }, { video: { youtube: 'uNLakTmnvq4', start: 0, stop: -4, tuned: false }, q: '“Melts in your mouth…”', a: 'Not in your hand! (M&M’s)' }, { video: { youtube: 'TXB1o7H7ENs', start: 0, stop: -4, tuned: false }, q: '“They’re…” (Tony the Tiger)', a: 'Gr-r-reat! (Frosted Flakes)' } ] } ] },
   'kids-trivia': { type: 'quiz', kind: 'sit', title: 'Kids’ Christmas trivia', emoji: '🧒', minutes: 3, mode: 'rotate', eyebrow: 'Family trivia · a KID answers for the family', heading: 'Kids’ Christmas Trivia', perCorrect: 1, notes: 'A kid from the family answers (grown-ups may NOT whisper). No kid in the family? A grown-up answers. Space = right, N = wrong (steal).', rounds: [{ questions: [
-    { q: 'In what town was Jesus born?', a: 'Bethlehem' }, { q: 'What three gifts did the wise men bring?', a: 'Gold, frankincense, and myrrh' }, { q: 'What brought Frosty the Snowman to life?', a: 'A magic hat' },
-    { q: 'What did the Grinch use as a reindeer?', a: 'His dog, Max' }, { q: 'How many reindeer pull Santa’s sleigh, counting Rudolph?', a: 'Nine' }, { q: 'What does Santa leave for naughty kids?', a: 'Coal' } ] }] },
+    { q: 'In what town was Jesus born?', a: 'Bethlehem' }, { q: 'What three gifts did the wise men bring?', a: 'Gold, frankincense, and myrrh' }, { q: 'What brought Frosty the Snowman to life?', a: 'A magic hat (an old silk hat)' },
+    { q: 'What did the Grinch use as a reindeer?', a: 'His dog, Max' }, { q: 'How many reindeer pull Santa’s sleigh, counting Rudolph?', a: 'Nine' }, { q: 'What does Santa leave for naughty kids?', a: 'A lump of coal' } ] }] },
   'grownups-trivia': { type: 'quiz', kind: 'sit', title: 'Grown-ups’ trivia', emoji: '🎓', minutes: 3, mode: 'rotate', eyebrow: 'Family trivia · grown-ups answer', heading: 'Grown-ups’ Christmas Trivia', perCorrect: 1, notes: 'The St. Nicholas one is the crowd-pleaser. After it, tell the story: at the Council of Nicaea (AD 325), Nicholas reportedly slapped Arius for denying that Jesus was fully God. A legend, but a great one.', rounds: [{ questions: [
-    { q: 'At the Council of Nicaea, who did St. Nicholas famously slap?', a: 'Arius' }, { q: 'Which country started the Christmas tree tradition?', a: 'Germany' }, { q: '“Silent Night” was first written in what language?', a: 'German' },
-    { q: 'How many gifts in total in “The Twelve Days of Christmas”?', a: '364' }, { q: 'What is the best-selling single of all time?', a: '“White Christmas”' }, { q: 'In Elf, what are the four main food groups?', a: 'Candy, candy canes, candy corn, and syrup' } ] }] },
+    { q: 'Legend says St. Nicholas slapped a heretic at the Council of Nicaea. Who?', a: 'Arius' }, { q: 'Which country is usually credited with starting the Christmas tree tradition?', a: 'Germany' }, { q: '“Silent Night” was first sung in 1818 in which country?', a: 'Austria' },
+    { q: 'Add up every gift on all twelve days of “The Twelve Days of Christmas”, repeats included. How many?', a: '364' }, { q: 'Guinness calls it the best-selling single of all time. What song is it?', a: '“White Christmas” (Bing Crosby)' }, { q: 'In Elf, what are the four main food groups?', a: 'Candy, candy canes, candy corns, and syrup' } ] }] },
   'home-alone-trivia': { type: 'quiz', kind: 'sit', title: 'Home Alone trivia', emoji: '🏠', minutes: 3, mode: 'rotate', eyebrow: 'Family trivia · Kevin, you’re on!', heading: 'Home Alone Trivia', perCorrect: 1, notes: 'Everything is about the movie Home Alone. Bonus if time: Who plays Kevin? (Macaulay Culkin). Where does Kevin end up in Home Alone 2? (New York City).', rounds: [{ questions: [
     { q: 'What city does Kevin’s family fly to?', a: 'Paris' }, { q: 'What do the burglars call themselves?', a: 'The Wet Bandits' }, { q: 'What does Kevin order for dinner, “just for me”?', a: 'A cheese pizza' },
     { q: 'What’s the name of Buzz’s pet tarantula?', a: 'Axl' }, { q: 'What’s the gangster movie Kevin watches?', a: 'Angels with Filthy Souls' }, { q: 'What’s Kevin’s last name?', a: 'McCallister' },
@@ -109,36 +113,37 @@ Object.assign(segments, {
   // ---------- the trivia vault: more family-trivia rounds ----------
   'movie-quotes': { type: 'quiz', kind: 'sit', title: 'Name that movie', emoji: '🎬', minutes: 3, mode: 'rotate', optional: true, eyebrow: 'Family trivia · which Christmas movie?', heading: 'Name That Christmas Movie', perCorrect: 1, notes: 'Read the quote with gusto. Families take turns; wrong = steal.', rounds: [{ questions: [
     { q: '“You’ll shoot your eye out!”', a: 'A Christmas Story' }, { q: '“The best way to spread Christmas cheer is singing loud for all to hear.”', a: 'Elf' },
-    { q: '“Every time a bell rings, an angel gets his wings.”', a: 'It’s a Wonderful Life' }, { q: '“Keep the change, ya filthy animal.”', a: 'Home Alone' },
-    { q: '“Maybe Christmas doesn’t come from a store.”', a: 'How the Grinch Stole Christmas' }, { q: '“Seeing is believing… but sometimes the most real things are the things we can’t see.”', a: 'The Polar Express' },
-    { q: '“Bah! Humbug!”', a: 'A Christmas Carol (Scrooge)' }, { q: '“I just like to smile, smiling’s my favorite.”', a: 'Elf' } ] }] },
+    { q: '“Every time a bell rings, an angel gets his wings.”', a: 'It’s a Wonderful Life' }, { q: '“I never thought it was such a bad little tree… Maybe it just needs a little love.”', a: 'A Charlie Brown Christmas' },
+    { q: '“Maybe Christmas… doesn’t come from a store.”', a: 'How the Grinch Stole Christmas (accept The Grinch)' }, { q: '“Seeing is believing, but sometimes the most real things in the world are the things we can’t see.”', a: 'The Polar Express' },
+    { q: '“Bah! Humbug!”', a: 'A Christmas Carol (Scrooge)' }, { q: '“Christmas isn’t just a day, it’s a frame of mind.”', a: 'Miracle on 34th Street' } ] }] },
   'finish-the-carol': { type: 'quiz', kind: 'sit', title: 'Finish the carol', emoji: '🎶', minutes: 3, mode: 'rotate', optional: true, eyebrow: 'Family trivia · sing the next words!', heading: 'Finish the Carol', perCorrect: 1, notes: 'Sing or read the start; the family finishes it. Bonus cheer if they sing it.', rounds: [{ questions: [
-    { q: '“Silent night, holy night, all is calm…”', a: '…all is bright' }, { q: '“Joy to the world, the Lord is come! Let earth…”', a: '…receive her King' },
-    { q: '“Hark! The herald angels sing, glory to…”', a: '…the newborn King' }, { q: '“O come, all ye faithful, joyful and…”', a: '…triumphant' },
+    { q: '“Silent night, holy night, all is calm…”', a: '…all is bright' }, { q: '“We three kings of Orient are, bearing gifts we traverse…”', a: '…afar' },
+    { q: '“O little town of Bethlehem, how still we see thee…”', a: '…lie' }, { q: '“Oh, the weather outside is frightful, but the fire is so…”', a: '…delightful' },
     { q: '“Away in a manger, no crib for a…”', a: '…bed' }, { q: '“Dashing through the snow, in a one-horse…”', a: '…open sleigh' },
-    { q: '“Deck the halls with boughs of…”', a: '…holly' }, { q: '“Go tell it on the…”', a: '…mountain' }, { q: '“Angels we have heard on…”', a: '…high' } ] }] },
+    { q: '“Deck the halls with boughs of…”', a: '…holly' }, { q: '“Go tell it on the mountain, over the hills and…”', a: '…everywhere' }, { q: '“Angels we have heard on high, sweetly singing o’er the…”', a: '…plains' } ] }] },
   'nativity-trivia': { type: 'quiz', kind: 'sit', title: 'The first Christmas', emoji: '⭐', minutes: 3, mode: 'rotate', optional: true, eyebrow: 'Family trivia · the Nativity', heading: 'The First Christmas', perCorrect: 1, notes: 'All from Luke 1–2 and Matthew 1–2.', rounds: [{ questions: [
-    { q: 'Which angel visited Mary?', a: 'Gabriel' }, { q: 'Which Roman emperor ordered the census?', a: 'Caesar Augustus' },
+    { q: 'Which angel visited Mary?', a: 'Gabriel' }, { q: 'Which Roman emperor ordered the census?', a: 'Caesar Augustus (Augustus)' },
     { q: 'Joseph was from the family line of which king?', a: 'King David' }, { q: 'Where did the shepherds find baby Jesus lying?', a: 'In a manger' },
     { q: 'What did the wise men follow?', a: 'A star' }, { q: 'Which king tried to find baby Jesus?', a: 'King Herod' },
-    { q: 'Where did Joseph take Mary and Jesus to escape Herod?', a: 'Egypt' }, { q: 'Who was Mary’s relative, the mother of John the Baptist?', a: 'Elizabeth' } ] }] },
+    { q: 'Where did Joseph take Mary and Jesus to escape Herod?', a: 'Egypt' }, { q: 'Who was Mary’s relative, the mother of John the Baptist?', a: 'Elizabeth' },
+    { q: 'Why did Mary lay baby Jesus in a manger?', a: 'There was no room in the inn' } ] }] },
   'around-the-world': { type: 'quiz', kind: 'sit', title: 'Christmas around the world', emoji: '🌍', minutes: 3, mode: 'rotate', optional: true, eyebrow: 'Family trivia · around the world', heading: 'Christmas Around the World', perCorrect: 1, notes: 'Fun facts; accept close answers.', rounds: [{ questions: [
-    { q: 'In which country do children set out shoes for Sinterklaas?', a: 'The Netherlands' }, { q: 'What is the Mexican tradition of nine nights of processions called?', a: 'Las Posadas' },
+    { q: 'In which country do children set out shoes for Sinterklaas?', a: 'The Netherlands (accept Belgium)' }, { q: 'What is the Mexican tradition of nine nights of processions called?', a: 'Las Posadas' },
     { q: 'In Italy, which kind old witch brings gifts on Epiphany?', a: 'La Befana' }, { q: 'Which fast food is a Christmas tradition in Japan?', a: 'KFC (fried chicken)' },
     { q: 'In Australia, Christmas comes in which season?', a: 'Summer' }, { q: 'Which country sends London a giant Christmas tree every year?', a: 'Norway' },
     { q: '“Feliz Navidad” means Merry Christmas in which language?', a: 'Spanish' } ] }] },
   'emoji-christmas': { type: 'quiz', kind: 'sit', title: 'Emoji Christmas', emoji: '😀', minutes: 3, mode: 'rotate', optional: true, eyebrow: 'Family trivia · read the emojis', heading: 'Emoji Christmas', perCorrect: 1, notes: 'Everything is on the screen. Great for kids and grandparents alike.', rounds: [{ questions: [
-    { q: '☃️ 🎩 ✨', a: 'Frosty the Snowman' }, { q: '🦌 🔴 👃', a: 'Rudolph the Red-Nosed Reindeer' }, { q: '👦 🏠 ✈️ 👨‍👩‍👧‍👦', a: 'Home Alone' },
-    { q: '🧝 🍝 🍬', a: 'Elf' }, { q: '🚂 🎅 ❄️', a: 'The Polar Express' }, { q: '💚 😠 🎄', a: 'The Grinch' },
-    { q: '🔔 🔔 🔔 🛷', a: 'Jingle Bells' }, { q: '👻 👻 👻 💰', a: 'A Christmas Carol' } ] }] },
+    { q: '☃️ 🎩 ✨', a: 'Frosty the Snowman' }, { q: '🦌 🔴 👃', a: 'Rudolph the Red-Nosed Reindeer' }, { q: '⭐ 👑 👑 👑 🐫', a: 'We Three Kings' },
+    { q: '🥁 👦 👶', a: 'The Little Drummer Boy' }, { q: '🥜 🩰 🐭 👑', a: 'The Nutcracker' }, { q: '🌰 🔥', a: 'The Christmas Song (Chestnuts Roasting…)' },
+    { q: '🔔 🔔 🔔 🛷', a: 'Jingle Bells' }, { q: '👀 👩 💋 🎅', a: 'I Saw Mommy Kissing Santa Claus' } ] }] },
   'by-the-numbers': { type: 'quiz', kind: 'sit', title: 'Christmas by the numbers', emoji: '🔢', minutes: 3, mode: 'rotate', optional: true, eyebrow: 'Family trivia · how many?', heading: 'Christmas by the Numbers', perCorrect: 1, notes: 'Accept the number; give the story behind it.', rounds: [{ questions: [
-    { q: 'How many ghosts visit Scrooge after Marley?', a: '3' }, { q: 'How many reindeer are named in “’Twas the Night Before Christmas”?', a: '8' },
+    { q: 'How many ghosts visit Scrooge after Marley?', a: '3' }, { q: 'How many reindeer are named in “’Twas the Night Before Christmas”?', a: '8 (no Rudolph!)' },
     { q: 'On the fifth day of Christmas, what did my true love give to me?', a: 'Five golden rings' }, { q: 'How many points does a snowflake usually have?', a: '6' },
-    { q: 'How many days of Christmas are there?', a: '12' }, { q: 'How many candles are on an Advent wreath?', a: '4 (5 with the Christ candle)' } ] }] },
+    { q: 'How many swans are a-swimming in “The Twelve Days of Christmas”?', a: '7' }, { q: 'How many candles are on an Advent wreath?', a: '4 (5 with the Christ candle)' } ] }] },
   'reindeer-trivia': { type: 'quiz', kind: 'sit', title: 'Santa’s reindeer', emoji: '🦌', minutes: 3, mode: 'rotate', optional: true, eyebrow: 'Family trivia · the Reindeer team’s favorite', heading: 'Santa’s Reindeer', perCorrect: 1, notes: 'Dasher, Dancer, Prancer, Vixen, Comet, Cupid, Donner, Blitzen, and Rudolph.', rounds: [{ questions: [
-    { q: 'Which reindeer shares a name with the angel of love?', a: 'Cupid' }, { q: 'Which reindeer’s name means “lightning”?', a: 'Blitzen' },
-    { q: 'Which reindeer’s name means “thunder”?', a: 'Donner' }, { q: 'Which reindeer shares a name with a space snowball with a tail?', a: 'Comet' },
-    { q: 'Name any three of Santa’s reindeer.', a: 'Dasher, Dancer, Prancer, Vixen, Comet, Cupid, Donner, Blitzen, Rudolph' }, { q: 'Who leads the sleigh on a foggy Christmas Eve?', a: 'Rudolph' } ] }] },
+    { q: 'Which reindeer shares a name with the little archer on Valentine’s cards?', a: 'Cupid' }, { q: 'Which reindeer’s name means “lightning”?', a: 'Blitzen' },
+    { q: 'Which reindeer’s name means “thunder”?', a: 'Donner (accept Donder)' }, { q: 'Which reindeer shares a name with a space snowball with a tail?', a: 'Comet' },
+    { q: 'Name any three of Santa’s reindeer.', a: 'Dasher, Dancer, Prancer, Vixen, Comet, Cupid, Donner (Donder), Blitzen, Rudolph' }, { q: 'Who leads the sleigh on a foggy Christmas Eve?', a: 'Rudolph' } ] }] },
   'kids-trivia-2': { type: 'quiz', kind: 'sit', title: 'Kids’ trivia 2', emoji: '🧒', minutes: 3, mode: 'rotate', optional: true, eyebrow: 'Family trivia · a KID answers', heading: 'Kids’ Christmas Trivia 2', perCorrect: 1, notes: 'For the littlest players. Grown-ups may not whisper!', rounds: [{ questions: [
     { q: 'What color is Santa’s suit?', a: 'Red' }, { q: 'What goes on top of the Christmas tree?', a: 'A star (or an angel)' }, { q: 'What is red on Rudolph?', a: 'His nose' },
     { q: 'Where does Santa live?', a: 'The North Pole' }, { q: 'Who helps Santa make the toys?', a: 'Elves' }, { q: 'What do we leave out for Santa?', a: 'Cookies and milk' },
