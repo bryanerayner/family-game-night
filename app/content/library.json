@@ -2220,6 +2220,57 @@
         }
       ]
     },
+    "snowman-fun": {
+      "type": "quiz",
+      "kind": "sit",
+      "title": "Snowman fun",
+      "emoji": "⛄",
+      "minutes": 3,
+      "mode": "rotate",
+      "optional": true,
+      "eyebrow": "Family trivia · a KID answers",
+      "heading": "Snowman Fun",
+      "perCorrect": 1,
+      "notes": "For the littlest players. Be generous with answers.",
+      "rounds": [
+        {
+          "questions": [
+            {
+              "q": "How many big snowballs make a classic snowman?",
+              "a": "Three"
+            },
+            {
+              "q": "What do snowmen often use for arms?",
+              "a": "Sticks (twigs)"
+            },
+            {
+              "q": "What can you use for a snowman’s buttons?",
+              "a": "Anything round: coal, rocks or real buttons"
+            },
+            {
+              "q": "What makes a snowman melt?",
+              "a": "The sun (warm weather)"
+            },
+            {
+              "q": "What is the snowman’s name in the movie “Frozen”?",
+              "a": "Olaf"
+            },
+            {
+              "q": "Olaf says he loves warm…?",
+              "a": "Hugs"
+            },
+            {
+              "q": "What do you make by lying in the snow and flapping your arms and legs?",
+              "a": "A snow angel"
+            },
+            {
+              "q": "In which month does winter begin?",
+              "a": "December"
+            }
+          ]
+        }
+      ]
+    },
     "prize-ceremony": {
       "type": "ceremony",
       "kind": "finale",
