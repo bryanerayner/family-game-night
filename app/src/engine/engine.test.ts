@@ -165,14 +165,14 @@ describe('YouTube clips', () => {
     const key = `finish-the-jingle:0`
     e.dispatch({ type: 'clip', key, patch: { id: 'dQw4w9WgXcQ', start: 2, stop: 9.5 } })
     let v = (e.getSnapshot().scene as { video?: { id: string; stop: number; mode: string; nonce: number } }).video!
-    expect(v).toMatchObject({ id: 'dQw4w9WgXcQ', stop: 9.5, mode: 'idle' })
+    expect(v).toMatchObject({ id: 'dQw4w9WgXcQ', stop: 9.5, mode: 'idle', tuned: true })
     act(e, 'play'); v = (e.getSnapshot().scene as never as { video: typeof v }).video
     expect(v.mode).toBe('clip')
     pressPrimary(e) // correct
     v = (e.getSnapshot().scene as never as { video: typeof v }).video
     expect(v.mode).toBe('answer')
-    e.dispatch({ type: 'clip', key, patch: null })
-    expect((e.getSnapshot().scene as { video?: unknown }).video).toBeUndefined()
+    e.dispatch({ type: 'clip', key, patch: null }) // back to the library clip, untuned
+    expect((e.getSnapshot().scene as { video?: { id: string; tuned: boolean } }).video).toMatchObject({ id: 'S7LXSQ85jpw', tuned: false })
   })
 })
 
