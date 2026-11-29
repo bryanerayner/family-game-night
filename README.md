@@ -1,5 +1,7 @@
 # Family Game Night: The Reindeer Games
 
+**Live host app:** https://bryanerayner.github.io/family-game-night/ (open it once with wifi; after that it runs offline).
+
 A Christmas family game night at church: Reindeer vs. Snow Leopards.
 
 - **[PLAN.md](PLAN.md)**: the full plan. It covers the run of show, the rules for all 9 games, scoring, roles, the shopping list and checklists.
