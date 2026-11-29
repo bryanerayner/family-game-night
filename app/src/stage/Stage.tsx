@@ -141,7 +141,8 @@ function ChoiceBar({ snap, nudge }: { snap: Snapshot; nudge: number }) {
   const waiting = snap.actions?.some((a) => a.primary && a.id === 'choose')
   if (!waiting || snap.scene.type === "standings") return null
   if (snap.scene.type === 'heat' && snap.scene.contestants.length) return null // the numbered tiles are the choices
-  if (snap.scene.type === 'race') return null // the two team columns are the choices (and the prize pills live at the bottom)
+  if (snap.scene.type === 'race' || snap.scene.type === 'prizes') return null // race: the team columns are the choices; prizes: the tie banner carries numbered names
+  const coin = (snap.actions ?? []).find((a) => a.id === 'coin') // the two team columns are the choices (and the prize pills live at the bottom)
   const opts = (snap.actions ?? []).filter((a) => a.tone === 'team' && a.keys.some((k) => /^[1-9]$/.test(k))).slice(0, 4)
   if (!opts.length) return null
   return (
@@ -149,8 +150,9 @@ function ChoiceBar({ snap, nudge }: { snap: Snapshot; nudge: number }) {
       {opts.map((a) => {
         const t = snap.show.teams.find((x) => x.id === a.team)
         const k = a.keys.find((x) => /^[1-9]$/.test(x))!
-        return <button key={a.id + k} className="choice" style={t ? teamStyle(t) : undefined} onClick={(e) => { e.stopPropagation(); press?.(k) }}><b>{k}</b>{t ? `${t.emoji} ${t.name}` : a.label}</button>
+        return <button key={a.id + k} className="choice" style={t ? teamStyle(t) : undefined} onClick={(e) => { e.stopPropagation(); press?.(k) }}><b>{k}</b>{a.id === 'tiebreak' ? a.label : t ? `${t.emoji} ${t.name}` : a.label}</button>
       })}
+      {coin && <button className="choice coin" onClick={(e) => { e.stopPropagation(); press?.('c') }}><b>C</b>🪙 Coin</button>}
     </motion.div>
   )
 }

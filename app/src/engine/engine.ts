@@ -209,7 +209,7 @@ export function createEngine(opts: EngineOptions): Engine & { _core(): Core } {
         case 'played': core.recent = [...f.names, ...core.recent.filter((r) => !f.names.includes(r))].slice(0, 12); break
         case 'sfx': emit({ kind: 'sfx', name: f.name }); break
         case 'confetti': emit({ kind: 'confetti', team: f.team }); break
-        case 'toast': emit({ kind: 'toast', text: f.text }); break
+        case 'toast': emit({ kind: 'toast', text: f.text, host: f.host }); break
         case 'shake': emit({ kind: 'shake' }); break
       }
     }

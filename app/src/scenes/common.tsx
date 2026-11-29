@@ -24,7 +24,7 @@ export function FamilyChips({ chips }: { chips?: FamilyChip[] }) {
   const press = usePress()
   if (!chips?.length) return null
   return (
-    <motion.div className="num-chips" data-testid="fam-chips" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={spring}>
+    <motion.div className="num-chips" data-testid="fam-chips" onClick={(e) => e.stopPropagation()} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={spring}>
       {chips.map((c) => {
         const t = snap.show.teams.find((x) => x.id === c.team)
         return <span key={c.n} className={`num-chip ${c.out ? 'out' : ''}`} style={t ? teamStyle(t) : undefined} onClick={(e) => { if (c.out || !press) return; e.stopPropagation(); press(String(c.n)) }}><b>{c.n}</b>{c.emoji} {c.name}</span>

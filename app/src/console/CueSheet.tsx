@@ -41,6 +41,7 @@ export function CueSheet({ show }: { show: ResolvedShow }) {
         <div className="seg" key={s.id}>
           <h2>{i + 1}. {s.emoji} {s.title}{s.optional ? ' (bonus, skippable)' : ''}</h2>
           {KEYS[s.type] && <div className="keys">{KEYS[s.type]}</div>}
+          {s.type === 'ceremony' && <ol>{s.suddenDeath.map((q, k) => <li key={k}>Sudden death {k + 1}: {q.q} <span className="a">→ {q.a}</span></li>)}</ol>}
           {s.type === 'quiz' && (
             <ol>{s.rounds.flatMap((r) => r.questions).map((q, k) => <li key={k}>{q.q.replace(/^🎵 /, '')} <span className="a">→ {q.a}</span></li>)}</ol>
           )}

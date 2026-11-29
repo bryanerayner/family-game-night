@@ -136,7 +136,7 @@ Plan budget ≈ **$195 props/finale + $61 snacks + ~$32 tags/prizes**. Borrow fr
 - $50 → Family of the Night (most points)
 - $25 ×3 → 2nd, 3rd and 4th place families
 - $10 ×5 → every other family, named for what they did best ("Trivia Titans", "Memory Masters", "Never Give Up"…). Any left over go to category champs and a host's-choice card (Good Sport). The app asks you for the name.
-- Your envelope list is on the host screen during the ceremony (press `H` when presenting).
+- No envelopes needed: each card is revealed on screen, so hand it over as it flips. A dead-even tie shows a sudden-death question; press the number of the family that gets it first (**C** = coin flip). The answers are on the cue sheet.
 - Middle of each Pass the Present parcel: a kitschy prize or candy (not a gift card)
 - Kitschy items → prize table: win a game, pick one
 - [ ] Only if the kitschy pile is under ~20 items: a bag of candy bars

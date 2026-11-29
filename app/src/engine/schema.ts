@@ -103,6 +103,14 @@ export const Ceremony = z.object({
   strategy: z.enum(['everyone', 'podium', 'spotlight']).default('everyone'),
   /** Last screen of the ceremony. */
   closing: z.string().default('Merry Christmas!'),
+  /** Ready-made sudden-death questions (one per tie, in order). The answers are on the host cue sheet. */
+  suddenDeath: z.array(z.object({ q: str, a: str })).default([
+    { q: 'How many points does a snowflake usually have?', a: '6' },
+    { q: 'What is the name of the Grinch’s dog?', a: 'Max' },
+    { q: 'In “Frosty the Snowman”, what is Frosty’s nose made of?', a: 'A button' },
+    { q: 'Which reindeer’s name means “thunder”?', a: 'Donner' },
+    { q: 'What town was Jesus born in?', a: 'Bethlehem' },
+  ]),
 })
 export const Remember = z.object({ ...Base, type: z.literal('remember'), points: z.number().min(0).default(1) })
 

@@ -320,6 +320,8 @@ export interface PrizesScene {
   settling?: boolean
   /** What the current tie is for, e.g. "for the $50 card". */
   tieStakes?: string
+  /** The sudden-death question to read out (its answer is on the cue sheet, never on stage). */
+  tieQuestion?: string
   closing?: string
   type: 'prizes'
   title: string

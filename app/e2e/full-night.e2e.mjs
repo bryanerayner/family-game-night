@@ -302,16 +302,16 @@ test('the whole Reindeer Games night, start to finish', { timeout: 600_000 }, as
   assert.match(await hint(), /ENVELOPES/)
   // Dead-even families at a money line: the app refuses to reveal until the host settles it.
   const nextText = async () => page.getByTestId('btn-next').innerText()
-  for (let t = 0; t < 6 && (await nextText()).includes('Tie:'); t++) {
-    await page.locator('.preview [data-testid=tie-banner]').waitFor()
-    await key('Space'); await page.getByTestId('prompt').waitFor()
-    await page.locator('[data-testid=prompt] .chips .btn').first().click(); await gone('prompt')
-    // The result is held big on the projector until the host moves on.
+  for (let t = 0; t < 6 && /SUDDEN DEATH/.test(await hint()); t++) {
+    // A ready-made question is on screen; the first family to answer → press its number (here: chip 1).
+    await page.locator('.preview [data-testid=tie-banner] .tie-q').waitFor()
+    await page.locator('.preview [data-testid=choice-bar]').waitFor()
+    await key('1')
     await page.locator('.preview [data-testid=tie-settled].hero').waitFor()
     assert.match(await nextText(), /Next tie|On to the prizes/)
     await key('Space')
   }
-  assert.ok(!(await nextText()).includes('Tie:'), 'all ties settled')
+  assert.ok(!/SUDDEN DEATH/.test(await hint()), 'all ties settled')
   const winners = new Set()
   for (let i = 0; i < 9; i++) {
     await key('Space')

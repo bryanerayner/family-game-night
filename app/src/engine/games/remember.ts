@@ -20,6 +20,8 @@ export const remember: GameModule<RememberDef, RememberState> = {
       const can = everyone.filter((n) => !own || familyOf(c, n) !== own)
       out.push(primary('answer', '✋ Who got it? Their family’s number, or Space for names ▶', { prompt: { title: `Who remembered ${st.who}’s ${c.mingle[st.cat ?? 0]?.label ?? 'answer'}? Type, or arrows + Enter`, suggestions: can, sub: subs(c), grid: true, digits: digits(c), digitSubmits: true, blocked: own ? { family: own, names: everyone.filter((n) => familyOf(c, n) === own) } : undefined } }))
       out.push(...familyKeys(c, 'award', (f) => `${f.emoji} ${f.name} family knew it`, own))
+      const ownIdx = own ? c.families.findIndex((f) => f.name === own) : -1
+      if (ownIdx >= 0 && ownIdx < 9) out.push({ id: 'own', label: `(${own}: can’t answer for their own)`, keys: [String(ownIdx + 1)], tone: 'neutral', disabled: false })
       out.push({ id: 'nobody', label: 'Nobody knew', keys: ['x'], tone: 'neutral' })
       out.push({ id: 'reroll', label: '🎲 Different question', keys: ['e'], tone: 'neutral' })
     }
@@ -58,6 +60,7 @@ export const remember: GameModule<RememberDef, RememberState> = {
         if (st.phase !== 'asking' || !f || fam === familyOf(c, st.who)) break
         return { state: { ...st, phase: 'done', winner: f.team, answeredBy: fam }, fx: [{ t: 'family', family: fam, points: d.points, reason: 'Remember Me', who: st.who }, { t: 'confetti', team: f.team }, { t: 'sfx', name: 'ding' }] }
       }
+      case 'own': return { state: st, fx: [{ t: 'toast', text: `The ${familyOf(c, st.who)}s can’t answer for their own family`, host: true }] }
       case 'nobody': if (st.phase === 'asking') return { state: { ...st, phase: 'done' }, fx: [{ t: 'sfx', name: 'wrong' }, { t: 'toast', text: 'Nobody remembered! 😅' }] }; break
       case 'again': if (st.phase === 'done') return { state: { phase: 'pick' } }; break
     }
@@ -81,7 +84,9 @@ export const remember: GameModule<RememberDef, RememberState> = {
 /** Everyone on tonight's roster in a STABLE order, grouped by family (cards never shuffle between rounds). */
 function people(c: Ctx): string[] {
   const fam = (n: string) => { const f = c.people.find((p) => p.name === n)?.family; const i = c.families.findIndex((x) => x.name === f); return i < 0 ? 99 : i }
-  return [...new Set([...c.people.map((p) => p.name), ...c.roster.map((p) => p.name)])].sort((a, b) => fam(a) - fam(b))
+  // Families' people only: a pasted roster's raw names (e.g. a plain "Ava" before it became "Ava M.") never show up twice.
+  const names = c.people.length ? c.people.map((p) => p.name) : c.roster.map((p) => p.name)
+  return [...new Set(names)].sort((a, b) => fam(a) - fam(b))
 }
 function subs(c: Ctx): Record<string, string> {
   return Object.fromEntries(c.people.map((p) => { const f = c.families.find((x) => x.name === p.family); const t = c.teams.find((x) => x.id === f?.team); return [p.name, `${f?.emoji ?? ''} ${p.family}${t ? ` · ${t.name}` : ''}`] }))

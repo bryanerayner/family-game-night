@@ -3,7 +3,7 @@ import confetti from 'canvas-confetti'
 import { useEffect, useState } from 'react'
 import { playSfx } from '../lib/sfx'
 import type { PrizeCard, PrizesScene } from '../contract'
-import { useAudible, useSnap } from '../stage/ctx'
+import { useAudible, usePress, useSnap } from '../stage/ctx'
 
 const spring = { type: 'spring', stiffness: 220, damping: 18 } as const
 
@@ -59,6 +59,7 @@ function Reveal({ card, step, grand }: { card: PrizeCard; step: number; grand: b
 
 export function Prizes({ s }: { s: PrizesScene }) {
   const snap = useSnap()
+  const press = usePress()
   const audible = useAudible()
   useEffect(() => {
     if (!s.settling || !audible) return
@@ -82,7 +83,8 @@ export function Prizes({ s }: { s: PrizesScene }) {
             {s.tie && (
               <motion.div key="tie" className="tie-banner" data-testid="tie-banner" initial={{ scale: 0.6, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0.8, opacity: 0 }} transition={spring}>
                 <small>Dead even! Sudden death {s.tieStakes ?? ''}</small>
-                <b>{s.tie.join(' vs ')}</b>
+                <div className="tie-names">{s.tie.map((n, i) => <button key={n} className="tie-name" onClick={(e) => { e.stopPropagation(); press?.(String(i + 1)) }}><i>{i + 1}</i>{n}</button>)}{press && <button className="tie-name coin" onClick={(e) => { e.stopPropagation(); press('c') }}><i>C</i>🪙</button>}</div>
+                {s.tieQuestion && <span className="tie-q">❓ {s.tieQuestion}</span>}
               </motion.div>
             )}
           </AnimatePresence></div>

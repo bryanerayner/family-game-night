@@ -6,7 +6,7 @@ Live site: https://bryanerayner.github.io/family-game-night/
 
 ## 1. How the gift cards go out ($50, 3×$25, 5×$10)
 
-The **Prize Ceremony** slide comes right before Goodnight. Press **J** before the first reveal to cycle the plans. Press **Space** to reveal one card at a time, smallest first, with the $50 last. The plan freezes at the first reveal. The full envelope list sits in your private script panel (press **H** in present mode), so you can stuff envelopes while the board is up.
+The **Prize Ceremony** slide comes right before Goodnight. Press **J** before the first reveal to cycle the plans. Press **Space** to reveal one card at a time, smallest first, with the $50 last. The plan freezes at the first reveal. No envelopes needed: each card is revealed on screen. Hand it over as it flips. (Two-screen setup? The console shows the full list if you'd rather pre-stuff envelopes.) A dead-even tie gets a ready-made sudden-death question on screen: press the number of the family that answers first, or **C** for a coin flip.
 
 | Plan | How it works | Best when |
 |---|---|---|

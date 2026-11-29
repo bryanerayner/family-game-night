@@ -16,7 +16,7 @@ import { Stage, THEMES } from './stage/Stage'
 import { showIds } from './engine/shows'
 
 const overlays = overlayStore()
-type Modal = null | { kind: 'prompt'; prompt: ActionPrompt; then: (t: string) => void; id?: number } | { kind: 'palette'; id?: number } | { kind: 'help'; id?: number } | { kind: 'families'; id?: number } | { kind: 'scorepad'; id?: number }
+type Modal = null | { kind: 'prompt'; prompt: ActionPrompt; then: (t: string) => void; id?: number; action?: string } | { kind: 'palette'; id?: number } | { kind: 'help'; id?: number } | { kind: 'families'; id?: number } | { kind: 'scorepad'; id?: number }
 
 /** A click on the stage itself (not a pop-up, the host peek, or any control) = next. */
 const fromStage = (e: React.MouseEvent) => !(e.target as HTMLElement).closest('.scrim, .peek, .name-strip, button, input, textarea, a, [role=dialog]')
@@ -44,7 +44,7 @@ export default function App({ engine, view }: { engine: Engine; view: 'host' | '
   /** A clicked stage chip presses its key (team 1/2, family 1-9). */
   const press = useCallback((key: string) => { const a = matchAction(snap.actions ?? [], key); if (!a || a.disabled) return false; fire(a); return true }, [snap.actions]) // eslint-disable-line react-hooks/exhaustive-deps
   const fire = useCallback((a: HostAction) => {
-    if (a.prompt) setModal({ kind: 'prompt', prompt: a.prompt, then: (text) => { setModal(null); d({ type: 'action', id: a.id, arg: a.arg, text }) } })
+    if (a.prompt) setModal({ kind: 'prompt', action: a.id, prompt: a.prompt, then: (text) => { setModal(null); d({ type: 'action', id: a.id, arg: a.arg, text }) } })
     else d({ type: 'action', id: a.id, arg: a.arg })
   }, [d])
 
@@ -68,6 +68,11 @@ export default function App({ engine, view }: { engine: Engine; view: 'host' | '
       cue: () => d({ type: 'cue', op: 'random-stop', minSec: 5, maxSec: 10 }),
     }
   }, [d, snap.recent, snap.roster])
+
+  // An action's picker closes by itself once that step is done another way (e.g. a family chip was clicked).
+  useEffect(() => {
+    if (modal?.kind === 'prompt' && modal.action && !snap.actions?.some((x) => x.id === modal.action)) setModal(null)
+  }, [snap.rev]) // eslint-disable-line react-hooks/exhaustive-deps
 
   /* ---------------- keyboard ---------------- */
   const peekRef = useRef(false)

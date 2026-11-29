@@ -30,12 +30,12 @@ export const ceremony: GameModule<CeremonyDef, CeremonyState> = {
     if (st.step === 0 && st.settling) return [primary('ack', ties(st, d, c).length ? 'Next tie ▶' : `🎁 On to the prizes ▶`)]
     const tie = st.step === 0 ? ties(st, d, c)[0] : undefined
     if (tie) {
-      const q = `Who got it first? (moves ahead)`
-      out.push(primary('tiebreak', `⚖️ Tie: ${tie.names.join(' vs ')}. Ask a sudden-death question. ${q}`, {
-        keys: [' ', 'enter', 'arrowright', 'pagedown', 'n'],
-        prompt: { title: `Sudden death! ${tie.names.join(' vs ')}: ${q}`, suggestions: tie.names },
-      }))
-      out.push({ id: 'coin', label: '🪙 Flip a coin instead', keys: ['shift+c'], tone: 'neutral' })
+      // No primary: Space shows "choose" and the big numbered chips (one per tied family) are the choices.
+      tie.names.slice(0, 9).forEach((n, i) => {
+        const f = c.families.find((x) => x.name === n)
+        out.push({ id: 'tiebreak', label: `${f?.emoji ?? ''} ${n}`, keys: [String(i + 1)], tone: 'team', team: f?.team, arg: n, big: true })
+      })
+      out.push({ id: 'coin', label: '🪙 Flip a coin', keys: ['c'], tone: 'neutral' })
       out.push({ id: 'strategy', label: `Prize plan: ${planName(st.strategy)} (tap to change)`, keys: ['j'], tone: 'neutral' })
     } else if (st.step === 0) {
       out.push(primary('reveal', `🎁 Reveal the first prize (${plan.length} cards) ▶`))
@@ -62,7 +62,7 @@ export const ceremony: GameModule<CeremonyDef, CeremonyState> = {
     }
     if ((a.id === 'tiebreak' || a.id === 'coin') && st.step === 0 && !st.settling) {
       const tie = ties(st, d, c)[0]; if (!tie) return { state: st }
-      const typed = (a.text ?? '').trim().toLowerCase()
+      const typed = String(a.arg ?? a.text ?? '').trim().toLowerCase()
       const who = a.id === 'coin' ? tie.names[Math.floor(c.rand * tie.names.length) % tie.names.length] : tie.names.find((n) => n.toLowerCase() === typed) ?? tie.names.find((n) => typed && n.toLowerCase().startsWith(typed))
       if (!who) return { state: st }
       const the = `The ${who}${who.endsWith('s') ? '' : 's'}`
@@ -94,7 +94,7 @@ export const ceremony: GameModule<CeremonyDef, CeremonyState> = {
     const finished = st.step > plan.length
     const shown = Math.min(st.step, plan.length)
     return {
-      type: 'prizes', title: d.heading ?? d.title, tie: st.step === 0 && !st.settling ? ties(st, d, c)[0]?.names : undefined, tieStakes: st.step === 0 && ties(st, d, c)[0] ? `for the $${ties(st, d, c)[0].high} card` : undefined, settled: st.step === 0 && st.settling ? st.settled : undefined, settledSub: st.step === 0 && st.settling ? st.settledSub : undefined, settling: st.step === 0 && !!st.settling, closing: d.closing, eyebrow: d.eyebrow ?? 'Thank you for playing!',
+      type: 'prizes', title: d.heading ?? d.title, tie: st.step === 0 && !st.settling ? ties(st, d, c)[0]?.names : undefined, tieStakes: st.step === 0 && ties(st, d, c)[0] ? `for the $${ties(st, d, c)[0].high} card` : undefined, tieQuestion: st.step === 0 && !st.settling && ties(st, d, c)[0] ? d.suddenDeath[(st.order ?? []).length % Math.max(1, d.suddenDeath.length)]?.q : undefined, settled: st.step === 0 && st.settling ? st.settled : undefined, settledSub: st.step === 0 && st.settling ? st.settledSub : undefined, settling: st.step === 0 && !!st.settling, closing: d.closing, eyebrow: d.eyebrow ?? 'Thank you for playing!',
       plan: planName(st.strategy),
       step: st.step, total: plan.length, totalValue: plan.reduce((n, p) => n + p.amount, 0),
       current: !finished && shown >= 1 ? decorate(plan[shown - 1], c, st.picks[shown]) : undefined,
@@ -105,7 +105,8 @@ export const ceremony: GameModule<CeremonyDef, CeremonyState> = {
   done: (st) => !!st.plan && st.step > st.plan.length,
   hint: (st, d, c) => {
     const t = ties(st, d, c)
-    const tieLine = t.length ? `⚖️ TIE to settle first: ${t.map((g) => g.names.join(' vs ')).join('; ')}. Ask one sudden-death question; the first family with the right answer moves ahead (press Space and pick them). If more than two are tied, the app asks again until every card is settled.\n${TIEBREAK_RULE} (already applied).\n\n` : ''
+    const sd = d.suddenDeath[(st.order ?? []).length % Math.max(1, d.suddenDeath.length)]
+    const tieLine = t.length ? `⚖️ SUDDEN DEATH: ${t[0].names.map((n, i) => `${i + 1} = ${n}`).join(' · ')}. Read the question on screen (answer: ${sd?.a ?? '—'}). First family right → press its number. C = coin flip.\n${TIEBREAK_RULE} (already applied).\n\n` : ''
     return `${tieLine}ENVELOPES (${planName(st.strategy)}):\n${envelopeList(livePlan(st, d, c))}`
   },
 }

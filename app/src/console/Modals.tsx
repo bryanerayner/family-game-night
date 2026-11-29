@@ -96,11 +96,11 @@ function NameGrid({ prompt, compact, onSubmit, onCancel }: { prompt: ActionPromp
   if (compact) {
     return (
       <div className="name-strip" data-testid="prompt" onMouseDown={(e) => e.stopPropagation()}>
-        <input ref={ref} autoFocus className="strip-input" value={q} placeholder={prompt.title} onChange={(e) => type(e.target.value)} onKeyDown={key} data-testid="grid-input" />
+        <input ref={ref} autoFocus className="strip-input" value={q} placeholder={prompt.digits ? (prompt.digitSubmits ? "Name… or family number" : "Type a name…") : "Type a name…"} title={prompt.title} onChange={(e) => type(e.target.value)} onKeyDown={key} data-testid="grid-input" />
         {famChip}
         <div className="strip-list">
           {list.slice(0, 40).map((m, i) => (
-            <button key={m} ref={i === sel ? selRef : undefined} className={`strip-card ${i === sel ? 'sel' : ''}`} onClick={() => onSubmit(m)} data-testid="name-card">{m}</button>
+            <button key={m} ref={i === sel ? selRef : undefined} className={`strip-card ${i === sel ? 'sel' : ''}`} onClick={() => onSubmit(m)} data-testid="name-card">{(famOf(m).match(/^\S+/) ?? [''])[0]} {m}</button>
           ))}
           {empty}
         </div>
