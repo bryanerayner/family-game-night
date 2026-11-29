@@ -3,6 +3,7 @@ import type { RaceDef } from '../schema'
 import type { GameFx, GameModule } from '../types'
 import { nextAction, primary } from '../types'
 
+/** Pass the Present: first team to the center wins; every family on that team gets `points`. */
 export interface RaceState { phase: 'rules' | 'play' | 'done'; revealed: number; peeled: Record<string, number>; winner?: string; split?: boolean }
 
 export const race: GameModule<RaceDef, RaceState> = {
@@ -13,14 +14,14 @@ export const race: GameModule<RaceDef, RaceState> = {
     const out: HostAction[] = []
     if (st.phase === 'rules') {
       const n = d.rules?.length ?? 0
-      out.push(st.revealed < n ? primary('rule', `Show rule ${st.revealed + 1} of ${n} ▶`) : primary('toPlay', 'Start the race ▶'))
+      out.push(st.revealed < n ? primary('rule', `Show rule ${st.revealed + 1} of ${n} ▶`) : primary('toPlay', 'Start the music! ▶'))
     }
     if (st.phase === 'play') {
-      c.teams.forEach((t, i) => out.push({ id: 'peel', label: `${t.emoji} ${t.name} peeled a layer`, keys: [String(i + 1)], tone: 'team', team: t.id, arg: t.id, big: true }))
+      c.teams.forEach((t, i) => out.push({ id: 'peel', label: `${t.emoji} ${t.name} tore a layer`, keys: [String(i + 1)], tone: 'team', team: t.id, arg: t.id, big: true }))
       c.teams.forEach((t, i) => out.push({ id: 'unpeel', label: `↩ ${t.emoji} put one back`, keys: [`shift+${i + 1}`], tone: 'neutral', arg: t.id }))
-      out.push({ id: 'split', label: '🤝 Both reached the center: split', keys: ['v'], tone: 'neutral' })
+      out.push({ id: 'split', label: '🤝 Both reached the center: both win', keys: ['v'], tone: 'neutral' })
     }
-    if (st.phase === 'done') out.push(nextAction())
+    if (st.phase === 'done') out.push(nextAction('See the standings ▶'))
     return out
   },
 
@@ -37,7 +38,7 @@ export const race: GameModule<RaceDef, RaceState> = {
         const fx: GameFx[] = [{ t: 'sfx', name: 'pop' }]
         if (d.treats.includes(n)) fx.push({ t: 'toast', text: '🍫 Chocolate! Keep it!' })
         if (n >= d.layers) {
-          fx.push({ t: 'score', team, points: d.points, reason: `${d.title}: reached the prize` }, { t: 'confetti', team }, { t: 'sfx', name: 'win' })
+          fx.push({ t: 'teamWin', team, points: d.points, reason: `${d.title} (finale)` }, { t: 'confetti', team }, { t: 'sfx', name: 'win' })
           return { state: { ...st, peeled, phase: 'done', winner: team }, fx }
         }
         return { state: { ...st, peeled }, fx }
@@ -45,8 +46,7 @@ export const race: GameModule<RaceDef, RaceState> = {
       case 'unpeel': { const team = String(a.arg); if (st.phase === 'play' && known(team)) return { state: { ...st, peeled: { ...st.peeled, [team]: Math.max(0, (st.peeled[team] ?? 0) - 1) } } }; break }
       case 'split': {
         if (st.phase !== 'play') break
-        const half = d.points / 2
-        const fx: GameFx[] = c.teams.map((t) => ({ t: 'score' as const, team: t.id, points: half, reason: `${d.title}: split` }))
+        const fx: GameFx[] = c.teams.map((t) => ({ t: 'teamWin' as const, team: t.id, points: d.points, reason: `${d.title} (tie)` }))
         fx.push({ t: 'confetti' }, { t: 'sfx', name: 'win' })
         return { state: { ...st, phase: 'done', split: true, peeled: Object.fromEntries(c.teams.map((t) => [t.id, d.layers])) }, fx }
       }
@@ -56,8 +56,8 @@ export const race: GameModule<RaceDef, RaceState> = {
 
   scene: (st, d): Scene => {
     if (st.phase === 'rules') return { type: 'steps', eyebrow: d.eyebrow ?? d.who, title: d.heading ?? d.title, steps: d.rules ?? [], revealed: st.revealed }
-    return { type: 'race', eyebrow: d.eyebrow ?? `${d.points} points`, title: d.heading ?? d.title, layers: d.layers, peeled: st.peeled, treats: d.treats, prize: d.prize, winner: st.winner }
+    return { type: 'race', eyebrow: d.eyebrow ?? `+${d.points} for every family on the winning team`, title: d.heading ?? d.title, layers: d.layers, peeled: st.peeled, treats: d.treats, prize: d.prize, winner: st.winner }
   },
   done: (st) => st.phase === 'done',
-  hint: (st) => (st.phase === 'play' ? 'Press 1 or 2 each time that team peels a layer' : undefined),
+  hint: (st) => (st.phase === 'play' ? 'Press 1 or 2 each time that team tears a layer' : undefined),
 }

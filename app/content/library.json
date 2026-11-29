@@ -24,7 +24,8 @@
       "placements": [
         2,
         1
-      ]
+      ],
+      "teamWinPoints": 1
     },
     "hook-the-ornaments": {
       "type": "contest",
@@ -50,6 +51,7 @@
         "others": 1
       },
       "perPerson": true,
+      "teamWinPoints": 1,
       "timerSeconds": 180,
       "defaultSideSize": 4
     },
@@ -77,6 +79,7 @@
         "others": 1
       },
       "perPerson": true,
+      "teamWinPoints": 1,
       "timerSeconds": 240,
       "defaultSideSize": 4
     },
@@ -104,6 +107,7 @@
         "others": 1
       },
       "perPerson": true,
+      "teamWinPoints": 1,
       "timerSeconds": 240,
       "defaultSideSize": 4
     },
@@ -131,6 +135,7 @@
         "others": 1
       },
       "perPerson": true,
+      "teamWinPoints": 1,
       "timerSeconds": 180,
       "defaultSideSize": 4
     },
@@ -158,6 +163,7 @@
         "others": 1
       },
       "perPerson": true,
+      "teamWinPoints": 1,
       "timerSeconds": 480,
       "defaultSideSize": 4
     },
@@ -185,6 +191,7 @@
         "others": 1
       },
       "perPerson": true,
+      "teamWinPoints": 1,
       "timerSeconds": 240,
       "defaultSideSize": 4
     },
@@ -212,6 +219,7 @@
         "others": 2
       },
       "perPerson": true,
+      "teamWinPoints": 1,
       "timerSeconds": 180,
       "defaultSideSize": 4
     },
@@ -239,6 +247,7 @@
         "others": 2
       },
       "perPerson": true,
+      "teamWinPoints": 1,
       "timerSeconds": 180,
       "defaultSideSize": 4
     },
@@ -269,6 +278,7 @@
         ]
       },
       "perPerson": true,
+      "teamWinPoints": 1,
       "timerSeconds": 180,
       "defaultSideSize": 4
     },
@@ -299,6 +309,7 @@
         ]
       },
       "perPerson": true,
+      "teamWinPoints": 1,
       "timerSeconds": 180,
       "defaultSideSize": 4
     },
@@ -326,6 +337,7 @@
         "others": 1
       },
       "perPerson": true,
+      "teamWinPoints": 1,
       "timerSeconds": 240,
       "defaultSideSize": 4
     },
@@ -353,6 +365,7 @@
         "others": 1
       },
       "perPerson": true,
+      "teamWinPoints": 1,
       "timerSeconds": 240,
       "defaultSideSize": 4
     },
@@ -380,6 +393,7 @@
         "others": 1
       },
       "perPerson": true,
+      "teamWinPoints": 1,
       "timerSeconds": 240,
       "defaultSideSize": 4
     },
@@ -409,6 +423,7 @@
         ]
       },
       "perPerson": true,
+      "teamWinPoints": 1,
       "timerSeconds": 240,
       "defaultSideSize": 4
     },
@@ -436,6 +451,7 @@
         "others": 1
       },
       "perPerson": true,
+      "teamWinPoints": 1,
       "timerSeconds": 180,
       "defaultSideSize": 4
     },
@@ -463,6 +479,7 @@
         "others": 1
       },
       "perPerson": true,
+      "teamWinPoints": 1,
       "timerSeconds": 180,
       "defaultSideSize": 4
     },
@@ -490,6 +507,7 @@
         "others": 1
       },
       "perPerson": true,
+      "teamWinPoints": 1,
       "timerSeconds": 120,
       "defaultSideSize": 4
     },
@@ -517,6 +535,7 @@
         "others": 1
       },
       "perPerson": true,
+      "teamWinPoints": 1,
       "timerSeconds": 120,
       "defaultSideSize": 4
     },
@@ -544,6 +563,7 @@
         "others": 2
       },
       "perPerson": true,
+      "teamWinPoints": 1,
       "timerSeconds": 240,
       "defaultSideSize": 4
     },
@@ -573,6 +593,7 @@
         ]
       },
       "perPerson": true,
+      "teamWinPoints": 1,
       "timerSeconds": 180,
       "defaultSideSize": 4,
       "optional": true
@@ -585,8 +606,8 @@
       "optional": true,
       "title": "Christmas trivia, short set",
       "emoji": "🎄",
-      "mode": "trivia",
-      "eyebrow": "Team huddle · first correct hand scores",
+      "mode": "rotate",
+      "eyebrow": "Family trivia · +1 for your family",
       "rounds": [
         {
           "questions": [
@@ -628,8 +649,8 @@
       "optional": true,
       "title": "Name That Christmas Tune",
       "emoji": "🎵",
-      "mode": "tune",
-      "eyebrow": "Name that tune",
+      "mode": "rotate",
+      "eyebrow": "Name that tune · +1 for your family",
       "rounds": [
         {
           "questions": [
@@ -709,8 +730,8 @@
       "optional": true,
       "title": "More Christmas trivia",
       "emoji": "🎄",
-      "mode": "trivia",
-      "eyebrow": "Team huddle · first correct hand scores",
+      "mode": "rotate",
+      "eyebrow": "Family trivia · +1 for your family",
       "rounds": [
         {
           "questions": [
@@ -751,7 +772,7 @@
       "emoji": "🎁",
       "who": "Whole teams",
       "minutes": 10.3,
-      "eyebrow": "The finale · 20 points",
+      "eyebrow": "The finale · +3 for every family on the winning team",
       "notes": "Each team sits in a circle with one giant present. When the music plays, pass the present. Do not throw it. When the music stops, the person holding it tears off one layer only. If you find a wrapped chocolate, it is yours. First team to the prize in the middle wins 20 points. I stop the music for both teams at the same time, every 5 to 10 seconds, so the kids get turns.\n• Wrap two parcels ahead of time. The planning stack is 14 layers. PLAN.md allows 12 to 15.\n• Music plays 5 to 10 seconds, then stops. The holder tears exactly one layer.\n• Chocolates between layers are wrapped. No loose crumbs on the carpet.\n• Add 20 points once to the winning team's column. Do not multiply 20 by the number of players.\n• Each player on the winning side also gets 1 family star. Individual point buckets are 0 because the center prize is the individual reward.\n• If both teams open the center on the same stop, split the 20 into 10 and 10.",
       "props": "2 giant wrapped parcels, 14 layers each, chocolates between layers",
       "rules": [
@@ -767,7 +788,7 @@
         12
       ],
       "prize": "The prize in the middle!",
-      "points": 20
+      "points": 3
     },
     "welcome": {
       "type": "hero",
@@ -820,28 +841,29 @@
       "title": "How you win",
       "emoji": "🏆",
       "minutes": 3,
-      "eyebrow": "Three ways to win",
-      "heading": "Three ways to win tonight",
+      "eyebrow": "How scoring works",
+      "heading": "How you win tonight",
       "steps": [
-        "YOU: win a game, pick a prize from the prize table",
-        "YOUR FAMILY: a ⭐ for every family member who scores",
-        "YOUR TEAM: points on the big board!"
+        "Your TEAM wins a game → EVERY family on your team gets +1",
+        "Trivia: families take turns. Get it right → +1 for YOUR family",
+        "Remember Me: know a fact about someone (not your own family) → +1",
+        "Finale: Pass the Present is worth +3!"
       ],
       "cards": [
         {
-          "label": "Most games",
-          "text": "1–2 points per player"
+          "label": "Most family points",
+          "text": "wins the $50 gift card"
         },
         {
-          "label": "Remember Me",
-          "text": "2 points"
+          "label": "Most team wins",
+          "text": "takes the $25 gift card"
         },
         {
-          "label": "The finale",
-          "text": "20 points"
+          "label": "Win a game yourself",
+          "text": "pick a prize from the table"
         }
       ],
-      "notes": "Individuals: small prize from the prize table. Families: gold star on the family poster, most stars wins the family gift card. Teams: points on the big board."
+      "notes": "Say it simply: “Your team wins games, your family wins points. When your team wins, every family on it gets a point. In trivia, families take turns, and a right answer is a point for your family. Remember Me: if you remember something about the person I call out, and you are not in their family, your family gets a point. The finale is worth three.”"
     },
     "teams": {
       "type": "teams",
@@ -863,8 +885,287 @@
       "title": "Remember Me?",
       "emoji": "🧠",
       "minutes": 1.5,
-      "points": 2,
-      "notes": "Pick a player who just played. The app picks one of the four questions. First correct hand scores 2 for their team. Players (and their families) can’t answer about themselves."
+      "points": 1,
+      "notes": "Call out the person who just won (or anyone). The app picks one of the four questions. First hand up from a family that is NOT theirs, with the right answer: +1 for that family. Then call someone else (A) or move on."
+    },
+    "finish-the-jingle": {
+      "type": "quiz",
+      "kind": "sit",
+      "title": "Finish the Jingle",
+      "emoji": "📺",
+      "minutes": 4,
+      "mode": "rotate",
+      "eyebrow": "Family trivia · +1 for your family",
+      "heading": "Finish the Jingle!",
+      "perCorrect": 1,
+      "notes": "Families take turns. Play the clip (V): it stops right before the slogan. The family finishes it. Space = right, N = wrong (anyone can steal). No clip loaded? Read the line out loud. To load a clip: paste a YouTube link in the clip tuner (console) and set where it should stop.",
+      "rounds": [
+        {
+          "label": "Round 1: the classics",
+          "intro": "We play the ad. You finish the jingle!",
+          "questions": [
+            {
+              "video": {
+                "youtube": "S7LXSQ85jpw",
+                "start": 0,
+                "stop": 24,
+                "tuned": false
+              },
+              "q": "“The best part of wakin’ up is…”",
+              "a": "Folgers in your cup!"
+            },
+            {
+              "video": {
+                "youtube": "qBBYI4AaIPE",
+                "start": 0,
+                "stop": 24,
+                "tuned": false
+              },
+              "q": "“Easy, breezy, beautiful…”",
+              "a": "CoverGirl!"
+            },
+            {
+              "video": {
+                "youtube": "RL-5acsOA8A",
+                "start": 0,
+                "stop": 24,
+                "tuned": false
+              },
+              "q": "“Like a good neighbor…”",
+              "a": "State Farm is there!"
+            },
+            {
+              "video": {
+                "youtube": "nFmkL8TqN4c",
+                "start": 0,
+                "stop": 24,
+                "tuned": false
+              },
+              "q": "“Plop, plop, fizz, fizz…”",
+              "a": "Oh, what a relief it is! (Alka-Seltzer)"
+            },
+            {
+              "video": {
+                "youtube": "uNLakTmnvq4",
+                "start": 0,
+                "stop": 24,
+                "tuned": false
+              },
+              "q": "“Melts in your mouth…”",
+              "a": "Not in your hands! (M&M’s)"
+            },
+            {
+              "video": {
+                "youtube": "5uDeH0HBTnA",
+                "start": 0,
+                "stop": 24,
+                "tuned": false
+              },
+              "q": "“Every kiss begins with…”",
+              "a": "Kay!"
+            }
+          ]
+        },
+        {
+          "label": "Round 2: snack attack",
+          "questions": [
+            {
+              "video": {
+                "youtube": "N8mr4EONAwE",
+                "start": 0,
+                "stop": 24,
+                "tuned": false
+              },
+              "q": "“Ba da ba ba ba…”",
+              "a": "I’m lovin’ it! (McDonald’s)"
+            },
+            {
+              "video": {
+                "youtube": "fRM8aoMXhh8",
+                "start": 0,
+                "stop": 24,
+                "tuned": false
+              },
+              "q": "“Gimme a break, gimme a break…”",
+              "a": "Break me off a piece of that Kit Kat bar!"
+            },
+            {
+              "video": {
+                "youtube": "8RBlqjEEm1s",
+                "start": 0,
+                "stop": 24,
+                "tuned": false
+              },
+              "q": "“Silly rabbit…”",
+              "a": "Trix are for kids!"
+            },
+            {
+              "video": {
+                "youtube": "Bhnr0C98ct4",
+                "start": 0,
+                "stop": 24,
+                "tuned": false
+              },
+              "q": "“Snap! Crackle!…”",
+              "a": "Pop! (Rice Krispies)"
+            },
+            {
+              "video": {
+                "youtube": "JZQ5raBEER4",
+                "start": 0,
+                "stop": 24,
+                "tuned": false
+              },
+              "q": "“Nationwide is…”",
+              "a": "On your side!"
+            },
+            {
+              "video": {
+                "youtube": "TXB1o7H7ENs",
+                "start": 0,
+                "stop": 24,
+                "tuned": false
+              },
+              "q": "“They’re…” (Tony the Tiger)",
+              "a": "Gr-r-reat! (Frosted Flakes)"
+            }
+          ]
+        }
+      ]
+    },
+    "kids-trivia": {
+      "type": "quiz",
+      "kind": "sit",
+      "title": "Kids’ Christmas trivia",
+      "emoji": "🧒",
+      "minutes": 3,
+      "mode": "rotate",
+      "eyebrow": "Family trivia · a KID answers for the family",
+      "heading": "Kids’ Christmas Trivia",
+      "perCorrect": 1,
+      "notes": "A kid from the family answers (grown-ups may NOT whisper). No kid in the family? A grown-up answers. Space = right, N = wrong (steal).",
+      "rounds": [
+        {
+          "questions": [
+            {
+              "q": "In what town was Jesus born?",
+              "a": "Bethlehem"
+            },
+            {
+              "q": "What three gifts did the wise men bring?",
+              "a": "Gold, frankincense, and myrrh"
+            },
+            {
+              "q": "What brought Frosty the Snowman to life?",
+              "a": "A magic hat"
+            },
+            {
+              "q": "What did the Grinch use as a reindeer?",
+              "a": "His dog, Max"
+            },
+            {
+              "q": "How many reindeer pull Santa’s sleigh, counting Rudolph?",
+              "a": "Nine"
+            },
+            {
+              "q": "What does Santa leave for naughty kids?",
+              "a": "Coal"
+            }
+          ]
+        }
+      ]
+    },
+    "grownups-trivia": {
+      "type": "quiz",
+      "kind": "sit",
+      "title": "Grown-ups’ trivia",
+      "emoji": "🎓",
+      "minutes": 3,
+      "mode": "rotate",
+      "eyebrow": "Family trivia · grown-ups answer",
+      "heading": "Grown-ups’ Christmas Trivia",
+      "perCorrect": 1,
+      "notes": "The St. Nicholas one is the crowd-pleaser. After it, tell the story: at the Council of Nicaea (AD 325), Nicholas reportedly slapped Arius for denying that Jesus was fully God. A legend, but a great one.",
+      "rounds": [
+        {
+          "questions": [
+            {
+              "q": "At the Council of Nicaea, who did St. Nicholas famously slap?",
+              "a": "Arius"
+            },
+            {
+              "q": "Which country started the Christmas tree tradition?",
+              "a": "Germany"
+            },
+            {
+              "q": "“Silent Night” was first written in what language?",
+              "a": "German"
+            },
+            {
+              "q": "How many gifts in total in “The Twelve Days of Christmas”?",
+              "a": "364"
+            },
+            {
+              "q": "What is the best-selling single of all time?",
+              "a": "“White Christmas”"
+            },
+            {
+              "q": "In Elf, what are the four main food groups?",
+              "a": "Candy, candy canes, candy corn, and syrup"
+            }
+          ]
+        }
+      ]
+    },
+    "home-alone-trivia": {
+      "type": "quiz",
+      "kind": "sit",
+      "title": "Home Alone trivia",
+      "emoji": "🏠",
+      "minutes": 3,
+      "mode": "rotate",
+      "eyebrow": "Family trivia · Kevin, you’re on!",
+      "heading": "Home Alone Trivia",
+      "perCorrect": 1,
+      "notes": "Everything is about the movie Home Alone. Bonus if time: Who plays Kevin? (Macaulay Culkin). Where does Kevin end up in Home Alone 2? (New York City).",
+      "rounds": [
+        {
+          "questions": [
+            {
+              "q": "What city does Kevin’s family fly to?",
+              "a": "Paris"
+            },
+            {
+              "q": "What do the burglars call themselves?",
+              "a": "The Wet Bandits"
+            },
+            {
+              "q": "What does Kevin order for dinner, “just for me”?",
+              "a": "A cheese pizza"
+            },
+            {
+              "q": "What’s the name of Buzz’s pet tarantula?",
+              "a": "Axl"
+            },
+            {
+              "q": "What’s the gangster movie Kevin watches?",
+              "a": "Angels with Filthy Souls"
+            },
+            {
+              "q": "What’s Kevin’s last name?",
+              "a": "McCallister"
+            },
+            {
+              "q": "Who plays Kevin?",
+              "a": "Macaulay Culkin"
+            },
+            {
+              "q": "Where does Kevin end up in Home Alone 2?",
+              "a": "New York City"
+            }
+          ]
+        }
+      ]
     },
     "board": {
       "type": "board",
@@ -882,9 +1183,9 @@
       "title": "Awards",
       "emoji": "🏆",
       "minutes": 5,
-      "teamPrize": "First in line for dessert + bragging rights",
-      "familyPrize": "Family gift card",
-      "notes": "Read slowly for drama: team champions, then family of the night, then best memory."
+      "teamPrize": "$25 gift card + bragging rights",
+      "familyPrize": "$50 gift card",
+      "notes": "Read slowly for drama: the winning team ($25), then second place family, then the Family of the Night ($50). Hand out the Starbucks cards (Candy Cane champ, good sport, best last place, crowd favorite, best memory)."
     },
     "goodnight": {
       "type": "hero",

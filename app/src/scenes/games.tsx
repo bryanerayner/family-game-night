@@ -209,7 +209,9 @@ export function Remember({ s }: { s: RememberScene }) {
               {!spinning && s.category && (
                 <motion.div {...pop}>
                   <div className="ask">What is <span className="who" data-testid="who">{s.who}</span>’s<br />{s.category.label}?</div>
-                  <div className="pts-badge">First hand up · {s.points} points</div>
+                  {s.answeredBy
+                    ? <motion.div className="pts-badge" style={{ background: '#2fbf6a' }} {...pop}>🎉 {s.answeredBy} remembered! +{s.points}</motion.div>
+                    : <div className="pts-badge">First hand up · +{s.points} for your family{s.familyOf ? ` (not the ${s.familyOf}s!)` : ''}</div>}
                 </motion.div>
               )}
             </>
@@ -251,12 +253,13 @@ export function Board({ s }: { s: BoardScene }) { return <BoardView title={s.tit
 
 /* ---------- Awards ---------- */
 export function Awards({ s }: { s: AwardsScene }) {
+  const snap = useSnap()
   const win = useTeam(s.team?.winner)
   const tie = !!s.team?.tie
   const slots = [
-    { k: 'Team champions', tr: '🏆', name: s.team ? (tie ? '🤝 It’s a tie!' : `${win.emoji} ${win.name}`) : undefined, pz: s.team?.prize },
-    { k: 'Family of the night', tr: '⭐', name: s.family ? `${s.family.name}` : undefined, pz: s.family ? `${s.family.stars} stars · ${s.family.prize ?? ''}` : undefined },
-    { k: 'Best memory', tr: '🧠', name: s.bestMemory?.name, pz: s.bestMemory ? `${s.bestMemory.count} Remember Me answers!` : undefined },
+    { k: 'Winning team', tr: '🏆', name: s.team ? (tie ? '🤝 It’s a tie!' : `${win.emoji} ${win.name}`) : undefined, pz: s.team ? `${snap.scores[s.team.winner ?? ''] ?? ''}${s.team.winner ? ' wins · ' : ''}${s.team.prize ?? ''}` : undefined },
+    { k: 'Second place family', tr: '🥈', name: s.bestMemory?.name, pz: s.bestMemory ? `${s.bestMemory.count} points` : undefined },
+    { k: 'Family of the Night', tr: '👑', name: s.family ? `${s.family.name}` : undefined, pz: s.family ? `${s.family.stars} points · ${s.family.prize ?? ''}` : undefined },
   ]
   return (
     <div className="scene">

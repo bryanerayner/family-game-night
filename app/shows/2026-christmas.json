@@ -49,44 +49,41 @@
     "how-you-win",
     "teams",
     "candy-cane-grab",
+    "finish-the-jingle",
     "hook-the-ornaments",
+    "kids-trivia",
     "squat-a-duck",
     {
       "use": "remember",
       "id": "remember-1"
     },
-    "interlude-a-trivia",
     "pass-the-snowballs",
+    "interlude-a-trivia",
     "snow-sponge-pass",
-    {
-      "use": "remember",
-      "id": "remember-2"
-    },
     "interlude-d-singalong",
-    "snowball-on-a-plate",
-    "spaced-out-snowflakes",
-    "pop-the-wrap",
-    "let-there-be-light",
-    {
-      "use": "remember",
-      "id": "remember-3"
-    },
     {
       "use": "board",
       "id": "board-mid"
     },
+    "snowball-on-a-plate",
+    "home-alone-trivia",
+    "spaced-out-snowflakes",
+    {
+      "use": "remember",
+      "id": "remember-2"
+    },
+    "pop-the-wrap",
+    "grownups-trivia",
+    "let-there-be-light",
     "interlude-e-trivia",
     "present-curling",
+    {
+      "use": "remember",
+      "id": "remember-3"
+    },
     "lasso-the-gift",
-    {
-      "use": "remember",
-      "id": "remember-4"
-    },
+    "interlude-b-name-that-tune",
     "pass-the-present",
-    {
-      "use": "remember",
-      "id": "remember-5"
-    },
     "board",
     "awards",
     "goodnight"

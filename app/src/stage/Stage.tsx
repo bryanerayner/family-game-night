@@ -6,14 +6,16 @@ import { useFit, fmtClock, useNow } from '../lib/hooks'
 import { playSfx } from '../lib/sfx'
 import * as B from '../scenes/basic'
 import * as G from '../scenes/games'
+import { Standings } from '../scenes/standings'
 import { Lights, Snow } from './Backdrop'
-import { SnapCtx } from './ctx'
+import { AudibleCtx, SnapCtx } from './ctx'
 import { Hud } from './Hud'
 
 export interface Overlay { board: boolean; black: boolean }
 
-function SceneView({ scene }: { scene: Scene }) {
+function SceneView({ scene, audible }: { scene: Scene; audible: boolean }) {
   switch (scene.type) {
+    case 'standings': return <Standings s={scene} audible={audible} />
     case 'hero': return <B.Hero s={scene} />
     case 'steps': return <B.Steps s={scene} />
     case 'cards': return <B.Cards s={scene} />
@@ -51,6 +53,7 @@ export function Stage({ snap, overlay, audible = true }: { snap: Snapshot; overl
   const lastFx = useRef(-1)
   const [pops, setPops] = useState<Fx[]>([])
   const [toast, setToast] = useState<Fx | null>(null)
+  const [famPops, setFamPops] = useState<Fx[]>([])
   const [shake, setShake] = useState(0)
 
   useEffect(() => {
@@ -63,6 +66,7 @@ export function Stage({ snap, overlay, audible = true }: { snap: Snapshot; overl
       if (f.kind === 'score') {
         setPops((p) => [...p, f]); setTimeout(() => setPops((p) => p.filter((x) => x.id !== f.id)), 1600)
       }
+      if (f.kind === 'family' && (f.points ?? 0) > 0) { setFamPops((p) => [...p.slice(-3), f]); setTimeout(() => setFamPops((p) => p.filter((x) => x.id !== f.id)), 2200) }
       if (f.kind === 'toast') { setToast(f); setTimeout(() => setToast((t) => (t?.id === f.id ? null : t)), 2600) }
       if (f.kind === 'shake') setShake((n) => n + 1)
       if (!audible) continue
@@ -78,7 +82,7 @@ export function Stage({ snap, overlay, audible = true }: { snap: Snapshot; overl
   }, [snap.fx, snap.show.teams, audible])
 
   return (
-    <SnapCtx.Provider value={snap}>
+    <SnapCtx.Provider value={snap}><AudibleCtx.Provider value={audible}>
       <div className="stage-fit" ref={ref} data-testid="stage">
         <motion.div className="stage" style={{ scale }}>
           <Snow />
@@ -86,19 +90,25 @@ export function Stage({ snap, overlay, audible = true }: { snap: Snapshot; overl
           <AnimatePresence mode="wait">
             <motion.div key={`${snap.cursor}-${snap.scene.type}`} style={{ position: 'absolute', inset: 0 }} initial={{ opacity: 0, x: 80 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -80 }} transition={{ duration: 0.28 }}>
               <motion.div key={shake} style={{ position: 'absolute', inset: 0 }} animate={shake ? { x: [0, -24, 24, -16, 16, 0] } : undefined} transition={{ duration: 0.4 }}>
-                <SceneView scene={snap.scene} />
+                <SceneView scene={snap.scene} audible={audible} />
               </motion.div>
             </motion.div>
           </AnimatePresence>
           <GlobalTimer snap={snap} />
           <Hud pops={pops} />
+          <AnimatePresence>
+            {famPops.map((f, i) => {
+              const t = snap.show.teams.find((x) => x.id === f.team)
+              return <motion.div key={f.id} className="fam-pop" style={{ ...(t ? { ['--t' as string]: t.color } : {}), bottom: 190 + i * 86 }} initial={{ y: 80, opacity: 0, scale: 0.5 }} animate={{ y: 0, opacity: 1, scale: 1 }} exit={{ y: -60, opacity: 0 }} transition={{ type: 'spring', stiffness: 320, damping: 16 }} data-testid="fam-pop">+{f.points} {f.name}</motion.div>
+            })}
+          </AnimatePresence>
           <AnimatePresence>{toast && <motion.div className="toast" key={toast.id} initial={{ y: 60, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: 30, opacity: 0 }}>{toast.text}</motion.div>}</AnimatePresence>
           <AnimatePresence>
-            {overlay.board && <motion.div className="overlay-board" key="board" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}><Snow /><G.BoardView eyebrow="Where we stand" /><Hud pops={[]} /></motion.div>}
+            {overlay.board && <motion.div className="overlay-board" key="board" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}><Snow /><Standings s={{ type: 'standings', title: 'The Standings', eyebrow: 'Where we stand', now: snap.families ?? [], prev: Object.fromEntries((snap.families ?? []).map((f) => [f.name, f.points])), teamWins: snap.scores, prevTeamWins: snap.scores }} audible={false} /><Hud pops={[]} /></motion.div>}
           </AnimatePresence>
           {overlay.black && <div className="blackout" data-testid="blackout" />}
         </motion.div>
       </div>
-    </SnapCtx.Provider>
+    </AudibleCtx.Provider></SnapCtx.Provider>
   )
 }

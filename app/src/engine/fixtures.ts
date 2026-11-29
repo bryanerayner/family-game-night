@@ -13,7 +13,17 @@ const [R, L] = [TEAMS[0].id, TEAMS[1].id]
 const CATS = [{ id: 'song', label: 'favorite Christmas song', emoji: '🎵' }, { id: 'movie', label: 'favorite Christmas movie', emoji: '🎬' }, { id: 'food', label: 'favorite Christmas food', emoji: '🍪' }, { id: 'gift', label: 'best gift ever', emoji: '🎁' }]
 const far = () => Date.now() + 47_000
 
+const FAMS = [
+  { name: 'Miller', emoji: '🎅', team: R, points: 7 }, { name: 'Harper', emoji: '🤶', team: L, points: 9 }, { name: 'Garcia', emoji: '⛄', team: L, points: 6 },
+  { name: 'Nguyen', emoji: '🦌', team: R, points: 5 }, { name: 'Okonkwo', emoji: '🎁', team: R, points: 4 }, { name: 'Patel', emoji: '🍪', team: L, points: 2 },
+]
 export const FIXTURES: Record<string, Scene> = {
+  'standings': { type: 'standings', title: 'The Standings', eyebrow: 'Hook the Ornaments', headline: '🦌 Reindeer won Hook the Ornaments!', now: [...FAMS].map((f) => (f.team === R ? { ...f, points: f.points + 3 } : f)).sort((a, b) => b.points - a.points), prev: Object.fromEntries(FAMS.map((f) => [f.name, f.points])), teamWins: { [R]: 4, [L]: 3 }, prevTeamWins: { [R]: 3, [L]: 3 } },
+  'standings-still': { type: 'standings', title: 'The Standings', eyebrow: 'Where we stand', now: [...FAMS].sort((a, b) => b.points - a.points), prev: Object.fromEntries(FAMS.map((f) => [f.name, f.points])), teamWins: { [R]: 3, [L]: 3 }, prevTeamWins: { [R]: 3, [L]: 3 } },
+  'question-turn': { type: 'question', eyebrow: 'Kids’ Christmas trivia', index: 1, total: 6, question: 'What brought Frosty the Snowman to life?', answerRevealed: false, turn: { family: 'Miller', emoji: '🎅', team: R } },
+  'question-steal': { type: 'question', eyebrow: 'Kids’ Christmas trivia', index: 1, total: 6, question: 'What brought Frosty the Snowman to life?', answerRevealed: false, steal: true },
+  'question-answered': { type: 'question', eyebrow: 'Kids’ Christmas trivia', index: 1, total: 6, question: 'What brought Frosty the Snowman to life?', answer: 'A magic hat', answerRevealed: true, answeredBy: { family: 'Harper', emoji: '🤶', team: L }, verdict: 'correct' },
+  'jingle-video': { type: 'question', eyebrow: 'Finish the Jingle', round: 'Round 1: the classics', index: 0, total: 12, question: '“The best part of wakin’ up is…”', answerRevealed: false, turn: { family: 'Garcia', emoji: '⛄', team: L }, video: { id: 'dQw4w9WgXcQ', start: 0, stop: 8, mode: 'idle', nonce: 0, key: 'fx:0' } },
   'hero': { type: 'hero', tone: 'green', eyebrow: 'Family Christmas Game Night', title: 'The Reindeer Games', lede: 'Reindeer vs. Snow Leopards', footnote: 'Grab a name tag · fill a mug · ask everyone four questions' },
   'hero-countdown': { type: 'hero', eyebrow: 'Intermission', title: 'Carols & Cocoa', lede: 'Refill your hot chocolate!', countdownTo: Date.now() + 14 * 60_000 },
   'steps-partial': { type: 'steps', eyebrow: 'Candy Cane Grab', title: 'How to play', steps: ['Walk around the table while the music plays', 'When it stops, grab one candy cane', 'No candy cane? You’re out!'], revealed: 2, cards: [{ label: 'Win', text: 'Last one standing' }] },
@@ -59,8 +69,8 @@ export function fixtureSnapshot(name: string): Snapshot {
   return {
     rev: 1, show: { id: 'fixture', title: 'The Reindeer Games', subtitle: 'Family Christmas Game Night', teams: TEAMS },
     segments: names.slice(0, 12).map((n) => ({ id: n, title: n, kind: 'active' as const, minutes: 5 })), cursor: 0,
-    notes: 'Fixture notes.', hint: `Fixture: ${name}`, scene, actions, scores: { [R]: 30, [L]: 20 }, stars: { Millers: 4, Chen: 2, Park: 1 },
-    roster: [], recent: [], canBack: true, fx: [], log: [],
+    notes: 'Fixture notes.', hint: `Fixture: ${name}`, scene, actions, scores: { [R]: 4, [L]: 3 }, stars: { Millers: 4, Chen: 2, Park: 1 },
+    roster: [], recent: [], canBack: true, fx: [], log: [], families: FAMS.map((f) => ({ ...f, members: [] })),
   }
 }
 

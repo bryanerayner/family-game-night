@@ -5,6 +5,7 @@ import type { ActionPrompt, Engine, HostAction } from './contract'
 import { Console } from './console/Console'
 import { Peek } from './console/Peek'
 import { Help, Palette, PromptModal, type PalItem } from './console/Modals'
+import { FamiliesAdmin } from './console/Families'
 import { BACK, ADVANCE, combo, matchAction } from './console/keys'
 import { useSnapshot } from './lib/hooks'
 import { setMuted } from './lib/sfx'
@@ -12,7 +13,7 @@ import { hostBridge, overlayStore } from './lib/sync'
 import { Stage } from './stage/Stage'
 
 const overlays = overlayStore()
-type Modal = null | { kind: 'prompt'; prompt: ActionPrompt; then: (t: string) => void; id?: number } | { kind: 'palette'; id?: number } | { kind: 'help'; id?: number }
+type Modal = null | { kind: 'prompt'; prompt: ActionPrompt; then: (t: string) => void; id?: number } | { kind: 'palette'; id?: number } | { kind: 'help'; id?: number } | { kind: 'families'; id?: number }
 
 export default function App({ engine, view }: { engine: Engine; view: 'host' | 'stage' }) {
   const snap = useSnapshot(engine)
@@ -50,7 +51,7 @@ export default function App({ engine, view }: { engine: Engine; view: 'host' | '
       },
       mute: () => setMute((m) => { setMuted(!m); return !m }),
       help: () => setModal({ kind: 'help' }), palette: () => setModal({ kind: 'palette' }),
-      winner: () => setModal({ kind: 'prompt', prompt: { title: 'Who won? 🏆', placeholder: 'Name', suggestions: names }, then: (name) => {
+      winner: () => setModal({ kind: 'prompt', prompt: { title: 'Who gets a prize? 🏆', placeholder: 'Name', suggestions: names }, then: (name) => {
         setModal(null); d({ type: 'winner', name, family: snap.roster?.find((p) => p.name === name)?.family })
       } }),
       nudge: (team: string, delta: number) => d({ type: 'score', team, delta, reason: 'Manual' }),
@@ -104,6 +105,7 @@ export default function App({ engine, view }: { engine: Engine; view: 'host' | '
         case 't': return go(() => cmd.timer('toggle'))
         case 'shift+t': return go(() => cmd.timer('reset'))
         case 'r': return go(cmd.cue)
+        case 'shift+f': return go(() => setModal({ kind: 'families' }))
       }
     }
     window.addEventListener('keydown', onKey)
@@ -117,12 +119,13 @@ export default function App({ engine, view }: { engine: Engine; view: 'host' | '
   const palItems: PalItem[] = useMemo(() => [
     ...(snap.segments ?? []).map((s, i): PalItem => ({ id: `seg-${s.id}`, label: `${i + 1}. ${s.title}`, group: 'Jump', emoji: s.emoji, run: () => cmd.goto(i) })),
     ...(snap.actions ?? []).map((a, i): PalItem => ({ id: `act-${a.id}-${i}`, label: a.label, group: 'Do', emoji: '⚡', run: () => fire(a) })),
+    { id: 'families', label: 'Families & teams (add people, set teams)', group: 'Setup', emoji: '👪', run: () => setModal({ kind: 'families' }) },
     { id: 'board', label: 'Toggle big scoreboard', group: 'Show', emoji: '📊', run: cmd.board },
     { id: 'black', label: 'Blank / un-blank projector', group: 'Show', emoji: '⬛', run: cmd.black },
     { id: 'present', label: 'Present in this window', group: 'Show', emoji: '🖥', run: cmd.present },
     { id: 'popout', label: 'Open projector window', group: 'Show', emoji: '📽', run: cmd.popout },
     { id: 'winner', label: 'Winner! family star + prize', group: 'Score', emoji: '🏆', run: cmd.winner },
-    { id: 'star', label: 'Give a family a ⭐', group: 'Score', emoji: '⭐', run: () => setModal({ kind: 'prompt', prompt: { title: 'Which family gets a ⭐?', suggestions: [...new Set([...Object.keys(snap.stars ?? {}), ...(snap.roster ?? []).map((p) => p.family ?? '').filter(Boolean)])] }, then: (family) => { setModal(null); d({ type: 'star', family }) } }) },
+    { id: 'star', label: 'Give a family +1 point', group: 'Score', emoji: '⭐', run: () => setModal({ kind: 'prompt', prompt: { title: 'Which family gets +1?', suggestions: (snap.families ?? []).map((f) => f.name) }, then: (family) => { setModal(null); d({ type: 'familyScore', family, delta: 1 }) } }) },
     { id: 'roster', label: 'Paste name-tag roster (Name, Family, Team)', group: 'Setup', emoji: '📋', run: () => setModal({ kind: 'prompt', prompt: { title: 'Paste roster: one per line, "Name, Family, Team"', multiline: true }, then: (text) => { setModal(null); d({ type: 'roster', text }) } }) },
     { id: 'reset', label: 'Reset the show (new night)', group: 'Dev', emoji: '🧨', run: () => { if (confirm('Reset all scores and progress?')) d({ type: 'resetShow' }) } },
   ], [snap.segments, snap.actions, snap.stars, snap.roster, cmd, fire, d])
@@ -132,6 +135,7 @@ export default function App({ engine, view }: { engine: Engine; view: 'host' | '
       {modal?.kind === 'prompt' && <PromptModal key={`p${modal.id}`} prompt={modal.prompt} onSubmit={modal.then} onCancel={() => setModal(null)} />}
       {modal?.kind === 'palette' && <Palette key={`pal${modal.id}`} items={palItems} onClose={() => setModal(null)} />}
       {modal?.kind === 'help' && <Help key={`h${modal.id}`} onClose={() => setModal(null)} />}
+      {modal?.kind === 'families' && <FamiliesAdmin key={`f${modal.id}`} snap={snap} d={d} onClose={() => setModal(null)} />}
     </AnimatePresence>
   )
 
@@ -147,5 +151,5 @@ export default function App({ engine, view }: { engine: Engine; view: 'host' | '
       </div>
     )
   }
-  return (<><Console snap={snap} overlay={overlay} stageOpen={stageOpen} muted={muted} fire={fire} cmd={cmd} />{modalEl}</>)
+  return (<><Console snap={snap} overlay={overlay} stageOpen={stageOpen} muted={muted} fire={fire} cmd={cmd} d={d} onFamilies={() => setModal({ kind: 'families' })} />{modalEl}</>)
 }

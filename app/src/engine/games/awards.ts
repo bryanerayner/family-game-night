@@ -5,22 +5,26 @@ import { nextAction, primary } from '../types'
 
 export interface AwardsState { step: number }
 
-/** Pure: who wins what, from the saved scores. Exported for tests. */
-export function standings(c: Ctx) {
-  const [a, b] = c.teams
-  const sa = c.scores[a.id] ?? 0, sb = c.scores[b.id] ?? 0
-  const team = sa === sb ? { tie: true as const } : { winner: sa > sb ? a.id : b.id }
-  const top = (rec: Record<string, number>) => {
-    const max = Math.max(0, ...Object.values(rec))
-    return max > 0 ? { names: Object.keys(rec).filter((k) => rec[k] === max).sort(), count: max } : undefined
-  }
-  const fam = top(c.stars)
-  const mem: Record<string, number> = {}
-  for (const l of c.log) if (l.reason === 'Remember Me' && l.who) mem[l.who] = (mem[l.who] ?? 0) + 1
-  return { team, family: fam, memory: top(mem) }
+export function familyTotals(c: Pick<Ctx, 'families' | 'log'>): Record<string, number> {
+  const t: Record<string, number> = Object.fromEntries(c.families.map((f) => [f.name, 0]))
+  for (const l of c.log) if (l.kind === 'family') t[l.family] = (t[l.family] ?? 0) + l.points
+  return t
 }
 
-const LABELS = ['Reveal the team champions ▶', 'Reveal the family of the night ▶', 'Reveal the best memory ▶']
+/** Pure: who wins what. Exported for tests. */
+export function standings(c: Ctx) {
+  const [a, b] = c.teams
+  const wa = c.scores[a.id] ?? 0, wb = c.scores[b.id] ?? 0
+  const team = wa === wb ? { tie: true as const } : { winner: wa > wb ? a.id : b.id }
+  const tot = familyTotals(c)
+  const ranked = Object.entries(tot).sort((x, y) => y[1] - x[1] || x[0].localeCompare(y[0]))
+  const top = ranked.length && ranked[0][1] > 0 ? ranked.filter((r) => r[1] === ranked[0][1]) : []
+  const rest = ranked.filter((r) => !top.includes(r))
+  const second = rest.length && rest[0][1] > 0 ? rest.filter((r) => r[1] === rest[0][1]) : []
+  return { team, first: top.length ? { names: top.map((r) => r[0]), points: top[0][1] } : undefined, second: second.length ? { names: second.map((r) => r[0]), points: second[0][1] } : undefined }
+}
+
+const LABELS = ['Reveal the winning team ▶', 'Reveal second place family ▶', 'Reveal the Family of the Night ▶']
 export const awards: GameModule<AwardsDef, AwardsState> = {
   type: 'awards',
   init: () => ({ step: 0 }),
@@ -35,8 +39,8 @@ export const awards: GameModule<AwardsDef, AwardsState> = {
     return {
       type: 'awards', step: st.step,
       team: st.step >= 1 ? { ...s.team, prize: d.teamPrize } : undefined,
-      family: st.step >= 2 ? { name: s.family ? s.family.names.join(' & ') : 'No stars yet', stars: s.family?.count ?? 0, prize: d.familyPrize } : undefined,
-      bestMemory: st.step >= 3 ? { name: s.memory ? s.memory.names.join(' & ') : 'Everyone!', count: s.memory?.count ?? 0 } : undefined,
+      bestMemory: st.step >= 2 ? { name: s.second ? s.second.names.join(' & ') : '—', count: s.second?.points ?? 0 } : undefined,
+      family: st.step >= 3 ? { name: s.first ? s.first.names.join(' & ') : 'Everyone!', stars: s.first?.points ?? 0, prize: d.familyPrize } : undefined,
     }
   },
   done: (st) => st.step >= 3,

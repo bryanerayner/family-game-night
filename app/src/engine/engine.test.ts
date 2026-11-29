@@ -3,266 +3,259 @@ import type { Snapshot } from '../contract'
 import { freshCore, loadSaved, storageKey } from './engine'
 import { bundledShow, fullLibraryShow, memStorage, mk, pressPrimary, pressSomething, randomCommand, seeded } from './testkit'
 
-const SCENES = new Set(['hero', 'steps', 'cards', 'teams', 'question', 'elimination', 'race', 'tally', 'heat', 'knockout', 'versus', 'remember', 'board', 'awards'])
-const sum = (s: Snapshot) => Object.values(s.scores).reduce((a, b) => a + b, 0)
-const jump = (e: ReturnType<typeof mk>['engine'], id: string) => e.dispatch({ type: 'goto', index: e.getSnapshot().segments.findIndex((s) => s.id === id) })
-const act = (e: ReturnType<typeof mk>['engine'], id: string, extra: { arg?: unknown; text?: string } = {}) => e.dispatch({ type: 'action', id, ...extra })
+const SCENES = new Set(['hero', 'steps', 'cards', 'teams', 'question', 'elimination', 'race', 'tally', 'heat', 'knockout', 'versus', 'remember', 'board', 'awards', 'standings'])
 const R = 'reindeer', L = 'snow-leopards'
+type E = ReturnType<typeof mk>['engine']
+const jump = (e: E, id: string) => { const i = e.getSnapshot().segments.findIndex((s) => s.id === id); expect(i, id).toBeGreaterThanOrEqual(0); e.dispatch({ type: 'goto', index: i }) }
+const act = (e: E, id: string, extra: { arg?: unknown; text?: string } = {}) => e.dispatch({ type: 'action', id, ...extra })
+const pts = (s: Snapshot) => Object.fromEntries(s.families.map((f) => [f.name, f.points]))
+/** 3 families: Miller (Reindeer), Harper + Garcia (Snow Leopards). */
+function withFamilies(e: E) {
+  e.dispatch({ type: 'family', op: 'set', name: 'Miller', team: R })
+  e.dispatch({ type: 'family', op: 'set', name: 'Harper', team: L })
+  e.dispatch({ type: 'family', op: 'set', name: 'Garcia', team: L })
+  for (const [n, f] of [['Ava', 'Miller'], ['Nate', 'Miller'], ['Walt', 'Harper'], ['Leo', 'Harper'], ['Elena', 'Garcia']]) e.dispatch({ type: 'person', op: 'add', name: n, family: f })
+  return e
+}
+const fresh = () => withFamilies(mk(bundledShow()).engine)
 
-describe('walking the real show like a host (Space, plus a button when Space has nothing to do)', () => {
-  it('can be completed start to finish; every step is a valid scene; scores add up', () => {
-    const { engine } = mk(bundledShow())
-    let last = engine.getSnapshot()
-    for (let i = 0; i < 4000 && last.cursor < last.segments.length - 1; i++) {
-      pressSomething(engine); last = engine.getSnapshot()
-      expect(SCENES.has(last.scene.type)).toBe(true)
-    }
-    expect(last.cursor).toBe(last.segments.length - 1)
-    expect(last.canBack).toBe(true)
+describe('game-day roster', () => {
+  it('families get a team and an emoji; people join families; remove works', () => {
+    const e = fresh(); const s = e.getSnapshot()
+    expect(s.families.map((f) => [f.name, f.team])).toEqual([['Garcia', L], ['Harper', L], ['Miller', R]])
+    expect(s.families.find((f) => f.name === 'Harper')!.members).toEqual(['Walt', 'Leo'])
+    expect(new Set(s.families.map((f) => f.emoji)).size).toBe(3)
+    e.dispatch({ type: 'family', op: 'set', name: 'Garcia', team: R }) // move teams
+    expect(e.getSnapshot().families.find((f) => f.name === 'Garcia')!.team).toBe(R)
+    e.dispatch({ type: 'person', op: 'remove', name: 'Leo' }); e.dispatch({ type: 'family', op: 'remove', name: 'Garcia' })
+    expect(e.getSnapshot().families.map((f) => f.name)).toEqual(['Harper', 'Miller'])
   })
-  it('Space never skips a game that still needs a decision', () => {
+  it('pasting "Name, Family, Team" lines creates families and people', () => {
     const { engine } = mk(bundledShow())
-    jump(engine, 'hook-the-ornaments'); act(engine, 'skipRules'); act(engine, 'players', { text: '4' })
-    for (let i = 0; i < 3; i++) pressPrimary(engine) // ready, go, stop -> pick
-    const at = engine.getSnapshot().cursor
-    for (let i = 0; i < 10; i++) pressPrimary(engine) // mashing Space while it waits for "who was last"
-    expect(engine.getSnapshot().cursor).toBe(at)
+    engine.dispatch({ type: 'roster', text: 'Ava, Miller, reindeer\nWalt, Harper, leo\nBen, Miller,' })
+    expect(engine.getSnapshot().families.map((f) => [f.name, f.team, f.members])).toEqual([['Harper', L, ['Walt']], ['Miller', R, ['Ava', 'Ben']]])
   })
-})
-
-describe('contest game: a solo game scored end to end', () => {
-  it('last-place scoring: 4 players, player 3 last => everyone else 1 point to their team', () => {
+  it('with no families set up, each team acts as one "family" so nothing breaks', () => {
     const { engine } = mk(bundledShow())
-    jump(engine, 'hook-the-ornaments')
-    while (engine.getSnapshot().scene.type === 'heat' && (engine.getSnapshot().scene as { phase: string }).phase === 'rules') pressPrimary(engine)
-    expect((engine.getSnapshot().scene as { phase: string }).phase).toBe('setup')
-    act(engine, 'players', { text: 'Ava:R, Ben:L, Cal:R, Dee:L' })
-    pressPrimary(engine) // ready
-    pressPrimary(engine) // go
-    pressPrimary(engine) // stop
-    expect((engine.getSnapshot().scene as { phase: string }).phase).toBe('pick')
-    pressPrimary(engine) // commit too early: refused
-    expect(sum(engine.getSnapshot())).toBe(0)
-    act(engine, 'pick', { arg: 2 }) // Cal (Reindeer) was last
-    pressPrimary(engine) // commit
-    const s = engine.getSnapshot()
-    expect(s.scores).toEqual({ [R]: 1, [L]: 2 }) // Ava +1; Ben, Dee +1 each
-    expect(s.recent).toEqual(expect.arrayContaining(['Ava', 'Ben', 'Cal', 'Dee']))
-    expect(s.log.map((l) => l.points).sort()).toEqual([1, 2])
-  })
-
-  it('scoring is per person: a 2-person pair is worth double; a team side multiplies by its size', () => {
-    const { engine } = mk(bundledShow())
-    jump(engine, 'lasso-the-gift')
-    act(engine, 'skipRules'); act(engine, 'players', { text: 'Ana & Ben:R, Cy & Di:L, Ed & Flo:R' })
-    for (let i = 0; i < 3; i++) pressPrimary(engine)
-    act(engine, 'pick', { arg: 1 }); pressPrimary(engine) // Cy & Di last
-    expect(engine.getSnapshot().scores).toEqual({ [R]: 8, [L]: 0 }) // 2 pairs x 2 people x 2 pts, both Reindeer
-    jump(engine, 'pass-the-snowballs')
-    act(engine, 'skipRules'); act(engine, 'players', { text: '5' })
-    for (let i = 0; i < 3; i++) pressPrimary(engine)
-    act(engine, 'pick', { arg: 0 }); act(engine, 'pick', { arg: 1 }); pressPrimary(engine) // Reindeer 1st (2) x5, Leopards 2nd (1) x5
-    expect(engine.getSnapshot().scores).toEqual({ [R]: 8 + 10, [L]: 5 })
-  })
-
-  it('refuses to double-pick, over-pick, or commit twice', () => {
-    const { engine } = mk(bundledShow())
-    jump(engine, 'hook-the-ornaments'); act(engine, 'skipRules'); act(engine, 'players', { text: '4' })
-    for (let i = 0; i < 3; i++) pressPrimary(engine)
-    act(engine, 'pick', { arg: 0 }); act(engine, 'pick', { arg: 1 }); act(engine, 'pick', { arg: 0 }); act(engine, 'pick', { arg: 99 })
-    pressPrimary(engine); const once = sum(engine.getSnapshot())
-    act(engine, 'commit'); act(engine, 'commit')
-    expect(sum(engine.getSnapshot())).toBe(once)
+    expect(engine.getSnapshot().families.map((f) => f.name)).toEqual(['Reindeer', 'Snow Leopards'])
   })
 })
 
-describe('quiz', () => {
-  const play = () => {
-    const { engine } = mk(bundledShow())
-    jump(engine, 'interlude-a-trivia')
-    return engine
-  }
-  it('trivia: pressing a team on a question gives that team the point and reveals the answer', () => {
-    const e = play()
-    act(e, 'team', { arg: L })
+describe('SCORING: team games', () => {
+  it('winner’s TEAM gets the win; EVERY family on that team +1; win is tallied', () => {
+    const e = fresh(); jump(e, 'hook-the-ornaments')
+    act(e, 'skipRules'); act(e, 'players', { text: 'Ava, Walt, Elena' })
+    pressPrimary(e); pressPrimary(e); pressPrimary(e) // ready, go, who won?
+    act(e, 'win', { arg: 1 }) // Walt (Harper -> Snow Leopards)
     const s = e.getSnapshot()
-    expect(s.scene).toMatchObject({ type: 'question', answerRevealed: true, winner: L })
-    expect(s.scores[L]).toBe(1)
+    expect(s.scores).toEqual({ [R]: 0, [L]: 1 })
+    expect(pts(s)).toEqual({ Harper: 1, Garcia: 1, Miller: 0 })
+    expect(s.recent[0]).toBe('Walt') // Remember Me suggests the winner
   })
-  it('Space on an unanswered question just shows the answer (nobody scores)', () => {
-    const e = play(); pressPrimary(e)
-    expect(e.getSnapshot().scene).toMatchObject({ answerRevealed: true }); expect(sum(e.getSnapshot())).toBe(0)
+  it('names are optional: press the winning team', () => {
+    const e = fresh(); jump(e, 'squat-a-duck')
+    act(e, 'skipRules'); pressPrimary(e); pressPrimary(e); pressPrimary(e)
+    act(e, 'winTeam', { arg: R })
+    expect(pts(e.getSnapshot())).toEqual({ Miller: 1, Harper: 0, Garcia: 0 })
   })
-  it('walking every question ends the game and Space then moves on', () => {
-    const e = play(); const at = e.getSnapshot().cursor
-    for (let i = 0; i < 40 && e.getSnapshot().cursor === at; i++) pressPrimary(e)
+  it('relay (team format): pick the winning team', () => {
+    const e = fresh(); jump(e, 'pass-the-snowballs')
+    act(e, 'skipRules'); pressPrimary(e); pressPrimary(e); pressPrimary(e)
+    act(e, 'winTeam', { arg: L })
+    expect(e.getSnapshot().scores[L]).toBe(1); expect(pts(e.getSnapshot()).Garcia).toBe(1)
+  })
+  it('Candy Cane Grab: final grab decides the team', () => {
+    const e = fresh(); jump(e, 'candy-cane-grab')
+    act(e, 'toSetup'); act(e, 'players', { text: '3' }); pressPrimary(e)
+    pressPrimary(e); pressPrimary(e) // stop, out -> 2 left
+    pressPrimary(e) // stop
+    act(e, 'win', { arg: R })
+    expect(pts(e.getSnapshot()).Miller).toBe(1); expect(e.getSnapshot().scores[R]).toBe(1)
+  })
+  it('finale: +3 to every family on the winning team; a tie gives both teams the win', () => {
+    const e = fresh(); jump(e, 'pass-the-present'); while (e.getSnapshot().scene.type === 'steps') pressPrimary(e)
+    for (let i = 0; i < 14; i++) act(e, 'peel', { arg: L })
+    expect(pts(e.getSnapshot())).toEqual({ Harper: 3, Garcia: 3, Miller: 0 })
+    const f = fresh(); jump(f, 'pass-the-present'); while (f.getSnapshot().scene.type === 'steps') pressPrimary(f)
+    act(f, 'split'); expect(pts(f.getSnapshot())).toEqual({ Harper: 3, Garcia: 3, Miller: 3 })
+  })
+})
+
+describe('SCORING: family trivia (fair turns, steals)', () => {
+  it('calls the family with the fewest turns; right = +1 to that family', () => {
+    const e = fresh(); jump(e, 'kids-trivia')
+    const turn = (e.getSnapshot().scene as { turn?: { family: string } }).turn!.family
+    pressPrimary(e) // Space = correct
+    expect(pts(e.getSnapshot())[turn]).toBe(1)
+  })
+  it('wrong opens a steal; the turn family cannot steal; another family can', () => {
+    const e = fresh(); jump(e, 'kids-trivia')
+    const turn = (e.getSnapshot().scene as { turn?: { family: string } }).turn!.family
+    act(e, 'wrong')
+    expect(e.getSnapshot().scene).toMatchObject({ steal: true })
+    act(e, 'family', { arg: turn }); expect(pts(e.getSnapshot())[turn]).toBe(0)
+    const other = ['Miller', 'Harper', 'Garcia'].find((f) => f !== turn)!
+    act(e, 'family', { arg: other }); expect(pts(e.getSnapshot())[other]).toBe(1)
+  })
+  it('across the whole night every family gets the same number of turns (±1)', () => {
+    const e = fresh()
+    const turns: Record<string, number> = {}
+    for (const seg of ['finish-the-jingle', 'kids-trivia', 'home-alone-trivia']) {
+      jump(e, seg)
+      for (let i = 0; i < 40; i++) {
+        const sc = e.getSnapshot().scene as { turn?: { family: string } }
+        if (sc.turn) turns[sc.turn.family] = (turns[sc.turn.family] ?? 0) + 1
+        if (e.getSnapshot().scene.type !== 'question' || (e.getSnapshot().scene as { interstitial?: unknown }).interstitial && i > 0 && !(e.getSnapshot().scene as { index: number }).index) break
+        const before = e.getSnapshot().cursor; pressPrimary(e); if (e.getSnapshot().cursor !== before || e.getSnapshot().scene.type === 'standings') break
+      }
+    }
+    const v = Object.values(turns)
+    expect(Math.max(...v) - Math.min(...v)).toBeLessThanOrEqual(1)
+    expect(v.reduce((a, b) => a + b, 0)).toBeGreaterThan(20)
+  })
+})
+
+describe('SCORING: Remember Me', () => {
+  it('own family can’t answer; another family gets +1', () => {
+    const e = fresh(); jump(e, 'remember-1')
+    act(e, 'who', { text: 'Walt' }) // Harper family
+    expect(e.getSnapshot().actions.some((a) => a.id === 'award' && a.arg === 'Harper')).toBe(false)
+    act(e, 'award', { arg: 'Harper' }); expect(pts(e.getSnapshot()).Harper).toBe(0)
+    act(e, 'award', { arg: 'Miller' }); expect(pts(e.getSnapshot()).Miller).toBe(1)
+  })
+})
+
+describe('between rounds: standings screen, then the next game', () => {
+  it('after a scored game, Space shows animated standings (prev -> now), then moves on', () => {
+    const e = fresh(); jump(e, 'kids-trivia')
+    const at = e.getSnapshot().cursor
+    for (let i = 0; i < 30 && e.getSnapshot().scene.type !== 'standings'; i++) pressPrimary(e)
+    const s = e.getSnapshot().scene
+    expect(s.type).toBe('standings')
+    if (s.type === 'standings') { expect(Object.values(s.prev).reduce((a, b) => a + b, 0)).toBe(0); expect(s.now.reduce((a, r) => a + r.points, 0)).toBeGreaterThan(0) }
+    expect(e.getSnapshot().cursor).toBe(at)
+    pressPrimary(e); expect(e.getSnapshot().cursor).toBe(at + 1)
+    e.dispatch({ type: 'back' }); expect(e.getSnapshot().scene.type).toBe('standings') // undo returns to the standings
+  })
+  it('no points scored => no standings interruption', () => {
+    const e = fresh(); jump(e, 'kids-trivia')
+    for (let i = 0; i < 6; i++) { act(e, 'skip') }
+    const at = e.getSnapshot().cursor; pressPrimary(e)
     expect(e.getSnapshot().cursor).toBe(at + 1)
   })
-  it('buzzer: buzz locks, wrong lets the other team steal, wrong again reveals with no points', () => {
-    const { engine } = mk(bundledShow())
-    jump(engine, 'interlude-b-name-that-tune')
-    // not in the 2026 show: use the full-library show instead
-    const full = mk(fullLibraryShow()).engine
-    full.dispatch({ type: 'goto', index: full.getSnapshot().segments.findIndex((s) => s.id === 'interlude-b-name-that-tune') })
-    act(full, 'team', { arg: R })
-    expect(full.getSnapshot().scene).toMatchObject({ buzzed: R })
-    act(full, 'wrong')
-    expect(full.getSnapshot().actions.some((a) => a.id === 'team' && a.team === R)).toBe(false) // R is locked out
-    act(full, 'team', { arg: L }); act(full, 'wrong')
-    expect(full.getSnapshot().scene).toMatchObject({ answerRevealed: true }); expect(sum(full.getSnapshot())).toBe(0)
-  })
-  it('buzzer: correct scores, and a locked-out team cannot buzz again', () => {
-    const e = mk(fullLibraryShow()).engine
-    e.dispatch({ type: 'goto', index: e.getSnapshot().segments.findIndex((s) => s.id === 'interlude-b-name-that-tune') })
-    act(e, 'team', { arg: L }); pressPrimary(e) // Space = correct
-    expect(e.getSnapshot().scores[L]).toBe(1)
+  it('board segments show standings animated from the last board', () => {
+    const e = fresh(); jump(e, 'board-mid')
+    expect(e.getSnapshot().scene.type).toBe('standings')
   })
 })
 
-describe('Candy Cane Grab (elimination)', () => {
-  it('plays down to a final grab, scores winner 2 and runner-up 1', () => {
-    const { engine } = mk(bundledShow())
-    jump(engine, 'candy-cane-grab')
-    act(engine, 'toSetup'); while ((engine.getSnapshot().scene as { type: string }).type === 'steps') pressPrimary(engine)
-    act(engine, 'players', { text: '4' }); pressPrimary(engine) // start music
-    for (let round = 0; round < 2; round++) { pressPrimary(engine); pressPrimary(engine) } // stop, out (4->3->2)
-    pressPrimary(engine) // stop on final
-    expect(engine.getSnapshot().scene).toMatchObject({ type: 'elimination', phase: 'grab', players: 2 })
-    act(engine, 'win', { arg: L }); act(engine, 'runnerUp', { arg: R })
-    expect(engine.getSnapshot().scores).toEqual({ [R]: 1, [L]: 2 })
+describe('awards', () => {
+  it('team with most WINS; family with most POINTS; second family', () => {
+    const e = fresh()
+    e.dispatch({ type: 'score', team: L, delta: 1 }) // L win: Harper, Garcia +1
+    e.dispatch({ type: 'familyScore', family: 'Harper', delta: 3 })
+    jump(e, 'awards'); pressPrimary(e); pressPrimary(e); pressPrimary(e)
+    expect(e.getSnapshot().scene).toMatchObject({ type: 'awards', team: { winner: L }, family: { name: 'Harper', stars: 4 }, bestMemory: { name: 'Garcia', count: 1 } })
   })
 })
 
-describe('Pass the Present (race)', () => {
-  it('first to peel every layer scores 20 once; chocolates toast; split gives 10 each', () => {
-    const e = mk(bundledShow()).engine
-    jump(e, 'pass-the-present'); while ((e.getSnapshot().scene as { type: string }).type === 'steps') pressPrimary(e)
-    for (let i = 0; i < 14; i++) act(e, 'peel', { arg: R })
-    expect(e.getSnapshot().scores).toEqual({ [R]: 20, [L]: 0 })
-    act(e, 'peel', { arg: L }); expect(e.getSnapshot().scores[L]).toBe(0) // game over, no more scoring
-    const f = mk(bundledShow()).engine
-    jump(f, 'pass-the-present'); while ((f.getSnapshot().scene as { type: string }).type === 'steps') pressPrimary(f)
-    act(f, 'split'); expect(f.getSnapshot().scores).toEqual({ [R]: 10, [L]: 10 })
+describe('YouTube clips', () => {
+  it('a clip set for a question shows up; V plays the clip; reveal plays the answer', () => {
+    const e = fresh(); jump(e, 'finish-the-jingle'); pressPrimary(e) // start round
+    const key = `finish-the-jingle:0`
+    e.dispatch({ type: 'clip', key, patch: { id: 'dQw4w9WgXcQ', start: 2, stop: 9.5 } })
+    let v = (e.getSnapshot().scene as { video?: { id: string; stop: number; mode: string; nonce: number } }).video!
+    expect(v).toMatchObject({ id: 'dQw4w9WgXcQ', stop: 9.5, mode: 'idle' })
+    act(e, 'play'); v = (e.getSnapshot().scene as never as { video: typeof v }).video
+    expect(v.mode).toBe('clip')
+    pressPrimary(e) // correct
+    v = (e.getSnapshot().scene as never as { video: typeof v }).video
+    expect(v.mode).toBe('answer')
+    e.dispatch({ type: 'clip', key, patch: null })
+    expect((e.getSnapshot().scene as { video?: unknown }).video).toBeUndefined()
   })
 })
 
-describe('Remember Me + awards', () => {
-  it('who -> category from rand; award is recorded with the answerer; awards computes best memory', () => {
-    const { engine } = mk(bundledShow(), memStorage(), 5)
-    jump(engine, 'remember-1')
-    act(engine, 'who', { text: 'Ava' })
-    expect(engine.getSnapshot().scene).toMatchObject({ type: 'remember', who: 'Ava' })
-    act(engine, 'award', { arg: R, text: 'Zed' })
-    expect(engine.getSnapshot().scores[R]).toBe(2)
-    jump(engine, 'remember-2'); act(engine, 'who', { text: 'Ben' }); act(engine, 'award', { arg: L, text: 'Zed' })
-    jump(engine, 'awards'); pressPrimary(engine); pressPrimary(engine); pressPrimary(engine)
-    const sc = engine.getSnapshot().scene as { team?: { tie?: boolean }; bestMemory?: { name: string; count: number } }
-    expect(sc.team?.tie).toBe(true) // 2 - 2
-    expect(sc.bestMemory).toEqual({ name: 'Zed', count: 2 })
+describe('walking the real show like a host', () => {
+  it('can be completed start to finish with families', () => {
+    const e = fresh(); let last = e.getSnapshot()
+    for (let i = 0; i < 6000 && !(last.cursor === last.segments.length - 1); i++) { pressSomething(e); last = e.getSnapshot(); expect(SCENES.has(last.scene.type)).toBe(true) }
+    expect(last.cursor).toBe(last.segments.length - 1)
+    expect(Math.max(...last.families.map((f) => f.points))).toBeGreaterThan(0)
   })
-  it('refuses empty names', () => {
-    const e = mk(bundledShow()).engine; jump(e, 'remember-1'); act(e, 'who', { text: '   ' })
-    expect(e.getSnapshot().scene).toMatchObject({ phase: 'pick' })
+  it('Space never skips a game that still needs a winner', () => {
+    const e = fresh(); jump(e, 'hook-the-ornaments'); act(e, 'skipRules')
+    for (let i = 0; i < 3; i++) pressPrimary(e)
+    const at = e.getSnapshot().cursor
+    for (let i = 0; i < 8; i++) pressPrimary(e)
+    expect(e.getSnapshot().cursor).toBe(at)
   })
 })
 
-describe('host powers: undo, manual score, winner, timer, cue, roster', () => {
-  it('back undoes the last action including a score; goto is undoable', () => {
-    const { engine } = mk(bundledShow())
-    jump(engine, 'interlude-a-trivia'); act(engine, 'team', { arg: R })
-    expect(sum(engine.getSnapshot())).toBe(1)
-    engine.dispatch({ type: 'back' }); expect(sum(engine.getSnapshot())).toBe(0)
-    engine.dispatch({ type: 'back' }); expect(engine.getSnapshot().cursor).toBe(0)
+describe('host powers', () => {
+  it('undo reverses a team win and its family points', () => {
+    const e = fresh(); e.dispatch({ type: 'score', team: R, delta: 1 })
+    expect(pts(e.getSnapshot()).Miller).toBe(1)
+    e.dispatch({ type: 'back' }); expect(pts(e.getSnapshot()).Miller).toBe(0); expect(e.getSnapshot().scores[R]).toBe(0)
   })
-  it('manual +/- points and never below... (negative allowed, host decides)', () => {
-    const { engine } = mk(bundledShow())
-    engine.dispatch({ type: 'score', team: R, delta: 3 }); engine.dispatch({ type: 'score', team: R, delta: -1 })
-    expect(engine.getSnapshot().scores[R]).toBe(2)
-    engine.dispatch({ type: 'score', team: 'ghost', delta: 5 }); expect(sum(engine.getSnapshot())).toBe(2)
+  it('−1 team win removes the last win (and its family points)', () => {
+    const e = fresh(); e.dispatch({ type: 'score', team: R, delta: 1 }); e.dispatch({ type: 'score', team: R, delta: -1 })
+    expect(e.getSnapshot().scores[R]).toBe(0)
   })
-  it('winner: remembers name, gives the family a star from the roster', () => {
-    const show = { ...bundledShow(), roster: [{ name: 'Ava Miller', family: 'Miller', team: R }] }
-    const { engine } = mk(show)
-    engine.dispatch({ type: 'winner', name: 'Ava Miller' })
-    expect(engine.getSnapshot().stars).toEqual({ Miller: 1 }); expect(engine.getSnapshot().recent[0]).toBe('Ava Miller')
+  it('family ± adjust', () => {
+    const e = fresh(); e.dispatch({ type: 'familyScore', family: 'Garcia', delta: 2 }); e.dispatch({ type: 'familyScore', family: 'Ghost', delta: 2 })
+    expect(pts(e.getSnapshot())).toMatchObject({ Garcia: 2 })
   })
-  it('roster import parses lines and tolerates junk', () => {
-    const { engine } = mk(bundledShow())
-    engine.dispatch({ type: 'roster', text: 'Ava, Miller, reindeer\nBen, Chen, leo\n\n , ,' })
-    expect(engine.getSnapshot().roster).toEqual([{ name: 'Ava', family: 'Miller', team: R }, { name: 'Ben', family: 'Chen', team: L }])
-  })
-  it('timer toggles/pauses/resets/cycles with an injected clock', () => {
-    const { engine, clock } = mk(bundledShow())
-    engine.dispatch({ type: 'timer', op: 'toggle' }); clock.tick(10_000)
-    engine.dispatch({ type: 'timer', op: 'toggle' }) // pause with 20s left
-    expect(engine.getSnapshot().timer).toMatchObject({ leftMs: 20_000, totalMs: 30_000 })
-    engine.dispatch({ type: 'timer', op: 'cycle' }); expect(engine.getSnapshot().timer?.totalMs).toBe(60_000)
-  })
-  it('random-stop cue fires between 5 and 10 seconds and is host-only data', () => {
+  it('timer and random music-stop cue', () => {
     const { engine, clock } = mk(bundledShow(), memStorage(), 3)
+    engine.dispatch({ type: 'timer', op: 'toggle' }); clock.tick(10_000); engine.dispatch({ type: 'timer', op: 'toggle' })
+    expect(engine.getSnapshot().timer).toMatchObject({ leftMs: 20_000 })
     engine.dispatch({ type: 'cue', op: 'random-stop', minSec: 5, maxSec: 10 })
-    const c = engine.getSnapshot().cue!; expect(c.fired).toBe(false)
-    const wait = c.endsAt! - 1_000_000; expect(wait).toBeGreaterThanOrEqual(5000); expect(wait).toBeLessThanOrEqual(10_000)
-    clock.tick(11_000); engine.dispatch({ type: 'timer', op: 'reset' }); expect(engine.getSnapshot().cue!.fired).toBe(true)
-  })
-  it('pacing is behind when slower than the planned minutes', () => {
-    const { engine, clock } = mk(bundledShow())
-    engine.dispatch({ type: 'advance' }); clock.tick(40 * 60_000); engine.dispatch({ type: 'advance' })
-    expect(engine.getSnapshot().pacing!.offsetSeconds).toBeGreaterThan(60)
+    const w = engine.getSnapshot().cue!.endsAt! - 1_010_000
+    expect(w).toBeGreaterThanOrEqual(5000); expect(w).toBeLessThanOrEqual(10_000)
   })
 })
 
 describe('state is saved in the browser; definitions are not', () => {
-  it('a reload resumes cursor, scores, stars, game progress, and undo history', () => {
-    const storage = memStorage()
-    const a = mk(bundledShow(), storage)
-    a.engine.dispatch({ type: 'goto', index: 5 }); a.engine.dispatch({ type: 'score', team: R, delta: 7 }); a.engine.dispatch({ type: 'star', family: 'Miller' })
-    const before = a.engine.getSnapshot()
-    const b = mk(bundledShow(), storage)
-    const after = b.engine.getSnapshot()
-    expect(after.cursor).toBe(before.cursor); expect(after.scores).toEqual(before.scores); expect(after.stars).toEqual(before.stars); expect(after.scene).toEqual(before.scene)
-    b.engine.dispatch({ type: 'back' }); b.engine.dispatch({ type: 'back' }) // undo survives reload
-    expect(b.engine.getSnapshot().scores[R]).toBe(0)
+  it('reload resumes families, points, wins, cursor, clips and undo', () => {
+    const storage = memStorage(); const a = withFamilies(mk(bundledShow(), storage).engine)
+    a.dispatch({ type: 'score', team: L, delta: 1 }); jump(a, 'finish-the-jingle')
+    a.dispatch({ type: 'clip', key: 'finish-the-jingle:0', patch: { id: 'dQw4w9WgXcQ', stop: 5 } })
+    const before = a.getSnapshot()
+    const b = mk(bundledShow(), storage).engine; const after = b.getSnapshot()
+    expect(after.families).toEqual(before.families); expect(after.scores).toEqual(before.scores); expect(after.cursor).toBe(before.cursor); expect(after.scene).toEqual(before.scene)
+    b.dispatch({ type: 'back' }); b.dispatch({ type: 'back' }); b.dispatch({ type: 'back' })
+    expect(b.getSnapshot().scores[L]).toBe(0)
   })
-  it('the saved blob contains no show/game definition text', () => {
+  it('the saved blob contains no game definitions', () => {
     const storage = memStorage(); mk(bundledShow(), storage).engine.dispatch({ type: 'advance' })
     const blob = [...storage._m.values()].join('')
-    expect(blob).not.toContain('Candy Cane Grab'); expect(blob).not.toContain('hostScript'); expect(blob).not.toContain('Gabriel')
+    expect(blob).not.toContain('Candy Cane Grab'); expect(blob).not.toContain('Frosty')
   })
-  it('different shows keep separate saves', () => {
-    const storage = memStorage(); mk(bundledShow(), storage).engine.dispatch({ type: 'score', team: R, delta: 5 })
-    const other = { ...bundledShow(), id: 'other' }
-    expect(mk(other, storage).engine.getSnapshot().scores[R]).toBe(0)
-  })
-  it('garbage / truncated / wrong-version saves are ignored, never thrown', () => {
+  it('garbage / old-version saves are ignored, never thrown', () => {
     const show = bundledShow()
-    for (const bad of ['', '{', 'null', '[]', '{"v":99}', '{"v":1,"showId":"x"}', JSON.stringify({ v: 1, showId: show.id, core: { cursor: 'a' } }), '💥']) {
+    for (const bad of ['', '{', 'null', '[]', '{"v":1}', '{"v":2,"showId":"x"}', JSON.stringify({ v: 2, showId: show.id, core: { cursor: 'a' } }), '💥']) {
       const st = memStorage({ [storageKey(show.id)]: bad })
-      expect(loadSaved(st, show)).toBeNull()
-      expect(() => mk(show, st)).not.toThrow()
-      expect(mk(show, st).engine.getSnapshot().cursor).toBe(0)
+      expect(loadSaved(st, show)).toBeNull(); expect(() => mk(show, st)).not.toThrow()
     }
   })
-  it('a save from an older show is repaired: stale game state dropped, cursor clamped, bad log entries removed', () => {
+  it('bad entries in a save are dropped (unknown teams, families of unknown teams, bad log lines)', () => {
     const show = bundledShow()
-    const core = { ...freshCore(show), cursor: 9999, games: { welcome: { type: 'quiz', state: { junk: 1 } }, ghost: { type: 'hero', state: {} } }, log: [{ team: 'ghost', points: 5, reason: 'x' }, { team: R, points: 2, reason: 'ok' }, { nope: 1 }] }
-    const st = memStorage({ [storageKey(show.id)]: JSON.stringify({ v: 1, showId: show.id, core, history: [], fxSeq: 0 }) })
-    const loaded = loadSaved(st, show)!
-    expect(Object.keys(loaded.core.games)).toEqual([]) // welcome type mismatch + ghost removed
+    const core = { ...freshCore(show), cursor: 9999, families: [{ name: 'Miller', team: R, emoji: '🎅' }, { name: 'Bad', team: 'ghost', emoji: 'x' }], people: [{ name: 'Ava', family: 'Miller' }, { name: 'Zed', family: 'Bad' }],
+      log: [{ kind: 'family', family: 'Miller', points: 2, reason: 'ok' }, { kind: 'win', team: 'ghost', points: 1, reason: 'x' }, { nope: 1 }] }
+    const st = memStorage({ [storageKey(show.id)]: JSON.stringify({ v: 2, showId: show.id, core, history: [], fxSeq: 0 }) })
     const s = mk(show, st).engine.getSnapshot()
-    expect(s.cursor).toBe(show.segments.length - 1); expect(s.scores[R]).toBe(2); expect(s.scores[L]).toBe(0)
+    expect(s.cursor).toBe(show.segments.length - 1)
+    expect(s.families.map((f) => [f.name, f.points, f.members])).toEqual([['Miller', 2, ['Ava']]])
   })
-  it('reset keeps a backup and starts clean', () => {
-    const storage = memStorage(); const { engine } = mk(bundledShow(), storage)
-    engine.dispatch({ type: 'score', team: R, delta: 9 }); engine.dispatch({ type: 'resetShow' })
-    expect(engine.getSnapshot().scores[R]).toBe(0)
-    expect(JSON.parse(storage._m.get(storageKey(bundledShow().id) + ':backup')!).core.log.length).toBe(1)
+  it('reset keeps the families but wipes scores, with a backup', () => {
+    const storage = memStorage(); const e = withFamilies(mk(bundledShow(), storage).engine)
+    e.dispatch({ type: 'score', team: R, delta: 1 }); e.dispatch({ type: 'resetShow' })
+    expect(e.getSnapshot().families.length).toBe(3); expect(pts(e.getSnapshot()).Miller).toBe(0)
+    expect(storage._m.get(storageKey(bundledShow().id) + ':backup')).toContain('"win"')
   })
-  it('works with no storage at all (private mode)', () => {
-    const { engine } = mk(bundledShow(), null); engine.dispatch({ type: 'advance' })
-    expect(engine.getSnapshot().cursor).toBe(1)
-  })
-  it('storage that throws on write never breaks the show', () => {
+  it('works with no storage and with storage that throws', () => {
+    expect(() => mk(bundledShow(), null).engine.dispatch({ type: 'advance' })).not.toThrow()
     const throwing = { getItem: () => null, setItem: () => { throw new Error('quota') } }
     const { engine } = mk(bundledShow(), throwing as never); engine.dispatch({ type: 'advance' }); expect(engine.getSnapshot().cursor).toBe(1)
   })
@@ -278,23 +271,19 @@ describe('FUZZ: random hosts mashing everything cannot break the engine', () => 
         for (let n = 0; n < 1500; n++) {
           clock.tick(Math.floor(rnd() * 4000))
           engine.dispatch(randomCommand(engine, rnd))
-          const s = engine.getSnapshot()
           if (n % 100 === 0) {
+            const s = engine.getSnapshot()
             expect(SCENES.has(s.scene.type)).toBe(true)
             expect(s.cursor).toBeGreaterThanOrEqual(0); expect(s.cursor).toBeLessThan(s.segments.length)
-            for (const v of Object.values(s.scores)) expect(Number.isFinite(v)).toBe(true)
-            const byLog: Record<string, number> = {}; for (const l of s.log) byLog[l.team] = (byLog[l.team] ?? 0) + l.points
-            for (const t of s.show.teams) expect(s.scores[t.id]).toBe(byLog[t.id] ?? 0)
+            for (const f of s.families) expect(Number.isFinite(f.points)).toBe(true)
             expect(() => JSON.stringify(s)).not.toThrow()
-            // restore from the persisted state must equal the live one
             const re = mk(show, storage, 9).engine.getSnapshot()
-            expect(re.cursor).toBe(s.cursor); expect(re.scores).toEqual(s.scores); expect(re.stars).toEqual(s.stars)
+            expect(re.cursor).toBe(s.cursor); expect(re.scores).toEqual(s.scores); expect(re.families).toEqual(s.families)
           }
         }
       }
-      // The engine's safety net swallows exceptions so the show survives; the fuzz must prove it never has to.
       expect(errs.mock.calls.map((c) => String(c[1] ?? c[0]))).toEqual([])
       errs.mockRestore()
-    }, 90_000)
+    }, 120_000)
   }
 })

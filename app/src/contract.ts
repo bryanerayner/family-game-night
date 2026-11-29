@@ -71,6 +71,8 @@ export interface TeamsScene {
   eyebrow?: string
   title: string
   blurbs: Record<TeamId, string>
+  /** Families on each team (game-day roster). */
+  families?: Record<TeamId, { name: string; emoji: string; members: string[] }[]>
 }
 
 export interface QuestionScene {
@@ -94,6 +96,50 @@ export interface QuestionScene {
   tally?: Record<TeamId, number>
   /** Interstitial card, e.g. "Kids only!" shown instead of a question. */
   interstitial?: { title: string; text?: string }
+  /** Family whose turn it is (rotating family trivia). */
+  turn?: { family: string; emoji: string; team: TeamId }
+  /** Wrong answer: anyone may steal. */
+  steal?: boolean
+  /** Family that got the point. */
+  answeredBy?: { family: string; emoji: string; team: TeamId }
+  /** YouTube clip: play from start, auto-pause at stop; on reveal play stop->end. */
+  video?: VideoClip
+}
+
+export interface VideoClip {
+  /** YouTube video id. */
+  id: string
+  start: number
+  stop: number
+  end?: number
+  /** idle = cued, clip = play start->stop, answer = play stop->end. */
+  mode: 'idle' | 'clip' | 'answer'
+  /** Bumps every time the host presses play, so the UI replays. */
+  nonce: number
+  /** Key the host's clip-tuner uses to save overrides. */
+  key: string
+  /** Has someone set the stop point by ear? */
+  tuned?: boolean
+}
+
+export interface FamilyRow {
+  name: string
+  emoji: string
+  team: TeamId
+  points: number
+}
+
+/** Mario-Party style leaderboard: animates from prev -> now, re-ranking rows. */
+export interface StandingsScene {
+  type: 'standings'
+  eyebrow?: string
+  title: string
+  now: FamilyRow[]
+  prev: Record<string, number>
+  teamWins: Record<TeamId, number>
+  prevTeamWins: Record<TeamId, number>
+  /** What just happened, e.g. "Reindeer won Hook the Ornaments!" */
+  headline?: string
 }
 
 export interface EliminationScene {
@@ -185,6 +231,10 @@ export interface RememberScene {
   /** Epoch ms spin began (reel animates ~1.4s). */
   spunAt?: number
   winner?: TeamId
+  /** Family that remembered. */
+  answeredBy?: string
+  /** The person's own family (can't answer). */
+  familyOf?: string
 }
 
 export interface BoardScene {
@@ -230,6 +280,7 @@ export interface HeatScene {
 }
 
 export type Scene =
+  | StandingsScene
   | HeroScene
   | HeatScene
   | StepsScene
@@ -312,7 +363,7 @@ export interface Person {
 export interface Fx {
   /** Monotonic id so the UI can play each event exactly once. */
   id: number
-  kind: 'sfx' | 'confetti' | 'toast' | 'score' | 'shake'
+  kind: 'sfx' | 'confetti' | 'toast' | 'score' | 'shake' | 'family'
   /** sfx name | toast text | score payload */
   name?: string
   text?: string
@@ -331,11 +382,14 @@ export interface Snapshot {
   hint?: string
   scene: Scene
   actions: HostAction[]
+  /** TEAM WINS: number of games each team has won. */
   scores: Record<TeamId, number>
   /** Family gold stars. */
   stars: Record<string, number>
   /** Name-tag roster, for autocomplete + auto family/team lookup. */
   roster: Person[]
+  /** Game-day families, ranked by points (the main leaderboard). */
+  families: (FamilyRow & { members: string[] })[]
   /** Who just played (most recent first). Feeds Remember Me and winner capture. */
   recent: string[]
   /** What the helpers should be setting up RIGHT NOW (for the next game). */
@@ -372,6 +426,12 @@ export type Command =
   | { type: 'winner'; name: string; family?: string }
   | { type: 'cue'; op: 'random-stop' | 'cancel'; minSec?: number; maxSec?: number }
   | { type: 'roster'; text: string }
+  | { type: 'family'; op: 'set'; name: string; team: TeamId }
+  | { type: 'family'; op: 'remove'; name: string }
+  | { type: 'person'; op: 'add'; name: string; family: string }
+  | { type: 'person'; op: 'remove'; name: string }
+  | { type: 'familyScore'; family: string; delta: number }
+  | { type: 'clip'; key: string; patch: { id?: string; start?: number; stop?: number; end?: number } | null }
   | { type: 'timer'; op: 'toggle' | 'reset' | 'cycle' }
   | { type: 'resetShow' }
 

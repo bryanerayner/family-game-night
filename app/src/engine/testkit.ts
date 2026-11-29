@@ -18,10 +18,10 @@ export const bundledShow = (): ResolvedShow => { const s = loadAll().find((l) =>
 export function fullLibraryShow(): ResolvedShow {
   const base = bundledShow()
   const ids = Object.keys((library as { segments: Record<string, unknown> }).segments)
-  return resolveShow({ id: 'all', title: 'All', teams: base.teams, mingle: base.mingle, roster: [{ name: 'Ava', family: 'Miller', team: base.teams[0].id }, { name: 'Ben', family: 'Chen', team: base.teams[1].id }], run: ids }, library)
+  return resolveShow({ id: 'all', title: 'All', teams: base.teams, mingle: base.mingle, roster: [], families: [{ name: 'Miller', team: base.teams[0].id, members: ['Ava'] }, { name: 'Chen', team: base.teams[1].id, members: ['Ben'] }, { name: 'Harper', team: base.teams[1].id, members: ['Walt'] }], run: ids }, library)
 }
 
-export const textFor = (a: HostAction): string => (a.id === 'players' ? '4' : a.id === 'who' ? 'Ava' : a.prompt?.optional ? '' : a.prompt?.suggestions?.[0] ?? 'Ava')
+export const textFor = (a: HostAction): string => (a.id === 'players' ? (a.prompt?.title.startsWith('How many') ? '4' : 'Ava, Ben, Walt') : a.id === 'who' ? 'Ava' : a.prompt?.optional ? '' : a.prompt?.suggestions?.[0] ?? 'Ava')
 
 /** Do what a host would: press the primary action (supplying prompt text). */
 export function pressPrimary(e: Engine) {
@@ -41,8 +41,12 @@ export function randomCommand(e: Engine, rnd: () => number): Command {
   if (r < 0.9) return { type: 'winner', name: ['Ava', 'Ben', 'Zed'][Math.floor(rnd() * 3)] }
   if (r < 0.92) return { type: 'timer', op: (['toggle', 'reset', 'cycle'] as const)[Math.floor(rnd() * 3)] }
   if (r < 0.94) return { type: 'cue', op: 'random-stop' }
-  if (r < 0.95) return { type: 'roster', text: 'Ava, Miller, r\nBen, Chen, l\n,,' }
-  if (r < 0.96) return { type: 'star', family: 'Miller', delta: Math.floor(rnd() * 3) - 1 }
+  if (r < 0.945) return { type: 'roster', text: 'Ava, Miller, r\nBen, Chen, l\n,,' }
+  if (r < 0.95) return { type: 'family', op: 'set', name: ['Miller', 'Chen', 'Nguyen'][Math.floor(rnd() * 3)], team: s.show.teams[Math.floor(rnd() * 2)].id }
+  if (r < 0.953) return { type: 'family', op: 'remove', name: ['Nguyen', 'Ghost'][Math.floor(rnd() * 2)] }
+  if (r < 0.958) return { type: 'person', op: rnd() < 0.7 ? 'add' : 'remove', name: ['Ava', 'Ben', 'Lin'][Math.floor(rnd() * 3)], family: ['Miller', 'Chen', 'Nguyen'][Math.floor(rnd() * 3)] }
+  if (r < 0.963) return { type: 'familyScore', family: ['Miller', 'Chen', 'Reindeer'][Math.floor(rnd() * 3)], delta: Math.floor(rnd() * 5) - 2 }
+  if (r < 0.966) return { type: 'clip', key: `${s.segments[s.cursor].id}:0`, patch: rnd() < 0.2 ? null : { id: 'dQw4w9WgXcQ', stop: rnd() * 20 } }
   // junk the UI should never send but must survive
   if (r < 0.98) return { type: 'action', id: 'nope-' + Math.floor(rnd() * 5), arg: rnd() < 0.5 ? 'x' : { y: 1 }, text: rnd() < 0.5 ? '' : '💥' }
   return { type: 'goto', index: Number.NaN }

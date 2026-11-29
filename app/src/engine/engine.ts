@@ -1,69 +1,95 @@
 /**
  * THE ENGINE. Implements the UI contract (src/contract.ts) over a validated show.
  *
- * Guarantees:
- *  - All game rules are pure reducers (src/engine/games). Time/randomness are injected.
- *  - Only the night's STATE is saved in the browser (scores, stars, progress, undo).
- *    Game/show DEFINITIONS are never saved; they ship with the build.
- *  - Nothing a host does can throw out of dispatch(): failures leave state unchanged.
- *  - Corrupt/old saved state is discarded safely (a backup copy is kept).
+ * SCORING (one clear regime):
+ *  - FAMILY POINTS are the main leaderboard.
+ *      trivia right answer ............ +1 to the answering family (families take fair turns)
+ *      Remember Me .................... +1 to the family that remembered (not the person's own)
+ *      a game won by your TEAM ........ +1 to EVERY family on that team (finale: +3)
+ *  - TEAM WINS are counted separately (Reindeer 5 - 4 Snow Leopards).
+ *  - Families belong to one team; people belong to a family. Added on game day.
+ *
+ * Guarantees: pure game reducers, injected time/randomness; only STATE is saved in
+ * the browser (never definitions); dispatch() never throws; bad saves are repaired.
  */
-import type { Command, Engine, Fx, HostAction, Person, Scene, Snapshot } from '../contract'
+import type { Command, Engine, FamilyRow, Fx, HostAction, Person, Scene, Snapshot, StandingsScene } from '../contract'
 import { GAMES } from './games'
-import { standings } from './games/awards'
+import { standings, familyTotals } from './games/awards'
 import type { ResolvedShow } from './schema'
-import type { ActionIn, Ctx, GameFx, GameModule, LogEntry } from './types'
+import type { ActionIn, ClipOverride, Ctx, Family, GameFx, GameModule, LogEntry, PersonT } from './types'
+
+export const FAMILY_EMOJI = ['🎅', '🤶', '⛄', '🦌', '🎁', '🍪', '🔔', '⭐', '🎄', '🕯️', '🧦', '🍭', '❄️', '🛷', '🧸', '🎶']
 
 export interface Core {
   cursor: number
   startedAt?: number
   games: Record<string, { type: string; state: unknown }>
   log: LogEntry[]
-  stars: Record<string, number>
-  individuals: Record<string, number>
-  recent: string[]
+  families: Family[]
+  people: PersonT[]
   roster: Person[]
+  recent: string[]
+  turns: Record<string, number>
+  clips: Record<string, ClipOverride>
   timer: { totalMs: number; endsAt?: number; leftMs?: number }
   cue?: { endsAt: number }
+  /** Totals when the current segment started (for the "between rounds" standings). */
+  segStart?: { fam: Record<string, number>; wins: Record<string, number> }
+  /** Showing standings after a game, before moving on. */
+  interstitial?: { fam: Record<string, number>; wins: Record<string, number>; headline?: string }
+  /** Totals at the last standings screen (board segments animate from here). */
+  lastBoard?: { fam: Record<string, number>; wins: Record<string, number> }
 }
-export interface Saved { v: 1; showId: string; core: Core; history: Core[]; fxSeq: number }
+export interface Saved { v: 2; showId: string; core: Core; history: Core[]; fxSeq: number }
 
 export const TIMER_PRESETS = [30, 60, 90, 120, 180, 300]
 const HISTORY_MAX = 30
-const SAVE_VERSION = 1
+const SAVE_VERSION = 2
+/** Segments that are scored games (standings appear after them). */
+const SCORED = new Set(['quiz', 'contest', 'elimination', 'race', 'remember'])
 
-export const freshCore = (show: ResolvedShow): Core => ({
-  cursor: 0, games: {}, log: [], stars: {}, individuals: {}, recent: [], roster: show.roster.map((p) => ({ ...p })),
-  timer: { totalMs: TIMER_PRESETS[0] * 1000 },
-})
+const pickEmoji = (taken: Family[]) => FAMILY_EMOJI.find((e) => !taken.some((f) => f.emoji === e)) ?? FAMILY_EMOJI[taken.length % FAMILY_EMOJI.length]
+
+export function freshCore(show: ResolvedShow): Core {
+  const families: Family[] = []
+  const people: PersonT[] = []
+  for (const f of show.families ?? []) { families.push({ name: f.name, team: f.team, emoji: pickEmoji(families) }); for (const m of f.members) people.push({ name: m, family: f.name }) }
+  return { cursor: 0, games: {}, log: [], families, people, roster: show.roster.map((p) => ({ ...p })), recent: [], turns: {}, clips: {}, timer: { totalMs: TIMER_PRESETS[0] * 1000 } }
+}
 
 const isObj = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null && !Array.isArray(v)
 const isNum = (v: unknown): v is number => typeof v === 'number' && Number.isFinite(v)
+const isStr = (v: unknown): v is string => typeof v === 'string' && v.length > 0
+const numRec = (r: unknown) => Object.fromEntries(Object.entries(isObj(r) ? r : {}).filter(([, v]) => isNum(v))) as Record<string, number>
 
 /** Validate + repair a saved core. Returns null if it can't be trusted. */
 export function sanitizeCore(raw: unknown, show: ResolvedShow): Core | null {
   if (!isObj(raw)) return null
   const base = freshCore(show)
-  if (!isNum(raw.cursor) || !isObj(raw.games) || !Array.isArray(raw.log) || !isObj(raw.stars) || !isObj(raw.timer)) return null
+  if (!isNum(raw.cursor) || !isObj(raw.games) || !Array.isArray(raw.log) || !isObj(raw.timer)) return null
   const teamIds = new Set(show.teams.map((t) => t.id))
   const segs = new Map(show.segments.map((s) => [s.id, s.type]))
   const games: Core['games'] = {}
-  for (const [id, g] of Object.entries(raw.games)) {
-    // Keep a game's state only if the segment still exists with the same type.
-    if (isObj(g) && typeof g.type === 'string' && segs.get(id) === g.type && 'state' in g) games[id] = { type: g.type, state: g.state }
-  }
-  const log = raw.log.filter((l): l is LogEntry => isObj(l) && typeof l.team === 'string' && teamIds.has(l.team) && isNum(l.points) && typeof l.reason === 'string')
-  const numRec = (r: unknown) => Object.fromEntries(Object.entries(isObj(r) ? r : {}).filter(([, v]) => isNum(v))) as Record<string, number>
+  for (const [id, g] of Object.entries(raw.games)) if (isObj(g) && typeof g.type === 'string' && segs.get(id) === g.type && 'state' in g) games[id] = { type: g.type, state: g.state }
+  const families: Family[] = Array.isArray(raw.families) ? raw.families.filter((f): f is Family => isObj(f) && isStr(f.name) && isStr(f.team) && teamIds.has(f.team)).map((f) => ({ name: f.name, team: f.team, emoji: isStr(f.emoji) ? f.emoji : '🎄' })) : base.families
+  const famNames = new Set(families.map((f) => f.name))
+  const people: PersonT[] = Array.isArray(raw.people) ? raw.people.filter((p): p is PersonT => isObj(p) && isStr(p.name) && isStr(p.family) && famNames.has(p.family)) : base.people
+  const log = raw.log.filter((l): l is LogEntry => isObj(l) && isNum(l.points) && typeof l.reason === 'string' && ((l.kind === 'family' && isStr(l.family)) || (l.kind === 'win' && isStr(l.team) && teamIds.has(l.team))))
   const t = raw.timer
+  const snap = (x: unknown) => (isObj(x) ? { fam: numRec(x.fam), wins: numRec(x.wins), ...(isStr(x.headline) ? { headline: x.headline } : {}) } : undefined)
+  const clips: Record<string, ClipOverride> = {}
+  if (isObj(raw.clips)) for (const [k, v] of Object.entries(raw.clips)) if (isObj(v)) clips[k] = { id: isStr(v.id) ? v.id : undefined, start: isNum(v.start) ? v.start : undefined, stop: isNum(v.stop) ? v.stop : undefined, end: isNum(v.end) ? v.end : undefined }
   return {
     ...base,
     cursor: Math.max(0, Math.min(show.segments.length - 1, Math.trunc(raw.cursor))),
     startedAt: isNum(raw.startedAt) ? raw.startedAt : undefined,
-    games, log, stars: numRec(raw.stars), individuals: numRec(raw.individuals),
-    recent: Array.isArray(raw.recent) ? raw.recent.filter((x): x is string => typeof x === 'string').slice(0, 12) : [],
+    games, log, families, people,
     roster: Array.isArray(raw.roster) ? raw.roster.filter((p): p is Person => isObj(p) && typeof p.name === 'string') : base.roster,
+    recent: Array.isArray(raw.recent) ? raw.recent.filter((x): x is string => typeof x === 'string').slice(0, 12) : [],
+    turns: numRec(raw.turns), clips,
     timer: { totalMs: isNum(t.totalMs) && t.totalMs > 0 ? t.totalMs : base.timer.totalMs, endsAt: isNum(t.endsAt) ? t.endsAt : undefined, leftMs: isNum(t.leftMs) ? t.leftMs : undefined },
     cue: isObj(raw.cue) && isNum(raw.cue.endsAt) ? { endsAt: raw.cue.endsAt } : undefined,
+    segStart: snap(raw.segStart), interstitial: snap(raw.interstitial), lastBoard: snap(raw.lastBoard),
   }
 }
 
@@ -81,11 +107,13 @@ export function loadSaved(storage: Pick<Storage, 'getItem'> | null, show: Resolv
   } catch { return null }
 }
 
-export const scoresOf = (log: LogEntry[], teamIds: string[]) => {
+export const teamWinsOf = (log: LogEntry[], teamIds: string[]) => {
   const s = Object.fromEntries(teamIds.map((t) => [t, 0])) as Record<string, number>
-  for (const l of log) s[l.team] = (s[l.team] ?? 0) + l.points
+  for (const l of log) if (l.kind === 'win') s[l.team] = (s[l.team] ?? 0) + 1
   return s
 }
+/** Back-compat name used by older tests/UI: team "score" = games won. */
+export const scoresOf = teamWinsOf
 
 const clone = <T,>(v: T): T => JSON.parse(JSON.stringify(v)) as T
 
@@ -105,7 +133,7 @@ export interface EngineOptions {
   rand?: () => number
 }
 
-export function createEngine(opts: EngineOptions): Engine & { /** test hook */ _core(): Core } {
+export function createEngine(opts: EngineOptions): Engine & { _core(): Core } {
   const { show } = opts
   const now = opts.now ?? (() => Date.now())
   const rand = opts.rand ?? (() => Math.random())
@@ -124,32 +152,44 @@ export function createEngine(opts: EngineOptions): Engine & { /** test hook */ _
 
   const seg = (i = core.cursor) => show.segments[i]
   const mod = (i = core.cursor): GameModule<any, any> => GAMES[seg(i).type]
-  const ctx = (r = 0): Ctx => ({ now: now(), rand: r, teams: show.teams, scores: scoresOf(core.log, teamIds), stars: core.stars, log: core.log, roster: core.roster, recent: core.recent, mingle: show.mingle })
+  /** No families set up yet? Each team acts as one family so nothing breaks. */
+  const families = (c = core): Family[] => (c.families.length ? c.families : show.teams.map((t) => ({ name: t.name, team: t.id, emoji: t.emoji, pseudo: true })))
+  const famTotals = (c = core) => familyTotals({ families: families(c), log: c.log })
+  const totals = (c = core) => ({ fam: famTotals(c), wins: teamWinsOf(c.log, teamIds) })
+  const ctx = (r = 0, c = core): Ctx => ({
+    now: now(), rand: r, teams: show.teams, scores: teamWinsOf(c.log, teamIds), stars: famTotals(c), log: c.log, roster: c.roster,
+    recent: c.recent, mingle: show.mingle, families: families(c), people: c.people, turns: c.turns, clips: c.clips, segId: show.segments[c.cursor].id,
+  })
 
   function ensureGame(c: Core, i: number) {
     const s = show.segments[i]; const g = c.games[s.id]
-    if (!g || g.type !== s.type) c.games[s.id] = { type: s.type, state: GAMES[s.type].init(s, { ...ctx(), scores: scoresOf(c.log, teamIds), log: c.log, stars: c.stars, roster: c.roster, recent: c.recent }) }
+    if (!g || g.type !== s.type) c.games[s.id] = { type: s.type, state: GAMES[s.type].init(s, ctx(0, { ...c, cursor: i })) }
   }
   ensureGame(core, core.cursor)
+  core.segStart ??= totals()
 
   const emit = (f: Omit<Fx, 'id'>) => { fxBuf = [...fxBuf.slice(-11), { ...f, id: ++fxSeq }] }
 
-  /** Apply game effects to core + the UI fx stream. */
+  function addFamilyPoints(family: string, points: number, reason: string, segId: string, who?: string) {
+    if (!Number.isFinite(points) || points === 0) return
+    core.log = [...core.log, { kind: 'family', family, points, reason, who, seg: segId }]
+    const f = families().find((x) => x.name === family)
+    emit({ kind: 'family', name: `${f?.emoji ?? ''} ${family}`.trim(), points, team: f?.team })
+  }
+
   function applyFx(list: GameFx[] | undefined, segId: string) {
     for (const f of list ?? []) {
       switch (f.t) {
-        case 'score':
-          if (!teamIds.includes(f.team) || !Number.isFinite(f.points) || f.points === 0) break
-          core.log = [...core.log, { team: f.team, points: f.points, reason: f.reason, who: f.who, seg: segId }]
-          emit({ kind: 'score', team: f.team, points: f.points }); break
-        case 'player': {
-          core.individuals = { ...core.individuals, [f.name]: (core.individuals[f.name] ?? 0) + f.points }
-          // Catalog rule: 1 family star for each player who scored.
-          const fam = f.points > 0 ? core.roster.find((p) => p.name.toLowerCase() === f.name.toLowerCase())?.family : undefined
-          if (fam) core.stars = { ...core.stars, [fam]: (core.stars[fam] ?? 0) + 1 }
+        case 'teamWin': {
+          if (!teamIds.includes(f.team)) break
+          core.log = [...core.log, { kind: 'win', team: f.team, points: f.points, reason: f.reason, seg: segId }]
+          emit({ kind: 'score', team: f.team, points: 1 })
+          for (const fam of families().filter((x) => x.team === f.team)) addFamilyPoints(fam.name, f.points, `${f.reason}: team win`, segId)
           break
         }
-        case 'played': core.recent = [...f.names.slice().reverse(), ...core.recent.filter((r) => !f.names.includes(r))].slice(0, 12); break
+        case 'family': if (families().some((x) => x.name === f.family)) addFamilyPoints(f.family, f.points, f.reason, segId, f.who); break
+        case 'turn': core.turns = { ...core.turns, [f.family]: (core.turns[f.family] ?? 0) + 1 }; break
+        case 'played': core.recent = [...f.names, ...core.recent.filter((r) => !f.names.includes(r))].slice(0, 12); break
         case 'sfx': emit({ kind: 'sfx', name: f.name }); break
         case 'confetti': emit({ kind: 'confetti', team: f.team }); break
         case 'toast': emit({ kind: 'toast', text: f.text }); break
@@ -162,32 +202,49 @@ export function createEngine(opts: EngineOptions): Engine & { /** test hook */ _
 
   function persist() {
     if (!storage) return
-    try { storage.setItem(storageKey(show.id), JSON.stringify({ v: SAVE_VERSION, showId: show.id, core, history, fxSeq } satisfies Saved)) } catch { /* private mode / quota: keep running */ }
+    try { storage.setItem(storageKey(show.id), JSON.stringify({ v: SAVE_VERSION, showId: show.id, core, history, fxSeq } satisfies Saved)) } catch { /* private mode / quota */ }
+  }
+
+  function standingsScene(prev: { fam: Record<string, number>; wins: Record<string, number> }, title: string, eyebrow?: string, headline?: string): StandingsScene {
+    const fam = famTotals(); const fams = families()
+    const now: FamilyRow[] = fams.map((f) => ({ name: f.name, emoji: f.emoji, team: f.team, points: fam[f.name] ?? 0 })).sort((a, b) => b.points - a.points || a.name.localeCompare(b.name))
+    return { type: 'standings', title, eyebrow, now, prev: prev.fam, teamWins: teamWinsOf(core.log, teamIds), prevTeamWins: prev.wins, headline }
   }
 
   function build(): Snapshot {
     const c = ctx(); const s = seg(); const g = mod(); const st = core.games[s.id].state
     let scene: Scene; let actions: HostAction[]; let hint: string | undefined
-    try { scene = g.scene(st, s, c) } catch { scene = { type: 'hero', title: 'Oops, hang tight!', lede: 'Press ← to undo, or ] to skip this game.' } }
-    try { actions = g.actions(st, s, c) } catch { actions = [] }
-    try { hint = g.hint?.(st, s, c) } catch { hint = undefined }
+    if (core.interstitial) {
+      scene = standingsScene(core.interstitial, 'The Standings', s.title, core.interstitial.headline)
+      actions = [{ id: 'next', label: 'Next game ▶', keys: [' ', 'enter', 'arrowright', 'pagedown'], tone: 'primary', primary: true, big: true }]
+      hint = 'Standings after this game. Read out who moved up!'
+    } else {
+      try { scene = g.scene(st, s, c) } catch { scene = { type: 'hero', title: 'Oops, hang tight!', lede: 'Press ← to undo, or ] to skip this game.' } }
+      if (scene.type === 'board') scene = standingsScene(core.lastBoard ?? { fam: {}, wins: {} }, scene.title, scene.eyebrow)
+      try { actions = g.actions(st, s, c) } catch { actions = [] }
+      try { hint = g.hint?.(st, s, c) } catch { hint = undefined }
+    }
     const nextSeg = show.segments[core.cursor + 1]
     const elapsed = core.startedAt ? Math.max(0, Math.floor((c.now - core.startedAt) / 1000)) : 0
     const planned = show.segments.slice(0, core.cursor).reduce((n, x) => n + (x.minutes ?? 0) * 60, 0)
     const t = core.timer
     const cueFired = core.cue ? c.now >= core.cue.endsAt : false
+    const fam = famTotals()
     return {
       rev: ++rev,
       show: { id: show.id, title: show.title, subtitle: show.subtitle, teams: show.teams },
       segments: show.segments.map((x, i) => ({ id: x.id, title: x.title, kind: x.kind, emoji: x.emoji, minutes: x.minutes, who: x.who, optional: x.optional, visited: i < core.cursor })),
       cursor: core.cursor, notes: s.notes, hint, scene, actions,
-      scores: c.scores, stars: { ...core.stars }, roster: core.roster, recent: core.recent,
-      helpers: (() => { for (let k = core.cursor + 1; k < Math.min(show.segments.length, core.cursor + 4); k++) { const h = show.segments[k].helpers; if (h) return `For “${show.segments[k].title}”:\n${h}` } return undefined })(), next: nextSeg ? { title: nextSeg.title, props: nextSeg.props, emoji: nextSeg.emoji } : undefined,
+      scores: teamWinsOf(core.log, teamIds), stars: fam, roster: core.roster, recent: core.recent,
+      families: families().map((f) => ({ name: f.name, emoji: f.emoji, team: f.team, points: fam[f.name] ?? 0, members: core.people.filter((p) => p.family === f.name).map((p) => p.name) })).sort((a, b) => b.points - a.points || a.name.localeCompare(b.name)),
+      helpers: (() => { for (let k = core.cursor + 1; k < Math.min(show.segments.length, core.cursor + 4); k++) { const h = show.segments[k].helpers; if (h) return `For “${show.segments[k].title}”:\n${h}` } return undefined })(),
+      next: nextSeg ? { title: nextSeg.title, props: nextSeg.props, emoji: nextSeg.emoji } : undefined,
       cue: core.cue ? { label: cueFired ? '🔔 STOP THE MUSIC NOW!' : 'Armed: stop the music in 5–10 s (hidden from the room)', endsAt: core.cue.endsAt, fired: cueFired } : undefined,
       pacing: core.startedAt ? { elapsedSeconds: elapsed, offsetSeconds: elapsed - planned } : undefined,
       timer: t.endsAt !== undefined || t.leftMs !== undefined ? { endsAt: t.endsAt, leftMs: t.leftMs, totalMs: t.totalMs } : undefined,
       canBack: history.length > 0 || core.cursor > 0,
-      fx: fxBuf, log: core.log.map((l) => ({ team: l.team, points: l.points, reason: l.reason })),
+      fx: fxBuf,
+      log: core.log.map((l) => (l.kind === 'win' ? { team: l.team, points: 1, reason: `WIN: ${l.reason}` } : { team: families().find((f) => f.name === l.family)?.team ?? '', points: l.points, reason: `${l.family}: ${l.reason}` })),
     }
   }
 
@@ -198,38 +255,52 @@ export function createEngine(opts: EngineOptions): Engine & { /** test hook */ _
     listeners.forEach((l) => l())
   }
 
+  const leaveBoard = () => { if (core.interstitial || seg().type === 'board') core.lastBoard = totals() }
   const go = (i: number) => {
     if (!Number.isFinite(i)) return
     const next = Math.max(0, Math.min(show.segments.length - 1, i))
-    if (next === core.cursor) return
+    if (next === core.cursor && !core.interstitial) return
+    leaveBoard()
+    core.interstitial = undefined
     core.cursor = next
     if (next > 0 && !core.startedAt) core.startedAt = now()
     ensureGame(core, next)
+    core.segStart = totals()
     emit({ kind: 'sfx', name: 'whoosh' })
   }
 
   function runAction(act: ActionIn) {
+    if (core.interstitial) return
     const s = seg(); const g = mod(); const before = core.games[s.id].state
     const res = g.reduce(before, act, s, ctx(rand()))
-    const scored = (res.fx ?? []).some((f) => f.t === 'score' || f.t === 'player')
-    if (res.state === before && !scored) { applyFx(res.fx, s.id); return false } // no-op: only toasts/sounds
+    const scored = (res.fx ?? []).some((f) => f.t === 'teamWin' || f.t === 'family' || f.t === 'turn' || f.t === 'played')
+    if (res.state === before && !scored) { applyFx(res.fx, s.id); return }
     pushHistory()
     core.games = { ...core.games, [s.id]: { type: s.type, state: res.state } }
     applyFx(res.fx, s.id)
-    return true
+  }
+
+  const changed = (a: { fam: Record<string, number>; wins: Record<string, number> }, b: typeof a) => JSON.stringify(a) !== JSON.stringify(b)
+  const headlineFor = (segId: string) => {
+    const w = [...core.log].reverse().find((l) => l.kind === 'win' && l.seg === segId)
+    if (w && w.kind === 'win') { const t = show.teams.find((x) => x.id === w.team); return `${t?.emoji ?? ''} ${t?.name ?? w.team} won ${seg().title}!` }
+    return `${seg().title}: points are in!`
   }
 
   function dispatchInner(cmd: Command) {
     switch (cmd.type) {
       case 'advance': {
-        const s = seg(); const g = mod(); const st = core.games[s.id].state; const c = ctx()
+        if (core.interstitial) { pushHistory(); if (core.cursor >= show.segments.length - 1) { leaveBoard(); core.interstitial = undefined; return } go(core.cursor + 1); return }
+        const s = seg(); const g = mod(); const st = core.games[s.id].state
         if (g.done(st, s)) {
+          const now = totals()
+          if (SCORED.has(s.type) && core.segStart && changed(core.segStart, now)) { pushHistory(); core.interstitial = { ...core.segStart, headline: headlineFor(s.id) }; emit({ kind: 'sfx', name: 'jingle' }); return }
           if (core.cursor >= show.segments.length - 1) { emit({ kind: 'toast', text: 'That’s the end of the show 🎄' }); return }
           pushHistory(); go(core.cursor + 1); return
         }
-        const prim = g.actions(st, s, c).find((a: HostAction) => a.primary)
+        const prim = g.actions(st, s, ctx()).find((a: HostAction) => a.primary)
         if (!prim) return
-        if (prim.disabled) { emit({ kind: 'toast', text: seg().type === 'contest' ? 'Pick the players first 👆' : 'Not yet!' }); return }
+        if (prim.disabled) { emit({ kind: 'toast', text: 'Not yet!' }); return }
         runAction({ id: prim.id, arg: prim.arg })
         return
       }
@@ -242,22 +313,68 @@ export function createEngine(opts: EngineOptions): Engine & { /** test hook */ _
       case 'goto': pushHistory(); go(cmd.index); return
       case 'action': runAction({ id: cmd.id, arg: cmd.arg, text: cmd.text }); return
       case 'score': {
+        // Manual team-win adjust: +1 logs a win (and family points), -1 removes that team's last win.
         if (!teamIds.includes(cmd.team) || !isNum(cmd.delta) || cmd.delta === 0) return
-        pushHistory(); applyFx([{ t: 'score', team: cmd.team, points: cmd.delta, reason: cmd.reason ?? 'Manual adjustment' }, { t: 'sfx', name: cmd.delta > 0 ? 'ding' : 'wrong' }], seg().id); return
+        pushHistory()
+        if (cmd.delta > 0) applyFx([{ t: 'teamWin', team: cmd.team, points: 1, reason: cmd.reason ?? 'Host awarded' }, { t: 'sfx', name: 'ding' }], seg().id)
+        else {
+          const idx = core.log.map((l) => l.kind === 'win' && l.team === cmd.team).lastIndexOf(true)
+          if (idx >= 0) core.log = core.log.filter((_, i) => i !== idx)
+          emit({ kind: 'sfx', name: 'wrong' })
+        }
+        return
+      }
+      case 'familyScore': {
+        if (!families().some((f) => f.name === cmd.family) || !isNum(cmd.delta) || cmd.delta === 0) return
+        pushHistory(); addFamilyPoints(cmd.family, cmd.delta, 'Host adjustment', seg().id); emit({ kind: 'sfx', name: cmd.delta > 0 ? 'ding' : 'wrong' }); return
+      }
+      case 'family': {
+        const name = cmd.name.trim(); if (!name) return
+        pushHistory()
+        if (cmd.op === 'remove') { core.families = core.families.filter((f) => f.name !== name); core.people = core.people.filter((p) => p.family !== name); return }
+        if (!teamIds.includes(cmd.team)) return
+        const i = core.families.findIndex((f) => f.name.toLowerCase() === name.toLowerCase())
+        if (i >= 0) core.families = core.families.map((f, k) => (k === i ? { ...f, team: cmd.team } : f))
+        else core.families = [...core.families, { name, team: cmd.team, emoji: pickEmoji(core.families) }]
+        return
+      }
+      case 'person': {
+        const name = cmd.name.trim(); if (!name) return
+        pushHistory()
+        core.people = core.people.filter((p) => p.name.toLowerCase() !== name.toLowerCase())
+        if (cmd.op === 'add' && core.families.some((f) => f.name === cmd.family)) core.people = [...core.people, { name, family: cmd.family }]
+        return
+      }
+      case 'clip': {
+        const prev = core.clips[cmd.key] ?? {}
+        const next = { ...core.clips }
+        if (cmd.patch === null) delete next[cmd.key]
+        else next[cmd.key] = { ...prev, ...Object.fromEntries(Object.entries(cmd.patch).filter(([, v]) => v !== undefined)) }
+        core.clips = next; return
       }
       case 'star': {
         const f = cmd.family.trim(); if (!f) return
-        pushHistory(); core.stars = { ...core.stars, [f]: Math.max(0, (core.stars[f] ?? 0) + (cmd.delta ?? 1)) }; emit({ kind: 'sfx', name: 'ding' }); return
+        if (families().some((x) => x.name === f)) { pushHistory(); addFamilyPoints(f, cmd.delta ?? 1, 'Host star', seg().id) }
+        return
       }
       case 'winner': {
         const name = cmd.name.trim(); if (!name) return
         pushHistory()
-        const family = cmd.family ?? core.roster.find((p) => p.name.toLowerCase() === name.toLowerCase())?.family
         core.recent = [name, ...core.recent.filter((r) => r !== name)].slice(0, 12)
-        if (family) core.stars = { ...core.stars, [family]: (core.stars[family] ?? 0) + 1 }
-        emit({ kind: 'toast', text: family ? `🏆 ${name}! ⭐ for ${family}. Pick a prize!` : `🏆 ${name}! Pick a prize!` }); emit({ kind: 'confetti' }); emit({ kind: 'sfx', name: 'win' }); return
+        emit({ kind: 'toast', text: `🏆 ${name}! Pick a prize!` }); emit({ kind: 'confetti' }); emit({ kind: 'sfx', name: 'win' }); return
       }
-      case 'roster': { pushHistory(); core.roster = parseRoster(cmd.text, show); emit({ kind: 'toast', text: `📋 ${core.roster.length} people loaded` }); return }
+      case 'roster': {
+        pushHistory()
+        // "Name, Family, Team" lines also create families + people.
+        const people = parseRoster(cmd.text, show)
+        core.roster = people
+        for (const p of people) {
+          if (!p.family) continue
+          if (!core.families.some((f) => f.name === p.family)) core.families = [...core.families, { name: p.family, team: p.team ?? teamIds[core.families.length % teamIds.length], emoji: pickEmoji(core.families) }]
+          if (!core.people.some((x) => x.name === p.name)) core.people = [...core.people, { name: p.name, family: p.family }]
+        }
+        emit({ kind: 'toast', text: `📋 ${people.length} people loaded` }); return
+      }
       case 'cue': {
         if (cmd.op === 'cancel') { core.cue = undefined; return }
         const lo = cmd.minSec ?? 5, hi = Math.max(lo, cmd.maxSec ?? 10)
@@ -265,7 +382,7 @@ export function createEngine(opts: EngineOptions): Engine & { /** test hook */ _
       }
       case 'timer': {
         const t = core.timer; const n = now()
-        if (cmd.op === 'cycle') { const i = TIMER_PRESETS.indexOf(Math.round(t.totalMs / 1000)); core.timer = { totalMs: TIMER_PRESETS[(i + 1) % TIMER_PRESETS.length] * 1000, leftMs: TIMER_PRESETS[(i + 1) % TIMER_PRESETS.length] * 1000 }; return }
+        if (cmd.op === 'cycle') { const i = TIMER_PRESETS.indexOf(Math.round(t.totalMs / 1000)); const ms = TIMER_PRESETS[(i + 1) % TIMER_PRESETS.length] * 1000; core.timer = { totalMs: ms, leftMs: ms }; return }
         if (cmd.op === 'reset') { core.timer = { totalMs: t.totalMs, leftMs: t.totalMs }; return }
         if (t.endsAt !== undefined) core.timer = { totalMs: t.totalMs, leftMs: Math.max(0, t.endsAt - n) }
         else core.timer = { totalMs: t.totalMs, endsAt: n + (t.leftMs && t.leftMs > 0 ? t.leftMs : t.totalMs) }
@@ -273,7 +390,9 @@ export function createEngine(opts: EngineOptions): Engine & { /** test hook */ _
       }
       case 'resetShow': {
         try { storage?.setItem(storageKey(show.id) + ':backup', JSON.stringify({ v: SAVE_VERSION, showId: show.id, core, history: [], fxSeq } satisfies Saved)) } catch { /* ignore */ }
-        core = freshCore(show); history = []; ensureGame(core, 0); return
+        // Keep the game-day families/people; wipe scores and progress.
+        const keep = { families: core.families, people: core.people, roster: core.roster, clips: core.clips }
+        core = { ...freshCore(show), ...keep }; history = []; ensureGame(core, 0); core.segStart = totals(); return
       }
     }
   }
@@ -281,7 +400,6 @@ export function createEngine(opts: EngineOptions): Engine & { /** test hook */ _
   function dispatch(cmd: Command) {
     const backup = { core: clone(core), history: history.slice(), fxBuf: fxBuf.slice() }
     try { dispatchInner(cmd) } catch (e) {
-      // Never let a bug blank the screen mid-party: restore and tell the host.
       core = backup.core; history = backup.history; fxBuf = backup.fxBuf
       emit({ kind: 'toast', text: 'Hmm, that didn’t work. Nothing changed.' })
       if (typeof console !== 'undefined') console.error('[engine] dispatch failed', cmd, e)

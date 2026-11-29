@@ -1,95 +1,73 @@
 import type { HeatScene, HostAction } from '../../contract'
 import type { ContestDef } from '../schema'
 import type { Ctx, GameFx, GameModule } from '../types'
-import { primary, nextAction } from '../types'
+import { familyOf, nextAction, primary, teamOfFamily } from '../types'
 
-export interface Entry { name: string; team: string; size: number; members: string[] }
+/**
+ * Any on-your-feet game: rules -> (optional) who's playing -> GO -> pick the winner.
+ * The WINNER's TEAM wins the game: every family on that team gets `teamWinPoints`.
+ * Names are optional; with no names the host just presses the winning team.
+ */
+export interface Entry { name: string; team: string; members: string[] }
 export interface ContestState {
   phase: 'rules' | 'setup' | 'ready' | 'live' | 'pick' | 'result'
   revealed: number
   entries: Entry[]
   endsAt?: number
-  picks: number[]
-  /** Per-person points by entry, filled on commit. */
-  points?: number[]
+  winner?: { team: string; entry?: number }
   heat: number
 }
 
-const GENERIC = /^(Player|Pair|Team) \d+$/
 const splitPair = (s: string) => s.split(/\s*(?:&|\+|\band\b)\s*/i).map((x) => x.trim()).filter(Boolean)
-
 function resolveTeam(token: string, c: Ctx): string | undefined {
   const t = token.trim().toLowerCase(); if (!t) return undefined
   return c.teams.find((x) => x.id.toLowerCase() === t || x.name.toLowerCase() === t)?.id
     ?? c.teams.find((x) => [x.id, ...x.name.split(/\s+/)].some((w) => w.toLowerCase().startsWith(t)))?.id
 }
+/** Team for a person: their family's team, else roster team. */
+export function teamOfPerson(name: string, c: Ctx): string | undefined {
+  return teamOfFamily(c, familyOf(c, name)) ?? c.roster.find((p) => p.name.toLowerCase().startsWith(name.toLowerCase()))?.team
+}
 
-/** "6" | "Ava:R, Ben:L, Cal" | "Ana & Ben:R, Cy & Di:L" -> entries. Never throws. */
-export function parseEntries(text: string, d: Pick<ContestDef, 'format' | 'defaultSideSize'>, c: Ctx): Entry[] {
-  const raw = text.trim()
-  if (d.format === 'team') {
-    const n = Math.max(1, Math.min(40, parseInt(raw, 10) || d.defaultSideSize))
-    return c.teams.map((t) => ({ name: t.name, team: t.id, size: n, members: [] }))
-  }
-  const size = d.format === 'pair' ? 2 : 1
-  if (/^\d+$/.test(raw)) {
-    const n = Math.max(2, Math.min(24, parseInt(raw, 10)))
-    return Array.from({ length: n }, (_, i) => ({ name: `${size === 2 ? 'Pair' : 'Player'} ${i + 1}`, team: c.teams[i % c.teams.length].id, size, members: [] }))
-  }
+/** "Ava, Ben, Cal:R" | "Ana & Ben, Cy & Di" -> entries. Team from the family roster unless given. Never throws. */
+export function parseEntries(text: string, d: Pick<ContestDef, 'format'>, c: Ctx): Entry[] {
+  if (d.format === 'team') return c.teams.map((t) => ({ name: t.name, team: t.id, members: [] }))
   const out: Entry[] = []
-  raw.split(/[,\n;]+/).map((s) => s.trim()).filter(Boolean).slice(0, 24).forEach((tok, i) => {
+  text.split(/[,\n;]+/).map((s) => s.trim()).filter(Boolean).slice(0, 24).forEach((tok, i) => {
     const m = tok.match(/^(.*?)(?:\s*:\s*([^:]+))?$/)
-    const name = (m?.[1] ?? tok).trim() || `Player ${i + 1}`
-    const members = size === 2 ? splitPair(name) : [name]
-    const rosterTeam = c.roster.find((p) => p.name.toLowerCase().startsWith(members[0].toLowerCase()))?.team
-    const team = (m?.[2] && resolveTeam(m[2], c)) || rosterTeam || c.teams[i % c.teams.length].id
-    out.push({ name, team, size, members })
+    const name = (m?.[1] ?? tok).trim(); if (!name || /^\d+$/.test(name)) return
+    const members = d.format === 'pair' ? splitPair(name) : [name]
+    const team = (m?.[2] && resolveTeam(m[2], c)) || teamOfPerson(members[0], c) || c.teams[i % c.teams.length].id
+    out.push({ name, team, members })
   })
   return out
 }
 
-/** Per-person team points for each entry. */
-export function computePoints(n: number, picks: number[], scoring: ContestDef['scoring']): number[] {
-  const pts = Array<number>(n).fill(0)
-  if (scoring.mode === 'last') {
-    const last = picks[0]
-    for (let i = 0; i < n; i++) pts[i] = i === last ? 0 : scoring.others
-  } else {
-    picks.slice(0, scoring.ranks.length).forEach((idx, k) => { if (idx >= 0 && idx < n) pts[idx] = scoring.ranks[k] })
-  }
-  return pts
-}
-
-const picksNeeded = (d: ContestDef, n: number) => (d.scoring.mode === 'last' ? 1 : Math.min(d.scoring.ranks.length, n))
-const ordinal = (n: number) => ['1st', '2nd', '3rd'][n] ?? `${n + 1}th`
+const teamName = (c: Ctx, id: string) => { const t = c.teams.find((x) => x.id === id); return t ? `${t.emoji} ${t.name}` : id }
 
 export const contest: GameModule<ContestDef, ContestState> = {
   type: 'contest',
-  init: (d, c) => ({ phase: 'rules', revealed: 0, entries: d.format === 'team' ? parseEntries('', d, c) : [], picks: [], heat: 1 }),
+  init: (d, c) => ({ phase: 'rules', revealed: 0, entries: d.format === 'team' ? parseEntries('', d, c) : [], heat: 1 }),
 
   actions: (st, d, c) => {
     const out: HostAction[] = []
-    const needed = picksNeeded(d, st.entries.length)
     switch (st.phase) {
       case 'rules':
-        out.push(st.revealed < d.rules.length ? primary('rule', `Show rule ${st.revealed + 1} of ${d.rules.length} ▶`) : primary('toSetup', 'Who’s playing? ▶'))
+        out.push(st.revealed < d.rules.length ? primary('rule', `Show rule ${st.revealed + 1} of ${d.rules.length} ▶`) : primary('toSetup', d.format === 'team' ? 'Line up! ▶' : 'Who’s playing? ▶'))
         out.push({ id: 'skipRules', label: 'Skip rules', keys: ['k'], tone: 'neutral' })
         break
-      case 'setup': {
-        const ask = d.format === 'team' ? 'How many per side?' : 'Who’s playing? (names, or a number)'
-        const who = { id: 'players', label: d.format === 'team' ? '👥 People per side' : '👥 Who’s playing?', keys: ['n'], prompt: { title: ask, placeholder: d.format === 'team' ? '4' : 'Ava:R, Ben:L, Cal…  or  6', suggestions: d.format === 'team' ? ['3', '4', '5', '6', '8'] : ['4', '5', '6', '8', ...c.recent], optional: false } }
-        if (!st.entries.length) out.push({ ...who, tone: 'primary', primary: true, big: true })
-        else { out.push(primary('ready', 'Ready… set… ▶')); out.push({ ...who, tone: 'neutral' }) }
+      case 'setup':
+        out.push(primary('ready', st.entries.length || d.format === 'team' ? 'Ready… set… ▶' : 'Ready… set… (no names) ▶'))
+        if (d.format !== 'team') out.push({ id: 'players', label: st.entries.length ? '👥 Change players' : '👥 Add player names (optional)', keys: ['n'], tone: 'neutral', prompt: { title: d.format === 'pair' ? 'Pairs playing? (Ana & Ben, Cy & Di)' : 'Who’s playing? (names, comma separated)', placeholder: 'Ava, Ben, Cal…', suggestions: [...new Set([...c.recent, ...c.people.map((p) => p.name)])], optional: true } })
         break
-      }
       case 'ready': out.push(primary('go', '🏁 GO! ▶')); break
-      case 'live': out.push(primary('stop', 'Time! Pick results ▶')); break
+      case 'live': out.push(primary('stop', '🏆 Who won? ▶')); break
       case 'pick':
-        out.push(primary('commit', 'Score it ▶', { disabled: st.picks.length < needed }))
-        st.entries.forEach((e, i) => { if (!st.picks.includes(i)) out.push({ id: 'pick', label: `${i + 1}. ${e.name}`, keys: i < 9 ? [String(i + 1)] : [], tone: 'team', team: e.team, arg: i }) })
+        if (st.entries.length && d.format !== 'team') st.entries.slice(0, 9).forEach((e, i) => out.push({ id: 'win', label: `🏆 ${e.name}`, keys: [String(i + 1)], tone: 'team', team: e.team, arg: i, big: false }))
+        c.teams.forEach((t, i) => out.push({ id: 'winTeam', label: `🏆 ${t.emoji} ${t.name} won`, keys: st.entries.length && d.format !== 'team' ? [] : [String(i + 1)], tone: 'team', team: t.id, arg: t.id, big: !st.entries.length || d.format === 'team' }))
         break
       case 'result':
-        out.push(nextAction())
+        out.push(nextAction('See the standings ▶'))
         out.push({ id: 'again', label: '🔁 Run another heat', keys: ['a'], tone: 'neutral' })
         break
     }
@@ -97,72 +75,64 @@ export const contest: GameModule<ContestDef, ContestState> = {
   },
 
   reduce: (st, a, d, c) => {
+    const finish = (team: string, entry?: number) => {
+      const e = entry === undefined ? undefined : st.entries[entry]
+      const fx: GameFx[] = [{ t: 'teamWin', team, points: d.teamWinPoints, reason: `${d.title}${st.heat > 1 ? ` (heat ${st.heat})` : ''}` }, { t: 'confetti', team }, { t: 'sfx', name: 'win' }]
+      const played = st.entries.flatMap((x) => x.members)
+      // winner first, so Remember Me suggests the person who just won
+      const names = e ? [...e.members, ...played.filter((p) => !e.members.includes(p))] : played
+      if (names.length) fx.push({ t: 'played', names })
+      return { state: { ...st, phase: 'result' as const, winner: { team, entry }, endsAt: undefined }, fx }
+    }
     switch (a.id) {
       case 'rule': if (st.phase === 'rules' && st.revealed < d.rules.length) return { state: { ...st, revealed: st.revealed + 1 }, fx: [{ t: 'sfx', name: 'pop' }] }; break
-      case 'toSetup': if (st.phase === 'rules') return { state: { ...st, phase: 'setup', revealed: d.rules.length }, fx: [{ t: 'sfx', name: 'whoosh' }] }; break
-      case 'skipRules': if (st.phase === 'rules') return { state: { ...st, phase: 'setup', revealed: d.rules.length } }; break
+      case 'toSetup': case 'skipRules': if (st.phase === 'rules') return { state: { ...st, phase: 'setup', revealed: d.rules.length }, fx: [{ t: 'sfx', name: 'whoosh' }] }; break
       case 'players': {
-        if (st.phase !== 'setup' || !a.text?.trim()) break
-        const entries = parseEntries(a.text, d, c)
-        if (entries.length < (d.format === 'team' ? 2 : 2)) return { state: st, fx: [{ t: 'toast', text: 'Need at least 2 players' }] }
-        return { state: { ...st, entries }, fx: [{ t: 'sfx', name: 'pop' }] }
+        if (st.phase !== 'setup' || d.format === 'team') break
+        return { state: { ...st, entries: parseEntries(a.text ?? '', d, c) }, fx: [{ t: 'sfx', name: 'pop' }] }
       }
-      case 'ready': if (st.phase === 'setup' && st.entries.length >= 2) return { state: { ...st, phase: 'ready' }, fx: [{ t: 'sfx', name: 'whoosh' }] }; break
+      case 'ready': if (st.phase === 'setup') return { state: { ...st, phase: 'ready' }, fx: [{ t: 'sfx', name: 'whoosh' }] }; break
       case 'go': if (st.phase === 'ready') return { state: { ...st, phase: 'live', endsAt: d.timerSeconds ? c.now + d.timerSeconds * 1000 : undefined }, fx: [{ t: 'sfx', name: 'horn' }] }; break
-      case 'stop': if (st.phase === 'live') return { state: { ...st, phase: 'pick', endsAt: undefined, picks: [] }, fx: [{ t: 'sfx', name: 'buzz' }] }; break
-      case 'pick': {
+      case 'stop': if (st.phase === 'live') return { state: { ...st, phase: 'pick', endsAt: undefined }, fx: [{ t: 'sfx', name: 'buzz' }] }; break
+      case 'win': {
         const i = Number(a.arg)
-        if (st.phase !== 'pick' || !Number.isInteger(i) || i < 0 || i >= st.entries.length || st.picks.includes(i)) break
-        if (st.picks.length >= picksNeeded(d, st.entries.length)) break
-        return { state: { ...st, picks: [...st.picks, i] }, fx: [{ t: 'sfx', name: 'pop' }] }
+        if (st.phase !== 'pick' || !Number.isInteger(i) || !st.entries[i]) break
+        return finish(st.entries[i].team, i)
       }
-      case 'commit': {
-        if (st.phase !== 'pick' || st.picks.length < picksNeeded(d, st.entries.length)) break
-        const points = computePoints(st.entries.length, st.picks, d.scoring)
-        const fx: GameFx[] = []
-        const byTeam: Record<string, number> = {}
-        st.entries.forEach((e, i) => {
-          const per = points[i]; if (per <= 0) return
-          byTeam[e.team] = (byTeam[e.team] ?? 0) + per * (d.perPerson ? e.size : 1)
-          for (const m of e.members) if (!GENERIC.test(m)) fx.push({ t: 'player', name: m, points: per })
-        })
-        const played = st.entries.flatMap((e) => e.members).filter((m) => !GENERIC.test(m))
-        for (const [team, pts] of Object.entries(byTeam)) fx.push({ t: 'score', team, points: pts, reason: `${d.title}${st.heat > 1 ? ` (heat ${st.heat})` : ''}` })
-        const top = Object.entries(byTeam).sort((x, y) => y[1] - x[1])[0]
-        if (top) fx.push({ t: 'confetti', team: top[0] }, { t: 'sfx', name: 'win' })
-        else fx.push({ t: 'sfx', name: 'ding' })
-        if (played.length) fx.push({ t: 'played', names: played })
-        return { state: { ...st, phase: 'result', points }, fx }
+      case 'winTeam': {
+        const t = String(a.arg)
+        if (st.phase !== 'pick' || !c.teams.some((x) => x.id === t)) break
+        return finish(t, d.format === 'team' ? st.entries.findIndex((e) => e.team === t) : undefined)
       }
-      case 'again': if (st.phase === 'result') return { state: { ...st, phase: 'setup', picks: [], points: undefined, entries: d.format === 'team' ? st.entries : [], heat: st.heat + 1 } }; break
+      case 'again': if (st.phase === 'result') return { state: { ...st, phase: 'setup', winner: undefined, entries: d.format === 'team' ? st.entries : [], heat: st.heat + 1 } }; break
     }
     return { state: st }
   },
 
   scene: (st, d, c): HeatScene => {
-    const needed = picksNeeded(d, st.entries.length)
+    const famCount = st.winner ? c.families.filter((f) => f.team === st.winner!.team).length : 0
     const banner =
+      st.phase === 'setup' ? (d.format === 'team' ? 'Teams, line up!' : 'Who’s playing?') :
       st.phase === 'ready' ? 'Ready… set…' :
       st.phase === 'live' ? 'GO GO GO! 🏃' :
-      st.phase === 'pick' ? (d.scoring.mode === 'last' ? 'Who was LAST to finish? 👇' : `Who finished ${ordinal(st.picks.length)}? 👇`) :
-      st.phase === 'result' ? (() => { const t: Record<string, number> = {}; st.entries.forEach((e, i) => { const p = (st.points?.[i] ?? 0) * (d.perPerson ? e.size : 1); if (p) t[e.team] = (t[e.team] ?? 0) + p }); return Object.entries(t).map(([id, p]) => `${c.teams.find((x) => x.id === id)?.emoji ?? ''} +${p}`).join('   ') || 'No points this round' })() :
-      st.phase === 'setup' ? 'Who’s playing?' : undefined
-    void needed
+      st.phase === 'pick' ? 'And the winner is… 🥁' :
+      st.phase === 'result' && st.winner ? `🏆 ${st.winner.entry !== undefined && d.format !== 'team' ? `${st.entries[st.winner.entry].name} wins it for ` : ''}${teamName(c, st.winner.team)}!${famCount ? ` +${d.teamWinPoints} for ${famCount === 1 ? 'their family' : `all ${famCount} families`}` : ''}` : undefined
     return {
-      type: 'heat', eyebrow: d.eyebrow ?? (d.who ? `${d.who}` : undefined), title: d.heading ?? d.title, round: st.heat > 1 ? `Heat ${st.heat}` : undefined,
+      type: 'heat', eyebrow: d.eyebrow ?? d.who, title: d.heading ?? d.title, round: st.heat > 1 ? `Heat ${st.heat}` : undefined,
       phase: st.phase, rules: d.rules, revealed: st.revealed, endsAt: st.endsAt, banner,
-      contestants: st.entries.map((e, i) => {
-        const k = st.picks.indexOf(i)
-        const rank: number | 'last' | undefined = k < 0 ? undefined : d.scoring.mode === 'last' ? 'last' : k + 1
-        return { name: e.name, team: e.team, size: e.size, rank, points: st.points?.[i] }
-      }),
+      contestants: (d.format === 'team' || st.entries.length ? st.entries : []).map((e, i) => ({
+        name: e.name, team: e.team, size: e.members.length || undefined,
+        rank: st.phase === 'result' && st.winner && (st.winner.entry === i || (st.winner.entry === undefined && false)) ? 1 : undefined,
+        points: st.phase === 'result' && st.winner && st.winner.team === e.team ? d.teamWinPoints : undefined,
+      })),
+      winner: st.winner?.entry,
     }
   },
 
   done: (st) => st.phase === 'result',
   hint: (st, d) => {
-    if (st.phase === 'setup') return d.format === 'team' ? 'Press N to change people per side, or Space to continue' : 'Type names (Ava:R, Ben:L) or just a number. Team is optional.'
-    if (st.phase === 'pick') return d.scoring.mode === 'last' ? 'Press the number of the LAST finisher, then Space' : `Press numbers in finishing order (${st.picks.length}/${picksNeeded(d, st.entries.length)}), then Space`
+    if (st.phase === 'setup') return d.format === 'team' ? 'Space when both teams are lined up' : 'Names are optional (N). Space to start without them.'
+    if (st.phase === 'pick') return 'Press the winner. Their TEAM wins: every family on it gets a point. (Both finalists on one team? That team has already won. Play the final for glory and the prize table.)'
     return undefined
   },
 }

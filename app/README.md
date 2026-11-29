@@ -87,7 +87,22 @@ Add `src/engine/games/<name>.ts` (a pure module: `init`, `actions`, `reduce`, `s
 
 Everything is also reachable with a mouse: buttons, click stage = next, right-click = back, wheel. Prompts offer clickable suggestions (player counts, who just played).
 
-**Scoring** follows the catalog: each game's points are in its `scoring`; per-person points multiply by people in the entry (pairs = 2, a team side = its players); every scoring player on the roster earns their family a ⭐. Paste the roster (`Ctrl+K` → roster: `Name, Family, Team` per line) to automate stars and team lookup.
+## Scoring (one clear regime)
+
+| What happens | Points |
+|---|---|
+| Your **team wins a game** (relay, Candy Cane Grab, or a solo game your teammate wins) | **+1 to EVERY family on that team**, and the team gets a WIN |
+| **Trivia** (Finish the Jingle, kids', grown-ups', Home Alone, Christmas, Name That Tune) | Families take turns (the app always calls the family with the fewest turns). Right answer **+1 to that family**. Wrong → anyone else may steal for +1 |
+| **Remember Me** (host calls out a person, app picks one of the 4 mingle questions) | **+1 to the family that remembers**. The person's own family can't answer |
+| **Finale: Pass the Present** | **+3 to every family on the winning team** (a tie: both teams win) |
+
+- **Family points** are the main leaderboard (Family of the Night: $50). **Team wins** are counted separately (winning team: $25).
+- **Both finalists on the same team?** That team has already won the game; play the final for glory and the prize table.
+- After every game that changed the score, Space shows **The Standings** (Mario-Party style: rows re-rank, climbers glow, crown, NEW LEADER), then Space again for the next game.
+
+**Game day:** `⇧F` opens *Families & teams*: add each family, put it on a team, add its people. A one-person family is just a family of one. (Or paste `Name, Family, Team` lines.) This is saved in the browser with the scores.
+
+**YouTube clips (Finish the Jingle):** each jingle has a clip that plays and auto-pauses at the stop point; `V` plays it, the reveal plays the slogan. Stop points ship **untuned**: in the console's *clip tuner* press Play, then tap **STOP = now** right before the slogan (±¼ s nudges). Paste any YouTube link to replace a clip. Without internet the question still works (read it aloud).
 
 ## Deploying to GitHub Pages
 

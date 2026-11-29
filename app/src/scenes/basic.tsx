@@ -1,6 +1,7 @@
-import { motion } from 'motion/react'
+import { AnimatePresence, motion } from 'motion/react'
+import { YouTubeClip } from '../lib/youtube'
 import type { CardsScene, HeroScene, QuestionScene, StepsScene, TeamsScene } from '../contract'
-import { teamStyle, useSnap, useTeam } from '../stage/ctx'
+import { teamStyle, useAudible, useSnap } from '../stage/ctx'
 import { Countdown, Eyebrow, pop, spring } from './common'
 
 export function Hero({ s }: { s: HeroScene }) {
@@ -81,6 +82,15 @@ export function Teams({ s }: { s: TeamsScene }) {
             <span className="em">{t.emoji}</span>
             <h3>{t.name}</h3>
             <p>{s.blurbs[t.id]}</p>
+            {!!s.families?.[t.id]?.length && (
+              <div className="fam-list">
+                {s.families[t.id].map((f, k) => (
+                  <motion.span key={f.name} className="fam-chip" initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ ...spring, delay: 0.3 + k * 0.08 }}>
+                    <span className="av">{f.emoji}</span>{f.name}{f.members.length > 0 && <small>· {f.members.length}</small>}
+                  </motion.span>
+                ))}
+              </div>
+            )}
           </motion.div>
         ))}
       </div>
@@ -90,8 +100,8 @@ export function Teams({ s }: { s: TeamsScene }) {
 
 export function Question({ s }: { s: QuestionScene }) {
   const snap = useSnap()
-  const buzzed = useTeam(s.buzzed)
-  const winner = useTeam(s.winner)
+  const audible = useAudible()
+  const teamOf = (id?: string) => snap.show.teams.find((t) => t.id === id)
   if (s.interstitial) {
     return (
       <div className="scene hero">
@@ -101,32 +111,32 @@ export function Question({ s }: { s: QuestionScene }) {
       </div>
     )
   }
+  const turnTeam = teamOf(s.turn?.team); const byTeam = teamOf(s.answeredBy?.team)
+  const text = (
+    <div className={s.video ? 'qt' : undefined}>
+      <div className={`q-text ${s.question.length > 90 ? 'long' : ''}`}>{s.question}</div>
+      {s.answerRevealed && s.answer && (
+        <motion.div className="q-ans" initial={{ scale: 0.5, opacity: 0, rotate: -4 }} animate={{ scale: 1, opacity: 1, rotate: 0 }} transition={spring} data-testid="answer">{s.answer}</motion.div>
+      )}
+      {s.answerRevealed && s.answeredBy && <motion.div style={{ marginTop: 24 }} {...pop}><span className="pill" style={byTeam ? teamStyle(byTeam) : undefined}>{s.answeredBy.emoji} {s.answeredBy.family} +1!</span></motion.div>}
+    </div>
+  )
   return (
     <div className="scene">
       <div className="q-wrap">
         <div className="q-top">
           <div><Eyebrow>{s.eyebrow}</Eyebrow>{s.round && <span className="q-round">{s.round}</span>}</div>
           <div className="dots">{Array.from({ length: s.total }, (_, i) => <span key={i} className={`dot ${i === s.index ? 'on' : i < s.index ? 'done' : ''}`} />)}</div>
-          {s.tally && (
-            <div style={{ display: 'flex', gap: 18 }}>
-              {snap.show.teams.map((t) => <span key={t.id} className="pill" style={teamStyle(t)}>{t.emoji}<b>{s.tally?.[t.id] ?? 0}</b></span>)}
-            </div>
-          )}
         </div>
-        <motion.div className="q-card" key={s.index} initial={{ scale: 0.92, opacity: 0, rotate: -1 }} animate={{ scale: 1, opacity: 1, rotate: 0 }} transition={spring}>
-          {s.buzzed && !s.answerRevealed && (
-            <div className="buzz-row"><motion.div className="buzz-banner" style={teamStyle(buzzed)} initial={{ y: -60, scale: 0.5 }} animate={{ y: 0, scale: [1, 1.12, 1] }} transition={spring} data-testid="buzz-banner">
-              {buzzed.emoji} {buzzed.name} buzzed in!
-            </motion.div></div>
-          )}
-          {s.verdict && s.winner && <div className="verdict">{s.verdict === 'correct' ? '✅' : '❌'}</div>}
-          <div>
-            <div className={`q-text ${s.question.length > 90 ? 'long' : ''}`}>{s.question}</div>
-            {s.answerRevealed && s.answer && (
-              <motion.div className="q-ans" initial={{ scale: 0.5, opacity: 0, rotate: -4 }} animate={{ scale: 1, opacity: 1, rotate: 0 }} transition={spring} data-testid="answer">{s.answer}</motion.div>
-            )}
-            {s.answerRevealed && s.winner && <div style={{ marginTop: 28 }}><span className="pill" style={teamStyle(winner)}>{winner.emoji} {winner.name} got it!</span></div>}
-          </div>
+        <motion.div className="q-card" key={s.index} initial={{ scale: 0.92, opacity: 0, rotate: -1 }} animate={{ scale: 1, opacity: 1, rotate: 0 }} transition={spring} style={{ marginTop: 40 }}>
+          <AnimatePresence mode="wait">
+            {s.steal ? (
+              <div className="turn-row" key="steal"><motion.div className="turn-chip steal" initial={{ y: -60, scale: 0.5 }} animate={{ y: 0, scale: 1 }} transition={spring} data-testid="steal">👀 STEAL! Anyone else?</motion.div></div>
+            ) : s.turn ? (
+              <div className="turn-row" key={s.turn.family}><motion.div className="turn-chip" style={turnTeam ? teamStyle(turnTeam) : undefined} initial={{ y: -60, scale: 0.5 }} animate={{ y: 0, scale: [1, 1.08, 1] }} transition={spring} data-testid="turn"><span className="av">{s.turn.emoji}</span>{s.turn.family}, your turn!</motion.div></div>
+            ) : null}
+          </AnimatePresence>
+          {s.video ? <div className="q-media"><YouTubeClip clip={s.video} active={audible} />{text}</div> : text}
         </motion.div>
       </div>
     </div>

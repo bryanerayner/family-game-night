@@ -5,6 +5,9 @@ import { Stage } from '../stage/Stage'
 import type { Overlay } from '../lib/sync'
 import { prettyKey } from './keys'
 import { teamStyle } from '../stage/ctx'
+import type { Command } from '../contract'
+import { ClipTuner } from './ClipTuner'
+import { FamilyScores } from './Families'
 
 const KIND_COLOR: Record<SegmentKind, string> = { mingle: '#2bb5a0', active: '#d1414b', sit: '#3b82d6', little: '#f5bd4f', break: '#4cb782', finale: '#b36bd6', info: '#7d8f86', remember: '#ee7fb1' }
 const KIND_LABEL: Record<SegmentKind, string> = { mingle: 'Mingle', active: 'Active · on your feet', sit: 'Sit-down', little: 'Little kids', break: 'Break', finale: 'Finale', info: 'Info', remember: 'Remember Me' }
@@ -15,6 +18,8 @@ export interface ConsoleProps {
   stageOpen: boolean
   muted: boolean
   fire: (a: HostAction) => void
+  d: (c: Command) => void
+  onFamilies: () => void
   cmd: {
     advance: () => void; back: () => void; goto: (i: number) => void
     board: () => void; black: () => void; present: () => void; popout: () => void
@@ -36,7 +41,7 @@ function Pacing({ snap }: { snap: Snapshot }) {
   return <span className={`chip ${behind ? 'warn' : ahead ? 'good' : ''}`} data-testid="pacing">⏱ {fmtClock(p.elapsedSeconds * 1000)} · {behind ? `${fmtClock(p.offsetSeconds * 1000)} behind` : ahead ? `${fmtClock(-p.offsetSeconds * 1000)} ahead` : 'on time'}</span>
 }
 
-export function Console({ snap, overlay, stageOpen, muted, fire, cmd }: ConsoleProps) {
+export function Console({ snap, overlay, stageOpen, muted, fire, cmd, d, onFamilies }: ConsoleProps) {
   const seg = snap.segments[snap.cursor]
   const primary = snap.actions.find((a) => a.primary)
   const others = snap.actions.filter((a) => !a.primary)
@@ -53,6 +58,7 @@ export function Console({ snap, overlay, stageOpen, muted, fire, cmd }: ConsoleP
         <Pacing snap={snap} />
         <span className="chip" title="planned total">🗓 {mins} min planned</span>
         <div className="grow" />
+        <button className="btn" onClick={onFamilies} data-testid="btn-families">👪 Families <span className="kbd">⇧F</span></button>
         <button className="btn" onClick={cmd.board} data-testid="btn-board">📊 Board <span className="kbd">Tab</span></button>
         <button className="btn" onClick={cmd.black} data-testid="btn-black">{overlay.black ? '🔆 Un-blank' : '⬛ Blank'} <span className="kbd">B</span></button>
         <button className="btn" onClick={cmd.present} data-testid="btn-present">🖥 Present <span className="kbd">P</span></button>
@@ -98,15 +104,17 @@ export function Console({ snap, overlay, stageOpen, muted, fire, cmd }: ConsoleP
           </section>
 
           <section className="panel">
-            <h2>Score</h2>
+            <h2>Team wins</h2>
             <div className="scorebar">
               {snap.show.teams.map((t, i) => (
                 <div key={t.id} className="score-pill" style={teamStyle(t)}>
                   {t.emoji}<button className="nudge" onClick={() => cmd.nudge(t.id, -1)} title={`⇧${['Q', 'W'][i]}`}>−</button><b data-testid={`c-score-${t.id}`}>{snap.scores[t.id] ?? 0}</b><button className="nudge" onClick={() => cmd.nudge(t.id, 1)} title={['Q', 'W'][i]}>+</button>
                 </div>
               ))}
-              <button className="btn" onClick={cmd.winner} data-testid="btn-winner">🏆 Winner <span className="kbd">G</span></button>
+              <button className="btn" onClick={cmd.winner} data-testid="btn-winner">🏆 Prize <span className="kbd">G</span></button>
             </div>
+            <h2 style={{ marginTop: 14 }}>Family points {snap.families.some((f) => f.members.length) ? '' : '(add families: ⇧F)'}</h2>
+            <FamilyScores snap={snap} d={d} />
             <div className="scorebar" style={{ marginTop: 10 }}>
               <button className="btn" onClick={() => cmd.timer('toggle')}>⏱ Timer <span className="kbd">T</span></button>
               <button className="btn" onClick={() => cmd.timer('reset')}>↺ <span className="kbd">⇧T</span></button>
@@ -114,6 +122,7 @@ export function Console({ snap, overlay, stageOpen, muted, fire, cmd }: ConsoleP
             </div>
           </section>
 
+          <ClipTuner snap={snap} d={d} />
           {snap.cue && <section className="panel cue" data-testid="cue"><h2>🔒 Private cue (not on projector)</h2><b>{snap.cue.label}</b></section>}
 
           {snap.helpers && <section className="panel helper" data-testid="helpers"><h2>🙋 Helpers: set up now</h2><div className="script">{snap.helpers}</div></section>}

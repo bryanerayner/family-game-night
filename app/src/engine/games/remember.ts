@@ -1,9 +1,11 @@
 import type { HostAction, RememberScene } from '../../contract'
 import type { RememberDef } from '../schema'
 import type { GameModule } from '../types'
-import { nextAction, primary } from '../types'
+import { familyKeys, familyOf, nextAction, primary } from '../types'
 
-export interface RememberState { phase: 'pick' | 'asking' | 'done'; who?: string; cat?: number; spunAt?: number; winner?: string }
+/** Remember Me: call out a person, the app picks one of the 4 mingle questions.
+ *  First family (not the person's own) with the right answer gets `points`. */
+export interface RememberState { phase: 'pick' | 'asking' | 'done'; who?: string; cat?: number; spunAt?: number; winner?: string; answeredBy?: string }
 
 export const remember: GameModule<RememberDef, RememberState> = {
   type: 'remember',
@@ -11,14 +13,15 @@ export const remember: GameModule<RememberDef, RememberState> = {
 
   actions: (st, d, c) => {
     const out: HostAction[] = []
-    const names = [...new Set([...c.recent, ...c.roster.map((p) => p.name)])]
-    if (st.phase === 'pick') out.push(primary('who', '🎲 Who just played?', { prompt: { title: 'Who just played? 🎲', initial: c.recent[0], suggestions: names } }))
+    const names = [...new Set([...c.recent, ...c.people.map((p) => p.name), ...c.roster.map((p) => p.name)])]
+    if (st.phase === 'pick') out.push(primary('who', '🎲 Who are we asking about?', { prompt: { title: 'Who are we asking about? 🎲', initial: c.recent[0], suggestions: names } }))
     if (st.phase === 'asking') {
-      c.teams.forEach((t, i) => out.push({ id: 'award', label: `${t.emoji} ${t.name} got it +${d.points}`, keys: [String(i + 1)], tone: 'team', team: t.id, arg: t.id, big: true, prompt: { title: `Who answered for ${t.name}? (optional)`, suggestions: names, optional: true } }))
+      const own = familyOf(c, st.who)
+      out.push(...familyKeys(c, 'award', (f) => `${f.emoji} ${f.name} remembered! +${d.points}`, own).map((a) => ({ ...a, big: true })))
       out.push({ id: 'nobody', label: 'Nobody knew', keys: ['x'], tone: 'neutral' })
       out.push({ id: 'reroll', label: '🎲 Different question', keys: ['e'], tone: 'neutral' })
     }
-    if (st.phase === 'done') out.push(nextAction())
+    if (st.phase === 'done') out.push(nextAction('See the standings ▶'), { id: 'again', label: '🎲 Ask about someone else', keys: ['a'], tone: 'neutral' })
     return out
   },
 
@@ -36,12 +39,13 @@ export const remember: GameModule<RememberDef, RememberState> = {
         return { state: { ...st, cat, spunAt: c.now }, fx: [{ t: 'sfx', name: 'whoosh' }] }
       }
       case 'award': {
-        const team = String(a.arg)
-        if (st.phase !== 'asking' || !c.teams.some((t) => t.id === team)) break
-        const who = a.text?.trim() || undefined
-        return { state: { ...st, phase: 'done', winner: team }, fx: [{ t: 'score', team, points: d.points, reason: 'Remember Me', who }, { t: 'confetti', team }, { t: 'sfx', name: 'ding' }] }
+        const fam = String(a.arg)
+        const f = c.families.find((x) => x.name === fam)
+        if (st.phase !== 'asking' || !f || fam === familyOf(c, st.who)) break
+        return { state: { ...st, phase: 'done', winner: f.team, answeredBy: fam }, fx: [{ t: 'family', family: fam, points: d.points, reason: 'Remember Me', who: st.who }, { t: 'confetti', team: f.team }, { t: 'sfx', name: 'ding' }] }
       }
       case 'nobody': if (st.phase === 'asking') return { state: { ...st, phase: 'done' }, fx: [{ t: 'sfx', name: 'wrong' }, { t: 'toast', text: 'Nobody remembered! 😅' }] }; break
+      case 'again': if (st.phase === 'done') return { state: { phase: 'pick' } }; break
     }
     return { state: st }
   },
@@ -51,8 +55,9 @@ export const remember: GameModule<RememberDef, RememberState> = {
     return {
       type: 'remember', phase: st.phase === 'pick' ? 'pick' : st.phase === 'done' ? 'done' : 'spinning',
       who: st.who, category: st.cat === undefined ? undefined : cats[st.cat], categories: cats, points: d.points, spunAt: st.spunAt, winner: st.winner,
+      answeredBy: st.answeredBy, familyOf: familyOf(c, st.who),
     }
   },
   done: (st) => st.phase === 'done',
-  hint: (st) => (st.phase === 'asking' ? 'Players can’t answer about themselves or their own family' : undefined),
+  hint: (st) => (st.phase === 'asking' ? 'Their own family can’t answer (their button is hidden)' : undefined),
 }

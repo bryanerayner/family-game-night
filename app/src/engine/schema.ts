@@ -27,7 +27,17 @@ const Base = {
 }
 
 const Card = z.object({ label: z.string().optional(), title: z.string().optional(), text: z.string().optional(), emoji: z.string().optional() })
-const QA = z.object({ q: str, a: str })
+/** A YouTube clip: plays start -> stop, pauses (the "finish it!" moment), then reveal plays stop -> end. */
+export const Video = z.object({
+  /** YouTube id or any youtube.com / youtu.be URL. */
+  youtube: str,
+  start: z.number().min(0).default(0),
+  stop: z.number().positive(),
+  end: z.number().positive().optional(),
+  /** false = stop time is a placeholder; the console warns the host to tune it. */
+  tuned: z.boolean().default(false),
+})
+const QA = z.object({ q: str, a: str, video: Video.optional() })
 
 export const Hero = z.object({ ...Base, type: z.literal('hero'), lede: z.string().optional(), footnote: z.string().optional(), countdownMinutes: z.number().positive().optional() })
 export const Steps = z.object({ ...Base, type: z.literal('steps'), steps: z.array(str).min(1), cards: z.array(Card).optional() })
@@ -38,11 +48,12 @@ export const Awards = z.object({ ...Base, type: z.literal('awards'), teamPrize: 
 
 export const Quiz = z.object({
   ...Base, type: z.literal('quiz'),
-  mode: z.enum(['trivia', 'buzzer', 'tune']).default('trivia'),
+  /** rotate = families take turns (fair, no buzzers); open = anyone answers. Legacy names map to rotate. */
+  mode: z.enum(['rotate', 'open', 'trivia', 'buzzer', 'tune']).default('rotate'),
   rounds: z.array(z.object({ label: z.string().optional(), intro: z.string().optional(), questions: z.array(QA).min(1) })).min(1),
-  /** Team points per correct answer, awarded immediately. */
+  /** FAMILY points per correct answer. */
   perCorrect: z.number().min(0).default(1),
-  /** Extra points to the team with more correct answers at the end. */
+  /** (unused, kept so older files still validate) */
   winBonus: z.number().min(0).default(0),
 })
 
@@ -56,7 +67,10 @@ export const Contest = z.object({
   ...Base, type: z.literal('contest'),
   format: z.enum(['solo', 'pair', 'team']),
   rules: z.array(str).min(1),
-  scoring: Scoring,
+  /** (legacy catalog scoring, informational only) */
+  scoring: Scoring.optional(),
+  /** Points EVERY family on the winning team gets. */
+  teamWinPoints: z.number().min(0).default(1),
   /** Team points are multiplied by the people in the entry (pairs = 2, a team side = its players). */
   perPerson: z.boolean().default(true),
   timerSeconds: z.number().positive().optional(),
@@ -70,6 +84,8 @@ export const Elimination = z.object({
   defaultPlayers: z.number().int().min(2).max(24).default(6),
   /** Team points for winner, runner-up. */
   placements: z.array(z.number().min(0)).min(1).default([2, 1]),
+  /** Points EVERY family on the winning team gets. */
+  teamWinPoints: z.number().min(0).default(1),
 })
 export const Race = z.object({
   ...Base, type: z.literal('race'),
@@ -77,9 +93,10 @@ export const Race = z.object({
   layers: z.number().int().min(2).max(30).default(14),
   treats: z.array(z.number().int().positive()).default([]),
   prize: str.default('Prize!'),
-  points: z.number().min(0).default(20),
+  /** Points EVERY family on the winning team gets (the finale is worth more). */
+  points: z.number().min(0).default(3),
 })
-export const Remember = z.object({ ...Base, type: z.literal('remember'), points: z.number().min(0).default(2) })
+export const Remember = z.object({ ...Base, type: z.literal('remember'), points: z.number().min(0).default(1) })
 
 export const Segment = z.discriminatedUnion('type', [Hero, Steps, Cards, Teams, Board, Awards, Quiz, Contest, Elimination, Race, Remember])
 export type SegmentDef = z.infer<typeof Segment>
@@ -106,6 +123,8 @@ export const ShowFile = z.object({
   teams: z.array(TeamDef).length(2),
   mingle: z.array(z.object({ id: str, label: str, emoji: str, prompt: str })).min(1),
   roster: z.array(z.object({ name: str, family: z.string().optional(), team: z.string().optional() })).default([]),
+  /** Optional pre-filled families (usually added on game day in the app). */
+  families: z.array(z.object({ name: str, team: str, members: z.array(str).default([]) })).default([]),
   /** Ordered run of show: a library id, or { use, id?, ...overrides }. */
   run: z.array(RunItem).min(1),
 })
@@ -114,7 +133,7 @@ export type ShowFileT = z.infer<typeof ShowFile>
 export type ResolvedSegment = SegmentDef & { id: string }
 export interface ResolvedShow {
   id: string; title: string; subtitle?: string
-  teams: TeamDefT[]; mingle: ShowFileT['mingle']; roster: ShowFileT['roster']
+  teams: TeamDefT[]; mingle: ShowFileT['mingle']; roster: ShowFileT['roster']; families: ShowFileT['families']
   segments: ResolvedSegment[]
 }
 
@@ -151,6 +170,16 @@ export function resolveShow(showRaw: unknown, libraryRaw: unknown): ResolvedShow
   const ids = new Set(show.data.teams.map((t) => t.id))
   for (const p of show.data.roster) if (p.team && !ids.has(p.team)) problems.push(`roster "${p.name}": unknown team "${p.team}"`)
   if (problems.length) throw new ShowError(problems)
-  const { id, title, subtitle, teams, mingle, roster } = show.data
-  return { id, title, subtitle, teams, mingle, roster, segments }
+  for (const f of show.data.families) if (!ids.has(f.team)) problems.push(`family "${f.name}": unknown team "${f.team}"`)
+  if (problems.length) throw new ShowError(problems)
+  const { id, title, subtitle, teams, mingle, roster, families } = show.data
+  return { id, title, subtitle, teams, mingle, roster, families, segments }
+}
+
+/** Accepts an id or a youtube.com/watch?v=, youtu.be/, /shorts/, /embed/ URL. */
+export function youtubeId(s: string): string | null {
+  const t = s.trim()
+  if (/^[\w-]{11}$/.test(t)) return t
+  const m = t.match(/(?:v=|youtu\.be\/|shorts\/|embed\/|live\/)([\w-]{11})/)
+  return m ? m[1] : null
 }

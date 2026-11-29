@@ -44,7 +44,10 @@ export const teams: GameModule<TeamsDef, Record<string, never>> = {
   init: () => ({}),
   actions: () => [nextAction()],
   reduce: (st) => ({ state: st }),
-  scene: (_st, d, c) => ({ type: 'teams', eyebrow: d.eyebrow, title: head(d), blurbs: d.blurbs ?? Object.fromEntries(c.teams.map((t) => [t.id, ''])) }),
+  scene: (_st, d, c) => ({
+    type: 'teams', eyebrow: d.eyebrow, title: head(d), blurbs: d.blurbs ?? Object.fromEntries(c.teams.map((t) => [t.id, ''])),
+    families: Object.fromEntries(c.teams.map((t) => [t.id, c.families.filter((f) => f.team === t.id && !f.pseudo).map((f) => ({ name: f.name, emoji: f.emoji, members: c.people.filter((p) => p.family === f.name).map((p) => p.name) }))])),
+  }),
   done: () => true,
 }
 
