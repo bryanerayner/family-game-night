@@ -109,7 +109,7 @@ export function Stage({ snap, overlay, audible = true }: { snap: Snapshot; overl
           <GlobalTimer snap={snap} />
           <Hud pops={pops} />
           <AnimatePresence>
-            {famPops.map((f, i) => {
+            {(snap.scene.type === 'question' ? [] : famPops).map((f, i) => {
               const t = snap.show.teams.find((x) => x.id === f.team)
               return <motion.div key={f.id} className="fam-pop" style={{ ...(t ? { ['--t' as string]: t.color } : {}), bottom: 190 + i * 86 }} initial={{ y: 80, opacity: 0, scale: 0.5 }} animate={{ y: 0, opacity: 1, scale: 1 }} exit={{ y: -60, opacity: 0 }} transition={{ type: 'spring', stiffness: 320, damping: 16 }} data-testid="fam-pop">+{f.points} {f.name}</motion.div>
             })}

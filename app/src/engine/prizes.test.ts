@@ -39,16 +39,26 @@ describe('prize plan', () => {
     const settled = planPrizes(even, PRIZES, 'everyone', ['Nguyen'])
     expect(settled.find((a) => a.amount === 50)).toMatchObject({ family: 'Nguyen', reason: expect.stringMatching(/sudden death/) })
   })
-  it('a five-way dead heat needs only two questions: who wins the $50, then who drops to $10', () => {
+  it('a five-way dead heat: the host only ever asks "who won?" until every card is settled', () => {
     const five0 = ['A', 'B', 'C', 'D', 'E'].map((n) => fam(n, 0))
-    const t1 = moneyTies(five0, PRIZES, 'everyone')
-    expect(t1[0]).toMatchObject({ ask: 'win', high: 50 })
-    const t2 = moneyTies(five0, PRIZES, 'everyone', ['C'])
-    expect(t2[0]).toMatchObject({ ask: 'drop', low: 10, names: ['A', 'B', 'D', 'E'] })
-    expect(moneyTies(five0, PRIZES, 'everyone', ['C', '!E'])).toEqual([])
-    const plan = planPrizes(five0, PRIZES, 'everyone', ['C', '!E'])
-    expect(plan.find((a) => a.amount === 50)!.family).toBe('C')
-    expect(plan.find((a) => a.family === 'E')!.amount).toBe(10)
+    const order: string[] = []
+    for (let q = 0; q < 10; q++) { const t = moneyTies(five0, PRIZES, 'everyone', order)[0]; if (!t) break; expect(t.ask).toBe('win'); order.push(t.names[0]) }
+    expect(moneyTies(five0, PRIZES, 'everyone', order)).toEqual([])
+    const plan = planPrizes(five0, PRIZES, 'everyone', order)
+    expect(plan.find((a) => a.amount === 50)!.family).toBe(order[0])
+    expect(plan.filter((a) => a.place).every((a) => !a.title.startsWith('Tied'))).toBe(true)
+  })
+  it('families still level after a sudden death share a "Tied for" title', () => {
+    const fams = [fam('Harper', 21, 3, 0, 18), fam('Miller', 21, 3, 0, 18), fam('Okafor', 21, 3, 0, 18), fam('Patel', 9, 3, 0, 6), fam('Garcia', 8, 2, 0, 6)]
+    expect(moneyTies(fams, PRIZES, 'everyone')[0].names).toEqual(['Harper', 'Miller', 'Okafor']) // $50 vs $25
+    expect(moneyTies(fams, PRIZES, 'everyone', ['Harper'])).toEqual([]) // Miller & Okafor both get $25
+    const plan = planPrizes(fams, PRIZES, 'everyone', ['Harper'])
+    expect(plan.find((a) => a.amount === 50)).toMatchObject({ family: 'Harper', reason: expect.stringMatching(/sudden death/) })
+    expect(plan.filter((a) => a.place && (a.family === 'Miller' || a.family === 'Okafor')).map((a) => a.title)).toEqual(['Tied for 2nd', 'Tied for 2nd'])
+  })
+  it('leftover $10s skip the $50 family', () => {
+    const fams = [fam('Garcia', 30, 10, 5, 15), fam('Nguyen', 25, 5, 2, 18), fam('Harper', 20, 3, 0, 17), fam('Miller', 19, 2, 0, 17), fam('Okafor', 18, 1, 0, 17)]
+    expect(planPrizes(fams, PRIZES, 'everyone').filter((a) => a.family === 'Garcia').length).toBe(1)
   })
   it('spotlight: $25s go to category champions', () => {
     const plan = planPrizes(five, PRIZES, 'spotlight')

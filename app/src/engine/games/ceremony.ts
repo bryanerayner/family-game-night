@@ -29,7 +29,7 @@ export const ceremony: GameModule<CeremonyDef, CeremonyState> = {
     const out: HostAction[] = []
     const tie = st.step === 0 ? ties(st, d, c)[0] : undefined
     if (tie) {
-      const q = tie.ask === 'win' ? `Who won? (gets the $${tie.high})` : `Who missed it? (drops to the $${tie.low})`
+      const q = `Who got it first? (moves ahead)`
       out.push(primary('tiebreak', `⚖️ Tie: ${tie.names.join(' vs ')}. Ask a sudden-death question. ${q}`, {
         keys: [' ', 'enter', 'arrowright', 'pagedown', 'n'],
         prompt: { title: `Sudden death! ${tie.names.join(' vs ')}: ${q}`, suggestions: tie.names },
@@ -65,7 +65,7 @@ export const ceremony: GameModule<CeremonyDef, CeremonyState> = {
       const who = a.id === 'coin' ? tie.names[Math.floor(c.rand * tie.names.length) % tie.names.length] : tie.names.find((n) => n.toLowerCase() === typed) ?? tie.names.find((n) => typed && n.toLowerCase().startsWith(typed))
       if (!who) return { state: st }
       const the = `The ${who}${who.endsWith('s') ? '' : 's'}`
-      const settled = `${a.id === 'coin' ? '🪙 Coin flip: ' : '⚡ Sudden death: '}${the} ${tie.ask === 'win' ? `win the $${tie.high}!` : `take the $${tie.low}`}`
+      const settled = `${a.id === 'coin' ? '🪙 The coin picks' : '⚡'} ${the} ${a.id === 'coin' ? '' : 'win the sudden death!'}`.replace(/\s+/g, ' ').trim()
       return { state: { ...st, order: [...(st.order ?? []), tie.ask === 'win' ? who : `!${who}`], settled }, fx: [{ t: 'sfx', name: 'win' }, { t: 'toast', text: settled }] }
     }
     if (a.id === 'pick' && st.step >= 1 && !(a.text ?? '').trim()) return { state: st }
@@ -103,7 +103,7 @@ export const ceremony: GameModule<CeremonyDef, CeremonyState> = {
   done: (st) => !!st.plan && st.step > st.plan.length,
   hint: (st, d, c) => {
     const t = ties(st, d, c)
-    const tieLine = t.length ? `⚖️ TIE to settle first: ${t.map((g) => g.names.join(' vs ')).join('; ')}. Ask one sudden-death question; the first family with the right answer wins.\n${TIEBREAK_RULE} (already applied).\n\n` : ''
+    const tieLine = t.length ? `⚖️ TIE to settle first: ${t.map((g) => g.names.join(' vs ')).join('; ')}. Ask one sudden-death question; the first family with the right answer moves ahead (press Space and pick them). If more than two are tied, the app asks again until every card is settled.\n${TIEBREAK_RULE} (already applied).\n\n` : ''
     return `${tieLine}ENVELOPES (${planName(st.strategy)}):\n${envelopeList(livePlan(st, d, c))}`
   },
 }

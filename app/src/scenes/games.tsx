@@ -50,7 +50,7 @@ export function Race({ s }: { s: RaceScene }) {
       <h2 className="h2" style={{ marginBottom: 14 }}>{s.title}</h2>
       {(s.winner || s.split) && (
         <motion.div className="banner race-win" data-testid="race-win" {...pop} style={winTeam ? teamStyle(winTeam) : undefined}>
-          {s.split ? `🤝 BOTH TEAMS WIN! +${s.points ?? 3} for every family` : `🎉 ${winTeam?.emoji ?? ''} ${winTeam?.name ?? ''} WIN! +${s.points ?? 3} for every family`}
+          {s.split ? `🤝 Both teams win! +${s.points ?? 3} each` : `🎉 ${winTeam?.emoji ?? ''} ${winTeam?.name ?? ''} win! +${s.points ?? 3} each`}
         </motion.div>
       )}
       <div className="race">

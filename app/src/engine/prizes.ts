@@ -71,7 +71,8 @@ export function moneyTies(stats: FamilyStat[], prizes: { amount: number; count: 
     const high = Math.max(...amts), low = Math.min(...amts)
     if (high === low) continue
     const up = amts.filter((a) => a === high).length
-    out.push({ names: open.map((x) => x.name), ask: up <= open.length - up ? 'win' : 'drop', high, low })
+    void up
+    out.push({ names: open.map((x) => x.name), ask: 'win', high, low })
   }
   return out
 }
@@ -97,8 +98,8 @@ export function planPrizes(stats: FamilyStat[], prizes: { amount: number; count:
     const dead = pts.filter((x) => same(x, f))
     let title = ordinal(i), reason = `${f.points} points`
     if (pts.length > 1 && dead.length === 1) reason += ` · tiebreak: ${earned(f)} trivia + memory`
-    else if (dead.length > 1 && dead.some((x) => isSettled(order, x.name))) { if (order.includes(f.name)) reason += ' · won the sudden death!' }
-    else if (dead.length > 1) title = `Tied for ${nth(ranked.indexOf(dead[0]) + 1)}`
+    else if (dead.length > 1 && order.includes(f.name)) reason += ' · won the sudden death!'
+    else if (dead.length > 1) { const level = dead.filter((x) => !order.includes(x.name)); if (level.length > 1) title = `Tied for ${nth(ranked.indexOf(level[0]) + 1)}` }
     return { amount, title, reason, family: f.name, place: i + 1 }
   }
   const awards: Award[] = []
@@ -145,7 +146,12 @@ export function planPrizes(stats: FamilyStat[], prizes: { amount: number; count:
   for (const c of CATEGORIES) {
     if (!cards.length) break
     if (awards.some((a) => a.title === c.title)) continue
-    const lead = leaderOf(c.key); if (!lead) continue
+    // Spread the joy: only families with the fewest cards so far, and never the top family.
+    const top = awards.find((a) => a.place === 1)?.family
+    const pool = stats.filter((s) => s[c.key] > 0 && s.name !== top)
+    const least = Math.min(...pool.map((s) => count(s.name)))
+    const lead = pool.filter((s) => count(s.name) === least && least < 2).sort((a, b) => b[c.key] - a[c.key] || a.name.localeCompare(b.name))[0]
+    if (!lead) continue
     awards.push({ amount: takeSmallest()!, title: c.title, reason: c.reason(lead[c.key]), family: lead.name })
   }
   let h = 0
