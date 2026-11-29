@@ -594,7 +594,7 @@ textarea.input { min-height: 180px; resize: vertical; font-size: 16px; }
 /* present-mode picker: a slim host strip, unreadable from the seats, nothing spoiled */
 .name-strip { position: fixed; left: 12px; right: 12px; bottom: 10px; z-index: 120; display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 14px; background: rgba(4,12,9,.86); border: 1px solid rgba(255,255,255,.15); font-family: var(--font-b); }
 .strip-input { width: 240px; flex: none; background: #0b1d16; color: var(--cream); border: 1px solid #355f4c; border-radius: 10px; padding: 8px 12px; font-size: 22px; font-weight: 800; }
-.strip-list { display: flex; gap: 6px; overflow-x: auto; flex: 1; scrollbar-width: none; }
+.strip-list { display: flex; flex-wrap: wrap; gap: 6px; flex: 1; max-height: 132px; overflow-y: auto; scrollbar-width: none; }
 .strip-card { flex: none; padding: 8px 16px; border-radius: 12px; background: #17352a; border: 2px solid #26503f; color: var(--cream); font-size: 24px; font-weight: 800; cursor: pointer; }
 .strip-card.sel { background: var(--gold, #e8c26a); border-color: #fff3c8; color: #1b1406; }
 .strip-x { flex: none; background: none; border: 0; color: var(--cream); opacity: .6; font-size: 16px; cursor: pointer; }
@@ -604,5 +604,5 @@ textarea.input { min-height: 180px; resize: vertical; font-size: 16px; }
 
 /* mouse-only trivia: a clickable 'wrong' chip; chip rows swallow near-miss clicks */
 .num-chips { pointer-events: auto; }
-.wrong-chip { position: absolute; right: 40px; top: -46px; z-index: 4; cursor: pointer; padding: 6px 18px; border-radius: 999px; background: rgba(0,0,0,.35); color: rgba(255,255,255,.7); font-family: var(--font-b); font-weight: 700; font-size: 18px; border: 1px solid rgba(255,255,255,.25); }
+.wrong-chip { position: relative; margin-left: 14px; align-self: center; z-index: 4; cursor: pointer; padding: 6px 18px; border-radius: 999px; background: rgba(0,0,0,.35); color: rgba(255,255,255,.7); font-family: var(--font-b); font-weight: 700; font-size: 18px; border: 1px solid rgba(255,255,255,.25); }
 .strip-card.dim { opacity: .45; }

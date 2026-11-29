@@ -312,6 +312,8 @@ export interface PrizeCard {
 export interface PrizesScene {
   /** Dead-even families the host must settle before the first reveal. */
   tie?: string[]
+  /** Each tied family's all-night number (same keys as steals / Remember Me). */
+  tieNums?: number[]
   /** How the last tie was settled (stays up until the first reveal). */
   settled?: string
   /** e.g. "They move ahead for the $50 card" */

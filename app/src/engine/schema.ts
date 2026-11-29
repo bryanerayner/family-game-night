@@ -109,7 +109,7 @@ export const Ceremony = z.object({
     { q: 'What is the name of the Grinch’s dog?', a: 'Max' },
     { q: 'In “Frosty the Snowman”, what is Frosty’s nose made of?', a: 'A button' },
     { q: 'Which reindeer’s name means “thunder”?', a: 'Donner' },
-    { q: 'What town was Jesus born in?', a: 'Bethlehem' },
+    { q: 'Which carol asks for “figgy pudding”?', a: 'We Wish You a Merry Christmas' },
   ]),
 })
 export const Remember = z.object({ ...Base, type: z.literal('remember'), points: z.number().min(0).default(1) })
