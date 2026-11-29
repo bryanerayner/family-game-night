@@ -209,6 +209,9 @@ test('the whole Reindeer Games night, start to finish', { timeout: 600_000 }, as
   await page.locator('.preview [data-testid=standings]').waitFor()
   await key('Space'); await page.locator('.preview [data-testid=standings]').waitFor({ state: 'detached' })
 
+  // Bonus round (skippable in the show; played here): Movie Quotes.
+  await trivia('movie-quotes', ['Garcia', null, 'Okonkwo', 'Harper'])
+
   /* ================= BLOCK 3 ================= */
   // Snowball on a Plate: Priya finishes clean first (Patel -> Reindeer); Walt last.
   await contest('snowball-on-a-plate', ['Maya', 'Priya', 'Minh', 'Elena', 'Chidi', 'Walt'], 1, R)
@@ -233,6 +236,8 @@ test('the whole Reindeer Games night, start to finish', { timeout: 600_000 }, as
   // Lasso the Gift: Jordan & Priya first (Jordan's family -> Reindeer).
   await contest('lasso-the-gift', ['Jordan & Priya', 'Nate & Maya', 'Marco & Elena'], 0, R)
   await trivia('interlude-b-name-that-tune')
+  // Bonus round: Finish the Carol.
+  await trivia('finish-the-carol', ['Nguyen', 'Patel', null])
 
   /* ================= FINALE ================= */
   // Pass the Present: both teams tear the last layer on the same stop -> both win (+3 each family).

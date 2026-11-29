@@ -232,7 +232,7 @@ export function createEngine(opts: EngineOptions): Engine & { _core(): Core } {
     const fam = famTotals()
     return {
       rev: ++rev,
-      show: { id: show.id, title: show.title, subtitle: show.subtitle, teams: show.teams },
+      show: { id: show.id, title: show.title, subtitle: show.subtitle, teams: show.teams, theme: show.theme, decor: show.decor },
       segments: show.segments.map((x, i) => ({ id: x.id, title: x.title, kind: x.kind, emoji: x.emoji, minutes: x.minutes, who: x.who, optional: x.optional, visited: i < core.cursor })),
       cursor: core.cursor, notes: s.notes, hint, scene, actions,
       scores: teamWinsOf(core.log, teamIds), stars: fam, roster: core.roster, recent: core.recent,

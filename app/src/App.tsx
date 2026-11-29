@@ -11,7 +11,8 @@ import { BACK, ADVANCE, combo, matchAction } from './console/keys'
 import { useSnapshot } from './lib/hooks'
 import { setMuted } from './lib/sfx'
 import { hostBridge, overlayStore } from './lib/sync'
-import { Stage } from './stage/Stage'
+import { Stage, THEMES } from './stage/Stage'
+import { showIds } from './engine/shows'
 
 const overlays = overlayStore()
 type Modal = null | { kind: 'prompt'; prompt: ActionPrompt; then: (t: string) => void; id?: number } | { kind: 'palette'; id?: number } | { kind: 'help'; id?: number } | { kind: 'families'; id?: number } | { kind: 'scorepad'; id?: number }
@@ -123,6 +124,8 @@ export default function App({ engine, view }: { engine: Engine; view: 'host' | '
     ...(snap.actions ?? []).map((a, i): PalItem => ({ id: `act-${a.id}-${i}`, label: a.label, group: 'Do', emoji: '⚡', run: () => fire(a) })),
     { id: 'scorepad', label: 'Score pad: tap a family for +1', group: 'Score', emoji: '⚡', run: () => setModal({ kind: 'scorepad' }) },
     { id: 'families', label: 'Families & teams (add people, set teams)', group: 'Setup', emoji: '👪', run: () => setModal({ kind: 'families' }) },
+    ...THEMES.map((t): PalItem => ({ id: `theme-${t.id}`, label: `Look: ${t.name}${(overlays.get().theme ?? snap.show?.theme ?? 'keynote') === t.id ? ' (current)' : ''}`, group: 'Look', emoji: '🎨', run: () => overlays.set({ theme: t.id }) })),
+    ...showIds().filter((id) => id !== snap.show?.id).map((id): PalItem => ({ id: `show-${id}`, label: `Open show: ${id}`, group: 'Shows', emoji: '📂', run: () => { location.search = `?show=${id}` } })),
     { id: 'board', label: 'Toggle big scoreboard', group: 'Show', emoji: '📊', run: cmd.board },
     { id: 'black', label: 'Blank / un-blank projector', group: 'Show', emoji: '⬛', run: cmd.black },
     { id: 'present', label: 'Present in this window', group: 'Show', emoji: '🖥', run: cmd.present },

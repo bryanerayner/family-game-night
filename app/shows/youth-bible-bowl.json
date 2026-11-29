@@ -1,0 +1,273 @@
+{
+  "id": "youth-bible-bowl",
+  "title": "Bible Bowl",
+  "subtitle": "Youth Group Game Night",
+  "theme": "keynote",
+  "decor": [
+    "📖",
+    "🕊️",
+    "⭐",
+    "🐑",
+    "🌈"
+  ],
+  "teams": [
+    {
+      "id": "lions",
+      "name": "Lions",
+      "emoji": "🦁",
+      "color": "#d98e04"
+    },
+    {
+      "id": "lambs",
+      "name": "Lambs",
+      "emoji": "🐑",
+      "color": "#6c63ff"
+    }
+  ],
+  "mingle": [
+    {
+      "id": "verse",
+      "label": "favorite Bible verse",
+      "emoji": "📖",
+      "prompt": "What is your favorite Bible verse?"
+    },
+    {
+      "id": "hero",
+      "label": "favorite Bible hero",
+      "emoji": "🛡️",
+      "prompt": "Who is your favorite person in the Bible?"
+    },
+    {
+      "id": "song",
+      "label": "favorite worship song",
+      "emoji": "🎵",
+      "prompt": "What is your favorite worship song?"
+    },
+    {
+      "id": "snack",
+      "label": "go-to youth group snack",
+      "emoji": "🍕",
+      "prompt": "What is your go-to snack?"
+    }
+  ],
+  "segments": {
+    "bowl-welcome": {
+      "type": "hero",
+      "kind": "mingle",
+      "title": "Welcome",
+      "minutes": 10,
+      "eyebrow": "Youth Group Game Night",
+      "heading": "Bible Bowl",
+      "lede": "Lions vs. Lambs"
+    },
+    "sword-drill": {
+      "type": "contest",
+      "kind": "active",
+      "title": "Sword Drill",
+      "format": "solo",
+      "rules": [
+        "Bibles closed, held at your side.",
+        "I read a reference; first to find it and stand wins.",
+        "Read it aloud to claim the win."
+      ],
+      "teamWinPoints": 1,
+      "timerSeconds": 60,
+      "minutes": 4,
+      "emoji": "⚔️",
+      "who": "6 players",
+      "eyebrow": "Solo"
+    },
+    "books-order": {
+      "type": "contest",
+      "kind": "active",
+      "title": "Books in Order",
+      "format": "team",
+      "rules": [
+        "Each team gets 10 shuffled book cards.",
+        "Line them up in Bible order.",
+        "First correct line wins."
+      ],
+      "teamWinPoints": 1,
+      "timerSeconds": 120,
+      "minutes": 4,
+      "emoji": "📚",
+      "who": "Teams",
+      "eyebrow": "Teams"
+    },
+    "ot-trivia": {
+      "type": "quiz",
+      "kind": "sit",
+      "title": "Old Testament",
+      "mode": "rotate",
+      "perCorrect": 1,
+      "minutes": 3,
+      "rounds": [
+        {
+          "questions": [
+            {
+              "q": "Who built the ark?",
+              "a": "Noah"
+            },
+            {
+              "q": "Who was swallowed by a great fish?",
+              "a": "Jonah"
+            },
+            {
+              "q": "What did David use to defeat Goliath?",
+              "a": "A sling and a stone"
+            },
+            {
+              "q": "Who led the Israelites out of Egypt?",
+              "a": "Moses"
+            },
+            {
+              "q": "Who was thrown into the lions’ den?",
+              "a": "Daniel"
+            },
+            {
+              "q": "How many days did God take to create the world (before resting)?",
+              "a": "Six"
+            }
+          ]
+        }
+      ],
+      "emoji": "📜",
+      "eyebrow": "Team trivia"
+    },
+    "nt-trivia": {
+      "type": "quiz",
+      "kind": "sit",
+      "title": "New Testament",
+      "mode": "rotate",
+      "perCorrect": 1,
+      "minutes": 3,
+      "rounds": [
+        {
+          "questions": [
+            {
+              "q": "How many disciples did Jesus choose?",
+              "a": "12"
+            },
+            {
+              "q": "What was Jesus’ first miracle?",
+              "a": "Turning water into wine"
+            },
+            {
+              "q": "Who denied Jesus three times?",
+              "a": "Peter"
+            },
+            {
+              "q": "On what road did Paul meet Jesus?",
+              "a": "The road to Damascus"
+            },
+            {
+              "q": "How many loaves fed the 5,000?",
+              "a": "Five"
+            },
+            {
+              "q": "Which tax collector climbed a tree to see Jesus?",
+              "a": "Zacchaeus"
+            }
+          ]
+        }
+      ],
+      "emoji": "✝️",
+      "eyebrow": "Team trivia"
+    },
+    "who-said-it": {
+      "type": "quiz",
+      "kind": "sit",
+      "title": "Who said it?",
+      "mode": "rotate",
+      "perCorrect": 1,
+      "minutes": 3,
+      "rounds": [
+        {
+          "questions": [
+            {
+              "q": "“Let there be light.”",
+              "a": "God (Genesis 1)"
+            },
+            {
+              "q": "“Here am I. Send me!”",
+              "a": "Isaiah"
+            },
+            {
+              "q": "“Where you go I will go.”",
+              "a": "Ruth"
+            },
+            {
+              "q": "“I am the way and the truth and the life.”",
+              "a": "Jesus"
+            },
+            {
+              "q": "“Am I my brother’s keeper?”",
+              "a": "Cain"
+            }
+          ]
+        }
+      ],
+      "emoji": "💬",
+      "eyebrow": "Team trivia"
+    },
+    "bowl-finale": {
+      "type": "race",
+      "kind": "finale",
+      "title": "Verse Relay",
+      "emoji": "🏃",
+      "minutes": 8,
+      "layers": 12,
+      "treats": [
+        4,
+        8
+      ],
+      "prize": "Pizza for the team!",
+      "points": 3,
+      "rules": [
+        "Each player memorizes one line of Psalm 23.",
+        "Say your line, tag the next player.",
+        "First team through all twelve lines wins."
+      ]
+    },
+    "bowl-prizes": {
+      "type": "ceremony",
+      "kind": "finale",
+      "title": "Prizes",
+      "emoji": "🎁",
+      "minutes": 4,
+      "heading": "Prize Time",
+      "strategy": "podium",
+      "prizes": [
+        {
+          "amount": 15,
+          "count": 1
+        },
+        {
+          "amount": 10,
+          "count": 2
+        },
+        {
+          "amount": 5,
+          "count": 3
+        }
+      ]
+    }
+  },
+  "run": [
+    "bowl-welcome",
+    "teams",
+    "ot-trivia",
+    "sword-drill",
+    "nt-trivia",
+    "books-order",
+    "who-said-it",
+    {
+      "use": "remember",
+      "id": "remember-1"
+    },
+    "board",
+    "bowl-finale",
+    "awards",
+    "bowl-prizes"
+  ]
+}

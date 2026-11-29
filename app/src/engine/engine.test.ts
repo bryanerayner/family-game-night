@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from 'vitest'
 import type { Snapshot } from '../contract'
 import { freshCore, loadSaved, storageKey } from './engine'
-import { bundledShow, fullLibraryShow, memStorage, mk, pressPrimary, pressSomething, randomCommand, seeded } from './testkit'
+import { allShows, bundledShow, fullLibraryShow, memStorage, mk, pressPrimary, pressSomething, randomCommand, seeded } from './testkit'
 
 const SCENES = new Set(['hero', 'steps', 'cards', 'teams', 'question', 'elimination', 'race', 'tally', 'heat', 'knockout', 'versus', 'remember', 'board', 'awards', 'standings', 'prizes'])
 const R = 'reindeer', L = 'snow-leopards'
@@ -281,6 +281,36 @@ describe('FUZZ: random hosts mashing everything cannot break the engine', () => 
             expect(re.cursor).toBe(s.cursor); expect(re.scores).toEqual(s.scores); expect(re.families).toEqual(s.families)
           }
         }
+      }
+      expect(errs.mock.calls.map((c) => String(c[1] ?? c[0]))).toEqual([])
+      errs.mockRestore()
+    }, 120_000)
+  }
+})
+
+describe('EVERY show file is a complete, playable night (the engine is general-purpose)', () => {
+  for (const show of allShows()) {
+    it(`${show.id}: families set up, played start to finish like a host, every family scores`, () => {
+      const { engine } = mk(show)
+      const [a, b] = show.teams
+      for (const [name, team] of [['Alpha', a.id], ['Bravo', b.id], ['Charlie', a.id], ['Delta', b.id]] as const) engine.dispatch({ type: 'family', op: 'set', name, team })
+      engine.dispatch({ type: 'person', op: 'add', name: 'Ava', family: 'Alpha' }); engine.dispatch({ type: 'person', op: 'add', name: 'Ben', family: 'Bravo' })
+      let s = engine.getSnapshot()
+      for (let i = 0; i < 6000 && s.cursor < s.segments.length - 1; i++) { pressSomething(engine); s = engine.getSnapshot(); expect(SCENES.has(s.scene.type), `${show.id}: ${s.scene.type}`).toBe(true) }
+      for (let i = 0; i < 60; i++) pressSomething(engine) // finish the last segment (e.g. a ceremony)
+      s = engine.getSnapshot()
+      expect(s.cursor).toBe(s.segments.length - 1)
+      expect(Math.max(...s.families.map((f) => f.points))).toBeGreaterThan(0)
+      expect(s.scores[a.id] + s.scores[b.id]).toBeGreaterThan(0)
+    })
+    it(`${show.id}: 800 random commands x 2 seeds never trip the safety net`, () => {
+      const errs = vi.spyOn(console, 'error').mockImplementation(() => {})
+      for (const seed of [11, 12]) {
+        const storage = memStorage(); const { engine, clock } = mk(show, storage, seed)
+        const rnd = seeded(seed * 31)
+        for (let n = 0; n < 800; n++) { clock.tick(Math.floor(rnd() * 4000)); engine.dispatch(randomCommand(engine, rnd)) }
+        const s = engine.getSnapshot(); const re = mk(show, storage, 3).engine.getSnapshot()
+        expect(re.families).toEqual(s.families); expect(re.cursor).toBe(s.cursor)
       }
       expect(errs.mock.calls.map((c) => String(c[1] ?? c[0]))).toEqual([])
       errs.mockRestore()

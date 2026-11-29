@@ -84,6 +84,43 @@ Object.assign(segments, {
     { q: 'Who plays Kevin?', a: 'Macaulay Culkin' }, { q: 'Where does Kevin end up in Home Alone 2?', a: 'New York City' } ] }] },
   board: { type: 'board', kind: 'info', title: 'Big board', emoji: '📊', minutes: 1.5, eyebrow: 'Where we stand', heading: 'The Big Board', notes: 'Read the score out loud with energy. Pause for the cheers.' },
   awards: { type: 'awards', kind: 'finale', title: 'Awards', emoji: '🏆', minutes: 5, teamPrize: 'Bragging rights 🏆', familyPrize: 'Biggest gift card is coming up…', notes: 'Read slowly for drama: the winning team ($25), then second place family, then the Family of the Night ($50). Hand out the Starbucks cards (Candy Cane champ, good sport, best last place, crowd favorite, best memory).' },
+  // ---------- the trivia vault: more family-trivia rounds ----------
+  'movie-quotes': { type: 'quiz', kind: 'sit', title: 'Name that movie', emoji: '🎬', minutes: 3, mode: 'rotate', optional: true, eyebrow: 'Family trivia · which Christmas movie?', heading: 'Name That Christmas Movie', perCorrect: 1, notes: 'Read the quote with gusto. Families take turns; wrong = steal.', rounds: [{ questions: [
+    { q: '“You’ll shoot your eye out!”', a: 'A Christmas Story' }, { q: '“The best way to spread Christmas cheer is singing loud for all to hear.”', a: 'Elf' },
+    { q: '“Every time a bell rings, an angel gets his wings.”', a: 'It’s a Wonderful Life' }, { q: '“Keep the change, ya filthy animal.”', a: 'Home Alone' },
+    { q: '“Maybe Christmas doesn’t come from a store.”', a: 'How the Grinch Stole Christmas' }, { q: '“Seeing is believing… but sometimes the most real things are the things we can’t see.”', a: 'The Polar Express' },
+    { q: '“Bah! Humbug!”', a: 'A Christmas Carol (Scrooge)' }, { q: '“I just like to smile, smiling’s my favorite.”', a: 'Elf' } ] }] },
+  'finish-the-carol': { type: 'quiz', kind: 'sit', title: 'Finish the carol', emoji: '🎶', minutes: 3, mode: 'rotate', optional: true, eyebrow: 'Family trivia · sing the next words!', heading: 'Finish the Carol', perCorrect: 1, notes: 'Sing or read the start; the family finishes it. Bonus cheer if they sing it.', rounds: [{ questions: [
+    { q: '“Silent night, holy night, all is calm…”', a: '…all is bright' }, { q: '“Joy to the world, the Lord is come! Let earth…”', a: '…receive her King' },
+    { q: '“Hark! The herald angels sing, glory to…”', a: '…the newborn King' }, { q: '“O come, all ye faithful, joyful and…”', a: '…triumphant' },
+    { q: '“Away in a manger, no crib for a…”', a: '…bed' }, { q: '“Dashing through the snow, in a one-horse…”', a: '…open sleigh' },
+    { q: '“Deck the halls with boughs of…”', a: '…holly' }, { q: '“Go tell it on the…”', a: '…mountain' }, { q: '“Angels we have heard on…”', a: '…high' } ] }] },
+  'nativity-trivia': { type: 'quiz', kind: 'sit', title: 'The first Christmas', emoji: '⭐', minutes: 3, mode: 'rotate', optional: true, eyebrow: 'Family trivia · the Nativity', heading: 'The First Christmas', perCorrect: 1, notes: 'All from Luke 1–2 and Matthew 1–2.', rounds: [{ questions: [
+    { q: 'Which angel visited Mary?', a: 'Gabriel' }, { q: 'Which Roman emperor ordered the census?', a: 'Caesar Augustus' },
+    { q: 'Joseph was from the family line of which king?', a: 'King David' }, { q: 'Where did the shepherds find baby Jesus lying?', a: 'In a manger' },
+    { q: 'What did the wise men follow?', a: 'A star' }, { q: 'Which king tried to find baby Jesus?', a: 'King Herod' },
+    { q: 'Where did Joseph take Mary and Jesus to escape Herod?', a: 'Egypt' }, { q: 'Who was Mary’s relative, the mother of John the Baptist?', a: 'Elizabeth' } ] }] },
+  'around-the-world': { type: 'quiz', kind: 'sit', title: 'Christmas around the world', emoji: '🌍', minutes: 3, mode: 'rotate', optional: true, eyebrow: 'Family trivia · around the world', heading: 'Christmas Around the World', perCorrect: 1, notes: 'Fun facts; accept close answers.', rounds: [{ questions: [
+    { q: 'In which country do children set out shoes for Sinterklaas?', a: 'The Netherlands' }, { q: 'What is the Mexican tradition of nine nights of processions called?', a: 'Las Posadas' },
+    { q: 'In Italy, which kind old witch brings gifts on Epiphany?', a: 'La Befana' }, { q: 'Which fast food is a Christmas tradition in Japan?', a: 'KFC (fried chicken)' },
+    { q: 'In Australia, Christmas comes in which season?', a: 'Summer' }, { q: 'Which country sends London a giant Christmas tree every year?', a: 'Norway' },
+    { q: '“Feliz Navidad” means Merry Christmas in which language?', a: 'Spanish' } ] }] },
+  'emoji-christmas': { type: 'quiz', kind: 'sit', title: 'Emoji Christmas', emoji: '😀', minutes: 3, mode: 'rotate', optional: true, eyebrow: 'Family trivia · read the emojis', heading: 'Emoji Christmas', perCorrect: 1, notes: 'Everything is on the screen. Great for kids and grandparents alike.', rounds: [{ questions: [
+    { q: '☃️ 🎩 ✨', a: 'Frosty the Snowman' }, { q: '🦌 🔴 👃', a: 'Rudolph the Red-Nosed Reindeer' }, { q: '👦 🏠 ✈️ 👨‍👩‍👧‍👦', a: 'Home Alone' },
+    { q: '🧝 🍝 🍬', a: 'Elf' }, { q: '🚂 🎅 ❄️', a: 'The Polar Express' }, { q: '💚 😠 🎄', a: 'The Grinch' },
+    { q: '🔔 🔔 🔔 🛷', a: 'Jingle Bells' }, { q: '👻 👻 👻 💰', a: 'A Christmas Carol' } ] }] },
+  'by-the-numbers': { type: 'quiz', kind: 'sit', title: 'Christmas by the numbers', emoji: '🔢', minutes: 3, mode: 'rotate', optional: true, eyebrow: 'Family trivia · how many?', heading: 'Christmas by the Numbers', perCorrect: 1, notes: 'Accept the number; give the story behind it.', rounds: [{ questions: [
+    { q: 'How many ghosts visit Scrooge after Marley?', a: '3' }, { q: 'How many reindeer are named in “’Twas the Night Before Christmas”?', a: '8' },
+    { q: 'On the fifth day of Christmas, what did my true love give to me?', a: 'Five golden rings' }, { q: 'How many points does a snowflake usually have?', a: '6' },
+    { q: 'How many days of Christmas are there?', a: '12' }, { q: 'How many candles are on an Advent wreath?', a: '4 (5 with the Christ candle)' } ] }] },
+  'reindeer-trivia': { type: 'quiz', kind: 'sit', title: 'Santa’s reindeer', emoji: '🦌', minutes: 3, mode: 'rotate', optional: true, eyebrow: 'Family trivia · the Reindeer team’s favorite', heading: 'Santa’s Reindeer', perCorrect: 1, notes: 'Dasher, Dancer, Prancer, Vixen, Comet, Cupid, Donner, Blitzen, and Rudolph.', rounds: [{ questions: [
+    { q: 'Which reindeer shares a name with the angel of love?', a: 'Cupid' }, { q: 'Which reindeer’s name means “lightning”?', a: 'Blitzen' },
+    { q: 'Which reindeer’s name means “thunder”?', a: 'Donner' }, { q: 'Which reindeer shares a name with a space snowball with a tail?', a: 'Comet' },
+    { q: 'Name any three of Santa’s reindeer.', a: 'Dasher, Dancer, Prancer, Vixen, Comet, Cupid, Donner, Blitzen, Rudolph' }, { q: 'Who leads the sleigh on a foggy Christmas Eve?', a: 'Rudolph' } ] }] },
+  'kids-trivia-2': { type: 'quiz', kind: 'sit', title: 'Kids’ trivia 2', emoji: '🧒', minutes: 3, mode: 'rotate', optional: true, eyebrow: 'Family trivia · a KID answers', heading: 'Kids’ Christmas Trivia 2', perCorrect: 1, notes: 'For the littlest players. Grown-ups may not whisper!', rounds: [{ questions: [
+    { q: 'What color is Santa’s suit?', a: 'Red' }, { q: 'What goes on top of the Christmas tree?', a: 'A star (or an angel)' }, { q: 'What is red on Rudolph?', a: 'His nose' },
+    { q: 'Where does Santa live?', a: 'The North Pole' }, { q: 'Who helps Santa make the toys?', a: 'Elves' }, { q: 'What do we leave out for Santa?', a: 'Cookies and milk' },
+    { q: 'How does Santa get into the house?', a: 'Down the chimney' }, { q: 'What is Frosty’s nose made of?', a: 'A button' } ] }] },
   'prize-ceremony': { type: 'ceremony', kind: 'finale', title: 'Prize ceremony', emoji: '🎁', minutes: 6, eyebrow: 'Thank you for playing!', heading: 'The Prize Ceremony', strategy: 'everyone', prizes: [{ amount: 50, count: 1 }, { amount: 25, count: 3 }, { amount: 10, count: 5 }], notes: 'Nine gift cards, revealed smallest to biggest; the $50 Family of the Night is last. Every family takes at least one home. Before the first reveal you can press J to change the prize plan (Everybody Wins, Podium, Spotlight). Your envelope list is in the hint above. For a Host’s Choice card, press N and type the person (good sport, crowd favorite, best last place…).' },
   goodnight: { type: 'hero', kind: 'info', title: 'Goodnight', emoji: '🌟', minutes: 2, eyebrow: 'Thanks for coming', heading: 'Merry Christmas!', lede: '“For unto us a child is born, unto us a son is given.”', footnote: 'Isaiah 9:6', notes: 'Thank the helpers and whoever brought cookies. Invite everyone to one last hot chocolate and ask for hands to put the chairs back.' },
 })
@@ -101,12 +138,13 @@ const run = [
   'pass-the-snowballs', 'interlude-a-trivia',
   'snow-sponge-pass', 'interlude-d-singalong',
   { use: 'board', id: 'board-mid' },
+  'movie-quotes',
   'snowball-on-a-plate', 'home-alone-trivia',
   'spaced-out-snowflakes', rem(2),
   'pop-the-wrap', 'grownups-trivia',
   'let-there-be-light', 'interlude-e-trivia',
   'present-curling', rem(3),
-  'lasso-the-gift', 'interlude-b-name-that-tune',
+  'lasso-the-gift', 'interlude-b-name-that-tune', 'finish-the-carol',
   'pass-the-present',
   'board', 'awards', 'prize-ceremony', 'goodnight',
 ]

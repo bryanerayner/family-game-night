@@ -1,0 +1,131 @@
+// Generates themed example shows that prove the engine is general-purpose.
+// Each show is ONE file: its own teams, mingle questions, games (segments) and run.
+// They reuse shared library slides (remember, board, ...) where it helps.
+//   node scripts/make-themed-shows.mjs
+import { writeFileSync } from 'node:fs'
+import { dirname, join } from 'node:path'
+import { fileURLToPath } from 'node:url'
+
+const out = join(dirname(fileURLToPath(import.meta.url)), '..', 'shows')
+const write = (s) => { writeFileSync(join(out, `${s.id}.json`), JSON.stringify(s, null, 2) + '\n'); console.log(`${s.id}: ${s.run.length} segments`) }
+
+const q = (pairs) => pairs.map(([q, a]) => ({ q, a }))
+const hero = (title, o) => ({ type: 'hero', kind: 'info', title, minutes: 2, ...o })
+const contest = (title, format, rules, o = {}) => ({ type: 'contest', kind: 'active', title, format, rules, teamWinPoints: 1, timerSeconds: 120, minutes: 4, ...o })
+const quiz = (title, questions, o = {}) => ({ type: 'quiz', kind: 'sit', title, mode: 'rotate', perCorrect: 1, minutes: 3, rounds: [{ questions: q(questions) }], ...o })
+const remember = (n) => ({ use: 'remember', id: `remember-${n}` })
+
+/* ======================= SUMMER CAMP OLYMPICS ======================= */
+write({
+  id: 'summer-camp-olympics', title: 'Camp Olympics', subtitle: 'Summer Family Camp', theme: 'aurora', decor: ['🏕️', '🔥', '🌲', '🏅', '☀️'],
+  teams: [{ id: 'foxes', name: 'Red Foxes', emoji: '🦊', color: '#e4572e' }, { id: 'bears', name: 'Blue Bears', emoji: '🐻', color: '#2e86de' }],
+  mingle: [
+    { id: 'snack', label: 'favorite campfire snack', emoji: '🔥', prompt: 'What is your favorite campfire snack?' },
+    { id: 'animal', label: 'favorite wild animal', emoji: '🦉', prompt: 'What is your favorite wild animal?' },
+    { id: 'trip', label: 'best summer trip ever', emoji: '🏕️', prompt: 'What was your best summer trip ever?' },
+    { id: 'song', label: 'favorite campfire song', emoji: '🎸', prompt: 'What is your favorite campfire song?' },
+  ],
+  segments: {
+    'camp-welcome': hero('Welcome', { kind: 'mingle', minutes: 15, eyebrow: 'Summer Family Camp', heading: 'Camp Olympics', lede: 'Red Foxes vs. Blue Bears', footnote: 'Grab a bandana · ask everyone four questions' }),
+    'camp-teams': { type: 'teams', kind: 'info', title: 'Teams', emoji: '🏕️', minutes: 2, eyebrow: 'Find your bandana', heading: 'Your teams', blurbs: { foxes: 'Red bandanas', bears: 'Blue bandanas' } },
+    'egg-spoon': contest('Egg & Spoon Race', 'solo', ['Carry a (hard-boiled) egg on a spoon to the cone and back.', 'Drop it? Go back to the start line.', 'First one home wins it for their team.'], { emoji: '🥄', who: '6–8 players', eyebrow: 'Solo · 6–8 players' }),
+    'three-legged': contest('Three-Legged Race', 'pair', ['Tie your inside legs together with a bandana.', 'Race to the far cone and back.', 'First pair home wins it for their team.'], { emoji: '🦵', who: 'Pairs', eyebrow: 'Pairs' }),
+    'tug-of-war': contest('Tug of War', 'team', ['Equal numbers on each side.', 'Best of three pulls.', 'Winning side takes the point for the team.'], { emoji: '🪢', who: 'Whole teams', eyebrow: 'Teams', minutes: 5 }),
+    'musical-towels': { type: 'elimination', kind: 'active', title: 'Musical Beach Towels', emoji: '🏖️', minutes: 5, itemName: 'towel', itemEmoji: '🏖️', defaultPlayers: 8, teamWinPoints: 1, rules: ['Towels on the grass, one fewer than players.', 'Walk around while the music plays.', 'Music stops: stand on a towel. No towel? You’re out.'] },
+    'camp-trivia': quiz('Camp trivia', [
+      ['What do you call a tent’s wooden or metal anchors?', 'Stakes (tent pegs)'], ['Which direction does moss often grow on trees (in the northern hemisphere)?', 'North (shady side)'],
+      ['What three things does a fire need?', 'Fuel, heat, and oxygen'], ['What is a group of owls called?', 'A parliament'],
+      ['How many legs does a spider have?', '8'], ['Which star stays almost still in the northern sky?', 'Polaris (the North Star)'],
+    ], { emoji: '🧭', eyebrow: 'Family trivia' }),
+    'animal-sounds': quiz('Name that animal', [
+      ['Hoo-hoo! 🌙', 'Owl'], ['Ribbit! 🌿', 'Frog'], ['A howl at the moon 🌕', 'Wolf (or coyote)'], ['Quack! 💧', 'Duck'], ['Buzz! 🌼', 'Bee'], ['Chirp-chirp in the night 🌾', 'Cricket'],
+    ], { emoji: '🐸', eyebrow: 'Family trivia · act it out!' }),
+    'relay-finale': { type: 'race', kind: 'finale', title: 'Great Camp Relay', emoji: '🏁', minutes: 8, layers: 10, treats: [5], prize: 'Golden Marshmallow!', points: 3, eyebrow: 'Finale · +3 for every family on the winning team', rules: ['Ten legs: every leg is a different camper.', 'Tag your next teammate at the cone.', 'First team through all ten legs wins.'] },
+    'camp-prizes': { type: 'ceremony', kind: 'finale', title: 'Camp awards', emoji: '🏅', minutes: 5, heading: 'Camp Awards', strategy: 'everyone', prizes: [{ amount: 20, count: 1 }, { amount: 10, count: 2 }, { amount: 5, count: 4 }] },
+  },
+  run: ['camp-welcome', 'camp-teams', 'egg-spoon', 'camp-trivia', 'three-legged', remember(1), 'musical-towels', 'animal-sounds', 'tug-of-war', 'board', 'relay-finale', 'awards', 'camp-prizes'],
+})
+
+/* ======================= THANKSGIVING FEAST GAMES ======================= */
+write({
+  id: 'thanksgiving-feast-games', title: 'Feast Games', subtitle: 'Thanksgiving Family Games', theme: 'storybook', decor: ['🦃', '🥧', '🍂', '🌽', '🍁'],
+  teams: [{ id: 'gobblers', name: 'Gobblers', emoji: '🦃', color: '#b5651d' }, { id: 'pies', name: 'Pie Crusts', emoji: '🥧', color: '#d4a017' }],
+  mingle: [
+    { id: 'side', label: 'favorite Thanksgiving side dish', emoji: '🥔', prompt: 'What is your favorite Thanksgiving side dish?' },
+    { id: 'thankful', label: 'one thing they’re thankful for', emoji: '🙏', prompt: 'What is one thing you are thankful for this year?' },
+    { id: 'pie', label: 'favorite pie', emoji: '🥧', prompt: 'What is your favorite pie?' },
+    { id: 'memory', label: 'best holiday memory', emoji: '📸', prompt: 'What is your best holiday memory?' },
+  ],
+  segments: {
+    'feast-welcome': hero('Welcome', { kind: 'mingle', minutes: 15, eyebrow: 'Thanksgiving Family Games', heading: 'The Feast Games', lede: 'Gobblers vs. Pie Crusts', footnote: 'Grab a plate · ask everyone four questions' }),
+    'pass-the-pumpkin': contest('Pass the Pumpkin', 'team', ['Sit in two lines.', 'Pass a small pumpkin under your chins, no hands.', 'Drop it? Back to the front.'], { emoji: '🎃', who: 'Whole teams', eyebrow: 'Teams' }),
+    'cranberry-toss': contest('Cranberry Toss', 'solo', ['Toss cranberries into a cup from behind the line.', '30 seconds each; most in the cup wins.'], { emoji: '🫐', who: '6 players', eyebrow: 'Solo' }),
+    'turkey-feather': contest('Pin the Feather', 'pair', ['One partner is blindfolded.', 'The other gives directions to pin a paper feather on the turkey.', 'Closest to the target wins.'], { emoji: '🪶', who: 'Pairs', eyebrow: 'Pairs' }),
+    'pilgrim-trivia': quiz('Harvest trivia', [
+      ['What was the name of the Pilgrims’ ship?', 'The Mayflower'], ['In what year did the Mayflower land?', '1620'],
+      ['Which president made Thanksgiving a national holiday in 1863?', 'Abraham Lincoln'], ['What is a baby turkey called?', 'A poult'],
+      ['Which state grows the most cranberries?', 'Wisconsin'], ['What do you call the wattle-like thing on a turkey’s beak?', 'A snood'],
+    ], { emoji: '🦃', eyebrow: 'Family trivia' }),
+    'gratitude-round': { type: 'cards', kind: 'break', title: 'Thankful moment', emoji: '🙏', minutes: 4, heading: 'We’re Thankful For…', lede: 'Each family shares one thing', cards: [{ emoji: '🏡', title: 'Home' }, { emoji: '👨‍👩‍👧‍👦', title: 'Family' }, { emoji: '🍽️', title: 'Good food' }, { emoji: '🙌', title: 'Each other' }] },
+    'feast-prizes': { type: 'ceremony', kind: 'finale', title: 'Feast awards', emoji: '🏆', minutes: 5, heading: 'The Feast Awards', strategy: 'spotlight' },
+  },
+  run: ['feast-welcome', 'teams', 'cranberry-toss', 'pilgrim-trivia', 'pass-the-pumpkin', remember(1), 'turkey-feather', 'gratitude-round', 'board', 'awards', 'feast-prizes'],
+})
+
+/* ======================= YOUTH GROUP BIBLE BOWL ======================= */
+write({
+  id: 'youth-bible-bowl', title: 'Bible Bowl', subtitle: 'Youth Group Game Night', theme: 'keynote', decor: ['📖', '🕊️', '⭐', '🐑', '🌈'],
+  teams: [{ id: 'lions', name: 'Lions', emoji: '🦁', color: '#d98e04' }, { id: 'lambs', name: 'Lambs', emoji: '🐑', color: '#6c63ff' }],
+  mingle: [
+    { id: 'verse', label: 'favorite Bible verse', emoji: '📖', prompt: 'What is your favorite Bible verse?' },
+    { id: 'hero', label: 'favorite Bible hero', emoji: '🛡️', prompt: 'Who is your favorite person in the Bible?' },
+    { id: 'song', label: 'favorite worship song', emoji: '🎵', prompt: 'What is your favorite worship song?' },
+    { id: 'snack', label: 'go-to youth group snack', emoji: '🍕', prompt: 'What is your go-to snack?' },
+  ],
+  segments: {
+    'bowl-welcome': hero('Welcome', { kind: 'mingle', minutes: 10, eyebrow: 'Youth Group Game Night', heading: 'Bible Bowl', lede: 'Lions vs. Lambs' }),
+    'sword-drill': contest('Sword Drill', 'solo', ['Bibles closed, held at your side.', 'I read a reference; first to find it and stand wins.', 'Read it aloud to claim the win.'], { emoji: '⚔️', who: '6 players', eyebrow: 'Solo', timerSeconds: 60 }),
+    'books-order': contest('Books in Order', 'team', ['Each team gets 10 shuffled book cards.', 'Line them up in Bible order.', 'First correct line wins.'], { emoji: '📚', who: 'Teams', eyebrow: 'Teams' }),
+    'ot-trivia': quiz('Old Testament', [
+      ['Who built the ark?', 'Noah'], ['Who was swallowed by a great fish?', 'Jonah'], ['What did David use to defeat Goliath?', 'A sling and a stone'],
+      ['Who led the Israelites out of Egypt?', 'Moses'], ['Who was thrown into the lions’ den?', 'Daniel'], ['How many days did God take to create the world (before resting)?', 'Six'],
+    ], { emoji: '📜', eyebrow: 'Team trivia' }),
+    'nt-trivia': quiz('New Testament', [
+      ['How many disciples did Jesus choose?', '12'], ['What was Jesus’ first miracle?', 'Turning water into wine'], ['Who denied Jesus three times?', 'Peter'],
+      ['On what road did Paul meet Jesus?', 'The road to Damascus'], ['How many loaves fed the 5,000?', 'Five'], ['Which tax collector climbed a tree to see Jesus?', 'Zacchaeus'],
+    ], { emoji: '✝️', eyebrow: 'Team trivia' }),
+    'who-said-it': quiz('Who said it?', [
+      ['“Let there be light.”', 'God (Genesis 1)'], ['“Here am I. Send me!”', 'Isaiah'], ['“Where you go I will go.”', 'Ruth'],
+      ['“I am the way and the truth and the life.”', 'Jesus'], ['“Am I my brother’s keeper?”', 'Cain'],
+    ], { emoji: '💬', eyebrow: 'Team trivia' }),
+    'bowl-finale': { type: 'race', kind: 'finale', title: 'Verse Relay', emoji: '🏃', minutes: 8, layers: 12, treats: [4, 8], prize: 'Pizza for the team!', points: 3, rules: ['Each player memorizes one line of Psalm 23.', 'Say your line, tag the next player.', 'First team through all twelve lines wins.'] },
+    'bowl-prizes': { type: 'ceremony', kind: 'finale', title: 'Prizes', emoji: '🎁', minutes: 4, heading: 'Prize Time', strategy: 'podium', prizes: [{ amount: 15, count: 1 }, { amount: 10, count: 2 }, { amount: 5, count: 3 }] },
+  },
+  run: ['bowl-welcome', 'teams', 'ot-trivia', 'sword-drill', 'nt-trivia', 'books-order', 'who-said-it', remember(1), 'board', 'bowl-finale', 'awards', 'bowl-prizes'],
+})
+
+/* ======================= NEW YEAR'S EVE COUNTDOWN ======================= */
+write({
+  id: 'new-years-eve', title: 'Countdown Games', subtitle: 'New Year’s Eve', theme: 'aurora', decor: ['🎆', '🥂', '🎉', '⏰', '✨'],
+  teams: [{ id: 'sparklers', name: 'Sparklers', emoji: '🎆', color: '#c2185b' }, { id: 'confetti', name: 'Confetti', emoji: '🎊', color: '#00897b' }],
+  mingle: [
+    { id: 'resolution', label: 'New Year’s resolution', emoji: '📝', prompt: 'What is your New Year’s resolution?' },
+    { id: 'highlight', label: 'best moment of the year', emoji: '⭐', prompt: 'What was your best moment this year?' },
+    { id: 'place', label: 'dream place to visit next year', emoji: '✈️', prompt: 'Where do you want to go next year?' },
+    { id: 'snack', label: 'party snack', emoji: '🍿', prompt: 'What is your favorite party snack?' },
+  ],
+  segments: {
+    'nye-welcome': hero('Welcome', { kind: 'mingle', minutes: 15, eyebrow: 'New Year’s Eve', heading: 'The Countdown Games', lede: 'Sparklers vs. Confetti', countdownMinutes: 120 }),
+    'balloon-keep-up': contest('Balloon Keep-Up', 'solo', ['Keep your balloon in the air.', 'One hand behind your back.', 'Last balloon up wins.'], { emoji: '🎈', who: '8 players', eyebrow: 'Solo' }),
+    'cup-stack': contest('Cup Stack Countdown', 'pair', ['Stack 10 cups into a pyramid, then back down.', 'Partners take turns, one cup at a time.', 'Fastest pair wins.'], { emoji: '🥤', who: 'Pairs', eyebrow: 'Pairs', timerSeconds: 60 }),
+    'year-trivia': quiz('Year in review', [
+      ['How many months have 31 days?', '7'], ['What is the first month of the year named after?', 'Janus, the Roman god of doors'],
+      ['In which city does a giant ball drop at midnight?', 'New York City (Times Square)'], ['What song is sung at midnight about old friends?', '“Auld Lang Syne”'],
+      ['How many seconds in a minute times minutes in an hour?', '3,600'], ['Which country celebrates New Year first: Australia, Japan or Kiribati?', 'Kiribati'],
+    ], { emoji: '📅', eyebrow: 'Family trivia' }),
+    'resolution-guess': { type: 'remember', kind: 'remember', title: 'Whose resolution?', emoji: '📝', minutes: 2, points: 2 },
+    'midnight-race': { type: 'race', kind: 'finale', title: 'Midnight Race', emoji: '🕛', minutes: 6, layers: 12, treats: [6], prize: 'Happy New Year!', points: 3, rules: ['Twelve chimes: pop a balloon for each.', 'One popper at a time, then tag the next.', 'First to twelve rings in the New Year!'] },
+    'nye-prizes': { type: 'ceremony', kind: 'finale', title: 'Prizes', emoji: '🥂', minutes: 4, heading: 'Prize Countdown', strategy: 'everyone', prizes: [{ amount: 25, count: 1 }, { amount: 10, count: 4 }] },
+  },
+  run: ['nye-welcome', 'teams', 'balloon-keep-up', 'year-trivia', 'cup-stack', 'resolution-guess', 'board', 'midnight-race', 'awards', 'nye-prizes'],
+})

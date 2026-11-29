@@ -67,3 +67,5 @@ export function pressSomething(e: Engine) {
   const a = s.actions.find((x) => !x.primary && !x.disabled)
   if (a) e.dispatch({ type: 'action', id: a.id, arg: a.arg, text: a.prompt ? textFor(a) : undefined })
 }
+
+export const allShows = (): ResolvedShow[] => loadAll().flatMap((l) => (l.ok ? [l.show] : []))

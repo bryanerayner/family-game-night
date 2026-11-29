@@ -400,7 +400,7 @@ export interface Fx {
 
 export interface Snapshot {
   rev: number
-  show: { id: string; title: string; subtitle?: string; teams: Team[] }
+  show: { id: string; title: string; subtitle?: string; teams: Team[]; theme?: string; decor?: string[] }
   segments: SegmentView[]
   cursor: number
   /** Host script / setup notes for the current segment. */

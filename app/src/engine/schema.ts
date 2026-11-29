@@ -132,6 +132,12 @@ export const ShowFile = z.object({
   roster: z.array(z.object({ name: str, family: z.string().optional(), team: z.string().optional() })).default([]),
   /** Optional pre-filled families (usually added on game day in the app). */
   families: z.array(z.object({ name: str, team: str, members: z.array(str).default([]) })).default([]),
+  /** Games defined just for this show (merged over the shared library). */
+  segments: z.record(str, Segment).default({}),
+  /** Look of the projector stage. */
+  theme: z.enum(['keynote', 'storybook', 'aurora']).default('keynote'),
+  /** Floating emoji on title slides. */
+  decor: z.array(z.string().min(1).max(8)).max(8).default(['🎄', '🦌', '❄️', '🎁', '⭐']),
   /** Ordered run of show: a library id, or { use, id?, ...overrides }. */
   run: z.array(RunItem).min(1),
 })
@@ -140,7 +146,7 @@ export type ShowFileT = z.infer<typeof ShowFile>
 export type ResolvedSegment = SegmentDef & { id: string }
 export interface ResolvedShow {
   id: string; title: string; subtitle?: string
-  teams: TeamDefT[]; mingle: ShowFileT['mingle']; roster: ShowFileT['roster']; families: ShowFileT['families']
+  teams: TeamDefT[]; mingle: ShowFileT['mingle']; roster: ShowFileT['roster']; families: ShowFileT['families']; theme?: ShowFileT['theme']; decor?: string[]
   segments: ResolvedSegment[]
 }
 
@@ -164,7 +170,7 @@ export function resolveShow(showRaw: unknown, libraryRaw: unknown): ResolvedShow
   const seen = new Set<string>()
   show.data.run.forEach((item, n) => {
     const useId = typeof item === 'string' ? item : item.use
-    const base = lib.data.segments[useId]
+    const base = show.data.segments[useId] ?? lib.data.segments[useId]
     if (!base) { problems.push(`run[${n}]: unknown segment "${useId}"`); return }
     const overrides = typeof item === 'string' ? {} : (({ use: _u, id: _i, ...rest }) => rest)(item)
     const id = (typeof item === 'object' && item.id) || useId
@@ -179,8 +185,8 @@ export function resolveShow(showRaw: unknown, libraryRaw: unknown): ResolvedShow
   if (problems.length) throw new ShowError(problems)
   for (const f of show.data.families) if (!ids.has(f.team)) problems.push(`family "${f.name}": unknown team "${f.team}"`)
   if (problems.length) throw new ShowError(problems)
-  const { id, title, subtitle, teams, mingle, roster, families } = show.data
-  return { id, title, subtitle, teams, mingle, roster, families, segments }
+  const { id, title, subtitle, teams, mingle, roster, families, theme, decor } = show.data
+  return { id, title, subtitle, teams, mingle, roster, families, theme, decor, segments }
 }
 
 /** Accepts an id or a youtube.com/watch?v=, youtu.be/, /shorts/, /embed/ URL. */
