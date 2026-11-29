@@ -183,6 +183,16 @@ Object.assign(segments, {
     { q: 'Finish the title: “Dance of the ___ Fairy”', a: 'Sugar Plum' }, { q: 'Who composed “Messiah”, with its famous Hallelujah chorus?', a: 'George Frideric Handel' },
     { q: 'What do audiences traditionally do during the Hallelujah chorus?', a: 'Stand up' }, { q: '“Carol of the Bells” comes from a folk song from which country?', a: 'Ukraine' },
     { q: 'Who sings “All I Want for Christmas Is You” (1994)?', a: 'Mariah Carey' }, { q: 'Which “King of Rock and Roll” made “Blue Christmas” famous?', a: 'Elvis Presley' } ] }] },
+  'christmas-people': { type: 'quiz', kind: 'sit', title: 'People of the Christmas story', emoji: '👥', minutes: 3, mode: 'rotate', optional: true, eyebrow: 'Family trivia · Luke 1–2 & Matthew 1–2', heading: 'People of the Christmas Story', perCorrect: 1, notes: 'All from Luke 1–2 and Matthew 2. Accept Zacharias for Zechariah.', rounds: [{ questions: [
+    { q: 'Which elderly man in the temple held baby Jesus and praised God?', a: 'Simeon' }, { q: 'Which elderly prophetess also gave thanks when she saw baby Jesus at the temple?', a: 'Anna' },
+    { q: 'What was the name of Elizabeth’s husband, the priest?', a: 'Zechariah (Zacharias)' }, { q: 'Zechariah couldn’t speak until he wrote down which name for his son?', a: 'John' },
+    { q: 'In which town did Mary and Joseph live before going to Bethlehem?', a: 'Nazareth' }, { q: 'How were the wise men warned not to go back to Herod?', a: 'In a dream' },
+    { q: 'What was baby Jesus wrapped in when he was laid in the manger (KJV)?', a: 'Swaddling clothes' }, { q: 'Which wise men’s gift is a fragrant resin burned as incense?', a: 'Frankincense' } ] }] },
+  'winter-wonders': { type: 'quiz', kind: 'sit', title: 'Winter wonders', emoji: '❄️', minutes: 3, mode: 'rotate', optional: true, eyebrow: 'Family trivia · a KID answers', heading: 'Winter Wonders', perCorrect: 1, notes: 'Science of winter. Great for kids.', rounds: [{ questions: [
+    { q: 'What do we call a frozen spike of water hanging from a roof?', a: 'An icicle' }, { q: 'What is the coldest continent on Earth?', a: 'Antarctica' },
+    { q: 'At what temperature does water freeze, in Fahrenheit?', a: '32°F (0°C)' }, { q: 'What is the shortest day of the year called?', a: 'The winter solstice' },
+    { q: 'Name an animal that hibernates through the winter.', a: 'Bears, hedgehogs, bats, groundhogs… (any one)' }, { q: 'Which fox turns white in winter: the Arctic fox or the red fox?', a: 'The Arctic fox' },
+    { q: 'Which direction do many birds fly for the winter in North America?', a: 'South' }, { q: 'Snow is made of tiny crystals of what?', a: 'Ice (frozen water)' } ] }] },
   'prize-ceremony': { type: 'ceremony', kind: 'finale', title: 'Prize ceremony', emoji: '🎁', minutes: 6, eyebrow: 'Thank you for playing!', heading: 'The Prize Ceremony', strategy: 'everyone', prizes: [{ amount: 50, count: 1 }, { amount: 25, count: 3 }, { amount: 10, count: 5 }], notes: 'Nine gift cards, revealed smallest to biggest; the $50 Family of the Night is last. Every family takes at least one home. Space reveals each card: hand it over as it flips (no envelopes needed). Before the first reveal, J changes the plan (Everybody Wins, Podium, Spotlight). A host’s-choice card (Good Sport…) waits face-down: Space, type the person’s name, Enter. Dead-even tie: read the sudden-death question on screen, press the number of the family that answers first (C = coin flip).' },
   goodnight: { type: 'hero', kind: 'info', title: 'Goodnight', emoji: '🌟', minutes: 2, eyebrow: 'Thanks for coming', heading: 'Merry Christmas!', lede: '“For unto us a child is born, unto us a son is given.”', footnote: 'Isaiah 9:6', notes: 'Thank the helpers and whoever brought cookies. Invite everyone to one last hot chocolate and ask for hands to put the chairs back.' },
 })
@@ -247,7 +257,7 @@ const variants = [
       'by-the-numbers', 'reindeer-trivia', 'kids-trivia-2',
       'home-alone-trivia', 'finish-the-carol', rem(3),
       'carol-stories', 'movie-characters', 'kids-trivia-3', rem(4),
-      'christmas-scripture', 'santa-names', 'christmas-treats', 'christmas-music',
+      'christmas-scripture', 'santa-names', 'christmas-treats', 'christmas-music', 'christmas-people', 'winter-wonders',
       'grownups-trivia', 'pass-the-present',
       'board', 'awards', 'prize-ceremony', 'goodnight',
     ],
