@@ -79,7 +79,7 @@ Plan budget ≈ **$195 props/finale + $61 snacks + ~$32 tags/prizes**. Borrow fr
 **Pass the Present finale**
 - [ ] Wrapped mini chocolates, 24+ (Kisses/minis; go big, kids love it)
 - [ ] 2 small boxes for the parcel cores (shoeboxes fine)
-- [ ] 2 center prizes ≈ $15 each (gift cards or treat bags)
+- [x] ~~2 center prizes~~ HAVE: one $25 gift card sealed in each parcel
 - [ ] 3 light boxes to wrap as curling "stones" (or use empty boxes from home)
 - [ ] Cardboard for arm-hole boards: grab 2 big flattened boxes (free)
 
@@ -90,6 +90,10 @@ Plan budget ≈ **$195 props/finale + $61 snacks + ~$32 tags/prizes**. Borrow fr
 - [ ] Mini marshmallows, 1 bag · whipped cream, 2 cans
 - [ ] Napkins, 1 pack
 
-**Prize table**
-- [ ] ~24 small items (candy bars, stocking stuffers)
-- [ ] Family gift card (movie night) and team prize: decide amount
+**Prizes (already have)**
+- $50 gift card → family of the night (most ⭐)
+- $25 + $25 → center of each Pass the Present parcel (same prize both sides; a tie splits)
+- $25 → winning team
+- $10 Starbucks ×5 → best memory · Candy Cane Grab final winner · 3 host picks (good sport, best last place, crowd favourite)
+- Kitschy items → prize table: win a game, pick one
+- [ ] Only if the kitschy pile is under ~20 items: a bag of candy bars
