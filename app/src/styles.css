@@ -593,3 +593,6 @@ textarea.input { min-height: 180px; resize: vertical; font-size: 16px; }
 .strip-card { flex: none; padding: 4px 10px; border-radius: 8px; background: #17352a; border: 1px solid #26503f; color: var(--cream); font-size: 13px; font-weight: 700; cursor: pointer; }
 .strip-card.sel { background: #5a4311; border-color: var(--gold); }
 .strip-x { flex: none; background: none; border: 0; color: var(--cream); opacity: .6; font-size: 16px; cursor: pointer; }
+
+/* while the host's picker strip is open, the score bar steps aside instead of looking cut */
+.picking .hud { opacity: 0; transition: opacity .2s; }

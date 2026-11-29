@@ -169,8 +169,8 @@ export default function App({ engine, view }: { engine: Engine; view: 'host' | '
       // Left click = exactly what Space does (opens the name picker when that's the next step); right click = back.
       // No scroll-wheel stepping: a resting hand on a wireless mouse must never award a point.
       <div style={{ height: '100%' }} onClick={(e) => { if (!fromStage(e)) return; const p = snap.actions?.find((a) => a.primary); if (p?.prompt) fire(p); else cmd.advance() }} onContextMenu={(e) => { if (!fromStage(e)) return; e.preventDefault(); cmd.back() }}
-        data-testid="present">
-        <PressCtx.Provider value={press}><Stage snap={snap} overlay={overlay} audible /></PressCtx.Provider>
+        className={modal?.kind === 'prompt' && modal.prompt.grid ? 'picking' : undefined} data-testid="present">
+        <PressCtx.Provider value={press}><Stage snap={snap} overlay={overlay} audible host={!stageView} /></PressCtx.Provider>
         <AnimatePresence>{peek && <Peek key="peek" snap={snap} fire={fire} onClose={() => setPeek(false)} onBack={cmd.back} onNext={cmd.advance} d={d} onScorePad={() => setModal({ kind: 'scorepad' })} />}</AnimatePresence>
         {modalEl}
       </div>

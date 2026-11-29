@@ -52,7 +52,8 @@ function GlobalTimer({ snap }: { snap: Snapshot }) {
  * score pops, toasts). `audible` is false on a host window whose projector
  * popout is open, so effects fire on the big screen only.
  */
-export function Stage({ snap, overlay, audible = true }: { snap: Snapshot; overlay: Overlay; audible?: boolean }) {
+/** `host`: this stage is on the host's own screen (console preview or one-laptop present), so host-only hints may show. */
+export function Stage({ snap, overlay, audible = true, host = true }: { snap: Snapshot; overlay: Overlay; audible?: boolean; host?: boolean }) {
   const { ref, scale } = useFit(1920, 1080)
   const lastFx = useRef(-1)
   const [pops, setPops] = useState<Fx[]>([])
@@ -76,7 +77,7 @@ export function Stage({ snap, overlay, audible = true }: { snap: Snapshot; overl
         setPops((p) => [...p, f]); setTimeout(() => setPops((p) => p.filter((x) => x.id !== f.id)), 1600)
       }
       if (f.kind === 'family' && (f.points ?? 0) > 0) { setFamPops((p) => [...p.slice(-3), f]); setTimeout(() => setFamPops((p) => p.filter((x) => x.id !== f.id)), 2200) }
-      if (f.kind === 'toast' && f.host && audible) { setHostTip(f); setNudge((n) => n + 1); setTimeout(() => setHostTip((t) => (t?.id === f.id ? null : t)), 2200); continue }
+      if (f.kind === 'toast' && f.host) { if (!host) continue; setHostTip(f); setNudge((n) => n + 1); setTimeout(() => setHostTip((t) => (t?.id === f.id ? null : t)), 2200); continue }
       if (f.kind === 'toast') { setToast(f); setTimeout(() => setToast((t) => (t?.id === f.id ? null : t)), 2600) }
       if (f.kind === 'shake') setShake((n) => n + 1)
       if (!audible) continue
@@ -89,7 +90,7 @@ export function Stage({ snap, overlay, audible = true }: { snap: Snapshot; overl
         setTimeout(() => void confetti({ particleCount: 90, angle: 120, spread: 70, origin: { x: 1, y: 0.7 }, colors }), 160)
       }
     }
-  }, [snap.fx, snap.rev, snap.show.teams, audible])
+  }, [snap.fx, snap.rev, snap.show.teams, audible, host])
   // Blank means BLANK: clear any confetti still falling, and don't start more while blanked.
   const blackRef = useRef(false)
   blackRef.current = !!overlay.black
@@ -140,6 +141,7 @@ function ChoiceBar({ snap, nudge }: { snap: Snapshot; nudge: number }) {
   const waiting = snap.actions?.some((a) => a.primary && a.id === 'choose')
   if (!waiting || snap.scene.type === "standings") return null
   if (snap.scene.type === 'heat' && snap.scene.contestants.length) return null // the numbered tiles are the choices
+  if (snap.scene.type === 'race') return null // the two team columns are the choices (and the prize pills live at the bottom)
   const opts = (snap.actions ?? []).filter((a) => a.tone === 'team' && a.keys.some((k) => /^[1-9]$/.test(k))).slice(0, 4)
   if (!opts.length) return null
   return (
