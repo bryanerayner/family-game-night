@@ -2373,6 +2373,61 @@
         }
       ]
     },
+    "guess-the-song": {
+      "type": "quiz",
+      "kind": "sit",
+      "title": "Guess the song",
+      "emoji": "🎼",
+      "minutes": 3,
+      "mode": "rotate",
+      "optional": true,
+      "eyebrow": "Family trivia · name the carol from the clue",
+      "heading": "Guess the Song",
+      "perCorrect": 1,
+      "notes": "Bonus cheer if the family sings a line. Great for all ages.",
+      "rounds": [
+        {
+          "questions": [
+            {
+              "q": "A carol about a calm and holy night",
+              "a": "Silent Night"
+            },
+            {
+              "q": "A carol about three royal travelers from the East",
+              "a": "We Three Kings"
+            },
+            {
+              "q": "A song about a reindeer the others laughed at",
+              "a": "Rudolph the Red-Nosed Reindeer"
+            },
+            {
+              "q": "A carol about decorating with boughs of holly",
+              "a": "Deck the Halls"
+            },
+            {
+              "q": "A song that counts presents from a true love",
+              "a": "The Twelve Days of Christmas"
+            },
+            {
+              "q": "A spiritual telling us to spread the news “over the hills and everywhere”",
+              "a": "Go Tell It on the Mountain"
+            },
+            {
+              "q": "A song about dashing through the snow in a one-horse sleigh",
+              "a": "Jingle Bells"
+            },
+            {
+              "q": "A song about a snowman with a corncob pipe and a button nose",
+              "a": "Frosty the Snowman"
+            },
+            {
+              "q": "A carol where angels sing “Gloria in excelsis Deo”",
+              "a": "Angels We Have Heard on High"
+            }
+          ]
+        }
+      ]
+    },
     "prize-ceremony": {
       "type": "ceremony",
       "kind": "finale",
