@@ -2836,6 +2836,57 @@
         }
       ]
     },
+    "santas-workshop": {
+      "type": "quiz",
+      "kind": "sit",
+      "title": "Santa’s workshop",
+      "emoji": "🛠️",
+      "minutes": 2,
+      "mode": "rotate",
+      "optional": true,
+      "eyebrow": "Family trivia · a KID answers",
+      "heading": "Santa’s Workshop",
+      "perCorrect": 1,
+      "notes": "For little ones. Let them shout the “Ho, ho, ho!”",
+      "rounds": [
+        {
+          "questions": [
+            {
+              "q": "Where do the elves make the toys?",
+              "a": "Santa’s workshop (at the North Pole)"
+            },
+            {
+              "q": "“He’s making a list and checking it…”",
+              "a": "…twice!"
+            },
+            {
+              "q": "What is Santa’s wife called?",
+              "a": "Mrs. Claus"
+            },
+            {
+              "q": "Santa laughs “Ho, ho…”?",
+              "a": "…ho!"
+            },
+            {
+              "q": "What does Santa ride in across the sky?",
+              "a": "A sleigh"
+            },
+            {
+              "q": "“He sees you when you’re…”",
+              "a": "…sleeping!"
+            },
+            {
+              "q": "What can you leave out for Santa’s reindeer?",
+              "a": "Carrots"
+            },
+            {
+              "q": "Which elf-style shoes curl up at the toes in pictures?",
+              "a": "Elf shoes (curly, pointy shoes)"
+            }
+          ]
+        }
+      ]
+    },
     "prize-ceremony": {
       "type": "ceremony",
       "kind": "finale",
