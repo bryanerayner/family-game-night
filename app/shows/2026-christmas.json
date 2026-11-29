@@ -65,6 +65,7 @@
       "use": "board",
       "id": "board-mid"
     },
+    "movie-quotes",
     "snowball-on-a-plate",
     "home-alone-trivia",
     "spaced-out-snowflakes",
@@ -83,9 +84,11 @@
     },
     "lasso-the-gift",
     "interlude-b-name-that-tune",
+    "finish-the-carol",
     "pass-the-present",
     "board",
     "awards",
+    "prize-ceremony",
     "goodnight"
   ]
 }

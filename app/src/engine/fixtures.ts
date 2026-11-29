@@ -18,6 +18,12 @@ const FAMS = [
   { name: 'Nguyen', emoji: '🦌', team: R, points: 5 }, { name: 'Okonkwo', emoji: '🎁', team: R, points: 4 }, { name: 'Patel', emoji: '🍪', team: L, points: 2 },
 ]
 export const FIXTURES: Record<string, Scene> = {
+  'prizes-intro': { type: 'prizes', title: 'The Prize Ceremony', eyebrow: 'Thank you for playing!', plan: 'Everybody Wins', step: 0, total: 9, totalValue: 175, given: [] },
+  'prizes-card': { type: 'prizes', title: 'The Prize Ceremony', eyebrow: 'Thank you for playing!', plan: 'Everybody Wins', step: 6, total: 9, totalValue: 175,
+    current: { amount: 25, title: 'Third Place', reason: '18 points', family: 'Nguyen', emoji: '🦌', team: R },
+    given: [{ amount: 10, title: 'Good Sport', reason: 'host’s choice', who: 'Walt', hostPick: true }, { amount: 10, title: 'Memory Masters', reason: 'remembered 3 facts', family: 'Miller', emoji: '🎅' }, { amount: 10, title: 'Trivia Titans', reason: '6 trivia points', family: 'Harper', emoji: '🤶' }, { amount: 10, title: 'Team Players', reason: '11 points from team wins', family: 'Okonkwo', emoji: '🎁' }, { amount: 10, title: 'Never Give Up', reason: 'played every game with heart', family: 'Patel', emoji: '🍪' }] },
+  'prizes-grand': { type: 'prizes', title: 'The Prize Ceremony', eyebrow: 'Thank you for playing!', plan: 'Everybody Wins', step: 9, total: 9, totalValue: 175,
+    current: { amount: 50, title: 'Family of the Night', reason: '22 points', family: 'Miller', emoji: '🎅', team: R }, given: [] },
   'standings': { type: 'standings', title: 'The Standings', eyebrow: 'Hook the Ornaments', headline: '🦌 Reindeer won Hook the Ornaments!', now: [...FAMS].map((f) => (f.team === R ? { ...f, points: f.points + 3 } : f)).sort((a, b) => b.points - a.points), prev: Object.fromEntries(FAMS.map((f) => [f.name, f.points])), teamWins: { [R]: 4, [L]: 3 }, prevTeamWins: { [R]: 3, [L]: 3 } },
   'standings-still': { type: 'standings', title: 'The Standings', eyebrow: 'Where we stand', now: [...FAMS].sort((a, b) => b.points - a.points), prev: Object.fromEntries(FAMS.map((f) => [f.name, f.points])), teamWins: { [R]: 3, [L]: 3 }, prevTeamWins: { [R]: 3, [L]: 3 } },
   'question-turn': { type: 'question', eyebrow: 'Kids’ Christmas trivia', index: 1, total: 6, question: 'What brought Frosty the Snowman to life?', answerRevealed: false, turn: { family: 'Miller', emoji: '🎅', team: R } },

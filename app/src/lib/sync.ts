@@ -54,17 +54,19 @@ export function remoteEngine(): Engine {
 }
 
 /* ---- Shared projector overlay (board / blackout) so either window can toggle ---- */
-export interface Overlay { board: boolean; black: boolean }
+export interface Overlay { board: boolean; black: boolean; theme?: string }
 const UI = 'gn-ui-sync'
 export function overlayStore() {
-  let state: Overlay = { board: false, black: false }
+  let saved: string | undefined
+  try { saved = localStorage.getItem('gamenight:theme') ?? undefined } catch { /* private mode */ }
+  let state: Overlay = { board: false, black: false, theme: saved }
   const ls = new Set<() => void>()
   let ch: BroadcastChannel | null = null
   try { ch = new BroadcastChannel(UI) } catch { /* single window only */ }
   if (ch) ch.onmessage = (e: MessageEvent<Overlay>) => { state = e.data; ls.forEach((l) => l()) }
   return {
     get: () => state,
-    set: (patch: Partial<Overlay>) => { state = { ...state, ...patch }; ch?.postMessage(state); ls.forEach((l) => l()) },
+    set: (patch: Partial<Overlay>) => { state = { ...state, ...patch }; if ('theme' in patch) { try { if (patch.theme) localStorage.setItem('gamenight:theme', patch.theme); else localStorage.removeItem('gamenight:theme') } catch { /* ignore */ } } ch?.postMessage(state); ls.forEach((l) => l()) },
     subscribe: (l: () => void) => { ls.add(l); return () => ls.delete(l) },
   }
 }

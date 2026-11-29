@@ -1,0 +1,63 @@
+# Options to pick from
+
+Everything below is built, tested and live. Each choice is switchable on the night, so nothing needs deciding ahead of time.
+
+Live site: https://bryanerayner.github.io/family-game-night/
+
+## 1. How the gift cards go out ($50, 3×$25, 5×$10)
+
+The **Prize Ceremony** slide comes right before Goodnight. Press **J** before the first reveal to cycle the plans. Press **Space** to reveal one card at a time, smallest first, with the $50 last. The plan freezes at the first reveal. The full envelope list sits in your private script panel (press **H** in present mode), so you can stuff envelopes while the board is up.
+
+| Plan | How it works | Best when |
+|---|---|---|
+| **Everybody Wins** (default) | The top 4 by points get the $50 and the three $25s. Every other family gets a $10 named for what it did best ("Trivia Titans", "Memory Masters", "Team Players"). Last place gets "Never Give Up". Leftover $10s go to category champions, then to **Host's Choice** cards (Good Sport, Crowd Favorite), and you type a name for those with **N**. | You want every family to leave with a card and a reason. **Recommended.** |
+| **Podium** | A straight ranking: the biggest cards go to the highest scores. | It's a competitive crowd. |
+| **Spotlight** | The $50 goes to the overall winner. The $25s go to the Trivia, Memory and Team champions. $10s cover the rest. | You want different kinds of play rewarded. |
+
+With 5 families, every family gets at least one card under all three plans, and the 9 cards always cover up to 9 families. In the Thanksgiving, Camp and New Year's shows, the ceremony already uses different prize sets. You set those in the show file.
+
+## 2. Recording points fast: the Score Pad
+
+Press **=**, or click ⚡ in the header, to open the score pad. You get a big tile for every family.
+
+- Click a tile, or press **1–9**, for **+1**.
+- **Shift**+click, right-click, or the −1 link removes a point.
+- **Z** or **Backspace** undoes.
+- **Q** / **W** (outside the pad too) give a team win to the left or right team.
+- **Esc** or **=** closes the pad.
+
+Trivia, Remember Me, contests and races already score themselves from the normal Space/N flow. The pad is for anything off-script, like a bonus point or a correction. Every change shows on screen and can be undone (**←** or **⌫**, up to 30 steps).
+
+## 3. Looks (themes)
+
+Press **Ctrl+K** (or **/**) for the command palette and type "Look". The choice is saved on this computer.
+
+- **Keynote**: dark, bokeh lights and clean type. The current default.
+- **Aurora**: a slow cyan and violet northern-lights sweep. Very calm on a big screen.
+- **Storybook**: string lights, candy-cane bars and rounded type. The most "kids' Christmas" of the three.
+
+## 4. Extra trivia (the "vault")
+
+There are 8 bonus rounds in the main show, marked *optional*. Two are already in the run order: **Movie Quotes** after the mid-show board, and **Finish the Carol** before Pass the Present. Skip either one with **]** if time is short. The rest can be added anywhere by putting their id in `shows/2026-christmas.json`:
+
+`nativity-trivia`, `around-the-world`, `emoji-christmas`, `by-the-numbers`, `reindeer-trivia`, `kids-trivia-2`
+
+## 5. Other shows (the engine works beyond Christmas)
+
+Press **Ctrl+K**, type "Open show". Each show has its own teams, look, decorations, games and prize plan.
+
+| Show | Look | Highlights |
+|---|---|---|
+| `2026-christmas` | Keynote | Tonight's show |
+| `summer-camp-olympics` | Aurora | Red Foxes vs Blue Bears: egg & spoon, three-legged race, tug of war, musical beach towels, camp trivia, relay |
+| `thanksgiving-feast-games` | Storybook | Gobblers vs Pie Crusts: pass the pumpkin, cranberry toss, harvest trivia, a thankful moment |
+| `youth-bible-bowl` | Keynote | Lions vs Lambs: sword drill, books in order, Old/New Testament and "Who said it?" trivia, verse relay |
+| `new-years-eve` | Aurora | Sparklers vs Confetti: balloon keep-up, cup stack, year-in-review trivia, "Whose resolution?" memory round |
+
+Every show is played start to finish and fuzzed with random key mashing in the automated tests, so a new show file that passes `npm test` is safe to use.
+
+## 6. If something goes wrong
+
+- **Reload the page.** Scores, teams and position all come back.
+- **B** blacks out the projector. **←** undoes the last step or scoring change. **?** shows every key.
+- The site works offline after the first visit.

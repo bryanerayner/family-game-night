@@ -97,9 +97,14 @@ export const Race = z.object({
   /** Points EVERY family on the winning team gets (the finale is worth more). */
   points: z.number().min(0).default(3),
 })
+export const Ceremony = z.object({
+  ...Base, type: z.literal('ceremony'),
+  prizes: z.array(z.object({ amount: z.number().positive(), count: z.number().int().min(1) })).min(1).default([{ amount: 50, count: 1 }, { amount: 25, count: 3 }, { amount: 10, count: 5 }]),
+  strategy: z.enum(['everyone', 'podium', 'spotlight']).default('everyone'),
+})
 export const Remember = z.object({ ...Base, type: z.literal('remember'), points: z.number().min(0).default(1) })
 
-export const Segment = z.discriminatedUnion('type', [Hero, Steps, Cards, Teams, Board, Awards, Quiz, Contest, Elimination, Race, Remember])
+export const Segment = z.discriminatedUnion('type', [Ceremony, Hero, Steps, Cards, Teams, Board, Awards, Quiz, Contest, Elimination, Race, Remember])
 export type SegmentDef = z.infer<typeof Segment>
 export type QuizDef = z.infer<typeof Quiz>
 export type ContestDef = z.infer<typeof Contest>
@@ -107,6 +112,7 @@ export type EliminationDef = z.infer<typeof Elimination>
 export type RaceDef = z.infer<typeof Race>
 export type RememberDef = z.infer<typeof Remember>
 export type AwardsDef = z.infer<typeof Awards>
+export type CeremonyDef = z.infer<typeof Ceremony>
 export type HeroDef = z.infer<typeof Hero>
 export type StepsDef = z.infer<typeof Steps>
 export type CardsDef = z.infer<typeof Cards>
@@ -126,6 +132,12 @@ export const ShowFile = z.object({
   roster: z.array(z.object({ name: str, family: z.string().optional(), team: z.string().optional() })).default([]),
   /** Optional pre-filled families (usually added on game day in the app). */
   families: z.array(z.object({ name: str, team: str, members: z.array(str).default([]) })).default([]),
+  /** Games defined just for this show (merged over the shared library). */
+  segments: z.record(str, Segment).default({}),
+  /** Look of the projector stage. */
+  theme: z.enum(['keynote', 'storybook', 'aurora']).default('keynote'),
+  /** Floating emoji on title slides. */
+  decor: z.array(z.string().min(1).max(8)).max(8).default(['🎄', '🦌', '❄️', '🎁', '⭐']),
   /** Ordered run of show: a library id, or { use, id?, ...overrides }. */
   run: z.array(RunItem).min(1),
 })
@@ -134,7 +146,7 @@ export type ShowFileT = z.infer<typeof ShowFile>
 export type ResolvedSegment = SegmentDef & { id: string }
 export interface ResolvedShow {
   id: string; title: string; subtitle?: string
-  teams: TeamDefT[]; mingle: ShowFileT['mingle']; roster: ShowFileT['roster']; families: ShowFileT['families']
+  teams: TeamDefT[]; mingle: ShowFileT['mingle']; roster: ShowFileT['roster']; families: ShowFileT['families']; theme?: ShowFileT['theme']; decor?: string[]
   segments: ResolvedSegment[]
 }
 
@@ -158,7 +170,7 @@ export function resolveShow(showRaw: unknown, libraryRaw: unknown): ResolvedShow
   const seen = new Set<string>()
   show.data.run.forEach((item, n) => {
     const useId = typeof item === 'string' ? item : item.use
-    const base = lib.data.segments[useId]
+    const base = show.data.segments[useId] ?? lib.data.segments[useId]
     if (!base) { problems.push(`run[${n}]: unknown segment "${useId}"`); return }
     const overrides = typeof item === 'string' ? {} : (({ use: _u, id: _i, ...rest }) => rest)(item)
     const id = (typeof item === 'object' && item.id) || useId
@@ -173,8 +185,8 @@ export function resolveShow(showRaw: unknown, libraryRaw: unknown): ResolvedShow
   if (problems.length) throw new ShowError(problems)
   for (const f of show.data.families) if (!ids.has(f.team)) problems.push(`family "${f.name}": unknown team "${f.team}"`)
   if (problems.length) throw new ShowError(problems)
-  const { id, title, subtitle, teams, mingle, roster, families } = show.data
-  return { id, title, subtitle, teams, mingle, roster, families, segments }
+  const { id, title, subtitle, teams, mingle, roster, families, theme, decor } = show.data
+  return { id, title, subtitle, teams, mingle, roster, families, theme, decor, segments }
 }
 
 /** Accepts an id or a youtube.com/watch?v=, youtu.be/, /shorts/, /embed/ URL. */

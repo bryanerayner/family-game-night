@@ -209,6 +209,9 @@ test('the whole Reindeer Games night, start to finish', { timeout: 600_000 }, as
   await page.locator('.preview [data-testid=standings]').waitFor()
   await key('Space'); await page.locator('.preview [data-testid=standings]').waitFor({ state: 'detached' })
 
+  // Bonus round (skippable in the show; played here): Movie Quotes.
+  await trivia('movie-quotes', ['Garcia', null, 'Okonkwo', 'Harper'])
+
   /* ================= BLOCK 3 ================= */
   // Snowball on a Plate: Priya finishes clean first (Patel -> Reindeer); Walt last.
   await contest('snowball-on-a-plate', ['Maya', 'Priya', 'Minh', 'Elena', 'Chidi', 'Walt'], 1, R)
@@ -233,6 +236,8 @@ test('the whole Reindeer Games night, start to finish', { timeout: 600_000 }, as
   // Lasso the Gift: Jordan & Priya first (Jordan's family -> Reindeer).
   await contest('lasso-the-gift', ['Jordan & Priya', 'Nate & Maya', 'Marco & Elena'], 0, R)
   await trivia('interlude-b-name-that-tune')
+  // Bonus round: Finish the Carol.
+  await trivia('finish-the-carol', ['Nguyen', 'Patel', null])
 
   /* ================= FINALE ================= */
   // Pass the Present: both teams tear the last layer on the same stop -> both win (+3 each family).
@@ -258,6 +263,25 @@ test('the whole Reindeer Games night, start to finish', { timeout: 600_000 }, as
   const teamWinner = wins[R] === wins[L] ? 'tie' : wins[R] > wins[L] ? 'Reindeer' : 'Snow Leopards'
   assert.ok(teamWinner === 'tie' ? /tie/i.test(awards) : awards.includes(teamWinner), `awards name the winning team (${teamWinner})`)
   assert.ok(awards.includes(ranked[0]), `awards name the Family of the Night (${ranked[0]})`)
+  await key('Space')
+
+  /* ================= PRIZE CEREMONY ================= */
+  assert.equal(await curId(), 'prize-ceremony')
+  assert.match(await hint(), /ENVELOPES/)
+  const winners = new Set()
+  for (let i = 0; i < 9; i++) {
+    await key('Space')
+    await page.waitForFunction((n) => document.querySelector('.preview .prize-count')?.textContent?.startsWith(`${n} /`), i + 1, { timeout: 5000 })
+    if ((await page.getByTestId('act-pick').count()) > 0) { await key('n'); await prompt('Walt') }
+  }
+  await key('Space')                                 // finish: every card listed
+  await page.locator('.preview .prize-done').waitFor()
+  await page.waitForTimeout(800)
+  for (const w of await page.locator('.preview .prize-row .fam').allInnerTexts()) winners.add(w.trim())
+  assert.equal(winners.size >= Object.keys(FAMILIES).length, true, `cards listed: ${[...winners].join(' | ')}`)
+  for (const f of Object.keys(FAMILIES)) assert.ok([...winners].some((w) => w.includes(f)), `the ${f} family gets a gift card: ${[...winners].join(' | ')}`)
+  assert.ok([...winners].some((w) => w.includes('Walt')), 'the host’s-choice card went to the person the host picked')
+  log.push(`prize ceremony: ${[...winners].join(' | ')}`)
   await key('Space')
   assert.equal(await curId(), 'goodnight')
 

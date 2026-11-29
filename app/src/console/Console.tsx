@@ -20,6 +20,7 @@ export interface ConsoleProps {
   fire: (a: HostAction) => void
   d: (c: Command) => void
   onFamilies: () => void
+  onScorePad: () => void
   cmd: {
     advance: () => void; back: () => void; goto: (i: number) => void
     board: () => void; black: () => void; present: () => void; popout: () => void
@@ -41,7 +42,7 @@ function Pacing({ snap }: { snap: Snapshot }) {
   return <span className={`chip ${behind ? 'warn' : ahead ? 'good' : ''}`} data-testid="pacing">⏱ {fmtClock(p.elapsedSeconds * 1000)} · {behind ? `${fmtClock(p.offsetSeconds * 1000)} behind` : ahead ? `${fmtClock(-p.offsetSeconds * 1000)} ahead` : 'on time'}</span>
 }
 
-export function Console({ snap, overlay, stageOpen, muted, fire, cmd, d, onFamilies }: ConsoleProps) {
+export function Console({ snap, overlay, stageOpen, muted, fire, cmd, d, onFamilies, onScorePad }: ConsoleProps) {
   const seg = snap.segments[snap.cursor]
   const primary = snap.actions.find((a) => a.primary)
   const others = snap.actions.filter((a) => !a.primary)
@@ -58,6 +59,7 @@ export function Console({ snap, overlay, stageOpen, muted, fire, cmd, d, onFamil
         <Pacing snap={snap} />
         <span className="chip" title="planned total">🗓 {mins} min planned</span>
         <div className="grow" />
+        <button className="btn" onClick={onScorePad} data-testid="btn-scorepad" style={{ background: '#5a4311' }}>⚡ Score pad <span className="kbd">=</span></button>
         <button className="btn" onClick={onFamilies} data-testid="btn-families">👪 Families <span className="kbd">⇧F</span></button>
         <button className="btn" onClick={cmd.board} data-testid="btn-board">📊 Board <span className="kbd">Tab</span></button>
         <button className="btn" onClick={cmd.black} data-testid="btn-black">{overlay.black ? '🔆 Un-blank' : '⬛ Blank'} <span className="kbd">B</span></button>

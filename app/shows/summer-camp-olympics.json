@@ -1,0 +1,285 @@
+{
+  "id": "summer-camp-olympics",
+  "title": "Camp Olympics",
+  "subtitle": "Summer Family Camp",
+  "theme": "aurora",
+  "decor": [
+    "🏕️",
+    "🔥",
+    "🌲",
+    "🏅",
+    "☀️"
+  ],
+  "teams": [
+    {
+      "id": "foxes",
+      "name": "Red Foxes",
+      "emoji": "🦊",
+      "color": "#e4572e"
+    },
+    {
+      "id": "bears",
+      "name": "Blue Bears",
+      "emoji": "🐻",
+      "color": "#2e86de"
+    }
+  ],
+  "mingle": [
+    {
+      "id": "snack",
+      "label": "favorite campfire snack",
+      "emoji": "🔥",
+      "prompt": "What is your favorite campfire snack?"
+    },
+    {
+      "id": "animal",
+      "label": "favorite wild animal",
+      "emoji": "🦉",
+      "prompt": "What is your favorite wild animal?"
+    },
+    {
+      "id": "trip",
+      "label": "best summer trip ever",
+      "emoji": "🏕️",
+      "prompt": "What was your best summer trip ever?"
+    },
+    {
+      "id": "song",
+      "label": "favorite campfire song",
+      "emoji": "🎸",
+      "prompt": "What is your favorite campfire song?"
+    }
+  ],
+  "segments": {
+    "camp-welcome": {
+      "type": "hero",
+      "kind": "mingle",
+      "title": "Welcome",
+      "minutes": 15,
+      "eyebrow": "Summer Family Camp",
+      "heading": "Camp Olympics",
+      "lede": "Red Foxes vs. Blue Bears",
+      "footnote": "Grab a bandana · ask everyone four questions"
+    },
+    "camp-teams": {
+      "type": "teams",
+      "kind": "info",
+      "title": "Teams",
+      "emoji": "🏕️",
+      "minutes": 2,
+      "eyebrow": "Find your bandana",
+      "heading": "Your teams",
+      "blurbs": {
+        "foxes": "Red bandanas",
+        "bears": "Blue bandanas"
+      }
+    },
+    "egg-spoon": {
+      "type": "contest",
+      "kind": "active",
+      "title": "Egg & Spoon Race",
+      "format": "solo",
+      "rules": [
+        "Carry a (hard-boiled) egg on a spoon to the cone and back.",
+        "Drop it? Go back to the start line.",
+        "First one home wins it for their team."
+      ],
+      "teamWinPoints": 1,
+      "timerSeconds": 120,
+      "minutes": 4,
+      "emoji": "🥄",
+      "who": "6–8 players",
+      "eyebrow": "Solo · 6–8 players"
+    },
+    "three-legged": {
+      "type": "contest",
+      "kind": "active",
+      "title": "Three-Legged Race",
+      "format": "pair",
+      "rules": [
+        "Tie your inside legs together with a bandana.",
+        "Race to the far cone and back.",
+        "First pair home wins it for their team."
+      ],
+      "teamWinPoints": 1,
+      "timerSeconds": 120,
+      "minutes": 4,
+      "emoji": "🦵",
+      "who": "Pairs",
+      "eyebrow": "Pairs"
+    },
+    "tug-of-war": {
+      "type": "contest",
+      "kind": "active",
+      "title": "Tug of War",
+      "format": "team",
+      "rules": [
+        "Equal numbers on each side.",
+        "Best of three pulls.",
+        "Winning side takes the point for the team."
+      ],
+      "teamWinPoints": 1,
+      "timerSeconds": 120,
+      "minutes": 5,
+      "emoji": "🪢",
+      "who": "Whole teams",
+      "eyebrow": "Teams"
+    },
+    "musical-towels": {
+      "type": "elimination",
+      "kind": "active",
+      "title": "Musical Beach Towels",
+      "emoji": "🏖️",
+      "minutes": 5,
+      "itemName": "towel",
+      "itemEmoji": "🏖️",
+      "defaultPlayers": 8,
+      "teamWinPoints": 1,
+      "rules": [
+        "Towels on the grass, one fewer than players.",
+        "Walk around while the music plays.",
+        "Music stops: stand on a towel. No towel? You’re out."
+      ]
+    },
+    "camp-trivia": {
+      "type": "quiz",
+      "kind": "sit",
+      "title": "Camp trivia",
+      "mode": "rotate",
+      "perCorrect": 1,
+      "minutes": 3,
+      "rounds": [
+        {
+          "questions": [
+            {
+              "q": "What do you call a tent’s wooden or metal anchors?",
+              "a": "Stakes (tent pegs)"
+            },
+            {
+              "q": "Which direction does moss often grow on trees (in the northern hemisphere)?",
+              "a": "North (shady side)"
+            },
+            {
+              "q": "What three things does a fire need?",
+              "a": "Fuel, heat, and oxygen"
+            },
+            {
+              "q": "What is a group of owls called?",
+              "a": "A parliament"
+            },
+            {
+              "q": "How many legs does a spider have?",
+              "a": "8"
+            },
+            {
+              "q": "Which star stays almost still in the northern sky?",
+              "a": "Polaris (the North Star)"
+            }
+          ]
+        }
+      ],
+      "emoji": "🧭",
+      "eyebrow": "Family trivia"
+    },
+    "animal-sounds": {
+      "type": "quiz",
+      "kind": "sit",
+      "title": "Name that animal",
+      "mode": "rotate",
+      "perCorrect": 1,
+      "minutes": 3,
+      "rounds": [
+        {
+          "questions": [
+            {
+              "q": "Hoo-hoo! 🌙",
+              "a": "Owl"
+            },
+            {
+              "q": "Ribbit! 🌿",
+              "a": "Frog"
+            },
+            {
+              "q": "A howl at the moon 🌕",
+              "a": "Wolf (or coyote)"
+            },
+            {
+              "q": "Quack! 💧",
+              "a": "Duck"
+            },
+            {
+              "q": "Buzz! 🌼",
+              "a": "Bee"
+            },
+            {
+              "q": "Chirp-chirp in the night 🌾",
+              "a": "Cricket"
+            }
+          ]
+        }
+      ],
+      "emoji": "🐸",
+      "eyebrow": "Family trivia · act it out!"
+    },
+    "relay-finale": {
+      "type": "race",
+      "kind": "finale",
+      "title": "Great Camp Relay",
+      "emoji": "🏁",
+      "minutes": 8,
+      "layers": 10,
+      "treats": [
+        5
+      ],
+      "prize": "Golden Marshmallow!",
+      "points": 3,
+      "eyebrow": "Finale · +3 for every family on the winning team",
+      "rules": [
+        "Ten legs: every leg is a different camper.",
+        "Tag your next teammate at the cone.",
+        "First team through all ten legs wins."
+      ]
+    },
+    "camp-prizes": {
+      "type": "ceremony",
+      "kind": "finale",
+      "title": "Camp awards",
+      "emoji": "🏅",
+      "minutes": 5,
+      "heading": "Camp Awards",
+      "strategy": "everyone",
+      "prizes": [
+        {
+          "amount": 20,
+          "count": 1
+        },
+        {
+          "amount": 10,
+          "count": 2
+        },
+        {
+          "amount": 5,
+          "count": 4
+        }
+      ]
+    }
+  },
+  "run": [
+    "camp-welcome",
+    "camp-teams",
+    "egg-spoon",
+    "camp-trivia",
+    "three-legged",
+    {
+      "use": "remember",
+      "id": "remember-1"
+    },
+    "musical-towels",
+    "animal-sounds",
+    "tug-of-war",
+    "board",
+    "relay-finale",
+    "awards",
+    "camp-prizes"
+  ]
+}

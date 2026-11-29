@@ -5,9 +5,10 @@ import { teamStyle, useAudible, useSnap } from '../stage/ctx'
 import { Countdown, Eyebrow, pop, spring } from './common'
 
 export function Hero({ s }: { s: HeroScene }) {
+  const decor = useSnap().show.decor ?? ['🎄', '🦌', '❄️', '🎁', '⭐']
   return (
     <div className="scene hero">
-      {['🎄', '🦌', '❄️', '🎁', '⭐'].map((e, i) => (
+      {decor.slice(0, 5).map((e, i) => (
         <span key={i} className="orn" style={{ left: [90, 1640, 220, 1560, 940][i], top: [200, 260, 760, 700, 90][i], animationDelay: `${i * 0.7}s`, fontSize: [130, 150, 110, 120, 80][i] }}>{e}</span>
       ))}
       <Eyebrow>{s.eyebrow}</Eyebrow>

@@ -6,14 +6,16 @@ import { Console } from './console/Console'
 import { Peek } from './console/Peek'
 import { Help, Palette, PromptModal, type PalItem } from './console/Modals'
 import { FamiliesAdmin } from './console/Families'
+import { ScorePad } from './console/ScorePad'
 import { BACK, ADVANCE, combo, matchAction } from './console/keys'
 import { useSnapshot } from './lib/hooks'
 import { setMuted } from './lib/sfx'
 import { hostBridge, overlayStore } from './lib/sync'
-import { Stage } from './stage/Stage'
+import { Stage, THEMES } from './stage/Stage'
+import { showIds } from './engine/shows'
 
 const overlays = overlayStore()
-type Modal = null | { kind: 'prompt'; prompt: ActionPrompt; then: (t: string) => void; id?: number } | { kind: 'palette'; id?: number } | { kind: 'help'; id?: number } | { kind: 'families'; id?: number }
+type Modal = null | { kind: 'prompt'; prompt: ActionPrompt; then: (t: string) => void; id?: number } | { kind: 'palette'; id?: number } | { kind: 'help'; id?: number } | { kind: 'families'; id?: number } | { kind: 'scorepad'; id?: number }
 
 export default function App({ engine, view }: { engine: Engine; view: 'host' | 'stage' }) {
   const snap = useSnapshot(engine)
@@ -106,6 +108,7 @@ export default function App({ engine, view }: { engine: Engine; view: 'host' | '
         case 'shift+t': return go(() => cmd.timer('reset'))
         case 'r': return go(cmd.cue)
         case 'shift+f': return go(() => setModal({ kind: 'families' }))
+        case '=': return go(() => setModal({ kind: 'scorepad' }))
       }
     }
     window.addEventListener('keydown', onKey)
@@ -119,7 +122,10 @@ export default function App({ engine, view }: { engine: Engine; view: 'host' | '
   const palItems: PalItem[] = useMemo(() => [
     ...(snap.segments ?? []).map((s, i): PalItem => ({ id: `seg-${s.id}`, label: `${i + 1}. ${s.title}`, group: 'Jump', emoji: s.emoji, run: () => cmd.goto(i) })),
     ...(snap.actions ?? []).map((a, i): PalItem => ({ id: `act-${a.id}-${i}`, label: a.label, group: 'Do', emoji: '⚡', run: () => fire(a) })),
+    { id: 'scorepad', label: 'Score pad: tap a family for +1', group: 'Score', emoji: '⚡', run: () => setModal({ kind: 'scorepad' }) },
     { id: 'families', label: 'Families & teams (add people, set teams)', group: 'Setup', emoji: '👪', run: () => setModal({ kind: 'families' }) },
+    ...THEMES.map((t): PalItem => ({ id: `theme-${t.id}`, label: `Look: ${t.name}${(overlays.get().theme ?? snap.show?.theme ?? 'keynote') === t.id ? ' (current)' : ''}`, group: 'Look', emoji: '🎨', run: () => overlays.set({ theme: t.id }) })),
+    ...showIds().filter((id) => id !== snap.show?.id).map((id): PalItem => ({ id: `show-${id}`, label: `Open show: ${id}`, group: 'Shows', emoji: '📂', run: () => { location.search = `?show=${id}` } })),
     { id: 'board', label: 'Toggle big scoreboard', group: 'Show', emoji: '📊', run: cmd.board },
     { id: 'black', label: 'Blank / un-blank projector', group: 'Show', emoji: '⬛', run: cmd.black },
     { id: 'present', label: 'Present in this window', group: 'Show', emoji: '🖥', run: cmd.present },
@@ -135,6 +141,7 @@ export default function App({ engine, view }: { engine: Engine; view: 'host' | '
       {modal?.kind === 'prompt' && <PromptModal key={`p${modal.id}`} prompt={modal.prompt} onSubmit={modal.then} onCancel={() => setModal(null)} />}
       {modal?.kind === 'palette' && <Palette key={`pal${modal.id}`} items={palItems} onClose={() => setModal(null)} />}
       {modal?.kind === 'help' && <Help key={`h${modal.id}`} onClose={() => setModal(null)} />}
+      {modal?.kind === 'scorepad' && <ScorePad key={`s${modal.id}`} snap={snap} d={d} onClose={() => setModal(null)} />}
       {modal?.kind === 'families' && <FamiliesAdmin key={`f${modal.id}`} snap={snap} d={d} onClose={() => setModal(null)} />}
     </AnimatePresence>
   )
@@ -146,10 +153,10 @@ export default function App({ engine, view }: { engine: Engine; view: 'host' | '
       <div style={{ height: '100%' }} onClick={cmd.advance} onContextMenu={(e) => { e.preventDefault(); cmd.back() }}
         onWheel={(e) => { const n = Date.now(); if (n - lastWheel.current < 450) return; lastWheel.current = n; if (e.deltaY > 0) cmd.advance(); else cmd.back() }} data-testid="present">
         <Stage snap={snap} overlay={overlay} audible />
-        <AnimatePresence>{peek && <Peek key="peek" snap={snap} fire={fire} onClose={() => setPeek(false)} onBack={cmd.back} onNext={cmd.advance} d={d} />}</AnimatePresence>
+        <AnimatePresence>{peek && <Peek key="peek" snap={snap} fire={fire} onClose={() => setPeek(false)} onBack={cmd.back} onNext={cmd.advance} d={d} onScorePad={() => setModal({ kind: 'scorepad' })} />}</AnimatePresence>
         {modalEl}
       </div>
     )
   }
-  return (<><Console snap={snap} overlay={overlay} stageOpen={stageOpen} muted={muted} fire={fire} cmd={cmd} d={d} onFamilies={() => setModal({ kind: 'families' })} />{modalEl}</>)
+  return (<><Console snap={snap} overlay={overlay} stageOpen={stageOpen} muted={muted} fire={fire} cmd={cmd} d={d} onFamilies={() => setModal({ kind: 'families' })} onScorePad={() => setModal({ kind: 'scorepad' })} />{modalEl}</>)
 }
