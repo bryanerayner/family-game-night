@@ -128,6 +128,18 @@
             {
               "q": "Which country celebrates New Year first: Australia, Japan or Kiribati?",
               "a": "Kiribati"
+            },
+            {
+              "q": "How many days are in a leap year?",
+              "a": "366"
+            },
+            {
+              "q": "In Spain, how many grapes do people eat at midnight?",
+              "a": "12"
+            },
+            {
+              "q": "What is the last month of the year?",
+              "a": "December"
             }
           ]
         }

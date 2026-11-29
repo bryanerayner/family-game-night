@@ -127,6 +127,18 @@
             {
               "q": "How many days did God take to create the world (before resting)?",
               "a": "Six"
+            },
+            {
+              "q": "Who wore a colorful coat and was sold by his brothers?",
+              "a": "Joseph"
+            },
+            {
+              "q": "What did God give Moses on Mount Sinai?",
+              "a": "The Ten Commandments"
+            },
+            {
+              "q": "Which city’s walls fell after the Israelites marched around it?",
+              "a": "Jericho"
             }
           ]
         }
@@ -167,6 +179,18 @@
             {
               "q": "Which tax collector climbed a tree to see Jesus?",
               "a": "Zacchaeus"
+            },
+            {
+              "q": "Who baptized Jesus in the Jordan River?",
+              "a": "John the Baptist"
+            },
+            {
+              "q": "What was Jesus’ trade before his ministry?",
+              "a": "A carpenter (Mark 6:3)"
+            },
+            {
+              "q": "In Jesus’ parable, who stopped to help the hurt man on the road?",
+              "a": "The Good Samaritan"
             }
           ]
         }
@@ -203,6 +227,18 @@
             {
               "q": "“Am I my brother’s keeper?”",
               "a": "Cain"
+            },
+            {
+              "q": "“Speak, for your servant is listening.”",
+              "a": "Samuel"
+            },
+            {
+              "q": "“The Lord is my shepherd.”",
+              "a": "David (Psalm 23)"
+            },
+            {
+              "q": "“Lord, save me!” (while sinking in the water)",
+              "a": "Peter"
             }
           ]
         }
