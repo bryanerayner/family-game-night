@@ -86,7 +86,7 @@ export function Console({ snap, overlay, stageOpen, muted, fire, cmd, d, onFamil
             <button className="btn back" onClick={cmd.back} disabled={!snap.canBack} data-testid="btn-back">◀ Back <span className="kbd">←</span></button>
             <button className="btn next" onClick={() => (primary?.prompt ? fire(primary) : cmd.advance())} disabled={primary?.disabled} data-testid="btn-next">{primary?.label ?? 'Next ▶'} <span className="kbd">Space</span></button>
           </div>
-          <div className="k-hints"><span><span className="kbd">←</span><span className="kbd">→</span> undo / next</span><span><span className="kbd">[</span><span className="kbd">]</span> prev / skip game</span><span><span className="kbd">B</span> blank</span><span><span className="kbd">⇧Q</span><span className="kbd">⇧W</span> +1 team win</span><span><span className="kbd">=</span> score pad</span><span><span className="kbd">G</span> winner</span><span>click stage = next · right-click = back · wheel</span></div>
+          <div className="k-hints"><span><span className="kbd">←</span><span className="kbd">→</span> undo / next</span><span><span className="kbd">[</span><span className="kbd">]</span> prev / skip game</span><span><span className="kbd">B</span> blank</span><span><span className="kbd">⇧Q</span><span className="kbd">⇧W</span> +1 team win</span><span><span className="kbd">=</span> score pad</span><span><span className="kbd">G</span> winner</span><span>click stage = next · right-click = back · wheel</span><a href="?view=helper" target="_blank" rel="noopener" style={{ color: 'inherit' }}>📱 helper mode</a></div>
         </div>
 
         <div className="c-right">
