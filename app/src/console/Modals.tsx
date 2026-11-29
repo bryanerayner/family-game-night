@@ -99,9 +99,9 @@ function NameGrid({ prompt, compact, onSubmit, onCancel }: { prompt: ActionPromp
         <input ref={ref} autoFocus className="strip-input" value={q} placeholder={prompt.digits ? (prompt.digitSubmits ? "Name… or family number" : "Type a name…") : "Type a name…"} title={prompt.title} onChange={(e) => type(e.target.value)} onKeyDown={key} data-testid="grid-input" />
         {famChip}
         <div className="strip-list">
-          {list.slice(0, 40).map((m, i) => (
-            <button key={m} ref={i === sel ? selRef : undefined} className={`strip-card ${i === sel ? 'sel' : ''}`} onClick={() => onSubmit(m)} data-testid="name-card">{(famOf(m).match(/^\S+/) ?? [''])[0]} {m}</button>
-          ))}
+          {(fam ? list : all).map((m) => { const i = list.indexOf(m); return (
+            <button key={m} ref={i === sel && i >= 0 ? selRef : undefined} className={`strip-card ${i === sel && i >= 0 ? 'sel' : ''} ${typed && i < 0 ? 'dim' : ''}`} onClick={() => onSubmit(m)} data-testid="name-card">{(famOf(m).match(/^\S+/) ?? [''])[0]} {m}</button>
+          ) })}
           {empty}
         </div>
         <button className="strip-x" onClick={onCancel} title="Esc">✕</button>

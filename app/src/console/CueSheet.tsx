@@ -12,7 +12,7 @@ const KEYS: Partial<Record<ResolvedSegment['type'], string>> = {
   elimination: 'Space each round · last grab: 1 / 2 for the team',
   race: '1 / 2 when a team tears a layer · V = both reached the middle',
   remember: 'Space → type the spotlight name → Enter. Right answer: press THEIR FAMILY’S NUMBER (or Space → name → Enter). X = nobody',
-  ceremony: 'Space reveals each card; hand it over as it flips. Ties: Space → pick who got the sudden-death question',
+  ceremony: 'Space reveals each card; hand it over as it flips. Tie: read the question, press the number of the family that answers first (their usual number). C = coin flip',
 }
 
 export function CueSheet({ show }: { show: ResolvedShow }) {
