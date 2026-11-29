@@ -2993,6 +2993,57 @@
         }
       ]
     },
+    "winter-weather": {
+      "type": "quiz",
+      "kind": "sit",
+      "title": "Winter weather",
+      "emoji": "🌨️",
+      "minutes": 2,
+      "mode": "rotate",
+      "optional": true,
+      "eyebrow": "Family trivia · baby, it’s cold outside",
+      "heading": "Winter Weather",
+      "perCorrect": 1,
+      "notes": "Kid-friendly science round.",
+      "rounds": [
+        {
+          "questions": [
+            {
+              "q": "What do we call a snowstorm with strong winds where you can hardly see?",
+              "a": "A blizzard"
+            },
+            {
+              "q": "What do you call little frozen rain pellets?",
+              "a": "Sleet (or hail)"
+            },
+            {
+              "q": "What white, icy coating covers the grass on a cold morning?",
+              "a": "Frost"
+            },
+            {
+              "q": "What do you call a big pile of snow blown by the wind?",
+              "a": "A snowdrift"
+            },
+            {
+              "q": "Which tool tells you the temperature?",
+              "a": "A thermometer"
+            },
+            {
+              "q": "What do you call slippery ice on a road that’s hard to see?",
+              "a": "Black ice"
+            },
+            {
+              "q": "Which is colder: 32°F or 0°F?",
+              "a": "0°F"
+            },
+            {
+              "q": "What do you use to clear snow off the sidewalk?",
+              "a": "A shovel (or a snowblower)"
+            }
+          ]
+        }
+      ]
+    },
     "prize-ceremony": {
       "type": "ceremony",
       "kind": "finale",
