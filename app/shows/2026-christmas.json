@@ -60,54 +60,33 @@
       "use": "remember",
       "id": "remember-2"
     },
-    "squat-a-duck",
-    "pass-the-snowballs",
-    "interlude-a-trivia",
+    "marshmallow-madness",
+    "home-alone-trivia",
     {
       "use": "remember",
       "id": "remember-3"
     },
-    "snow-sponge-pass",
-    "interlude-d-singalong",
-    {
-      "use": "board",
-      "id": "board-mid"
-    },
-    "movie-quotes",
+    "elf-factory",
+    "grinch-trivia",
     {
       "use": "remember",
       "id": "remember-4"
     },
-    "snowball-on-a-plate",
-    "home-alone-trivia",
+    {
+      "use": "board",
+      "id": "board-mid"
+    },
+    "pop-the-wrap",
+    "nativity-trivia",
     {
       "use": "remember",
       "id": "remember-5"
     },
-    "spaced-out-snowflakes",
-    "pop-the-wrap",
+    "present-curling",
     "grownups-trivia",
     {
       "use": "remember",
       "id": "remember-6"
-    },
-    "let-there-be-light",
-    "interlude-e-trivia",
-    {
-      "use": "remember",
-      "id": "remember-7"
-    },
-    "present-curling",
-    "lasso-the-gift",
-    "interlude-b-name-that-tune",
-    {
-      "use": "remember",
-      "id": "remember-8"
-    },
-    "finish-the-carol",
-    {
-      "use": "remember",
-      "id": "remember-9"
     },
     "pass-the-present",
     "board",

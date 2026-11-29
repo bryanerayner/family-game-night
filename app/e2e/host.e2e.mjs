@@ -53,20 +53,20 @@ test('game day: add families + people; they show on the console leaderboard and 
 
 test('team game, keyboard only: winner’s team wins; every family on it +1; standings between rounds', async () => {
   await setupFamilies()
-  await page.getByTestId('seg-hook-the-ornaments').click()
+  await page.getByTestId('seg-pop-the-wrap').click()
   await key('k'); await key('n'); await page.getByTestId('prompt').waitFor()
   await page.keyboard.type('Ava, Walt'); await key('Enter'); await gone('prompt')
   await key('Space'); await key('Space'); await key('Space')   // ready, go, who won?
   await key('2')                                              // Walt (Harper, Snow Leopards)
   assert.equal(await wins(L), 1); assert.equal(await fam('Harper'), 1); assert.equal(await fam('Garcia'), 1); assert.equal(await fam('Miller'), 0)
   await key('Space'); await page.getByTestId('standings').waitFor()
-  assert.equal(await cur(), 'Hook the Ornaments', 'standings show before moving on')
-  await key('Space'); assert.equal(await cur(), 'Kids’ Christmas trivia')
+  assert.equal(await cur(), 'Pop the Wrap', 'standings show before moving on')
+  await key('Space'); assert.equal(await cur(), 'The first Christmas')
 })
 
 test('mouse only: a no-names game, click the winning team', async () => {
   await setupFamilies()
-  await page.getByTestId('seg-squat-a-duck').click()
+  await page.getByTestId('seg-present-curling').click()
   await page.getByTestId('act-skipRules').click()
   for (let i = 0; i < 3; i++) await page.getByTestId('btn-next').click()
   await page.getByTestId('act-winTeam').first().click()        // Reindeer

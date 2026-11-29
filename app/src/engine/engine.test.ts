@@ -54,7 +54,7 @@ describe('game-day roster', () => {
 
 describe('SCORING: team games', () => {
   it('winner’s TEAM gets the win; EVERY family on that team +1; win is tallied', () => {
-    const e = fresh(); jump(e, 'hook-the-ornaments')
+    const e = fresh(); jump(e, 'pop-the-wrap')
     act(e, 'skipRules'); act(e, 'players', { text: 'Ava, Walt, Elena' })
     pressPrimary(e); pressPrimary(e); pressPrimary(e) // ready, go, who won?
     act(e, 'win', { arg: 1 }) // Walt (Harper -> Snow Leopards)
@@ -64,13 +64,13 @@ describe('SCORING: team games', () => {
     expect(s.recent[0]).toBe('Walt') // Remember Me suggests the winner
   })
   it('names are optional: press the winning team', () => {
-    const e = fresh(); jump(e, 'squat-a-duck')
+    const e = fresh(); jump(e, 'present-curling')
     act(e, 'skipRules'); pressPrimary(e); pressPrimary(e); pressPrimary(e)
     act(e, 'winTeam', { arg: R })
     expect(pts(e.getSnapshot())).toEqual({ Miller: 1, Harper: 0, Garcia: 0 })
   })
-  it('relay (team format): pick the winning team', () => {
-    const e = fresh(); jump(e, 'pass-the-snowballs')
+  it('team game (Hook the Ornaments): pick the winning team', () => {
+    const e = fresh(); jump(e, 'hook-the-ornaments')
     act(e, 'skipRules'); pressPrimary(e); pressPrimary(e); pressPrimary(e)
     act(e, 'winTeam', { arg: L })
     expect(e.getSnapshot().scores[L]).toBe(1); expect(pts(e.getSnapshot()).Garcia).toBe(1)
@@ -185,8 +185,8 @@ describe('YouTube clips', () => {
     pressPrimary(e) // correct
     v = (e.getSnapshot().scene as never as { video: typeof v }).video
     expect(v.mode).toBe('answer')
-    e.dispatch({ type: 'clip', key, patch: null }) // back to the library clip, untuned
-    expect((e.getSnapshot().scene as { video?: { id: string; tuned: boolean } }).video).toMatchObject({ id: 'S7LXSQ85jpw', tuned: false })
+    e.dispatch({ type: 'clip', key, patch: null }) // back to the library default: tonight the jingles are read aloud (no clip)
+    expect((e.getSnapshot().scene as { video?: unknown }).video).toBeUndefined()
   })
 })
 

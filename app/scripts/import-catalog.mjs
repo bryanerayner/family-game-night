@@ -27,6 +27,11 @@ function scoringOf(g) {
 
 const segments = {}
 
+/** YouTube clips for Finish the Jingle. OFF for the night (untested on the real projector):
+ *  the host reads the line and the family finishes it. Flip to true to bring the clips back. */
+const USE_VIDEO = false
+const clip = (id) => (USE_VIDEO ? { video: { youtube: id, start: 0, stop: -4, tuned: false } } : {})
+
 /* ---------- catalog games ---------- */
 for (const g of cat.games) {
   const id = g.id
@@ -91,16 +96,16 @@ Object.assign(segments, {
   'how-you-win': { type: 'steps', kind: 'info', title: 'How you win', emoji: '🏆', minutes: 3, eyebrow: 'How scoring works', heading: 'How you win tonight', steps: ['Your TEAM wins a game → every family on it +1', 'Trivia: get it right → +1 for YOUR family', 'Remember Me: know their answer → +1 (not your own family!)', 'Finale: Pass the Present → +3 per family'], cards: [{ label: 'Most family points', text: 'wins the $50 gift card' }, { label: 'Next three families', text: 'win $25 gift cards' }, { label: 'Every other family', text: 'takes home a $10 card' }], notes: 'Say it simply: “Your team wins games, your family wins points. When your team wins, every family on it gets a point. In trivia, families take turns, and a right answer is a point for your family. Remember Me: if you remember something about the person I call out, and you are not in their family, your family gets a point. The finale is worth three.”' },
   teams: { type: 'teams', kind: 'info', title: 'Teams', emoji: '🦌', minutes: 2, eyebrow: 'Check your name tag', heading: 'Tonight’s teams', blurbs: { reindeer: 'Red name tags · this side', 'snow-leopards': 'Blue name tags · that side' }, notes: 'Have each team cheer when their name is called. Point to which side of the circle each team sits on.' },
   remember: { type: 'remember', kind: 'remember', title: 'Remember Me?', emoji: '🧠', minutes: 1.5, points: 1, notes: 'Space → type the spotlight person (or arrows / Enter; empty Enter = random). The app picks one of the four questions. Hands up! When someone shouts the right answer: Space → type 2–3 letters of THEIR name → Enter. +1 for their family (their own family can’t answer). X = nobody knew · A = ask about someone else.' },
-  'finish-the-jingle': { type: 'quiz', kind: 'sit', title: 'Finish the Jingle', emoji: '📺', minutes: 4, mode: 'rotate', eyebrow: 'Family trivia · +1 for your family', heading: 'Finish the Jingle!', perCorrect: 1, notes: 'Families take turns. Play the clip (V): it stops right before the slogan. The family finishes it. Space = right, N = wrong (anyone can steal). No clip loaded? Read the line out loud. To load a clip: paste a YouTube link in the clip tuner (console) and set where it should stop.', rounds: [
-    { label: 'Round 1: the classics', intro: 'We play the ad. You finish the jingle!', questions: [
-      { video: { youtube: 'S7LXSQ85jpw', start: 0, stop: -4, tuned: false }, q: '“The best part of wakin’ up is…”', a: 'Folgers in your cup!' }, { video: { youtube: 'qBBYI4AaIPE', start: 0, stop: -4, tuned: false }, q: '“Easy, breezy, beautiful…”', a: 'CoverGirl!' }, { video: { youtube: 'RL-5acsOA8A', start: 0, stop: -4, tuned: false }, q: '“Like a good neighbor…”', a: 'State Farm is there!' },
-      { video: { youtube: 'nFmkL8TqN4c', start: 0, stop: -4, tuned: false }, q: '“Plop, plop, fizz, fizz…”', a: 'Oh, what a relief it is! (Alka-Seltzer)' }, { video: { youtube: 'JZQ5raBEER4', start: 0, stop: -4, tuned: false }, q: '“Nationwide is…”', a: 'On your side!' }, { video: { youtube: '5uDeH0HBTnA', start: 0, stop: -4, tuned: false }, q: '“Every kiss begins with…”', a: 'Kay!' } ] },
+  'finish-the-jingle': { type: 'quiz', kind: 'sit', title: 'Finish the Jingle', emoji: '📺', minutes: 4, mode: 'rotate', eyebrow: 'Family trivia · +1 for your family', heading: 'Finish the Jingle!', perCorrect: 1, notes: 'Families take turns. READ the start of the slogan out loud with gusto (it’s on screen too); the family finishes it. Space = right, N = wrong (anyone can steal). No clip loaded? Read the line out loud. To load a clip: paste a YouTube link in the clip tuner (console) and set where it should stop.', rounds: [
+    { label: 'Round 1: the classics', intro: 'I start the commercial. You finish the jingle!', questions: [
+      { ...clip('S7LXSQ85jpw'), q: '“The best part of wakin’ up is…”', a: 'Folgers in your cup!' }, { ...clip('qBBYI4AaIPE'), q: '“Easy, breezy, beautiful…”', a: 'CoverGirl!' }, { ...clip('RL-5acsOA8A'), q: '“Like a good neighbor…”', a: 'State Farm is there!' },
+      { ...clip('nFmkL8TqN4c'), q: '“Plop, plop, fizz, fizz…”', a: 'Oh, what a relief it is! (Alka-Seltzer)' }, { ...clip('JZQ5raBEER4'), q: '“Nationwide is…”', a: 'On your side!' }, { q: '“Have it…” (Burger King)', a: 'Your way!' } ] },
     { label: 'Round 2: snack attack', questions: [
-      { video: { youtube: 'N8mr4EONAwE', start: 0, stop: -4, tuned: false }, q: '“Ba da ba ba ba…”', a: 'I’m lovin’ it! (McDonald’s)' }, { video: { youtube: 'fRM8aoMXhh8', start: 0, stop: -4, tuned: false }, q: '“Gimme a break, gimme a break…”', a: 'Break me off a piece of that Kit Kat bar!' }, { video: { youtube: '8RBlqjEEm1s', start: 0, stop: -4, tuned: false }, q: '“Silly rabbit…”', a: 'Trix are for kids!' },
-      { video: { youtube: 'Bhnr0C98ct4', start: 0, stop: -4, tuned: false }, q: '“Snap! Crackle!…”', a: 'Pop! (Rice Krispies)' }, { video: { youtube: 'uNLakTmnvq4', start: 0, stop: -4, tuned: false }, q: '“Melts in your mouth…”', a: 'Not in your hand! (M&M’s)' }, { video: { youtube: 'TXB1o7H7ENs', start: 0, stop: -4, tuned: false }, q: '“They’re…” (Tony the Tiger)', a: 'Gr-r-reat! (Frosted Flakes)' } ] } ] },
+      { ...clip('N8mr4EONAwE'), q: '“Ba da ba ba ba…”', a: 'I’m lovin’ it! (McDonald’s)' }, { ...clip('fRM8aoMXhh8'), q: '“Gimme a break, gimme a break…”', a: 'Break me off a piece of that Kit Kat bar!' }, { ...clip('8RBlqjEEm1s'), q: '“Silly rabbit…”', a: 'Trix are for kids!' },
+      { ...clip('Bhnr0C98ct4'), q: '“Snap! Crackle!…”', a: 'Pop! (Rice Krispies)' }, { ...clip('uNLakTmnvq4'), q: '“Melts in your mouth…”', a: 'Not in your hand! (M&M’s)' }, { ...clip('TXB1o7H7ENs'), q: '“They’re…” (Tony the Tiger)', a: 'Gr-r-reat! (Frosted Flakes)' } ] } ] },
   'kids-trivia': { type: 'quiz', kind: 'sit', title: 'Kids’ Christmas trivia', emoji: '🧒', minutes: 3, mode: 'rotate', eyebrow: 'Family trivia · a KID answers for the family', heading: 'Kids’ Christmas Trivia', perCorrect: 1, notes: 'A kid from the family answers (grown-ups may NOT whisper). No kid in the family? A grown-up answers. Space = right, N = wrong (steal).', rounds: [{ questions: [
     { q: 'In what town was Jesus born?', a: 'Bethlehem' }, { q: 'What three gifts did the wise men bring?', a: 'Gold, frankincense, and myrrh' }, { q: 'What brought Frosty the Snowman to life?', a: 'A magic hat (an old silk hat)' },
-    { q: 'What did the Grinch use as a reindeer?', a: 'His dog, Max' }, { q: 'How many reindeer pull Santa’s sleigh, counting Rudolph?', a: 'Nine' }, { q: 'What does Santa leave for naughty kids?', a: 'A lump of coal' } ] }] },
+    { q: 'Which reindeer has a shiny red nose?', a: 'Rudolph' }, { q: 'How many reindeer pull Santa’s sleigh, counting Rudolph?', a: 'Nine' }, { q: 'What does Santa leave for naughty kids?', a: 'A lump of coal' } ] }] },
   'grownups-trivia': { type: 'quiz', kind: 'sit', title: 'Grown-ups’ trivia', emoji: '🎓', minutes: 3, mode: 'rotate', eyebrow: 'Family trivia · grown-ups answer', heading: 'Grown-ups’ Christmas Trivia', perCorrect: 1, notes: 'The St. Nicholas one is the crowd-pleaser. After it, tell the story: at the Council of Nicaea (AD 325), Nicholas reportedly slapped Arius for denying that Jesus was fully God. A legend, but a great one.', rounds: [{ questions: [
     { q: 'Legend says St. Nicholas slapped a heretic at the Council of Nicaea. Who?', a: 'Arius' }, { q: 'Which country is usually credited with starting the Christmas tree tradition?', a: 'Germany' }, { q: '“Silent Night” was first sung in 1818 in which country?', a: 'Austria' },
     { q: 'Add up every gift on all twelve days of “The Twelve Days of Christmas”, repeats included. How many?', a: '364' }, { q: 'Guinness calls it the best-selling single of all time. What song is it?', a: '“White Christmas” (Bing Crosby)' }, { q: 'In Elf, what are the four main food groups?', a: 'Candy, candy canes, candy corns, and syrup' } ] }] },
@@ -114,7 +119,7 @@ Object.assign(segments, {
   'movie-quotes': { type: 'quiz', kind: 'sit', title: 'Name that movie', emoji: '🎬', minutes: 3, mode: 'rotate', optional: true, eyebrow: 'Family trivia · which Christmas movie?', heading: 'Name That Christmas Movie', perCorrect: 1, notes: 'Read the quote with gusto. Families take turns; wrong = steal.', rounds: [{ questions: [
     { q: '“You’ll shoot your eye out!”', a: 'A Christmas Story' }, { q: '“The best way to spread Christmas cheer is singing loud for all to hear.”', a: 'Elf' },
     { q: '“Every time a bell rings, an angel gets his wings.”', a: 'It’s a Wonderful Life' }, { q: '“I never thought it was such a bad little tree… Maybe it just needs a little love.”', a: 'A Charlie Brown Christmas' },
-    { q: '“Maybe Christmas… doesn’t come from a store.”', a: 'How the Grinch Stole Christmas (accept The Grinch)' }, { q: '“Seeing is believing, but sometimes the most real things in the world are the things we can’t see.”', a: 'The Polar Express' },
+    { q: '“Happy birthday!” (his very first words)', a: 'Frosty the Snowman' }, { q: '“Seeing is believing, but sometimes the most real things in the world are the things we can’t see.”', a: 'The Polar Express' },
     { q: '“Bah! Humbug!”', a: 'A Christmas Carol (Scrooge)' }, { q: '“Christmas isn’t just a day, it’s a frame of mind.”', a: 'Miracle on 34th Street' } ] }] },
   'finish-the-carol': { type: 'quiz', kind: 'sit', title: 'Finish the carol', emoji: '🎶', minutes: 3, mode: 'rotate', optional: true, eyebrow: 'Family trivia · sing the next words!', heading: 'Finish the Carol', perCorrect: 1, notes: 'Sing or read the start; the family finishes it. Bonus cheer if they sing it.', rounds: [{ questions: [
     { q: '“Silent night, holy night, all is calm…”', a: '…all is bright' }, { q: '“We three kings of Orient are, bearing gifts we traverse…”', a: '…afar' },
@@ -204,7 +209,7 @@ Object.assign(segments, {
     { q: 'What feast on January 6 remembers the wise men’s visit?', a: 'Epiphany' }, { q: 'What is the evening of January 5, the end of the Christmas season’s twelve days, called?', a: 'Twelfth Night' },
     { q: 'In “Xmas”, the X stands for which Greek letter, the first letter of “Christ”?', a: 'Chi' }, { q: 'The word “Noel” comes from the Latin for what?', a: 'Birth or birthday (natalis)' } ] }] },
   'polar-animals': { type: 'quiz', kind: 'sit', title: 'Polar animals', emoji: '🐧', minutes: 3, mode: 'rotate', optional: true, eyebrow: 'Family trivia · a KID answers', heading: 'Polar Animals', perCorrect: 1, notes: 'A kids’ round. Grown-ups may not whisper!', rounds: [{ questions: [
-    { q: 'Which bird can’t fly but swims in the icy sea near Antarctica?', a: 'The penguin' }, { q: 'Do penguins live near the North Pole or the South Pole?', a: 'The South Pole (the southern half of the world)' },
+    { q: 'Which black-and-white bird can’t fly but is a great swimmer?', a: 'The penguin' }, { q: 'Do penguins live near the North Pole or the South Pole?', a: 'The South Pole (the southern half of the world)' },
     { q: 'What big white bear lives in the Arctic?', a: 'The polar bear' }, { q: 'What do polar bears mostly eat?', a: 'Seals' },
     { q: 'What color is a polar bear’s skin under its fur?', a: 'Black' }, { q: 'What is a baby seal called?', a: 'A pup' },
     { q: 'In North America, wild reindeer are called what?', a: 'Caribou' }, { q: 'Which white owl lives in the Arctic?', a: 'The snowy owl' } ] }] },
@@ -212,10 +217,34 @@ Object.assign(segments, {
     { q: 'What do we call the ring of evergreen hung on the front door?', a: 'A wreath' }, { q: 'What do we call a long rope of greenery draped along a banister or mantel?', a: 'A garland' },
     { q: 'What is a nutcracker actually for?', a: 'Cracking nuts' }, { q: 'What do you call the calendar with a little door to open each day of December?', a: 'An Advent calendar' },
     { q: 'What do you call the decorative knot of ribbon on top of a present?', a: 'A bow' }, { q: 'In Britain, what paper tube pops when pulled and has a paper crown inside?', a: 'A Christmas cracker' },
-    { q: 'What do you call an orange studded with cloves, hung for its smell?', a: 'A pomander' }, { q: 'What is the little scene of Mary, Joseph and baby Jesus set up at home called?', a: 'A nativity set (a crèche)' } ] }] },
+    { q: 'What do you call an orange studded with cloves, hung for its smell?', a: 'A pomander' }, { q: 'What do you call the cloth wrapped around the bottom of the Christmas tree?', a: 'A tree skirt' } ] }] },
+  'grinch-trivia': { type: 'quiz', kind: 'sit', title: 'Grinch trivia', emoji: '💚', minutes: 3, mode: 'rotate', eyebrow: 'Family trivia · You’re a mean one…', heading: 'Grinch Trivia', perCorrect: 1, notes: 'From Dr. Seuss’s book (1957) and the 1966 cartoon. Accept close answers.', rounds: [{ questions: [
+    { q: 'Who wrote “How the Grinch Stole Christmas!”?', a: 'Dr. Seuss' }, { q: 'What is the name of the town the Grinch looks down on?', a: 'Whoville' },
+    { q: 'On which mountain does the Grinch live?', a: 'Mount Crumpit' }, { q: 'What is the name of the Grinch’s dog?', a: 'Max' },
+    { q: 'What does the Grinch tie on Max’s head to make him look like a reindeer?', a: 'A (big) horn (an antler)' }, { q: 'To steal Christmas, what does the Grinch dress up as?', a: 'Santa Claus' },
+    { q: 'Which little Who catches the Grinch taking the tree?', a: 'Cindy-Lou Who' }, { q: 'What do the Whos do on Christmas morning, even with no presents?', a: 'They sing (hand in hand)' },
+    { q: 'How many sizes did the Grinch’s small heart grow that day?', a: 'Three' } ] }] },
   'prize-ceremony': { type: 'ceremony', kind: 'finale', title: 'Prize ceremony', emoji: '🎁', minutes: 6, eyebrow: 'Thank you for playing!', heading: 'The Prize Ceremony', strategy: 'everyone', prizes: [{ amount: 50, count: 1 }, { amount: 25, count: 3 }, { amount: 10, count: 5 }], notes: 'Nine gift cards, revealed smallest to biggest; the $50 Family of the Night is last. Every family takes at least one home. Space reveals each card: hand it over as it flips (no envelopes needed). Before the first reveal, J changes the plan (Everybody Wins, Podium, Spotlight). A host’s-choice card (Good Sport…) waits face-down: Space, type the person’s name, Enter. Dead-even tie: read the sudden-death question on screen, press the number of the family that answers first (C = coin flip).' },
   goodnight: { type: 'hero', kind: 'info', title: 'Goodnight', emoji: '🌟', minutes: 2, eyebrow: 'Thanks for coming', heading: 'Merry Christmas!', lede: '“For unto us a child is born, unto us a son is given.”', footnote: 'Isaiah 9:6', notes: 'Thank the helpers and whoever brought cookies. Invite everyone to one last hot chocolate and ask for hands to put the chairs back.' },
 })
+
+/* ---------- FINAL GAMES (host's day-of notes) ---------- */
+const WIN = 'SCORING: the winning TEAM gets the win, and every family on it gets +1.'
+// Hook the Ornaments, reworked: candy canes as hooks, kids + grown-ups at once, carry back to the team's box.
+segments['hook-the-ornaments'] = { ...segments['hook-the-ornaments'], format: 'team', title: 'Hook the Ornaments', eyebrow: 'Whole teams · kids AND grown-ups at once', timerSeconds: 180,
+  rules: ['Kids hook with the mini candy canes, grown-ups with the JUMBO ones', 'Hook an ornament (no hands!) and carry it to your team’s box', 'One ornament per trip · dropped it? Hook it again', 'Most ornaments in your team’s box wins it for the team'],
+  notes: `Everyone plays at once: kids with the mini candy canes, grown-ups with the jumbo ones (much harder!). Ornaments start on the table. Hook one, carry it back, drop it in your team's box or bag. One per trip, no hands on the ornaments. Stop when the table is empty (or at the timer) and count the boxes.\n\n${WIN}`,
+  helpers: 'SET UP: ornaments with loops spread on the table · one box/bag per team at the far end (the drop zones) · mini candy canes for kids, jumbo candy canes for grown-ups.' }
+segments['marshmallow-madness'] = { type: 'contest', kind: 'active', title: 'Marshmallow Madness', emoji: '🍡', minutes: 4, format: 'team', eyebrow: 'One player per team · blindfolded!', who: '1 per team (swap in more rounds if you like)', timerSeconds: 60, teamWinPoints: 1, perPerson: true, scoring: { mode: 'ranks', ranks: [1] }, defaultSideSize: 1,
+  rules: ['One player per team puts on the crazy glasses (no peeking!)', 'Scoop the mini marshmallows from the pile into your bowl', 'Your team shouts directions!', 'Fullest bowl when the timer runs out wins it for the team'],
+  notes: `Two players, one per team, blindfolded with the crazy eye masks, each with a big flat spoon (or scoop). Mini marshmallows in a pile on the table, one bowl per player. Teammates shout directions. 60 seconds; the fuller bowl wins (count if it's close). Run it again with new players if the room loves it.\n\n${WIN}`,
+  helpers: 'SET UP: a pile of mini marshmallows per player on the table · one bowl each · 2 big flat spoons or scoops · 2 crazy eye masks · wipes for sticky hands.', props: 'Mini marshmallows · 2 bowls · 2 big spoons/scoops · 2 eye masks' }
+segments['elf-factory'] = { ...segments['bottom-up-gift-tower'], title: 'Elf Factory', emoji: '🏭', eyebrow: 'Construction · build it from the bottom up',
+  rules: ['Elves, build a tower of gift boxes', 'Every new box goes on the BOTTOM, not the top!', 'It has to stand on its own', 'First standing tower wins it for their team'] }
+segments['fishing-for-presents'] = { type: 'contest', kind: 'active', title: 'Fishing for Presents', emoji: '🎣', minutes: 5, format: 'team', eyebrow: 'Whole teams · candy cane on a string', timerSeconds: 180, teamWinPoints: 1, perPerson: true, scoring: { mode: 'ranks', ranks: [1] }, defaultSideSize: 4,
+  rules: ['The candy cane on the string is your fishing hook', 'Hook a present by its ribbon (no hands on the present!)', 'Lift it and carry it to your team’s zone', 'Most presents in your zone wins it for the team'],
+  notes: `Candy cane tied to a string = the hook. Presents with ribbon loops on the floor/table. Hook one through the ribbon, lift, carry to your team's zone, hand the line to the next player. No hands on the presents. Most presents in the zone at the timer (or when they're all gone) wins.\n\n${WIN}`,
+  helpers: 'SET UP: small wrapped presents with a ribbon loop on top · 2 candy canes tied to strings · one zone (box/blanket) per team.', props: 'Wrapped presents with ribbon loops · 2 candy canes + string' }
 
 writeFileSync(join(app, 'content/library.json'), JSON.stringify({ segments }, null, 2) + '\n')
 
@@ -223,21 +252,16 @@ writeFileSync(join(app, 'content/library.json'), JSON.stringify({ segments }, nu
 // Sit-down rounds give helpers time to reset props for the next active game.
 const rem = (n) => ({ use: 'remember', id: `remember-${n}` })
 const run = [
-  // Up while people arrive: the four questions everyone asks everyone (all at once).
+  // Up while people arrive: the four questions everyone asks everyone.
   'mingle', 'welcome', 'how-you-win', 'teams',
+  // Physical game → trivia → Remember Me, all night (host's final order).
   'candy-cane-grab', 'finish-the-jingle', rem(1),
   'hook-the-ornaments', 'kids-trivia', rem(2),
-  'squat-a-duck',
-  'pass-the-snowballs', 'interlude-a-trivia', rem(3),
-  'snow-sponge-pass', 'interlude-d-singalong',
+  'marshmallow-madness', 'home-alone-trivia', rem(3),
+  'elf-factory', 'grinch-trivia', rem(4),
   { use: 'board', id: 'board-mid' },
-  'movie-quotes', rem(4),
-  'snowball-on-a-plate', 'home-alone-trivia', rem(5),
-  'spaced-out-snowflakes',
-  'pop-the-wrap', 'grownups-trivia', rem(6),
-  'let-there-be-light', 'interlude-e-trivia', rem(7),
-  'present-curling',
-  'lasso-the-gift', 'interlude-b-name-that-tune', rem(8), 'finish-the-carol', rem(9),
+  'pop-the-wrap', 'nativity-trivia', rem(5),
+  'present-curling', 'grownups-trivia', rem(6),
   'pass-the-present',
   'board', 'awards', 'prize-ceremony', 'goodnight',
 ]

@@ -32,17 +32,17 @@
       "title": "Hook the Ornaments",
       "emoji": "🎣",
       "who": "5–8 players",
-      "notes": "This is Hook the Ornaments. You each have a candy-cane pole and a basket. On the table are ornaments with loops. Hook three ornaments, one at a time, and drop them in your own basket. No hands on the ornaments, and please do not hook your neighbor. If one falls, hook it again. First one done wins it for their team! Ready? Go!\n\nSCORING: Your team wins → every family on your team gets +1.\n\nSAFETY:\n• Dry plastic ornaments only. A helper picks up anything that leaves the table.\n• Hooks stay blunt. Tape over any paperclip point.\n\nRESET:\n• Collect poles to the side of the table.\n• Keep the 24-ornament pool and the 6 baskets for Squat a Duck.\n• A helper picks up any ornament that slides off. No water and no glass.\n\nHOUSE NOTES (not shown to the crowd):\n• All 6 players go at once. The target is 3 ornaments in your own basket.\n• If two players are still going when the heat drags, the one with fewer ornaments in the basket is last.\n• If those two are tied, the next ornament into a basket decides it.\n• Color does not matter. Any 3 ornaments count.",
-      "helpers": "SET UP:\n• Clear the grab canes off the same center table.\n• Spread 18 looped plastic ornaments on the table, 3 per player.\n• Give each player one blunt hooked pole and one basket at their edge of the table.",
+      "notes": "Everyone plays at once: kids with the mini candy canes, grown-ups with the jumbo ones (much harder!). Ornaments start on the table. Hook one, carry it back, drop it in your team's box or bag. One per trip, no hands on the ornaments. Stop when the table is empty (or at the timer) and count the boxes.\n\nSCORING: the winning TEAM gets the win, and every family on it gets +1.",
+      "helpers": "SET UP: ornaments with loops spread on the table · one box/bag per team at the far end (the drop zones) · mini candy canes for kids, jumbo candy canes for grown-ups.",
       "props": "6 Hooked poles, 18–24 in · 20 Blunt paperclip hooks · 24 Looped plastic ornaments · 6 Small baskets or gift bags · 3 Folding tables",
       "minutes": 3,
-      "eyebrow": "Solo · 5–8 players",
-      "format": "solo",
+      "eyebrow": "Whole teams · kids AND grown-ups at once",
+      "format": "team",
       "rules": [
-        "Hook 3 ornaments into your basket",
-        "No hands on the ornaments!",
-        "Any color counts",
-        "First to finish wins it for their team"
+        "Kids hook with the mini candy canes, grown-ups with the JUMBO ones",
+        "Hook an ornament (no hands!) and carry it to your team’s box",
+        "One ornament per trip · dropped it? Hook it again",
+        "Most ornaments in your team’s box wins it for the team"
       ],
       "scoring": {
         "mode": "last",
@@ -877,71 +877,35 @@
       "eyebrow": "Family trivia · +1 for your family",
       "heading": "Finish the Jingle!",
       "perCorrect": 1,
-      "notes": "Families take turns. Play the clip (V): it stops right before the slogan. The family finishes it. Space = right, N = wrong (anyone can steal). No clip loaded? Read the line out loud. To load a clip: paste a YouTube link in the clip tuner (console) and set where it should stop.",
+      "notes": "Families take turns. READ the start of the slogan out loud with gusto (it’s on screen too); the family finishes it. Space = right, N = wrong (anyone can steal). No clip loaded? Read the line out loud. To load a clip: paste a YouTube link in the clip tuner (console) and set where it should stop.",
       "rounds": [
         {
           "label": "Round 1: the classics",
-          "intro": "We play the ad. You finish the jingle!",
+          "intro": "I start the commercial. You finish the jingle!",
           "questions": [
             {
-              "video": {
-                "youtube": "S7LXSQ85jpw",
-                "start": 0,
-                "stop": -4,
-                "tuned": false
-              },
               "q": "“The best part of wakin’ up is…”",
               "a": "Folgers in your cup!"
             },
             {
-              "video": {
-                "youtube": "qBBYI4AaIPE",
-                "start": 0,
-                "stop": -4,
-                "tuned": false
-              },
               "q": "“Easy, breezy, beautiful…”",
               "a": "CoverGirl!"
             },
             {
-              "video": {
-                "youtube": "RL-5acsOA8A",
-                "start": 0,
-                "stop": -4,
-                "tuned": false
-              },
               "q": "“Like a good neighbor…”",
               "a": "State Farm is there!"
             },
             {
-              "video": {
-                "youtube": "nFmkL8TqN4c",
-                "start": 0,
-                "stop": -4,
-                "tuned": false
-              },
               "q": "“Plop, plop, fizz, fizz…”",
               "a": "Oh, what a relief it is! (Alka-Seltzer)"
             },
             {
-              "video": {
-                "youtube": "JZQ5raBEER4",
-                "start": 0,
-                "stop": -4,
-                "tuned": false
-              },
               "q": "“Nationwide is…”",
               "a": "On your side!"
             },
             {
-              "video": {
-                "youtube": "5uDeH0HBTnA",
-                "start": 0,
-                "stop": -4,
-                "tuned": false
-              },
-              "q": "“Every kiss begins with…”",
-              "a": "Kay!"
+              "q": "“Have it…” (Burger King)",
+              "a": "Your way!"
             }
           ]
         },
@@ -949,62 +913,26 @@
           "label": "Round 2: snack attack",
           "questions": [
             {
-              "video": {
-                "youtube": "N8mr4EONAwE",
-                "start": 0,
-                "stop": -4,
-                "tuned": false
-              },
               "q": "“Ba da ba ba ba…”",
               "a": "I’m lovin’ it! (McDonald’s)"
             },
             {
-              "video": {
-                "youtube": "fRM8aoMXhh8",
-                "start": 0,
-                "stop": -4,
-                "tuned": false
-              },
               "q": "“Gimme a break, gimme a break…”",
               "a": "Break me off a piece of that Kit Kat bar!"
             },
             {
-              "video": {
-                "youtube": "8RBlqjEEm1s",
-                "start": 0,
-                "stop": -4,
-                "tuned": false
-              },
               "q": "“Silly rabbit…”",
               "a": "Trix are for kids!"
             },
             {
-              "video": {
-                "youtube": "Bhnr0C98ct4",
-                "start": 0,
-                "stop": -4,
-                "tuned": false
-              },
               "q": "“Snap! Crackle!…”",
               "a": "Pop! (Rice Krispies)"
             },
             {
-              "video": {
-                "youtube": "uNLakTmnvq4",
-                "start": 0,
-                "stop": -4,
-                "tuned": false
-              },
               "q": "“Melts in your mouth…”",
               "a": "Not in your hand! (M&M’s)"
             },
             {
-              "video": {
-                "youtube": "TXB1o7H7ENs",
-                "start": 0,
-                "stop": -4,
-                "tuned": false
-              },
               "q": "“They’re…” (Tony the Tiger)",
               "a": "Gr-r-reat! (Frosted Flakes)"
             }
@@ -1039,8 +967,8 @@
               "a": "A magic hat (an old silk hat)"
             },
             {
-              "q": "What did the Grinch use as a reindeer?",
-              "a": "His dog, Max"
+              "q": "Which reindeer has a shiny red nose?",
+              "a": "Rudolph"
             },
             {
               "q": "How many reindeer pull Santa’s sleigh, counting Rudolph?",
@@ -1199,8 +1127,8 @@
               "a": "A Charlie Brown Christmas"
             },
             {
-              "q": "“Maybe Christmas… doesn’t come from a store.”",
-              "a": "How the Grinch Stole Christmas (accept The Grinch)"
+              "q": "“Happy birthday!” (his very first words)",
+              "a": "Frosty the Snowman"
             },
             {
               "q": "“Seeing is believing, but sometimes the most real things in the world are the things we can’t see.”",
@@ -2140,7 +2068,7 @@
         {
           "questions": [
             {
-              "q": "Which bird can’t fly but swims in the icy sea near Antarctica?",
+              "q": "Which black-and-white bird can’t fly but is a great swimmer?",
               "a": "The penguin"
             },
             {
@@ -2219,8 +2147,62 @@
               "a": "A pomander"
             },
             {
-              "q": "What is the little scene of Mary, Joseph and baby Jesus set up at home called?",
-              "a": "A nativity set (a crèche)"
+              "q": "What do you call the cloth wrapped around the bottom of the Christmas tree?",
+              "a": "A tree skirt"
+            }
+          ]
+        }
+      ]
+    },
+    "grinch-trivia": {
+      "type": "quiz",
+      "kind": "sit",
+      "title": "Grinch trivia",
+      "emoji": "💚",
+      "minutes": 3,
+      "mode": "rotate",
+      "eyebrow": "Family trivia · You’re a mean one…",
+      "heading": "Grinch Trivia",
+      "perCorrect": 1,
+      "notes": "From Dr. Seuss’s book (1957) and the 1966 cartoon. Accept close answers.",
+      "rounds": [
+        {
+          "questions": [
+            {
+              "q": "Who wrote “How the Grinch Stole Christmas!”?",
+              "a": "Dr. Seuss"
+            },
+            {
+              "q": "What is the name of the town the Grinch looks down on?",
+              "a": "Whoville"
+            },
+            {
+              "q": "On which mountain does the Grinch live?",
+              "a": "Mount Crumpit"
+            },
+            {
+              "q": "What is the name of the Grinch’s dog?",
+              "a": "Max"
+            },
+            {
+              "q": "What does the Grinch tie on Max’s head to make him look like a reindeer?",
+              "a": "A (big) horn (an antler)"
+            },
+            {
+              "q": "To steal Christmas, what does the Grinch dress up as?",
+              "a": "Santa Claus"
+            },
+            {
+              "q": "Which little Who catches the Grinch taking the tree?",
+              "a": "Cindy-Lou Who"
+            },
+            {
+              "q": "What do the Whos do on Christmas morning, even with no presents?",
+              "a": "They sing (hand in hand)"
+            },
+            {
+              "q": "How many sizes did the Grinch’s small heart grow that day?",
+              "a": "Three"
             }
           ]
         }
@@ -2262,6 +2244,90 @@
       "lede": "“For unto us a child is born, unto us a son is given.”",
       "footnote": "Isaiah 9:6",
       "notes": "Thank the helpers and whoever brought cookies. Invite everyone to one last hot chocolate and ask for hands to put the chairs back."
+    },
+    "marshmallow-madness": {
+      "type": "contest",
+      "kind": "active",
+      "title": "Marshmallow Madness",
+      "emoji": "🍡",
+      "minutes": 4,
+      "format": "team",
+      "eyebrow": "One player per team · blindfolded!",
+      "who": "1 per team (swap in more rounds if you like)",
+      "timerSeconds": 60,
+      "teamWinPoints": 1,
+      "perPerson": true,
+      "scoring": {
+        "mode": "ranks",
+        "ranks": [
+          1
+        ]
+      },
+      "defaultSideSize": 1,
+      "rules": [
+        "One player per team puts on the crazy glasses (no peeking!)",
+        "Scoop the mini marshmallows from the pile into your bowl",
+        "Your team shouts directions!",
+        "Fullest bowl when the timer runs out wins it for the team"
+      ],
+      "notes": "Two players, one per team, blindfolded with the crazy eye masks, each with a big flat spoon (or scoop). Mini marshmallows in a pile on the table, one bowl per player. Teammates shout directions. 60 seconds; the fuller bowl wins (count if it's close). Run it again with new players if the room loves it.\n\nSCORING: the winning TEAM gets the win, and every family on it gets +1.",
+      "helpers": "SET UP: a pile of mini marshmallows per player on the table · one bowl each · 2 big flat spoons or scoops · 2 crazy eye masks · wipes for sticky hands.",
+      "props": "Mini marshmallows · 2 bowls · 2 big spoons/scoops · 2 eye masks"
+    },
+    "elf-factory": {
+      "type": "contest",
+      "kind": "active",
+      "title": "Elf Factory",
+      "emoji": "🏭",
+      "who": "3–6 players",
+      "notes": "This is Bottom-Up Gift Tower. You have eight empty gift boxes. Build a tower, but every new box goes on the bottom, not the top. Lift the stack, slide the next box under it, and keep going until all eight are in one tower and it stands on its own. If it falls, start over. First one done wins it for their team! Ready? Go!\n\nSCORING: Your team wins → every family on your team gets +1.\n\nSAFETY:\n• Empty lightweight boxes only. Do not kick boxes across the room.\n• Restack them as soon as the heat ends so the curling lane is clear.\n\nRESET:\n• Between the 2 heats, restack each station into a loose pile of 8. That reset is the 60 second setup/reset figure.\n• After both heats, flatten or restack the boxes so the curling lane is clear.\n• Empty boxes only. No drinks and no heavy objects inside.\n\nHOUSE NOTES (not shown to the crowd):\n• If the tower leans toward a person, stop and reset. Do not race it into a collapse.\n• Children use 5 boxes. Grandparents may use 6 boxes at a table instead of the floor.",
+      "helpers": "SET UP:\n• Build 3 stations of 8 empty boxes, in a loose pile, not already stacked. Two heats of 3 players use the same 24 boxes.\n• Leave enough room that a falling tower cannot hit a person. Stay 4 ft off the chair fronts.\n• Demo the rule: every new box is added at the bottom, so the player lifts the tower and slides a box under it.",
+      "props": "24 Empty lightweight gift boxes",
+      "minutes": 5.5,
+      "eyebrow": "Construction · build it from the bottom up",
+      "format": "solo",
+      "rules": [
+        "Elves, build a tower of gift boxes",
+        "Every new box goes on the BOTTOM, not the top!",
+        "It has to stand on its own",
+        "First standing tower wins it for their team"
+      ],
+      "scoring": {
+        "mode": "last",
+        "others": 1
+      },
+      "perPerson": true,
+      "teamWinPoints": 1,
+      "timerSeconds": 480,
+      "defaultSideSize": 4
+    },
+    "fishing-for-presents": {
+      "type": "contest",
+      "kind": "active",
+      "title": "Fishing for Presents",
+      "emoji": "🎣",
+      "minutes": 5,
+      "format": "team",
+      "eyebrow": "Whole teams · candy cane on a string",
+      "timerSeconds": 180,
+      "teamWinPoints": 1,
+      "perPerson": true,
+      "scoring": {
+        "mode": "ranks",
+        "ranks": [
+          1
+        ]
+      },
+      "defaultSideSize": 4,
+      "rules": [
+        "The candy cane on the string is your fishing hook",
+        "Hook a present by its ribbon (no hands on the present!)",
+        "Lift it and carry it to your team’s zone",
+        "Most presents in your zone wins it for the team"
+      ],
+      "notes": "Candy cane tied to a string = the hook. Presents with ribbon loops on the floor/table. Hook one through the ribbon, lift, carry to your team's zone, hand the line to the next player. No hands on the presents. Most presents in the zone at the timer (or when they're all gone) wins.\n\nSCORING: the winning TEAM gets the win, and every family on it gets +1.",
+      "helpers": "SET UP: small wrapped presents with a ribbon loop on top · 2 candy canes tied to strings · one zone (box/blanket) per team.",
+      "props": "Wrapped presents with ribbon loops · 2 candy canes + string"
     }
   }
 }
