@@ -9,7 +9,7 @@ import * as G from '../scenes/games'
 import { Standings } from '../scenes/standings'
 import { Prizes } from '../scenes/prizes'
 import { Bokeh, Lights, Snow } from './Backdrop'
-import { AudibleCtx, SnapCtx } from './ctx'
+import { AudibleCtx, SnapCtx, teamStyle, usePress } from './ctx'
 import { Hud } from './Hud'
 
 export interface Overlay { board: boolean; black: boolean; theme?: string }
@@ -57,6 +57,8 @@ export function Stage({ snap, overlay, audible = true }: { snap: Snapshot; overl
   const lastFx = useRef(-1)
   const [pops, setPops] = useState<Fx[]>([])
   const [toast, setToast] = useState<Fx | null>(null)
+  const [hostTip, setHostTip] = useState<Fx | null>(null)
+  const [nudge, setNudge] = useState(0)
   const [famPops, setFamPops] = useState<Fx[]>([])
   const [shake, setShake] = useState(0)
 
@@ -74,7 +76,8 @@ export function Stage({ snap, overlay, audible = true }: { snap: Snapshot; overl
         setPops((p) => [...p, f]); setTimeout(() => setPops((p) => p.filter((x) => x.id !== f.id)), 1600)
       }
       if (f.kind === 'family' && (f.points ?? 0) > 0) { setFamPops((p) => [...p.slice(-3), f]); setTimeout(() => setFamPops((p) => p.filter((x) => x.id !== f.id)), 2200) }
-      if (f.kind === 'toast' && !(f.host && audible)) { setToast(f); setTimeout(() => setToast((t) => (t?.id === f.id ? null : t)), 2600) }
+      if (f.kind === 'toast' && f.host && audible) { setHostTip(f); setNudge((n) => n + 1); setTimeout(() => setHostTip((t) => (t?.id === f.id ? null : t)), 2200); continue }
+      if (f.kind === 'toast') { setToast(f); setTimeout(() => setToast((t) => (t?.id === f.id ? null : t)), 2600) }
       if (f.kind === 'shake') setShake((n) => n + 1)
       if (!audible) continue
       if (f.kind === 'sfx' && f.name) playSfx(f.name)
@@ -106,6 +109,8 @@ export function Stage({ snap, overlay, audible = true }: { snap: Snapshot; overl
               </motion.div>
             </motion.div>
           </AnimatePresence>
+          <ChoiceBar snap={snap} nudge={nudge} />
+          {hostTip && <div className="host-tip" key={hostTip.id}>{hostTip.text}</div>}
           <GlobalTimer snap={snap} />
           <Hud pops={pops} />
           <AnimatePresence>
@@ -122,5 +127,28 @@ export function Stage({ snap, overlay, audible = true }: { snap: Snapshot; overl
         </motion.div>
       </div>
     </AudibleCtx.Provider></SnapCtx.Provider>
+  )
+}
+
+/**
+ * When the next step is a choice ("who won?"), the choices are on stage as big chips: the crowd sees
+ * the team colours, the host sees which number to press, and a mouse-only host can just click one.
+ * A Space that does nothing pulses them.
+ */
+function ChoiceBar({ snap, nudge }: { snap: Snapshot; nudge: number }) {
+  const press = usePress()
+  const waiting = snap.actions?.some((a) => a.primary && a.id === 'choose')
+  if (!waiting || snap.scene.type === "standings") return null
+  if (snap.scene.type === 'heat' && snap.scene.contestants.length) return null // the numbered tiles are the choices
+  const opts = (snap.actions ?? []).filter((a) => a.tone === 'team' && a.keys.some((k) => /^[1-9]$/.test(k))).slice(0, 4)
+  if (!opts.length) return null
+  return (
+    <motion.div className="choice-bar" key={nudge} initial={nudge ? { scale: 1.12 } : { y: 40, opacity: 0 }} animate={{ scale: 1, y: 0, opacity: 1 }} transition={{ type: 'spring', stiffness: 400, damping: 14 }} data-testid="choice-bar">
+      {opts.map((a) => {
+        const t = snap.show.teams.find((x) => x.id === a.team)
+        const k = a.keys.find((x) => /^[1-9]$/.test(x))!
+        return <button key={a.id + k} className="choice" style={t ? teamStyle(t) : undefined} onClick={(e) => { e.stopPropagation(); press?.(k) }}><b>{k}</b>{t ? `${t.emoji} ${t.name}` : a.label}</button>
+      })}
+    </motion.div>
   )
 }

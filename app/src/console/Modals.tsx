@@ -3,8 +3,8 @@ import { motion } from 'motion/react'
 import type { ActionPrompt } from '../contract'
 import { HELP } from './keys'
 
-export function PromptModal({ prompt, onSubmit, onCancel }: { prompt: ActionPrompt; onSubmit: (text: string) => void; onCancel: () => void }) {
-  if (prompt.grid) return <NameGrid prompt={prompt} onSubmit={onSubmit} onCancel={onCancel} />
+export function PromptModal({ prompt, compact, onSubmit, onCancel }: { prompt: ActionPrompt; compact?: boolean; onSubmit: (text: string) => void; onCancel: () => void }) {
+  if (prompt.grid) return <NameGrid prompt={prompt} compact={compact} onSubmit={onSubmit} onCancel={onCancel} />
   const [v, setV] = useState(prompt.initial ?? '')
   const ref = useRef<HTMLInputElement & HTMLTextAreaElement>(null)
   useEffect(() => { ref.current?.focus(); ref.current?.select() }, [])
@@ -41,53 +41,90 @@ export function PromptModal({ prompt, onSubmit, onCancel }: { prompt: ActionProm
 }
 
 /**
- * Big name cards for picking a person fast while your eyes are on the room:
- * type 2–3 letters (first match is already highlighted) + Enter, or arrows + Enter, or click.
+ * Pick a person fast while your eyes are on the room:
+ *  - type 2–3 letters (first match is already highlighted) + Enter
+ *  - or a family's number (1–9) to show just that family, then Enter / arrows
+ *  - or arrows (or a clicker's PgDn/PgUp) + Enter (or the clicker's "." button)
+ *  - or click a card
+ * `compact` (one-laptop present mode): a slim strip at the bottom the crowd can't read, so nothing is spoiled.
  */
 const COLS = 5
-function NameGrid({ prompt, onSubmit, onCancel }: { prompt: ActionPrompt; onSubmit: (text: string) => void; onCancel: () => void }) {
+function NameGrid({ prompt, compact, onSubmit, onCancel }: { prompt: ActionPrompt; compact?: boolean; onSubmit: (text: string) => void; onCancel: () => void }) {
   const all = prompt.suggestions ?? []
   const [q, setQ] = useState('')
+  const [fam, setFam] = useState<string | null>(null)
+  const famOf = (n: string) => prompt.sub?.[n] ?? ''
   const list = useMemo(() => {
-    const t = q.trim().toLowerCase(); if (!t) return all
-    const starts = all.filter((n) => n.toLowerCase().split(/\s+/).some((w) => w.startsWith(t)) || n.toLowerCase().startsWith(t))
-    const rest = all.filter((n) => !starts.includes(n) && `${n} ${prompt.sub?.[n] ?? ''}`.toLowerCase().includes(t))
+    const pool = fam ? all.filter((n) => famOf(n).includes(fam)) : all
+    const t = q.trim().toLowerCase(); if (!t) return pool
+    const starts = pool.filter((n) => n.toLowerCase().split(/\s+/).some((w) => w.startsWith(t)) || n.toLowerCase().startsWith(t))
+    const rest = pool.filter((n) => !starts.includes(n) && `${n} ${famOf(n)}`.toLowerCase().includes(t))
     return [...starts, ...rest]
-  }, [q, all, prompt.sub])
+  }, [q, fam, all, prompt.sub]) // eslint-disable-line react-hooks/exhaustive-deps
   const [sel, setSel] = useState(() => Math.max(-1, prompt.preselect ? all.indexOf(prompt.preselect) : -1))
   const ref = useRef<HTMLInputElement>(null)
   const selRef = useRef<HTMLButtonElement | null>(null)
   useEffect(() => { ref.current?.focus() }, [])
-  useEffect(() => { selRef.current?.scrollIntoView({ block: 'nearest' }) }, [sel])
-  const type = (x: string) => { setQ(x); setSel(x.trim() ? 0 : -1) }
+  useEffect(() => { selRef.current?.scrollIntoView({ block: 'nearest', inline: 'nearest' }) }, [sel])
+  const typed = q.trim() !== '' || fam !== null
+  const type = (x: string) => { setQ(x); setSel(x.trim() || fam ? 0 : -1) }
   const submit = () => {
     if (sel >= 0 && list[sel]) return onSubmit(list[sel])
-    if (q.trim() && list.length) return onSubmit(list[0])
-    if (prompt.optional) onSubmit('')
+    if (typed && list.length) return onSubmit(list[0])
+    if (!typed && prompt.optional) onSubmit('')
   }
+  const blockedHit = (fam && prompt.blocked?.family === fam) || (q.trim() && prompt.blocked && prompt.blocked.names.some((n) => n.toLowerCase().startsWith(q.trim().toLowerCase())))
   const key = (e: React.KeyboardEvent) => {
-    const n = list.length; if (e.key === 'Enter') { e.preventDefault(); return submit() }
-    if (!n) return
+    if (e.key === 'Enter' || (e.key === '.' && !q)) { e.preventDefault(); return submit() }
+    // A family's number (the same numbers as on screen) narrows to that family.
+    if (/^[1-9]$/.test(e.key) && !q && prompt.digits?.[e.key]) {
+      e.preventDefault(); const f = prompt.digits[e.key]
+      if (prompt.blocked?.family === f) { setFam(f); setSel(-1); return } // shows "can't answer for their own"
+      if (prompt.digitSubmits) return onSubmit(`#${f}`)
+      setFam(f); setSel(0); return
+    }
+    if (e.key === 'Backspace' && !q && fam) { e.preventDefault(); setFam(null); setSel(-1); return }
+    const n = list.length; if (!n) return
     const move = (d: number) => { e.preventDefault(); setSel((i) => (i < 0 ? 0 : Math.min(n - 1, Math.max(0, i + d)))) }
-    if (e.key === 'ArrowRight' || (e.key === 'Tab' && !e.shiftKey)) move(1)
-    if (e.key === 'ArrowLeft' || (e.key === 'Tab' && e.shiftKey)) move(-1)
-    if (e.key === 'ArrowDown') move(COLS)
-    if (e.key === 'ArrowUp') move(-COLS)
+    if (e.key === 'ArrowRight' || e.key === 'PageDown' || (e.key === 'Tab' && !e.shiftKey)) move(1)
+    if (e.key === 'ArrowLeft' || e.key === 'PageUp' || (e.key === 'Tab' && e.shiftKey)) move(-1)
+    if (e.key === 'ArrowDown') move(compact ? 1 : COLS)
+    if (e.key === 'ArrowUp') move(compact ? -1 : -COLS)
+  }
+  const famChip = fam && <span className="grid-fam" onClick={() => { setFam(null); setSel(-1) }}>Family: {fam} ✕</span>
+  const empty = !list.length && <div className="grid-empty">{blockedHit ? `The ${prompt.blocked!.family}s can’t answer for their own family` : `No one matches “${q}”`}</div>
+  if (compact) {
+    return (
+      <div className="name-strip" data-testid="prompt" onMouseDown={(e) => e.stopPropagation()}>
+        <input ref={ref} autoFocus className="strip-input" value={q} placeholder={prompt.title} onChange={(e) => type(e.target.value)} onKeyDown={key} data-testid="grid-input" />
+        {famChip}
+        <div className="strip-list">
+          {list.slice(0, 40).map((m, i) => (
+            <button key={m} ref={i === sel ? selRef : undefined} className={`strip-card ${i === sel ? 'sel' : ''}`} onClick={() => onSubmit(m)} data-testid="name-card">{m}</button>
+          ))}
+          {empty}
+        </div>
+        <button className="strip-x" onClick={onCancel} title="Esc">✕</button>
+      </div>
+    )
   }
   return (
     <div className="scrim" onMouseDown={onCancel} data-testid="prompt">
       <motion.div className="modal grid-modal" onMouseDown={(e) => e.stopPropagation()} initial={{ y: -30, opacity: 0, scale: 0.96 }} animate={{ y: 0, opacity: 1, scale: 1 }}>
         <h3>{prompt.title}</h3>
-        <input ref={ref} autoFocus className="input" value={q} placeholder="Type a few letters of the name…" onChange={(e) => type(e.target.value)} onKeyDown={key} data-testid="grid-input" />
+        <div style={{ display: 'flex', gap: 10, alignItems: 'center' }}>
+          <input ref={ref} autoFocus className="input" value={q} placeholder={prompt.digits ? 'Type a few letters — or a family number (1–9)…' : 'Type a few letters of the name…'} onChange={(e) => type(e.target.value)} onKeyDown={key} data-testid="grid-input" />
+          {famChip}
+        </div>
         <div className="name-grid" style={{ gridTemplateColumns: `repeat(${COLS}, 1fr)` }}>
           {list.map((m, i) => (
-            <button key={m} ref={i === sel ? selRef : undefined} className={`name-card ${i === sel ? 'sel' : ''}`} onClick={() => onSubmit(m)} onMouseMove={() => { if (sel !== i) setSel(i) }} data-testid="name-card">
+            <button key={m} ref={i === sel ? selRef : undefined} className={`name-card ${i === sel ? 'sel' : ''}`} onClick={() => onSubmit(m)} onMouseMove={() => { if (!typed && sel !== i) setSel(i) }} data-testid="name-card">
               <b>{m}</b>{prompt.sub?.[m] && <small>{prompt.sub[m]}</small>}
             </button>
           ))}
-          {!list.length && <div style={{ gridColumn: '1 / -1', opacity: 0.6, padding: 14 }}>No one matches “{q}”</div>}
+          {empty && <div style={{ gridColumn: '1 / -1' }}>{empty}</div>}
         </div>
-        <div className="modal-foot"><span>Type → Enter picks the highlighted card · ← ↑ → ↓ move · click works too · Esc cancel{prompt.optional ? ' · empty Enter = random' : ''}</span>
+        <div className="modal-foot"><span>Letters or a family number → Enter · ← ↑ → ↓ / PgDn PgUp move · click works too · Esc cancel{prompt.optional ? ' · empty Enter = random' : ''}</span>
           <span style={{ display: 'flex', gap: 10 }}><button className="btn" onClick={onCancel}>Cancel</button><button className="btn" style={{ background: '#e0a22c', color: '#2a1c02' }} onClick={submit}>OK</button></span></div>
       </motion.div>
     </div>

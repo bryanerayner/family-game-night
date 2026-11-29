@@ -45,7 +45,7 @@ export const Steps = z.object({ ...Base, type: z.literal('steps'), steps: z.arra
 export const Cards = z.object({ ...Base, type: z.literal('cards'), lede: z.string().optional(), cards: z.array(Card).min(1), /** All cards up at once (e.g. the arrival slide). */ showAll: z.boolean().default(false) })
 export const Teams = z.object({ ...Base, type: z.literal('teams'), blurbs: z.record(z.string(), z.string()).optional() })
 export const Board = z.object({ ...Base, type: z.literal('board') })
-export const Awards = z.object({ ...Base, type: z.literal('awards'), teamPrize: z.string().optional(), familyPrize: z.string().optional() })
+export const Awards = z.object({ ...Base, type: z.literal('awards'), teamPrize: z.string().optional(), familyPrize: z.string().optional(), /** Reveal only the winning team (the families' moment is the prize ceremony that follows). */ teamOnly: z.boolean().default(false) })
 
 export const Quiz = z.object({
   ...Base, type: z.literal('quiz'),

@@ -165,8 +165,11 @@ describe('awards', () => {
     const e = fresh()
     e.dispatch({ type: 'score', team: L, delta: 1 }) // L win: Harper, Garcia +1
     e.dispatch({ type: 'familyScore', family: 'Harper', delta: 3 })
-    jump(e, 'awards'); pressPrimary(e); pressPrimary(e); pressPrimary(e)
-    expect(e.getSnapshot().scene).toMatchObject({ type: 'awards', team: { winner: L }, family: { name: 'Harper', stars: 4 }, bestMemory: { name: 'Garcia', count: 1 } })
+    jump(e, 'awards'); pressPrimary(e)
+    // Tonight's show: team award only; the families' moment (and the $50) is saved for the prize ceremony.
+    expect(e.getSnapshot().scene).toMatchObject({ type: 'awards', teamOnly: true, team: { winner: L } })
+    expect((e.getSnapshot().scene as { family?: unknown }).family).toBeUndefined()
+    pressPrimary(e); expect(e.getSnapshot().scene.type).toBe('prizes')
   })
 })
 

@@ -47,7 +47,7 @@ export const ceremony: GameModule<CeremonyDef, CeremonyState> = {
         out.push({
           id: 'pick', label: named ? `✍️ ${cur.title}: ${st.picks[st.step]} (change)` : `✍️ Who gets “${cur.title}”? Type a name ▶`,
           keys: named ? ['n'] : [' ', 'enter', 'arrowright', 'pagedown', 'n'], tone: 'good', big: !named, primary: !named,
-          prompt: { title: `Who gets the $${cur.amount} “${cur.title}” card?`, suggestions: [...new Set([...c.recent, ...c.people.map((p) => p.name)])] },
+          prompt: { title: `Who gets the $${cur.amount} “${cur.title}” card?`, suggestions: [...new Set(c.people.map((p) => p.name))], sub: Object.fromEntries(c.people.map((p) => [p.name, `${c.families.find((f) => f.name === p.family)?.emoji ?? ''} ${p.family}`])), grid: true },
         })
       }
       if (named) out.push(primary('reveal', st.step < plan.length ? `Next prize ▶ ($${plan[st.step].amount})` : 'Finish ▶'))

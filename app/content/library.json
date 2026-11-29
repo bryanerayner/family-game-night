@@ -809,7 +809,7 @@
         {
           "emoji": "🎁",
           "label": "Ask",
-          "title": "What is the best gift you ever got for Christmas?"
+          "title": "Best Christmas gift ever?"
         }
       ],
       "notes": "Leave this up while people arrive (about 20 minutes). All four questions are on screen. Say it out loud as people come in: “Ask everyone these four questions and REMEMBER the answers! After every trivia round we put someone in the spotlight, and if you know their answer, your family scores.” Everyone gives the SAME answer to everyone who asks."
@@ -1159,12 +1159,13 @@
     "awards": {
       "type": "awards",
       "kind": "finale",
-      "title": "Awards",
+      "title": "Team award",
       "emoji": "🏆",
-      "minutes": 5,
+      "minutes": 2,
+      "teamOnly": true,
       "teamPrize": "Bragging rights!",
       "familyPrize": "Biggest gift card is coming up…",
-      "notes": "Read slowly for drama: the winning team ($25), then second place family, then the Family of the Night ($50). Hand out the Starbucks cards (Candy Cane champ, good sport, best last place, crowd favorite, best memory)."
+      "notes": "Announce the winning TEAM (bragging rights, no card). The families’ prizes are the gift-card ceremony next. Every card is revealed on screen one at a time: hand each one over as it flips."
     },
     "movie-quotes": {
       "type": "quiz",

@@ -82,7 +82,7 @@ export const quiz: GameModule<QuizDef, QuizState> = {
       }
       case 'wrong': {
         if (st.phase !== 'ask' || !st.turn) break
-        return { state: { ...st, phase: 'steal' }, fx: [{ t: 'turn', family: st.turn }, { t: 'sfx', name: 'wrong' }, { t: 'shake' }, { t: 'toast', text: 'STEAL! Anyone else know it? 👀' }] }
+        return { state: { ...st, phase: 'steal' }, fx: [{ t: 'turn', family: st.turn }, { t: 'sfx', name: 'wrong' }, { t: 'shake' }] }
       }
       case 'family': {
         const f = String(a.arg)

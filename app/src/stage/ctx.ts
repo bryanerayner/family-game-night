@@ -12,4 +12,7 @@ export const teamStyle = (t: Team) => ({ ['--t' as string]: t.color }) as React.
 
 /** False in a muted preview (projector popout is the audible one). Gates video + sound. */
 export const AudibleCtx = createContext(true)
+/** Stage chips are clickable: they press the same key the host would (no-op on a passive projector). */
+export const PressCtx = createContext<((key: string) => boolean) | null>(null)
+export const usePress = () => useContext(PressCtx)
 export const useAudible = () => useContext(AudibleCtx)

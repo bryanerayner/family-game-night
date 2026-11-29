@@ -16,6 +16,7 @@ import { createEngine } from './engine/engine'
 import { createFixtureEngine } from './engine/fixtures'
 import { loadShow } from './engine/shows'
 import { remoteEngine } from './lib/sync'
+import { CueSheet } from './console/CueSheet'
 
 const q = new URLSearchParams(location.search)
 const view = q.get('view') === 'stage' ? 'stage' : 'host'
@@ -32,7 +33,10 @@ function Problem({ problems }: { problems: string[] }) {
   )
 }
 
-if (view === 'stage' && !fixture) {
+if (q.get('print') === 'cues') {
+  const loaded = loadShow(q.get('show'))
+  root.render(loaded.ok ? <CueSheet show={loaded.show} /> : <Problem problems={loaded.problems} />)
+} else if (view === 'stage' && !fixture) {
   root.render(<StrictMode><ErrorBoundary><App engine={remoteEngine()} view="stage" /></ErrorBoundary></StrictMode>)
 } else if (fixture) {
   root.render(<StrictMode><ErrorBoundary><App engine={createFixtureEngine(fixture)} view={view} /></ErrorBoundary></StrictMode>)

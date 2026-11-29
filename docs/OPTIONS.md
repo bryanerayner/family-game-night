@@ -28,6 +28,18 @@ Press **=**, or click ⚡ in the header, to open the score pad. You get a big ti
 
 Trivia, Remember Me, contests and races already score themselves from the normal Space/N flow. The pad is for anything off-script, like a bonus point or a correction. Every change shows on screen and can be undone (**←** or **⌫**, up to 30 steps).
 
+## 2b. Remember Me (after every trivia round)
+
+- **Arrival:** the first slide, "Ask everyone!", shows all four questions while people come in.
+- **Spotlight:** Space, then type 2–3 letters of a name and press Enter. Arrows or a click work too, and Enter on an empty box picks someone at random.
+- **The point:** when someone shouts the right answer, press **their family's number** (the numbered chips on screen). One key. Want their name on screen? Space, their name, then Enter. **X** means nobody knew.
+- **Own family:** the spotlight person's own family is greyed out and can't score.
+- **One laptop:** in one-laptop present mode the picker is a slim strip along the bottom, so the room can't read it and nothing is spoiled.
+
+## 2c. Host cue sheet
+
+Press Ctrl+K and choose **"Print host cue sheet"**. It prints every trivia question *with its answer* in run order, plus what to press at each step. In one-laptop mode it's the only place you can see an answer before you judge it.
+
 ## 3. Looks (themes)
 
 Press **Ctrl+K** (or **/**) for the command palette and type "Look". The choice is saved on this computer.

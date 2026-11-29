@@ -1,6 +1,6 @@
 # Reindeer Games: the plan on one page
 
-**Shape:** ~20 min arrival/mingle → 11 games in 4 prop blocks (~57 min) with 3 short breaks → Pass the Present finale (~10 min) → awards. Host doesn't play. Projector runs the app (`P` to present).
+**Shape:** ~20 min arrival with the four Remember Me questions on screen → 11 games with a trivia round + Remember Me after most of them → Pass the Present finale → team award → the gift-card ceremony. Host doesn't play. Projector runs the app (`P` to present).
 
 **Headcount:** ~5 families, ~20 people. **Each family plays on ONE team** (the app scores by family; a family's points and its team's wins go together). Balance the two teams by family size. Game props don't change with headcount: each game runs 5–8 players.
 
@@ -16,32 +16,58 @@
 
 | # | Segment | ~min | What happens |
 |---|---|---|---|
-| 0 | Arrival + mingle | 20 | Name tags, cocoa. Everyone asks 4 questions: favorite Christmas **song, movie, food, best gift**. Same answer to everyone |
-| 1 | **Candy Cane Grab** | 5 | 6 around the table, 5 canes; one fewer each round down to 1 |
-| | Finish the Jingle | 4 | Family trivia: the ad stops before the slogan |
-| 2 | **Hook the Ornaments** | 4 | Pole + paperclip hook, get 3 ornaments into your basket (kids: 2) |
-| | Kids' trivia | 3 | A kid answers for the family |
-| 3 | **Squat a Duck** | 6 | Ribbon around waist with hook; squat, hook 3 ornaments off a towel into basket |
-| | Remember Me #1 | 1.5 | Helpers set up the passing games |
-| 4 | **Pass the Snowballs** | 4 | Seated lines; cup of cotton balls passed back to fill a bowl to the tape line |
-| | Trivia | 3 | Family turns |
-| 5 | **Snow Sponge Pass** | 4 | Hands through cardboard arm-holes; pass 6 dry sponges into a bin |
-| | Sing-along + big board | 5 | Silent Night / Joy to the World. Helpers set up block 3 |
-| | *Bonus: Name that movie* | 3 | Skippable (press `]`) |
-| 6 | **Snowball on a Plate** | 4 | Walk a ping-pong ball on a paper plate 10 ft to a box |
-| | Home Alone trivia | 3 | |
-| 7 | **Spaced-Out Snowflakes** | 4 | Separate 8 big magnets on a plate so none touch |
-| | Remember Me #2 | 1.5 | |
-| 8 | **Pop the Wrap** | 3 | Pop every bubble on a sheet, fingers only |
-| | Grown-ups' trivia | 3 | |
-| 9 | **Let There Be Light** | 3 | Assemble flashlight + batteries, turn it on |
-| | Trivia | 3 | |
-| 10 | **Present Curling** | 5 | Slide a wrapped box at a tape X; closest wins |
-| | Remember Me #3 | 1.5 | |
-| 11 | **Lasso the Gift** | 4.5 | Pairs; rope loop over a box ~7 ft out, pull it back |
-| | Name that tune · *bonus: Finish the carol* | 5 | Carol bonus is skippable (`]`) |
-| ★ | **Pass the Present** | 10 | Each team passes a 14-layer parcel; music stops → tear ONE layer; chocolates inside; first to the middle wins |
-| | Big board · awards · prize ceremony · goodnight | 10 | Every family takes home a gift card |
+| 1 | 🗣️ Ask everyone! | 20 | Slide |
+| 2 | 🎄 Welcome | 2 | Slide |
+| 3 | 🏆 How you win | 3 | Slide |
+| 4 | 🦌 Teams | 2 | Slide |
+| 5 | 🍬 Candy Cane Grab | 3.5 | Team game: winner’s team +1 per family |
+| 6 | 📺 Finish the Jingle | 4 | Family trivia (turns + steals) |
+| 7 | 🧠 Remember Me | 1.5 | Spotlight one person; first to shout their answer scores (their own family can’t) |
+| 8 | 🎣 Hook the Ornaments | 3 | Team game: winner’s team +1 per family |
+| 9 | 🧒 Kids’ Christmas trivia | 3 | Family trivia (turns + steals) |
+| 10 | 🧠 Remember Me | 1.5 | Spotlight one person; first to shout their answer scores (their own family can’t) |
+| 11 | 🦆 Squat a Duck | 4 | Team game: winner’s team +1 per family |
+| 12 | ☃️ Pass the Snowballs | 3 | Team game: winner’s team +1 per family |
+| 13 | 🎄 Christmas trivia, short set *(bonus, `]` skips)* | 3.5 | Family trivia (turns + steals) |
+| 14 | 🧠 Remember Me | 1.5 | Spotlight one person; first to shout their answer scores (their own family can’t) |
+| 15 | 🧽 Snow Sponge Pass | 3 | Team game: winner’s team +1 per family |
+| 16 | 🎤 Christmas karaoke or sing-along *(bonus, `]` skips)* | 4 | Slide |
+| 17 | 📊 Big board | 1.5 | Standings |
+| 18 | 🎬 Name that movie *(bonus, `]` skips)* | 3 | Family trivia (turns + steals) |
+| 19 | 🧠 Remember Me | 1.5 | Spotlight one person; first to shout their answer scores (their own family can’t) |
+| 20 | 🍽️ Snowball on a Plate | 3 | Team game: winner’s team +1 per family |
+| 21 | 🏠 Home Alone trivia | 3 | Family trivia (turns + steals) |
+| 22 | 🧠 Remember Me | 1.5 | Spotlight one person; first to shout their answer scores (their own family can’t) |
+| 23 | ❄️ Spaced-Out Snowflakes | 3 | Team game: winner’s team +1 per family |
+| 24 | 🫧 Pop the Wrap | 2.5 | Team game: winner’s team +1 per family |
+| 25 | 🎓 Grown-ups’ trivia | 3 | Family trivia (turns + steals) |
+| 26 | 🧠 Remember Me | 1.5 | Spotlight one person; first to shout their answer scores (their own family can’t) |
+| 27 | 💡 Let There Be Light | 2.5 | Team game: winner’s team +1 per family |
+| 28 | 🎄 More Christmas trivia *(bonus, `]` skips)* | 3.5 | Family trivia (turns + steals) |
+| 29 | 🧠 Remember Me | 1.5 | Spotlight one person; first to shout their answer scores (their own family can’t) |
+| 30 | 🥌 Present Curling | 3.5 | Team game: winner’s team +1 per family |
+| 31 | 🤠 Lasso the Gift | 3.5 | Team game: winner’s team +1 per family |
+| 32 | 🎵 Name That Christmas Tune *(bonus, `]` skips)* | 4.5 | Family trivia (turns + steals) |
+| 33 | 🧠 Remember Me | 1.5 | Spotlight one person; first to shout their answer scores (their own family can’t) |
+| 34 | 🎶 Finish the carol *(bonus, `]` skips)* | 3 | Family trivia (turns + steals) |
+| 35 | 🧠 Remember Me | 1.5 | Spotlight one person; first to shout their answer scores (their own family can’t) |
+| 36 | 🎁 Pass the Present | 10.3 | Finale: +3 per family on the winning team |
+| 37 | 📊 Big board | 1.5 | Standings |
+| 38 | 🏆 Team award | 2 | Winning team (bragging rights) |
+| 39 | 🎁 Prize ceremony | 6 | 9 gift cards, smallest to the $50; every family gets one |
+| 40 | 🌟 Goodnight | 2 | Slide |
+
+**Planned: about 133 minutes** including ~20 min of arrival. Short on time? Skip bonus rounds with `]`, or open the 60-minute express lineup (`2026-christmas-short`, Ctrl+K → Open show; your family roster comes with you).
+
+## Running it with your eyes on the crowd
+
+- **Space** (or →, PgDn, the clicker's next button, or a left click) does the next thing. **←** (or PgUp, a right click) undoes, and undo is always safe.
+- When a step needs a choice, big numbered chips appear on screen. Press the number (or click the chip). **1/2** = the team. In trivia steals and Remember Me, **1–9** = that family (same numbers all night).
+- **Remember Me:** Space → type 2–3 letters of the spotlight person → Enter. When someone shouts the right answer, press **their family's number**. That's it. (Space → their name → Enter also works if you want their name on screen.) **X** = nobody knew.
+- **Trivia:** you need to know the answer before you judge it. **Print the host cue sheet** (Ctrl+K → "Print host cue sheet"): every question with its answer, in run order.
+- **The clicker** handles next/back. Keep the laptop within reach for numbers and names.
+- **Best setup:** laptop on its own screen + the projector as a second display (press **O** for the projector window). Then your buttons, script and answers stay private. In one-screen (mirrored) mode, everything you see, the room sees.
+- **Fullscreen:** press **F** (Esc then closes pop-ups without leaving fullscreen), or use the browser's F11.
 
 **Crew (5):** door/name tags · cocoa/coffee/cookies · scoreboard (or just the app) · 2 on props/reset.
 **Safety:** no water, no glass, no throwing at people, lights stay on, sweep the carpet after cotton/magnets/tape.

@@ -32,20 +32,20 @@ const LABELS = ['Reveal the winning team ▶', 'Reveal second place family ▶',
 export const awards: GameModule<AwardsDef, AwardsState> = {
   type: 'awards',
   init: () => ({ step: 0 }),
-  actions: (st) => [st.step < 3 ? primary('reveal', LABELS[st.step]) : nextAction('Goodnight ▶')],
-  reduce: (st, a, _d, c) => {
-    if (a.id !== 'reveal' || st.step >= 3) return { state: st }
+  actions: (st, d) => [st.step < (d.teamOnly ? 1 : 3) ? primary('reveal', LABELS[st.step]) : nextAction()],
+  reduce: (st, a, d, c) => {
+    if (a.id !== 'reveal' || st.step >= (d.teamOnly ? 1 : 3)) return { state: st }
     const s = standings(c)
     return { state: { step: st.step + 1 }, fx: [{ t: 'sfx', name: 'win' }, { t: 'confetti', team: st.step === 0 && 'winner' in s.team ? s.team.winner : undefined }] }
   },
   scene: (st, d, c): AwardsScene => {
     const s = standings(c)
     return {
-      type: 'awards', step: st.step,
+      type: 'awards', step: st.step, teamOnly: d.teamOnly,
       team: st.step >= 1 ? { ...s.team, prize: d.teamPrize } : undefined,
       bestMemory: st.step >= 2 ? (s.first && s.first.names.length > 1 && !s.second ? { name: '🤝 Tied at the top!', count: s.first.points } : { name: s.second ? s.second.names.join(' & ') : '—', count: s.second?.points ?? 0 }) : undefined,
       family: st.step >= 3 ? { name: s.first ? s.first.names.join(' & ') : 'Everyone!', stars: s.first?.points ?? 0, prize: s.first && s.first.names.length > 1 ? 'Dead even! Sudden death at the prize ceremony…' : s.tiebreakWon ? `Won the tiebreak on trivia + memory · ${d.familyPrize}` : d.familyPrize } : undefined,
     }
   },
-  done: (st) => st.step >= 3,
+  done: (st, d) => st.step >= (d.teamOnly ? 1 : 3),
 }

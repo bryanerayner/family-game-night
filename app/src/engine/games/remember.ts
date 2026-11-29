@@ -14,11 +14,11 @@ export const remember: GameModule<RememberDef, RememberState> = {
   actions: (st, _d, c) => {
     const out: HostAction[] = []
     const everyone = people(c)
-    if (st.phase === 'pick') out.push(primary('who', '🎲 Who’s in the spotlight? ▶', { prompt: { title: 'Who are we asking about? Type, or arrows + Enter (empty Enter = random)', suggestions: everyone, sub: subs(c), preselect: c.recent[0], grid: true, optional: true } }))
+    if (st.phase === 'pick') out.push(primary('who', '🎲 Who’s in the spotlight? ▶', { prompt: { title: 'Who are we asking about? Type, or arrows + Enter (empty Enter = random)', suggestions: everyone, sub: subs(c), grid: true, optional: true, digits: digits(c) } }))
     if (st.phase === 'asking') {
       const own = familyOf(c, st.who)
       const can = everyone.filter((n) => !own || familyOf(c, n) !== own)
-      out.push(primary('answer', '✋ Who got it? Pick their name ▶', { prompt: { title: `Who remembered ${st.who}’s ${c.mingle[st.cat ?? 0]?.label ?? 'answer'}? Type, or arrows + Enter`, suggestions: can, sub: subs(c), grid: true } }))
+      out.push(primary('answer', '✋ Who got it? Their family’s number, or Space for names ▶', { prompt: { title: `Who remembered ${st.who}’s ${c.mingle[st.cat ?? 0]?.label ?? 'answer'}? Type, or arrows + Enter`, suggestions: can, sub: subs(c), grid: true, digits: digits(c), digitSubmits: true, blocked: own ? { family: own, names: everyone.filter((n) => familyOf(c, n) === own) } : undefined } }))
       out.push(...familyKeys(c, 'award', (f) => `${f.emoji} ${f.name} family knew it`, own))
       out.push({ id: 'nobody', label: 'Nobody knew', keys: ['x'], tone: 'neutral' })
       out.push({ id: 'reroll', label: '🎲 Different question', keys: ['e'], tone: 'neutral' })
@@ -43,7 +43,9 @@ export const remember: GameModule<RememberDef, RememberState> = {
         return { state: { ...st, cat, spunAt: c.now }, fx: [{ t: 'sfx', name: 'whoosh' }] }
       }
       case 'answer': {
-        const typed = (a.text ?? '').trim().toLowerCase(); if (!typed || st.phase !== 'asking') break
+        const raw = (a.text ?? '').trim()
+        if (raw.startsWith('#')) return remember.reduce(st, { id: 'award', arg: raw.slice(1) }, d, c) // a family number typed in the picker
+        const typed = raw.toLowerCase(); if (!typed || st.phase !== 'asking') break
         const name = people(c).find((n) => n.toLowerCase() === typed) ?? people(c).find((n) => n.toLowerCase().startsWith(typed))
         const fam = name && familyOf(c, name)
         const f = fam && c.families.find((x) => x.name === fam)
@@ -72,11 +74,17 @@ export const remember: GameModule<RememberDef, RememberState> = {
     }
   },
   done: (st) => st.phase === 'done',
-  hint: (st) => (st.phase === 'asking' ? 'Hands up! When someone shouts the right answer: Space, type 2–3 letters of THEIR name (or arrows), Enter. Their own family can’t answer. X = nobody · E = different question' : st.phase === 'pick' ? 'Space, then type the person’s name (or arrows / click), Enter. Empty Enter = random.' : undefined),
+  hint: (st) => (st.phase === 'asking' ? 'Hands up! Someone shouts it right → press THEIR FAMILY’S NUMBER (on screen), done. Or Space → 2–3 letters of their name → Enter. X = nobody · E = different question' : st.phase === 'pick' ? 'Space, then type the person’s name (or arrows / click), Enter. Empty Enter = random.' : undefined),
 }
 
 /** Everyone on tonight's roster, recent winners first. */
-function people(c: Ctx): string[] { return [...new Set([...c.recent, ...c.people.map((p) => p.name), ...c.roster.map((p) => p.name)])].filter((n) => c.people.some((p) => p.name === n) || c.roster.some((p) => p.name === n)) }
+/** Everyone on tonight's roster in a STABLE order, grouped by family (cards never shuffle between rounds). */
+function people(c: Ctx): string[] {
+  const fam = (n: string) => { const f = c.people.find((p) => p.name === n)?.family; const i = c.families.findIndex((x) => x.name === f); return i < 0 ? 99 : i }
+  return [...new Set([...c.people.map((p) => p.name), ...c.roster.map((p) => p.name)])].sort((a, b) => fam(a) - fam(b))
+}
 function subs(c: Ctx): Record<string, string> {
   return Object.fromEntries(c.people.map((p) => { const f = c.families.find((x) => x.name === p.family); const t = c.teams.find((x) => x.id === f?.team); return [p.name, `${f?.emoji ?? ''} ${p.family}${t ? ` · ${t.name}` : ''}`] }))
 }
+/** Family number → its members, so typing a digit in the grid jumps to that family. */
+function digits(c: Ctx): Record<string, string> { return Object.fromEntries(c.families.filter((f) => !f.pseudo).slice(0, 9).map((f, i) => [String(i + 1), f.name])) }

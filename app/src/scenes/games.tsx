@@ -4,7 +4,7 @@ import type { AwardsScene, BoardScene, EliminationScene, HeatScene, KnockoutScen
 import { useNow } from '../lib/hooks'
 import { playSfx } from '../lib/sfx'
 import { AnimatedNumber } from '../stage/AnimatedNumber'
-import { teamStyle, useAudible, useSnap, useTeam } from '../stage/ctx'
+import { teamStyle, useAudible, usePress, useSnap, useTeam } from '../stage/ctx'
 import { Countdown, Eyebrow, pop, spring, FamilyChips } from './common'
 import * as B from './basic'
 
@@ -109,6 +109,7 @@ const RANK = ['🥇 1st', '🥈 2nd', '🥉 3rd']
 const IDLE: Partial<Record<HeatScene['phase'], string>> = { setup: 'Players, come on up! 👥', ready: 'On your marks… 👀' }
 export function Heat({ s }: { s: HeatScene }) {
   const snap = useSnap()
+  const press = usePress()
   if (s.phase === 'rules') return <B.Steps s={{ type: 'steps', eyebrow: s.eyebrow, title: s.title, steps: s.rules ?? [], revealed: s.revealed ?? 0 }} />
   const n = s.contestants.length
   const cols = n <= 4 ? Math.max(2, n) : n <= 6 ? 3 : 4
@@ -136,7 +137,7 @@ export function Heat({ s }: { s: HeatScene }) {
           const picked = c.rank !== undefined
           const win = s.phase === 'result' && (c.points ?? 0) > 0
           return (
-            <motion.div key={i} className={`tile ${win ? 'win' : s.phase === 'result' ? 'out' : ''}`} style={{ ['--t' as string]: t?.color ?? '#999' }} {...pop} transition={{ ...spring, delay: Math.min(i, 8) * 0.05 }}>
+            <motion.div key={i} className={`tile ${win ? 'win' : s.phase === 'result' ? 'out' : ''}`} onClick={(e) => { if (s.phase !== 'pick' || !press) return; e.stopPropagation(); press(String(i + 1)) }} style={{ ['--t' as string]: t?.color ?? '#999' }} {...pop} transition={{ ...spring, delay: Math.min(i, 8) * 0.05 }}>
               <span className="key">{i + 1}</span>
               {picked && <span className="rank">{c.rank === 'last' ? '😬 LAST' : RANK[(c.rank as number) - 1] ?? `${c.rank}th`}</span>}
               <div className="tile-em">{win ? '🏆' : t?.emoji ?? '🏅'}</div>
@@ -291,17 +292,18 @@ export function Awards({ s }: { s: AwardsScene }) {
   const snap = useSnap()
   const win = useTeam(s.team?.winner)
   const tie = !!s.team?.tie
+  const topTie = s.bestMemory?.name?.includes('Tied at the top')
   const slots = [
-    { k: 'Winning team', tr: '🏆', name: s.team ? (tie ? '🤝 It’s a tie!' : `${win.emoji} ${win.name}`) : undefined, pz: s.team ? `${snap.scores[s.team.winner ?? ''] ?? ''}${s.team.winner ? ' wins · ' : ''}${s.team.prize ?? ''}` : undefined },
-    { k: 'Second place family', tr: '🥈', name: s.bestMemory?.name, pz: s.bestMemory ? `${s.bestMemory.count} points` : undefined },
+    { k: 'Winning team', tr: tie && s.team ? '🤝' : '🏆', name: s.team ? (tie ? 'It’s a tie!' : win.name) : undefined, pz: s.team ? `${s.team.winner ? `${snap.scores[s.team.winner] ?? 0} ${(snap.scores[s.team.winner] ?? 0) === 1 ? 'win' : 'wins'} · ` : ''}${s.team.prize ?? ''}` : undefined },
+    { k: topTie ? 'Also at the top' : 'Second place family', tr: topTie ? '🤝' : '🥈', name: topTie ? 'Tied at the top!' : s.bestMemory?.name, pz: s.bestMemory ? `${s.bestMemory.count} points` : undefined },
     { k: 'Family of the Night', tr: '👑', name: s.family ? `${s.family.name}` : undefined, pz: s.family ? `${s.family.stars} points · ${s.family.prize ?? ''}` : undefined },
   ]
   return (
     <div className="scene">
-      <Eyebrow>And the winners are…</Eyebrow>
-      <h2 className="h2">Awards</h2>
-      <div className="awards">
-        {slots.map((x, i) => (
+      <Eyebrow>{s.teamOnly ? 'And the winning team is…' : 'And the winners are…'}</Eyebrow>
+      <h2 className="h2">{s.teamOnly ? 'Team award' : 'Awards'}</h2>
+      <div className={`awards ${s.teamOnly ? 'solo' : ''}`}>
+        {(s.teamOnly ? slots.slice(0, 1) : slots).map((x, i) => (
           <motion.div key={i} className={`card award ${x.name ? '' : 'hidden'}`} initial={{ y: 80, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ ...spring, delay: i * 0.1 }}>
             <div className="label">{x.k}</div>
             <div className="tr">{x.name ? x.tr : '🎁'}</div>
@@ -310,6 +312,7 @@ export function Awards({ s }: { s: AwardsScene }) {
           </motion.div>
         ))}
       </div>
+      {s.teamOnly && s.step >= 1 && <motion.p className="lede" style={{ textAlign: 'center', marginTop: 26 }} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.2 }}>And now… every family’s gift card 🎁</motion.p>}
     </div>
   )
 }

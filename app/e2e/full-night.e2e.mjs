@@ -290,11 +290,11 @@ test('the whole Reindeer Games night, start to finish', { timeout: 600_000 }, as
   await key('Space')
 
   assert.equal(await curId(), 'awards')
-  await key('Space'); await key('Space'); await key('Space')
+  await key('Space')                                  // team award only
   const awards = await page.locator('.preview .awards').innerText()
   const teamWinner = wins[R] === wins[L] ? 'tie' : wins[R] > wins[L] ? 'Reindeer' : 'Snow Leopards'
   assert.ok(teamWinner === 'tie' ? /tie/i.test(awards) : awards.includes(teamWinner), `awards name the winning team (${teamWinner})`)
-  assert.ok(awards.includes(ranked[0]), `awards name the Family of the Night (${ranked[0]})`)
+  assert.ok(!awards.includes(ranked[0]) || ranked[0] === teamWinner, 'the Family of the Night stays a surprise for the ceremony')
   await key('Space')
 
   /* ================= PRIZE CEREMONY ================= */

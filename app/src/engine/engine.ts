@@ -376,6 +376,15 @@ export function createEngine(opts: EngineOptions): Engine & { _core(): Core } {
       case 'person': {
         const name = cmd.name.trim(); if (!name) return
         pushHistory()
+        const fam = cmd.op === 'add' ? cmd.family : undefined
+        const other = fam ? core.people.find((p) => p.name.toLowerCase() === name.toLowerCase() && p.family !== fam && core.families.some((f) => f.name === fam)) : undefined
+        if (other && fam) {
+          // Same name, different family: keep both, labelled by family initial.
+          core.people = core.people.map((p) => (p === other ? { ...p, name: `${p.name} ${p.family[0]}.` } : p))
+          core.people = [...core.people, { name: `${name} ${fam[0]}.`, family: fam }]
+          emit({ kind: 'toast', text: `Two ${name}s → “${name} ${other.family[0]}.” and “${name} ${fam[0]}.”`, host: true })
+          return
+        }
         core.people = core.people.filter((p) => p.name.toLowerCase() !== name.toLowerCase())
         if (cmd.op === 'add' && core.families.some((f) => f.name === cmd.family)) core.people = [...core.people, { name, family: cmd.family }]
         return
@@ -404,15 +413,20 @@ export function createEngine(opts: EngineOptions): Engine & { _core(): Core } {
         const people = parseRoster(cmd.text, show)
         core.roster = people
         const split: string[] = []
+        const dups: string[] = []
         for (const p of people) {
           if (!p.family) continue
+          // Two people with the same name in different families: label both "Ava M." / "Ava O." so points never go astray.
+          const clash = core.people.find((x) => x.name.toLowerCase() === p.name.toLowerCase() && x.family !== p.family)
+          if (clash) { const old = clash.name; core.people = core.people.map((x) => (x === clash ? { ...x, name: `${old} ${x.family[0]}.` } : x)); p.name = `${p.name} ${p.family[0]}.`; dups.push(old) }
           const fam = core.families.find((f) => f.name === p.family)
           if (fam && p.team && p.team !== fam.team) split.push(`${p.name} → ${p.family}`)
           if (!core.families.some((f) => f.name === p.family)) core.families = [...core.families, { name: p.family, team: p.team ?? teamIds[core.families.length % teamIds.length], emoji: pickEmoji(core.families, show) }]
           if (!core.people.some((x) => x.name === p.name)) core.people = [...core.people, { name: p.name, family: p.family }]
         }
         // A family plays on ONE team; a conflicting team on a later line is ignored, and we say so.
-        emit({ kind: 'toast', text: split.length ? `📋 ${people.length} loaded · ⚠️ families stay on one team: ${split.slice(0, 3).join(', ')}${split.length > 3 ? '…' : ''}` : `📋 ${people.length} people loaded` }); return
+        const warn = [split.length ? `⚠️ families stay on one team: ${split.slice(0, 3).join(', ')}${split.length > 3 ? '…' : ''}` : '', dups.length ? `two ${[...new Set(dups)].join(', ')}s → labelled by family` : ''].filter(Boolean).join(' · ')
+        emit({ kind: 'toast', text: `📋 ${people.length} loaded${warn ? ` · ${warn}` : ''}`, host: true }); return
       }
       case 'cue': {
         if (cmd.op === 'cancel') { core.cue = undefined; return }

@@ -262,6 +262,8 @@ export interface BoardScene {
 export interface AwardsScene {
   type: 'awards'
   step: number
+  /** Only the team award (families get theirs in the prize ceremony). */
+  teamOnly?: boolean
   /** Revealed progressively. */
   team?: { winner?: TeamId; tie?: boolean; prize?: string }
   family?: { name: string; stars: number; prize?: string }
@@ -371,6 +373,12 @@ export interface ActionPrompt {
   sub?: Record<string, string>
   /** Suggestion to pre-select (grid). */
   preselect?: string
+  /** Grid: a digit typed = this family ("3" → "Garcia"). */
+  digits?: Record<string, string>
+  /** Grid: a family digit submits "#Family" right away (award the family) instead of filtering. */
+  digitSubmits?: boolean
+  /** Grid: names that can't be picked here, with why ("the Harpers can't answer for their own"). */
+  blocked?: { family: string; names: string[] }
 }
 
 export interface HostAction {
