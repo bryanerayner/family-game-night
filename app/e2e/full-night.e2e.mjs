@@ -246,7 +246,7 @@ test('the whole Reindeer Games night, start to finish', { timeout: 600_000 }, as
   await arrive('pass-the-present')
   for (let i = 0; i < 6 && (await page.locator('.preview .race').count()) === 0; i++) await key('Space') // rules, start music
   for (let i = 0; i < 13; i++) { await key('1'); await key('2') }
-  await key('v')                                    // both reached the center
+  await key('Shift+V')                              // both reached the center
   teamWin(R, 3); teamWin(L, 3)
   await check('pass-the-present')
   await standingsThenNext('pass-the-present')
