@@ -1716,6 +1716,108 @@
         }
       ]
     },
+    "christmas-scripture": {
+      "type": "quiz",
+      "kind": "sit",
+      "title": "Finish the Christmas verse",
+      "emoji": "📖",
+      "minutes": 3,
+      "mode": "rotate",
+      "optional": true,
+      "eyebrow": "Family trivia · finish the verse (KJV)",
+      "heading": "Finish the Christmas Verse",
+      "perCorrect": 1,
+      "notes": "King James wording. Accept modern translations’ equivalents (e.g. “peace to those on whom his favor rests”).",
+      "rounds": [
+        {
+          "questions": [
+            {
+              "q": "“For unto us a child is born, unto us a son is…” (Isaiah 9:6)",
+              "a": "…given"
+            },
+            {
+              "q": "“Glory to God in the highest, and on earth…” (Luke 2:14)",
+              "a": "…peace, good will toward men"
+            },
+            {
+              "q": "“Fear not: for, behold, I bring you good tidings of great…” (Luke 2:10)",
+              "a": "…joy"
+            },
+            {
+              "q": "“Behold, a virgin shall conceive, and bear a son, and shall call his name…” (Isaiah 7:14)",
+              "a": "…Immanuel"
+            },
+            {
+              "q": "“And the Word was made flesh, and dwelt…” (John 1:14)",
+              "a": "…among us"
+            },
+            {
+              "q": "“Wonderful, Counsellor, The mighty God, The everlasting Father, The Prince of…” (Isaiah 9:6)",
+              "a": "…Peace"
+            },
+            {
+              "q": "“But Mary kept all these things, and pondered them in her…” (Luke 2:19)",
+              "a": "…heart"
+            },
+            {
+              "q": "“For God so loved the world, that he gave his only begotten…” (John 3:16)",
+              "a": "…Son"
+            }
+          ]
+        }
+      ]
+    },
+    "santa-names": {
+      "type": "quiz",
+      "kind": "sit",
+      "title": "Santa around the world",
+      "emoji": "🎅",
+      "minutes": 3,
+      "mode": "rotate",
+      "optional": true,
+      "eyebrow": "Family trivia · who brings the gifts?",
+      "heading": "Santa Around the World",
+      "perCorrect": 1,
+      "notes": "Accept close pronunciations.",
+      "rounds": [
+        {
+          "questions": [
+            {
+              "q": "In Britain, Santa is traditionally called…?",
+              "a": "Father Christmas"
+            },
+            {
+              "q": "What do French children call Santa?",
+              "a": "Père Noël"
+            },
+            {
+              "q": "In Brazil, Santa is called…?",
+              "a": "Papai Noel"
+            },
+            {
+              "q": "Russia’s “Grandfather Frost” is called what in Russian?",
+              "a": "Ded Moroz"
+            },
+            {
+              "q": "In Spain and much of Latin America, who bring gifts on January 6?",
+              "a": "The Three Kings (los Reyes Magos)"
+            },
+            {
+              "q": "In Sweden, what gnome-like figure brings the presents?",
+              "a": "Tomte (Jultomten)"
+            },
+            {
+              "q": "In parts of Germany, which gift-bringer’s name means “Christ Child”?",
+              "a": "The Christkind"
+            },
+            {
+              "q": "The name “Santa Claus” comes from which saint?",
+              "a": "St. Nicholas (Dutch “Sinterklaas”)"
+            }
+          ]
+        }
+      ]
+    },
     "prize-ceremony": {
       "type": "ceremony",
       "kind": "finale",
