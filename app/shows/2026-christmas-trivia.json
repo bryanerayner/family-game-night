@@ -78,16 +78,30 @@
     },
     "carol-stories",
     "movie-characters",
-    "kids-trivia-3",
     {
       "use": "remember",
       "id": "remember-4"
     },
+    "pop-the-wrap",
+    "kids-trivia-3",
     "christmas-scripture",
+    {
+      "use": "remember",
+      "id": "remember-5"
+    },
     "santa-names",
     "christmas-treats",
+    {
+      "use": "remember",
+      "id": "remember-6"
+    },
+    "let-there-be-light",
     "christmas-music",
     "christmas-people",
+    {
+      "use": "remember",
+      "id": "remember-7"
+    },
     "winter-wonders",
     "grownups-trivia",
     "pass-the-present",

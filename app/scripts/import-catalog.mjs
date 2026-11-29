@@ -150,9 +150,9 @@ Object.assign(segments, {
     { q: 'How does Santa get into the house?', a: 'Down the chimney' }, { q: 'What is Frosty’s nose made of?', a: 'A button' } ] }] },
   'carol-stories': { type: 'quiz', kind: 'sit', title: 'Stories behind the carols', emoji: '📜', minutes: 3, mode: 'rotate', optional: true, eyebrow: 'Family trivia · who wrote it?', heading: 'Stories Behind the Carols', perCorrect: 1, notes: 'A grown-up round. After each answer, a one-line story is a nice touch (Watts wrote Joy to the World as a paraphrase of Psalm 98).', rounds: [{ questions: [
     { q: 'Who wrote the words to “Joy to the World”?', a: 'Isaac Watts' }, { q: '“Hark! The Herald Angels Sing” was written by which famous hymn-writer, brother of John Wesley?', a: 'Charles Wesley' },
-    { q: 'Which songwriter wrote “White Christmas”?', a: 'Irving Berlin' }, { q: 'Which singing cowboy made “Rudolph the Red-Nosed Reindeer” a hit in 1949?', a: 'Gene Autry' },
-    { q: '“Joy to the World” is based on which book of the Bible?', a: 'The Psalms (Psalm 98)' }, { q: 'In “The Twelve Days of Christmas”, what are there eight of?', a: 'Maids a-milking' },
-    { q: 'In “Deck the Halls”, what do we “don” now?', a: 'Our gay apparel' }, { q: 'Phillips Brooks wrote which carol after visiting the Holy Land?', a: 'O Little Town of Bethlehem' } ] }] },
+    { q: 'Which songwriter wrote both “Rudolph the Red-Nosed Reindeer” and “Rockin’ Around the Christmas Tree”?', a: 'Johnny Marks' }, { q: 'Which singing cowboy made “Rudolph the Red-Nosed Reindeer” a hit in 1949?', a: 'Gene Autry' },
+    { q: '“Away in a Manger” was long credited to which Reformer, though he didn’t write it?', a: 'Martin Luther' }, { q: 'In “The Twelve Days of Christmas”, what are there eight of?', a: 'Maids a-milking' },
+    { q: 'In “Good King Wenceslas”, on which feast day did the king look out?', a: 'The Feast of Stephen (December 26)' }, { q: '“O Holy Night” was first written in which language?', a: 'French (“Minuit, chrétiens”)' } ] }] },
   'movie-characters': { type: 'quiz', kind: 'sit', title: 'Christmas movie characters', emoji: '🍿', minutes: 3, mode: 'rotate', optional: true, eyebrow: 'Family trivia · the movies', heading: 'Christmas Movie Characters', perCorrect: 1, notes: 'Accept close answers. Kids often know these better than grown-ups.', rounds: [{ questions: [
     { q: 'In “A Christmas Story”, what does Ralphie want for Christmas?', a: 'A Red Ryder BB gun' }, { q: 'In the 1964 “Rudolph” special, what does Hermey the elf want to be?', a: 'A dentist' },
     { q: 'In “Elf”, what is Buddy’s dad’s job?', a: 'He publishes children’s books' }, { q: 'In “The Polar Express”, what is the first gift of Christmas the boy chooses?', a: 'A bell from Santa’s sleigh' },
@@ -161,11 +161,11 @@ Object.assign(segments, {
   'kids-trivia-3': { type: 'quiz', kind: 'sit', title: 'Kids’ trivia 3', emoji: '🧒', minutes: 3, mode: 'rotate', optional: true, eyebrow: 'Family trivia · a KID answers', heading: 'Kids’ Christmas Trivia 3', perCorrect: 1, notes: 'For the littlest players. Grown-ups may not whisper!', rounds: [{ questions: [
     { q: 'What do we hang by the fireplace for Santa to fill?', a: 'Stockings' }, { q: 'What color is the Grinch?', a: 'Green' },
     { q: 'What animals pull Santa’s sleigh?', a: 'Reindeer' }, { q: 'How many legs does a reindeer have?', a: 'Four' },
-    { q: 'What do snowmen often have for a nose?', a: 'A carrot' }, { q: 'What can you build out of gingerbread?', a: 'A gingerbread house (or a gingerbread man!)' },
-    { q: 'Who was born in Bethlehem on the first Christmas?', a: 'Baby Jesus' }, { q: 'What shape is a candy cane?', a: 'Like a hook (or the letter J)' } ] }] },
+    { q: 'What do snowmen often have for a nose?', a: 'A carrot (or a button)' }, { q: 'What can you build out of gingerbread?', a: 'A gingerbread house (or a gingerbread man!)' },
+    { q: 'Who sang to the shepherds in the sky on the first Christmas?', a: 'Angels' }, { q: 'What shape is a candy cane?', a: 'Like a hook (or the letter J)' } ] }] },
   'christmas-scripture': { type: 'quiz', kind: 'sit', title: 'Finish the Christmas verse', emoji: '📖', minutes: 3, mode: 'rotate', optional: true, eyebrow: 'Family trivia · finish the verse (KJV)', heading: 'Finish the Christmas Verse', perCorrect: 1, notes: 'King James wording. Accept modern translations’ equivalents (e.g. “peace to those on whom his favor rests”).', rounds: [{ questions: [
     { q: '“For unto us a child is born, unto us a son is…” (Isaiah 9:6)', a: '…given' }, { q: '“Glory to God in the highest, and on earth…” (Luke 2:14)', a: '…peace, good will toward men' },
-    { q: '“Fear not: for, behold, I bring you good tidings of great…” (Luke 2:10)', a: '…joy' }, { q: '“Behold, a virgin shall conceive, and bear a son, and shall call his name…” (Isaiah 7:14)', a: '…Immanuel' },
+    { q: '“Fear not: for, behold, I bring you good tidings of great…” (Luke 2:10)', a: '…joy' }, { q: '“Behold, a virgin shall conceive, and bear a son, and shall call his name…” (Isaiah 7:14)', a: '…Immanuel (Emmanuel)' },
     { q: '“And the Word was made flesh, and dwelt…” (John 1:14)', a: '…among us' }, { q: '“Wonderful, Counsellor, The mighty God, The everlasting Father, The Prince of…” (Isaiah 9:6)', a: '…Peace' },
     { q: '“But Mary kept all these things, and pondered them in her…” (Luke 2:19)', a: '…heart' }, { q: '“For God so loved the world, that he gave his only begotten…” (John 3:16)', a: '…Son' } ] }] },
   'santa-names': { type: 'quiz', kind: 'sit', title: 'Santa around the world', emoji: '🎅', minutes: 3, mode: 'rotate', optional: true, eyebrow: 'Family trivia · who brings the gifts?', heading: 'Santa Around the World', perCorrect: 1, notes: 'Accept close pronunciations.', rounds: [{ questions: [
@@ -176,7 +176,7 @@ Object.assign(segments, {
   'christmas-treats': { type: 'quiz', kind: 'sit', title: 'Christmas treats', emoji: '🍪', minutes: 3, mode: 'rotate', optional: true, eyebrow: 'Family trivia · tasty traditions', heading: 'Christmas Treats Around the World', perCorrect: 1, notes: 'Great right before the cookie break.', rounds: [{ questions: [
     { q: 'What Italian sweet bread with dried fruit is a Christmas favorite?', a: 'Panettone' }, { q: 'What German Christmas bread is full of fruit and dusted with powdered sugar?', a: 'Stollen' },
     { q: 'Which Mexican Christmas dish is corn dough wrapped in a corn husk?', a: 'Tamales' }, { q: 'What British dessert is set alight before it’s served on Christmas Day?', a: 'Christmas pudding (plum pudding)' },
-    { q: 'Candy canes are traditionally flavored with what?', a: 'Peppermint' }, { q: 'Which spice gives gingerbread its name?', a: 'Ginger' },
+    { q: 'Candy canes are traditionally flavored with what?', a: 'Peppermint' }, { q: 'What soft, spiced German Christmas gingerbread is sold at Christmas markets?', a: 'Lebkuchen' },
     { q: 'Eggnog is made from eggs, sugar, spice and what?', a: 'Milk (and/or cream)' }, { q: 'Which fruit is a traditional treat in the toe of a Christmas stocking?', a: 'An orange (or tangerine)' } ] }] },
   'christmas-music': { type: 'quiz', kind: 'sit', title: 'Christmas music & the Nutcracker', emoji: '🎻', minutes: 3, mode: 'rotate', optional: true, eyebrow: 'Family trivia · the music of Christmas', heading: 'Christmas Music & the Nutcracker', perCorrect: 1, notes: 'If you can, hum a bar of Sugar Plum after that one.', rounds: [{ questions: [
     { q: 'Who composed The Nutcracker ballet?', a: 'Tchaikovsky' }, { q: 'In The Nutcracker, what is the young girl usually called?', a: 'Clara (or Marie)' },
@@ -187,10 +187,10 @@ Object.assign(segments, {
     { q: 'Which elderly man in the temple held baby Jesus and praised God?', a: 'Simeon' }, { q: 'Which elderly prophetess also gave thanks when she saw baby Jesus at the temple?', a: 'Anna' },
     { q: 'What was the name of Elizabeth’s husband, the priest?', a: 'Zechariah (Zacharias)' }, { q: 'Zechariah couldn’t speak until he wrote down which name for his son?', a: 'John' },
     { q: 'In which town did Mary and Joseph live before going to Bethlehem?', a: 'Nazareth' }, { q: 'How were the wise men warned not to go back to Herod?', a: 'In a dream' },
-    { q: 'What was baby Jesus wrapped in when he was laid in the manger (KJV)?', a: 'Swaddling clothes' }, { q: 'Which wise men’s gift is a fragrant resin burned as incense?', a: 'Frankincense' } ] }] },
+    { q: 'What was baby Jesus wrapped in when he was laid in the manger (KJV)?', a: 'Swaddling clothes' }, { q: 'What name did the angel tell Joseph to give the baby?', a: 'Jesus' } ] }] },
   'winter-wonders': { type: 'quiz', kind: 'sit', title: 'Winter wonders', emoji: '❄️', minutes: 3, mode: 'rotate', optional: true, eyebrow: 'Family trivia · a KID answers', heading: 'Winter Wonders', perCorrect: 1, notes: 'Science of winter. Great for kids.', rounds: [{ questions: [
     { q: 'What do we call a frozen spike of water hanging from a roof?', a: 'An icicle' }, { q: 'What is the coldest continent on Earth?', a: 'Antarctica' },
-    { q: 'At what temperature does water freeze, in Fahrenheit?', a: '32°F (0°C)' }, { q: 'What is the shortest day of the year called?', a: 'The winter solstice' },
+    { q: 'At what temperature does water freeze, in Fahrenheit?', a: '32°F (0°C)' }, { q: 'What is the shortest day of the year called?', a: 'The winter solstice (accept “solstice”)' },
     { q: 'Name an animal that hibernates through the winter.', a: 'Bears, hedgehogs, bats, groundhogs… (any one)' }, { q: 'Which fox turns white in winter: the Arctic fox or the red fox?', a: 'The Arctic fox' },
     { q: 'Which direction do many birds fly for the winter in North America?', a: 'South' }, { q: 'Snow is made of tiny crystals of what?', a: 'Ice (frozen water)' } ] }] },
   'prize-ceremony': { type: 'ceremony', kind: 'finale', title: 'Prize ceremony', emoji: '🎁', minutes: 6, eyebrow: 'Thank you for playing!', heading: 'The Prize Ceremony', strategy: 'everyone', prizes: [{ amount: 50, count: 1 }, { amount: 25, count: 3 }, { amount: 10, count: 5 }], notes: 'Nine gift cards, revealed smallest to biggest; the $50 Family of the Night is last. Every family takes at least one home. Space reveals each card: hand it over as it flips (no envelopes needed). Before the first reveal, J changes the plan (Everybody Wins, Podium, Spotlight). A host’s-choice card (Good Sport…) waits face-down: Space, type the person’s name, Enter. Dead-even tie: read the sudden-death question on screen, press the number of the family that answers first (C = coin flip).' },
@@ -256,8 +256,10 @@ const variants = [
       { use: 'board', id: 'board-mid' },
       'by-the-numbers', 'reindeer-trivia', 'kids-trivia-2',
       'home-alone-trivia', 'finish-the-carol', rem(3),
-      'carol-stories', 'movie-characters', 'kids-trivia-3', rem(4),
-      'christmas-scripture', 'santa-names', 'christmas-treats', 'christmas-music', 'christmas-people', 'winter-wonders',
+      'carol-stories', 'movie-characters', rem(4), 'pop-the-wrap',
+      'kids-trivia-3', 'christmas-scripture', rem(5),
+      'santa-names', 'christmas-treats', rem(6), 'let-there-be-light',
+      'christmas-music', 'christmas-people', rem(7), 'winter-wonders',
       'grownups-trivia', 'pass-the-present',
       'board', 'awards', 'prize-ceremony', 'goodnight',
     ],
