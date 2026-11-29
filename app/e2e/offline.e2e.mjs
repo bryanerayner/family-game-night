@@ -37,7 +37,7 @@ test('built site works under a sub-path and fully offline after the first visit'
     server.close()
     await page.reload(); await page.waitForSelector('[data-testid=console]', { timeout: 10000 })
     assert.equal(await page.getByTestId('c-score-reindeer').innerText(), '1', 'state still there, offline')
-    await page.keyboard.press('Space'); assert.equal((await page.locator('.seg.cur .t').innerText()).includes('Get to know you'), true)
+    await page.keyboard.press('Space'); assert.equal((await page.locator('.seg.cur .t').innerText()).includes('Welcome'), true)
     const fonts = await page.evaluate(async () => { await document.fonts.load('700 40px Fredoka'); return document.fonts.check('700 40px Fredoka') })
     assert.equal(fonts, true, 'fonts are bundled, not fetched')
   } finally { await browser.close(); server.closeAllConnections?.(); server.close() }
