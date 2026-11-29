@@ -2271,6 +2271,57 @@
         }
       ]
     },
+    "christmas-colors": {
+      "type": "quiz",
+      "kind": "sit",
+      "title": "Christmas colors",
+      "emoji": "🎨",
+      "minutes": 2,
+      "mode": "rotate",
+      "optional": true,
+      "eyebrow": "Family trivia · the littlest kid answers",
+      "heading": "Christmas Colors",
+      "perCorrect": 1,
+      "notes": "For the very youngest (3–6). Everyone cheers every answer.",
+      "rounds": [
+        {
+          "questions": [
+            {
+              "q": "What two colors are the most Christmassy?",
+              "a": "Red and green"
+            },
+            {
+              "q": "What color is Santa’s beard?",
+              "a": "White"
+            },
+            {
+              "q": "What colors are a candy cane?",
+              "a": "Red and white"
+            },
+            {
+              "q": "What color are the needles on a Christmas tree?",
+              "a": "Green"
+            },
+            {
+              "q": "What color is the star on top of many trees?",
+              "a": "Gold (or silver)"
+            },
+            {
+              "q": "What color is fresh snow?",
+              "a": "White"
+            },
+            {
+              "q": "What color are a poinsettia’s big leaves, usually?",
+              "a": "Red"
+            },
+            {
+              "q": "What color is Santa’s suit?",
+              "a": "Red"
+            }
+          ]
+        }
+      ]
+    },
     "prize-ceremony": {
       "type": "ceremony",
       "kind": "finale",
