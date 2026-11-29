@@ -56,7 +56,7 @@ export const race: GameModule<RaceDef, RaceState> = {
 
   scene: (st, d): Scene => {
     if (st.phase === 'rules') return { type: 'steps', eyebrow: d.eyebrow ?? d.who, title: d.heading ?? d.title, steps: d.rules ?? [], revealed: st.revealed }
-    return { type: 'race', eyebrow: d.eyebrow ?? `+${d.points} for every family on the winning team`, title: d.heading ?? d.title, layers: d.layers, peeled: st.peeled, treats: d.treats, prize: d.prize, winner: st.winner }
+    return { type: 'race', eyebrow: d.eyebrow ?? `+${d.points} for every family on the winning team`, title: d.heading ?? d.title, layers: d.layers, peeled: st.peeled, treats: d.treats, prize: d.prize, winner: st.winner, split: st.split, points: d.points }
   },
   done: (st) => st.phase === 'done',
   hint: (st) => (st.phase === 'play' ? 'Press 1 or 2 each time that team tears a layer' : undefined),

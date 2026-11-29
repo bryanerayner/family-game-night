@@ -50,7 +50,8 @@ test('the whole Reindeer Games night, start to finish', { timeout: 600_000 }, as
   const turnCount = Object.fromEntries(Object.keys(FAMILIES).map((f) => [f, 0]))
 
   /* ---------- helpers ---------- */
-  const key = (k) => page.keyboard.press(k)
+  // Space/→/Enter/PgDn are debounced 350 ms in the app (clicker double-tap guard): pace them like a human.
+  const key = async (k) => { await page.keyboard.press(k); if (/^(Space|Enter|ArrowRight|PageDown)$/.test(k)) await page.waitForTimeout(360) }
   const gone = (id) => page.getByTestId(id).waitFor({ state: 'detached' })
   const curId = async () => (await page.locator('.seg.cur').getAttribute('data-testid')).replace(/^seg-/, '')
   const hint = async () => ((await page.locator('.hint').count()) ? await page.locator('.hint').innerText() : '')
@@ -172,7 +173,7 @@ test('the whole Reindeer Games night, start to finish', { timeout: 600_000 }, as
   assert.match(await hint(), /Final grab/)
   await key('1')                                    // Reindeer took the last cane
   teamWin(R)
-  await key('w'); await prompt('Jordan')            // remember the winner's name
+  await key('g'); await prompt('Jordan')            // remember the winner's name
   await check('candy-cane-grab')
   await standingsThenNext('candy-cane-grab')
 
@@ -268,11 +269,19 @@ test('the whole Reindeer Games night, start to finish', { timeout: 600_000 }, as
   /* ================= PRIZE CEREMONY ================= */
   assert.equal(await curId(), 'prize-ceremony')
   assert.match(await hint(), /ENVELOPES/)
+  // Dead-even families at a money line: the app refuses to reveal until the host settles it.
+  const nextText = async () => page.getByTestId('btn-next').innerText()
+  for (let t = 0; t < 6 && (await nextText()).includes('Tie:'); t++) {
+    await page.locator('.preview [data-testid=tie-banner]').waitFor()
+    await key('Space'); await page.getByTestId('prompt').waitFor()
+    await page.locator('[data-testid=prompt] .chips .btn').first().click(); await gone('prompt')
+  }
+  assert.ok(!(await nextText()).includes('Tie:'), 'all ties settled')
   const winners = new Set()
   for (let i = 0; i < 9; i++) {
     await key('Space')
     await page.waitForFunction((n) => document.querySelector('.preview .prize-count')?.textContent?.startsWith(`${n} /`), i + 1, { timeout: 5000 })
-    if ((await page.getByTestId('act-pick').count()) > 0) { await key('n'); await prompt('Walt') }
+    if ((await nextText()).includes('Who gets')) { await key('Space'); await prompt('Walt') } // host's-choice card: Space asks for the name
   }
   await key('Space')                                 // finish: every card listed
   await page.locator('.preview .prize-done').waitFor()

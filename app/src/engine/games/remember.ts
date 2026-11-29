@@ -1,7 +1,7 @@
 import type { HostAction, RememberScene } from '../../contract'
 import type { RememberDef } from '../schema'
 import type { GameModule } from '../types'
-import { familyKeys, familyOf, nextAction, primary } from '../types'
+import { familyChips, familyKeys, familyOf, nextAction, primary } from '../types'
 
 /** Remember Me: call out a person, the app picks one of the 4 mingle questions.
  *  First family (not the person's own) with the right answer gets `points`. */
@@ -14,7 +14,7 @@ export const remember: GameModule<RememberDef, RememberState> = {
   actions: (st, d, c) => {
     const out: HostAction[] = []
     const names = [...new Set([...c.recent, ...c.people.map((p) => p.name), ...c.roster.map((p) => p.name)])]
-    if (st.phase === 'pick') out.push(primary('who', '🎲 Who are we asking about?', { prompt: { title: 'Who are we asking about? 🎲', initial: c.recent[0], suggestions: names } }))
+    if (st.phase === 'pick') out.push(primary('who', '🎲 Who are we asking about?', { prompt: { title: 'Who are we asking about? 🎲 (Enter on empty = pick someone at random)', initial: c.recent[0], suggestions: names, optional: true } }))
     if (st.phase === 'asking') {
       const own = familyOf(c, st.who)
       out.push(...familyKeys(c, 'award', (f) => `${f.emoji} ${f.name} remembered! +${d.points}`, own).map((a) => ({ ...a, big: true })))
@@ -28,7 +28,9 @@ export const remember: GameModule<RememberDef, RememberState> = {
   reduce: (st, a, d, c) => {
     switch (a.id) {
       case 'who': {
-        const who = (a.text ?? '').trim()
+        // Empty = let the dice pick someone from tonight's roster.
+        const pool = c.people.map((p) => p.name)
+        const who = (a.text ?? '').trim() || (pool.length ? pool[Math.floor(c.rand * pool.length) % pool.length] : '')
         if (st.phase !== 'pick' || !who) break
         return { state: { phase: 'asking', who, cat: Math.floor(c.rand * c.mingle.length) % c.mingle.length, spunAt: c.now }, fx: [{ t: 'sfx', name: 'whoosh' }] }
       }
@@ -56,6 +58,7 @@ export const remember: GameModule<RememberDef, RememberState> = {
       type: 'remember', phase: st.phase === 'pick' ? 'pick' : st.phase === 'done' ? 'done' : 'spinning',
       who: st.who, category: st.cat === undefined ? undefined : cats[st.cat], categories: cats, points: d.points, spunAt: st.spunAt, winner: st.winner,
       answeredBy: st.answeredBy, familyOf: familyOf(c, st.who),
+      chips: st.phase === 'asking' ? familyChips(c, familyOf(c, st.who)) : undefined,
     }
   },
   done: (st) => st.phase === 'done',

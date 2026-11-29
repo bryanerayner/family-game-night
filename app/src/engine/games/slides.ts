@@ -24,7 +24,7 @@ export const steps: GameModule<StepsDef, StepsState> = {
   reduce: (st, a, d) => (a.id === 'reveal' && st.shown < d.steps.length ? { state: { shown: st.shown + 1 }, fx: [{ t: 'sfx', name: 'pop' }] } : { state: st }),
   scene: (st, d) => ({ type: 'steps', eyebrow: d.eyebrow, title: head(d), steps: d.steps, revealed: st.shown, cards: d.cards }),
   done: (st, d) => st.shown >= d.steps.length,
-  hint: (st, d) => (st.shown < d.steps.length ? `Step ${st.shown + 1} of ${d.steps.length}` : undefined),
+  hint: (st, d) => (st.shown < d.steps.length ? `${st.shown} of ${d.steps.length} shown · Space reveals the next` : undefined),
 }
 
 /* ---------- cards: grid revealed one at a time ---------- */
@@ -35,7 +35,7 @@ export const cards: GameModule<CardsDef, StepsState> = {
   reduce: (st, a, d) => (a.id === 'reveal' && st.shown < d.cards.length ? { state: { shown: st.shown + 1 }, fx: [{ t: 'sfx', name: 'pop' }] } : { state: st }),
   scene: (st, d) => ({ type: 'cards', eyebrow: d.eyebrow, title: head(d), lede: d.lede, cards: d.cards, revealed: st.shown }),
   done: (st, d) => st.shown >= d.cards.length,
-  hint: (st, d) => (st.shown < d.cards.length ? `Card ${st.shown + 1} of ${d.cards.length}` : undefined),
+  hint: (st, d) => (st.shown < d.cards.length ? `${st.shown} of ${d.cards.length} shown · Space reveals the next` : undefined),
 }
 
 /* ---------- teams ---------- */

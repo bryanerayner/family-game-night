@@ -27,8 +27,9 @@ export function hostBridge(engine: Engine, onPresence: (present: boolean) => voi
   ch.onmessage = (e: MessageEvent<Msg>) => {
     if (e.data.t === 'cmd') engine.dispatch(e.data.cmd)
     if (e.data.t === 'hello') { lastAlive = Date.now(); send(); onPresence(true) }
-    if (e.data.t === 'alive') { lastAlive = Date.now(); onPresence(true) }
+    if (e.data.t === 'alive') { if (!lastAlive) send(); lastAlive = Date.now(); onPresence(true) }
   }
+  send() // a projector window opened first (e.g. restored tabs) syncs at once
   const iv = setInterval(() => { if (lastAlive && Date.now() - lastAlive > 3500) { lastAlive = 0; onPresence(false) } }, 1000)
   return () => { unsub(); clearInterval(iv); ch.close() }
 }
@@ -44,7 +45,8 @@ export function remoteEngine(): Engine {
       if (e.data.t === 'snap') { snap = e.data.snap; listeners.forEach((l) => l()) }
     }
     ch.postMessage({ t: 'hello' } satisfies Msg)
-    setInterval(() => ch.postMessage({ t: 'alive' } satisfies Msg), 1500)
+    // Keep saying hello until the host answers, so opening the projector first still syncs.
+    setInterval(() => ch.postMessage({ t: snap ? 'alive' : 'hello' } satisfies Msg), snap ? 1500 : 700)
   }
   return {
     getSnapshot: () => snap ?? placeholder,

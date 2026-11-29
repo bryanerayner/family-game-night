@@ -48,12 +48,13 @@ const SAVE_VERSION = 2
 /** Segments that are scored games (standings appear after them). */
 const SCORED = new Set(['quiz', 'contest', 'elimination', 'race', 'remember'])
 
-const pickEmoji = (taken: Family[]) => FAMILY_EMOJI.find((e) => !taken.some((f) => f.emoji === e)) ?? FAMILY_EMOJI[taken.length % FAMILY_EMOJI.length]
+/** Next unused family emoji, never a team's mascot (a Snow Leopards family shouldn't wear the Reindeer). */
+const pickEmoji = (taken: Family[], show?: Pick<ResolvedShow, 'teams'>) => { const avoid = new Set((show?.teams ?? []).map((t) => t.emoji)); const ok = FAMILY_EMOJI.filter((e) => !avoid.has(e)); return ok.find((e) => !taken.some((f) => f.emoji === e)) ?? ok[taken.length % ok.length] }
 
 export function freshCore(show: ResolvedShow): Core {
   const families: Family[] = []
   const people: PersonT[] = []
-  for (const f of show.families ?? []) { families.push({ name: f.name, team: f.team, emoji: pickEmoji(families) }); for (const m of f.members) people.push({ name: m, family: f.name }) }
+  for (const f of show.families ?? []) { families.push({ name: f.name, team: f.team, emoji: pickEmoji(families, show) }); for (const m of f.members) people.push({ name: m, family: f.name }) }
   return { cursor: 0, games: {}, log: [], families, people, roster: show.roster.map((p) => ({ ...p })), recent: [], turns: {}, clips: {}, timer: { totalMs: TIMER_PRESETS[0] * 1000 } }
 }
 
@@ -94,6 +95,21 @@ export function sanitizeCore(raw: unknown, show: ResolvedShow): Core | null {
 }
 
 export const storageKey = (showId: string) => `gamenight:v${SAVE_VERSION}:${showId}`
+/** Last game-day roster, shared across shows that use the same teams (e.g. lineup variants). */
+export const ROSTER_KEY = 'gamenight:roster'
+
+/** A fresh show with no families of its own borrows the last roster if its teams match. */
+export function carryRoster(storage: Pick<Storage, 'getItem'> | null, show: ResolvedShow, base: Core): Core {
+  if (!storage || base.families.length) return base
+  try {
+    const raw: unknown = JSON.parse(storage.getItem(ROSTER_KEY) ?? 'null')
+    if (!isObj(raw) || !Array.isArray(raw.teams)) return base
+    const want = show.teams.map((t) => t.id).sort().join('|')
+    if ([...raw.teams].map(String).sort().join('|') !== want) return base
+    const c = sanitizeCore({ cursor: 0, games: {}, log: [], timer: {}, families: raw.families, people: raw.people }, show)
+    return c && c.families.length ? { ...base, families: c.families, people: c.people } : base
+  } catch { return base }
+}
 
 export function loadSaved(storage: Pick<Storage, 'getItem'> | null, show: ResolvedShow): { core: Core; history: Core[]; fxSeq: number } | null {
   if (!storage) return null
@@ -141,7 +157,7 @@ export function createEngine(opts: EngineOptions): Engine & { _core(): Core } {
   const teamIds = show.teams.map((t) => t.id)
 
   const saved = loadSaved(storage, show)
-  let core: Core = saved?.core ?? freshCore(show)
+  let core: Core = saved?.core ?? carryRoster(storage, show, freshCore(show))
   let history: Core[] = saved?.history ?? []
   let fxSeq = saved?.fxSeq ?? 0
   let fxBuf: Fx[] = []
@@ -203,12 +219,29 @@ export function createEngine(opts: EngineOptions): Engine & { _core(): Core } {
   function persist() {
     if (!storage) return
     try { storage.setItem(storageKey(show.id), JSON.stringify({ v: SAVE_VERSION, showId: show.id, core, history, fxSeq } satisfies Saved)) } catch { /* private mode / quota */ }
+    if (core.families.length) try { storage.setItem(ROSTER_KEY, JSON.stringify({ teams: teamIds, families: core.families, people: core.people })) } catch { /* ignore */ }
   }
 
   function standingsScene(prev: { fam: Record<string, number>; wins: Record<string, number> }, title: string, eyebrow?: string, headline?: string): StandingsScene {
     const fam = famTotals(); const fams = families()
-    const now: FamilyRow[] = fams.map((f) => ({ name: f.name, emoji: f.emoji, team: f.team, points: fam[f.name] ?? 0 })).sort((a, b) => b.points - a.points || a.name.localeCompare(b.name))
+    const now: FamilyRow[] = fams.map((f, i) => ({ n: i + 1, name: f.name, emoji: f.emoji, team: f.team, points: fam[f.name] ?? 0 })).sort((a, b) => b.points - a.points || a.name.localeCompare(b.name))
     return { type: 'standings', title, eyebrow, now, prev: prev.fam, teamWins: teamWinsOf(core.log, teamIds), prevTeamWins: prev.wins, headline }
+  }
+
+  /** What Space will actually do next, in words. */
+  function nextLabel() { const n = show.segments[core.cursor + 1]; return n ? `Next: ${n.title} ▶` : 'That’s the end of the show 🎄' }
+  function willShowStandings() {
+    const s = seg(); const st = core.games[s.id].state
+    return mod().done(st, s) && SCORED.has(s.type) && !!core.segStart && changed(core.segStart, totals())
+  }
+  /** Every 'next' button says where it goes; a step that needs a choice says so instead of a dead Space. */
+  function labelActions(list: HostAction[]): HostAction[] {
+    const last = core.cursor >= show.segments.length - 1
+    // Only the button that LEAVES the game is relabelled; in-game "Next question ▶" etc. keep their own words.
+    const s = seg(); const leaving = mod().done(core.games[s.id].state, s)
+    const out = list.map((a) => (a.id === 'next' && a.primary && leaving ? (willShowStandings() ? { ...a, label: 'See the standings ▶' } : { ...a, label: nextLabel(), disabled: last || a.disabled }) : a))
+    if (out.length && !out.some((a) => a.primary)) out.unshift({ id: 'choose', label: '👇 Choose below (press its number)', keys: [], tone: 'primary', primary: true, big: true, disabled: true })
+    return out
   }
 
   function build(): Snapshot {
@@ -216,12 +249,12 @@ export function createEngine(opts: EngineOptions): Engine & { _core(): Core } {
     let scene: Scene; let actions: HostAction[]; let hint: string | undefined
     if (core.interstitial) {
       scene = standingsScene(core.interstitial, 'The Standings', s.title, core.interstitial.headline)
-      actions = [{ id: 'next', label: 'Next game ▶', keys: [' ', 'enter', 'arrowright', 'pagedown'], tone: 'primary', primary: true, big: true }]
+      actions = [{ id: 'next', label: nextLabel(), keys: [' ', 'enter', 'arrowright', 'pagedown'], tone: 'primary', primary: true, big: true, disabled: core.cursor >= show.segments.length - 1 }]
       hint = 'Standings after this game. Read out who moved up!'
     } else {
       try { scene = g.scene(st, s, c) } catch { scene = { type: 'hero', title: 'Oops, hang tight!', lede: 'Press ← to undo, or ] to skip this game.' } }
       if (scene.type === 'board') scene = standingsScene(core.lastBoard ?? { fam: {}, wins: {} }, scene.title, scene.eyebrow)
-      try { actions = g.actions(st, s, c) } catch { actions = [] }
+      try { actions = labelActions(g.actions(st, s, c)) } catch { actions = [] }
       try { hint = g.hint?.(st, s, c) } catch { hint = undefined }
     }
     const nextSeg = show.segments[core.cursor + 1]
@@ -236,7 +269,7 @@ export function createEngine(opts: EngineOptions): Engine & { _core(): Core } {
       segments: show.segments.map((x, i) => ({ id: x.id, title: x.title, kind: x.kind, emoji: x.emoji, minutes: x.minutes, who: x.who, optional: x.optional, visited: i < core.cursor })),
       cursor: core.cursor, notes: s.notes, hint, scene, actions,
       scores: teamWinsOf(core.log, teamIds), stars: fam, roster: core.roster, recent: core.recent,
-      families: families().map((f) => ({ name: f.name, emoji: f.emoji, team: f.team, points: fam[f.name] ?? 0, members: core.people.filter((p) => p.family === f.name).map((p) => p.name) })).sort((a, b) => b.points - a.points || a.name.localeCompare(b.name)),
+      families: families().map((f, i) => ({ n: i + 1, name: f.name, emoji: f.emoji, team: f.team, points: fam[f.name] ?? 0, members: core.people.filter((p) => p.family === f.name).map((p) => p.name) })).sort((a, b) => b.points - a.points || a.name.localeCompare(b.name)),
       helpers: (() => { for (let k = core.cursor + 1; k < Math.min(show.segments.length, core.cursor + 4); k++) { const h = show.segments[k].helpers; if (h) return `For “${show.segments[k].title}”:\n${h}` } return undefined })(),
       next: nextSeg ? { title: nextSeg.title, props: nextSeg.props, emoji: nextSeg.emoji } : undefined,
       cue: core.cue ? { label: cueFired ? '🔔 STOP THE MUSIC NOW!' : 'Armed: stop the music in 5–10 s (hidden from the room)', endsAt: core.cue.endsAt, fired: cueFired } : undefined,
@@ -299,7 +332,7 @@ export function createEngine(opts: EngineOptions): Engine & { _core(): Core } {
           pushHistory(); go(core.cursor + 1); return
         }
         const prim = g.actions(st, s, ctx()).find((a: HostAction) => a.primary)
-        if (!prim) return
+        if (!prim) { emit({ kind: 'toast', text: '👇 Pick one first: press its number' }); return }
         if (prim.disabled) { emit({ kind: 'toast', text: 'Not yet!' }); return }
         runAction({ id: prim.id, arg: prim.arg })
         return
@@ -316,7 +349,8 @@ export function createEngine(opts: EngineOptions): Engine & { _core(): Core } {
         // Manual team-win adjust: +1 logs a win (and family points), -1 removes that team's last win.
         if (!teamIds.includes(cmd.team) || !isNum(cmd.delta) || cmd.delta === 0) return
         pushHistory()
-        if (cmd.delta > 0) applyFx([{ t: 'teamWin', team: cmd.team, points: 1, reason: cmd.reason ?? 'Host awarded' }, { t: 'sfx', name: 'ding' }], seg().id)
+        const tn = show.teams.find((t) => t.id === cmd.team)
+        if (cmd.delta > 0) applyFx([{ t: 'teamWin', team: cmd.team, points: 1, reason: cmd.reason ?? 'Host awarded' }, { t: 'sfx', name: 'ding' }, { t: 'toast', text: `${tn?.emoji ?? ''} +1 team win for the ${tn?.name ?? cmd.team}!` }], seg().id)
         else {
           const idx = core.log.map((l) => l.kind === 'win' && l.team === cmd.team).lastIndexOf(true)
           if (idx >= 0) core.log = core.log.filter((_, i) => i !== idx)
@@ -335,7 +369,7 @@ export function createEngine(opts: EngineOptions): Engine & { _core(): Core } {
         if (!teamIds.includes(cmd.team)) return
         const i = core.families.findIndex((f) => f.name.toLowerCase() === name.toLowerCase())
         if (i >= 0) core.families = core.families.map((f, k) => (k === i ? { ...f, team: cmd.team } : f))
-        else core.families = [...core.families, { name, team: cmd.team, emoji: pickEmoji(core.families) }]
+        else core.families = [...core.families, { name, team: cmd.team, emoji: pickEmoji(core.families, show) }]
         return
       }
       case 'person': {
@@ -368,12 +402,16 @@ export function createEngine(opts: EngineOptions): Engine & { _core(): Core } {
         // "Name, Family, Team" lines also create families + people.
         const people = parseRoster(cmd.text, show)
         core.roster = people
+        const split: string[] = []
         for (const p of people) {
           if (!p.family) continue
-          if (!core.families.some((f) => f.name === p.family)) core.families = [...core.families, { name: p.family, team: p.team ?? teamIds[core.families.length % teamIds.length], emoji: pickEmoji(core.families) }]
+          const fam = core.families.find((f) => f.name === p.family)
+          if (fam && p.team && p.team !== fam.team) split.push(`${p.name} → ${p.family}`)
+          if (!core.families.some((f) => f.name === p.family)) core.families = [...core.families, { name: p.family, team: p.team ?? teamIds[core.families.length % teamIds.length], emoji: pickEmoji(core.families, show) }]
           if (!core.people.some((x) => x.name === p.name)) core.people = [...core.people, { name: p.name, family: p.family }]
         }
-        emit({ kind: 'toast', text: `📋 ${people.length} people loaded` }); return
+        // A family plays on ONE team; a conflicting team on a later line is ignored, and we say so.
+        emit({ kind: 'toast', text: split.length ? `📋 ${people.length} loaded · ⚠️ families stay on one team: ${split.slice(0, 3).join(', ')}${split.length > 3 ? '…' : ''}` : `📋 ${people.length} people loaded` }); return
       }
       case 'cue': {
         if (cmd.op === 'cancel') { core.cue = undefined; return }

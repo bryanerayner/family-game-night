@@ -116,7 +116,7 @@ export const contest: GameModule<ContestDef, ContestState> = {
       st.phase === 'ready' ? 'Ready… set…' :
       st.phase === 'live' ? 'GO GO GO! 🏃' :
       st.phase === 'pick' ? 'And the winner is… 🥁' :
-      st.phase === 'result' && st.winner ? `🏆 ${st.winner.entry !== undefined && d.format !== 'team' ? `${st.entries[st.winner.entry].name} wins it for ` : ''}${teamName(c, st.winner.team)}!${famCount ? ` +${d.teamWinPoints} for ${famCount === 1 ? 'their family' : `all ${famCount} families`}` : ''}` : undefined
+      st.phase === 'result' && st.winner ? `🏆 ${st.winner.entry !== undefined && d.format !== 'team' ? `${st.entries[st.winner.entry].name} wins it for ` : ''}${teamName(c, st.winner.team)}!${famCount ? ` +${d.teamWinPoints} to ${famCount === 1 ? 'their family' : famCount === 2 ? 'both families' : `all ${famCount} families`}` : ''}` : undefined
     return {
       type: 'heat', eyebrow: d.eyebrow ?? d.who, title: d.heading ?? d.title, round: st.heat > 1 ? `Heat ${st.heat}` : undefined,
       phase: st.phase, rules: d.rules, revealed: st.revealed, endsAt: st.endsAt, banner,

@@ -4,7 +4,7 @@ import type { AwardsScene, BoardScene, EliminationScene, HeatScene, KnockoutScen
 import { useNow } from '../lib/hooks'
 import { AnimatedNumber } from '../stage/AnimatedNumber'
 import { teamStyle, useSnap, useTeam } from '../stage/ctx'
-import { Countdown, Eyebrow, pop, spring } from './common'
+import { Countdown, Eyebrow, pop, spring, FamilyChips } from './common'
 import * as B from './basic'
 
 /* ---------- Candy Cane Grab / musical chairs ---------- */
@@ -43,10 +43,16 @@ export function Elimination({ s }: { s: EliminationScene }) {
 /* ---------- Pass the Present race ---------- */
 export function Race({ s }: { s: RaceScene }) {
   const snap = useSnap()
+  const winTeam = snap.show.teams.find((t) => t.id === s.winner)
   return (
     <div className="scene">
       <Eyebrow>{s.eyebrow}</Eyebrow>
       <h2 className="h2" style={{ marginBottom: 14 }}>{s.title}</h2>
+      {(s.winner || s.split) && (
+        <motion.div className="banner race-win" data-testid="race-win" {...pop} style={winTeam ? teamStyle(winTeam) : undefined}>
+          {s.split ? `🤝 Both teams win! +${s.points ?? 3} each` : `🎉 ${winTeam?.emoji ?? ''} ${winTeam?.name ?? ''} win! +${s.points ?? 3} each`}
+        </motion.div>
+      )}
       <div className="race">
         {snap.show.teams.slice(0, 2).map((t) => {
           const done = s.peeled[t.id] ?? 0
@@ -58,7 +64,7 @@ export function Race({ s }: { s: RaceScene }) {
                   <div key={i} className={`layer ${i < done ? 'peeled' : ''}`}>{s.treats.includes(i + 1) ? <span className="treat">🍫</span> : i + 1}</div>
                 ))}
               </div>
-              <div className="prize">{s.winner === t.id ? '🎉 ' : '🎁 '}{s.prize}</div>
+              <div className="prize">{s.split || s.winner === t.id ? `🎉 ${s.prize.replace(/^The /, 'Opened the ')}` : s.winner ? 'So close! 💪' : `🎁 ${s.prize}`}</div>
             </div>
           )
         })}
@@ -96,6 +102,8 @@ export function Tally({ s }: { s: TallyScene }) {
 
 /* ---------- Contest: rules, who's playing, live clock, results ---------- */
 const RANK = ['🥇 1st', '🥈 2nd', '🥉 3rd']
+/** What the crowd sees when the host didn't type names. */
+const IDLE: Partial<Record<HeatScene['phase'], string>> = { setup: 'Players, come on up! 👥', ready: 'On your marks… 👀' }
 export function Heat({ s }: { s: HeatScene }) {
   const snap = useSnap()
   if (s.phase === 'rules') return <B.Steps s={{ type: 'steps', eyebrow: s.eyebrow, title: s.title, steps: s.rules ?? [], revealed: s.revealed ?? 0 }} />
@@ -108,7 +116,7 @@ export function Heat({ s }: { s: HeatScene }) {
       <h2 className="h2" style={{ marginBottom: 10 }}>{s.title}{s.round && <span className="gold"> · {s.round}</span>}</h2>
       {s.banner && <motion.div key={s.banner} className="banner" style={live ? { background: 'var(--red)', color: '#fff' } : undefined} {...pop}>{s.banner}</motion.div>}
       {live && s.endsAt && <div style={{ position: 'absolute', top: 100, right: 130 }}><Countdown endsAt={s.endsAt} /></div>}
-      {n === 0 && <p className="lede" style={{ marginTop: 40 }}>Waiting for the players… 👥</p>}
+      {n === 0 && IDLE[s.phase] && <p className="lede" style={{ marginTop: 40 }}>{IDLE[s.phase]}</p>}
       <div className="tiles" style={{ gridTemplateColumns: `repeat(${cols}, 1fr)`, paddingTop: 30 }}>
         {s.contestants.map((c, i) => {
           const t = snap.show.teams.find((x) => x.id === c.team)
@@ -200,7 +208,7 @@ export function Remember({ s }: { s: RememberScene }) {
     <div className="scene">
       <div className="rem">
         <div>
-          <Eyebrow>Bonus round · after every game</Eyebrow>
+          <Eyebrow>Remember Me · were you listening?</Eyebrow>
           <motion.h2 className="h1" style={{ fontSize: 150 }} {...pop}>Remember Me?</motion.h2>
           {seen && s.phase === 'pick' && <p className="lede" style={{ marginTop: 30 }}>Who just played? Let’s see who was listening…</p>}
           {s.who && (
@@ -211,7 +219,7 @@ export function Remember({ s }: { s: RememberScene }) {
                   <div className="ask">What is <span className="who" data-testid="who">{s.who}</span>’s<br />{s.category.label}?</div>
                   {s.answeredBy
                     ? <motion.div className="pts-badge" style={{ background: '#2fbf6a' }} {...pop}>🎉 {s.answeredBy} remembered! +{s.points}</motion.div>
-                    : <div className="pts-badge">First hand up · +{s.points} for your family{s.familyOf ? ` (not the ${s.familyOf}s!)` : ''}</div>}
+                    : <><div className="pts-badge">First hand up · +{s.points} for your family{s.familyOf ? ` (not the ${s.familyOf}s!)` : ''}</div><FamilyChips chips={s.chips} /></>}
                 </motion.div>
               )}
             </>

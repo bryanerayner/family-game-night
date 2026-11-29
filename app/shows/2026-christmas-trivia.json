@@ -1,0 +1,86 @@
+{
+  "id": "2026-christmas-trivia",
+  "title": "Reindeer Trivia Night",
+  "subtitle": "Sit-down edition · great for small rooms",
+  "teams": [
+    {
+      "id": "reindeer",
+      "name": "Reindeer",
+      "emoji": "🦌",
+      "color": "#d1414b"
+    },
+    {
+      "id": "snow-leopards",
+      "name": "Snow Leopards",
+      "emoji": "❄️",
+      "color": "#3b82d6"
+    }
+  ],
+  "mingle": [
+    {
+      "id": "song",
+      "label": "favorite Christmas song",
+      "emoji": "🎵",
+      "prompt": "What is your favorite Christmas song?"
+    },
+    {
+      "id": "movie",
+      "label": "favorite Christmas movie",
+      "emoji": "🎬",
+      "prompt": "What is your favorite Christmas movie?"
+    },
+    {
+      "id": "food",
+      "label": "favorite Christmas food",
+      "emoji": "🍪",
+      "prompt": "What is your favorite Christmas food?"
+    },
+    {
+      "id": "gift",
+      "label": "best Christmas gift ever",
+      "emoji": "🎁",
+      "prompt": "What is the best gift you ever got for Christmas?"
+    }
+  ],
+  "roster": [],
+  "run": [
+    "welcome",
+    "mingle",
+    "how-you-win",
+    "teams",
+    "finish-the-jingle",
+    "kids-trivia",
+    {
+      "use": "remember",
+      "id": "remember-1"
+    },
+    "movie-quotes",
+    "emoji-christmas",
+    "squat-a-duck",
+    "nativity-trivia",
+    "around-the-world",
+    {
+      "use": "remember",
+      "id": "remember-2"
+    },
+    {
+      "use": "board",
+      "id": "board-mid"
+    },
+    "by-the-numbers",
+    "reindeer-trivia",
+    "kids-trivia-2",
+    "home-alone-trivia",
+    "finish-the-carol",
+    {
+      "use": "remember",
+      "id": "remember-3"
+    },
+    "grownups-trivia",
+    "pass-the-present",
+    "board",
+    "awards",
+    "prize-ceremony",
+    "goodnight"
+  ]
+}

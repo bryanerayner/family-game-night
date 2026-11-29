@@ -31,7 +31,7 @@ export function FamiliesAdmin({ snap, d, onClose }: { snap: Snapshot; d: (c: Com
         <div className="fam-cols">
           {snap.show.teams.map((t) => (
             <div key={t.id} className="fam-col">
-              <h4 style={{ color: t.color }}>{t.emoji} {t.name} · {real.filter((f) => f.team === t.id).length} families</h4>
+              <h4 style={{ color: t.color }}>{t.emoji} {t.name} · {((n) => `${n} famil${n === 1 ? 'y' : 'ies'}`)(real.filter((f) => f.team === t.id).length)}</h4>
               {real.filter((f) => f.team === t.id).map((f) => (
                 <div key={f.name} className="fam-card" data-testid={`fam-${f.name}`}>
                   <header><span style={{ fontSize: 26 }}>{f.emoji}</span><span className="grow">{f.name} <span style={{ color: '#8fb3a1' }}>· {f.points} pts</span></span>

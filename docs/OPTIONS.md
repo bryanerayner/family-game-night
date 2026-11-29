@@ -23,7 +23,7 @@ Press **=**, or click ⚡ in the header, to open the score pad. You get a big ti
 - Click a tile, or press **1–9**, for **+1**.
 - **Shift**+click, right-click, or the −1 link removes a point.
 - **Z** or **Backspace** undoes.
-- **Q** / **W** (outside the pad too) give a team win to the left or right team.
+- **Shift+Q** / **Shift+W** (anywhere) give a team win to the left or right team. Plain Q/W do nothing, so a kid can't score by mashing.
 - **Esc** or **=** closes the pad.
 
 Trivia, Remember Me, contests and races already score themselves from the normal Space/N flow. The pad is for anything off-script, like a bonus point or a correction. Every change shows on screen and can be undone (**←** or **⌫**, up to 30 steps).
@@ -49,12 +49,14 @@ Press **Ctrl+K**, type "Open show". Each show has its own teams, look, decoratio
 | Show | Look | Highlights |
 |---|---|---|
 | `2026-christmas` | Keynote | Tonight's show |
+| `2026-christmas-short` | Keynote | **Express lineup, about 60 min**: 6 team games, 4 trivia rounds, 2 Remember Me, ceremony |
+| `2026-christmas-trivia` | Keynote | **Sit-down trivia night**: 12 trivia rounds, 3 Remember Me, just 2 active games (good for a small room or bad weather) |
 | `summer-camp-olympics` | Aurora | Red Foxes vs Blue Bears: egg & spoon, three-legged race, tug of war, musical beach towels, camp trivia, relay |
 | `thanksgiving-feast-games` | Storybook | Gobblers vs Pie Crusts: pass the pumpkin, cranberry toss, harvest trivia, a thankful moment |
 | `youth-bible-bowl` | Keynote | Lions vs Lambs: sword drill, books in order, Old/New Testament and "Who said it?" trivia, verse relay |
 | `new-years-eve` | Aurora | Sparklers vs Confetti: balloon keep-up, cup stack, year-in-review trivia, "Whose resolution?" memory round |
 
-Every show is played start to finish and fuzzed with random key mashing in the automated tests, so a new show file that passes `npm test` is safe to use.
+Switching between the three Christmas lineups keeps your family roster (scores start fresh), so you can change your mind on the day without retyping names. Every show is played start to finish and fuzzed with random key mashing in the automated tests, so a new show file that passes `npm test` is safe to use.
 
 ## 6. If something goes wrong
 

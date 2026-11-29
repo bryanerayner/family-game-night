@@ -60,12 +60,15 @@ export function Stage({ snap, overlay, audible = true }: { snap: Snapshot; overl
   const [famPops, setFamPops] = useState<Fx[]>([])
   const [shake, setShake] = useState(0)
 
+  const primed = useRef(false)
   useEffect(() => {
+    if (snap.rev < 0) return // projector still waiting for the host
+    // First real snapshot: whatever effects it carries are history (don't replay them on load).
+    // Prime even when it carries none, so the very next effect still plays.
+    if (!primed.current) { primed.current = true; lastFx.current = snap.fx.length ? Math.max(...snap.fx.map((f) => f.id)) : -Infinity; return }
     const fresh = snap.fx.filter((f) => f.id > lastFx.current)
     if (!fresh.length) return
-    const first = lastFx.current < 0
     lastFx.current = Math.max(...snap.fx.map((f) => f.id))
-    if (first) return // don't replay history on load
     for (const f of fresh) {
       if (f.kind === 'score') {
         setPops((p) => [...p, f]); setTimeout(() => setPops((p) => p.filter((x) => x.id !== f.id)), 1600)
@@ -75,7 +78,7 @@ export function Stage({ snap, overlay, audible = true }: { snap: Snapshot; overl
       if (f.kind === 'shake') setShake((n) => n + 1)
       if (!audible) continue
       if (f.kind === 'sfx' && f.name) playSfx(f.name)
-      if (f.kind === 'confetti') {
+      if (f.kind === 'confetti' && !blackRef.current) {
         const team = snap.show.teams.find((t) => t.id === f.team)
         const colors = team ? [team.color, '#ffd45e', '#ffffff'] : undefined
         void confetti({ particleCount: 140, spread: 90, origin: { y: 0.65 }, colors })
@@ -83,7 +86,11 @@ export function Stage({ snap, overlay, audible = true }: { snap: Snapshot; overl
         setTimeout(() => void confetti({ particleCount: 90, angle: 120, spread: 70, origin: { x: 1, y: 0.7 }, colors }), 160)
       }
     }
-  }, [snap.fx, snap.show.teams, audible])
+  }, [snap.fx, snap.rev, snap.show.teams, audible])
+  // Blank means BLANK: clear any confetti still falling, and don't start more while blanked.
+  const blackRef = useRef(false)
+  blackRef.current = !!overlay.black
+  useEffect(() => { if (overlay.black) confetti.reset() }, [overlay.black])
 
   return (
     <SnapCtx.Provider value={snap}><AudibleCtx.Provider value={audible}>
@@ -102,7 +109,7 @@ export function Stage({ snap, overlay, audible = true }: { snap: Snapshot; overl
           <GlobalTimer snap={snap} />
           <Hud pops={pops} />
           <AnimatePresence>
-            {famPops.map((f, i) => {
+            {(snap.scene.type === 'question' ? [] : famPops).map((f, i) => {
               const t = snap.show.teams.find((x) => x.id === f.team)
               return <motion.div key={f.id} className="fam-pop" style={{ ...(t ? { ['--t' as string]: t.color } : {}), bottom: 190 + i * 86 }} initial={{ y: 80, opacity: 0, scale: 0.5 }} animate={{ y: 0, opacity: 1, scale: 1 }} exit={{ y: -60, opacity: 0 }} transition={{ type: 'spring', stiffness: 320, damping: 16 }} data-testid="fam-pop">+{f.points} {f.name}</motion.div>
             })}

@@ -81,5 +81,8 @@ export function nextTurn(ctx: Pick<Ctx, 'families' | 'turns'>, exclude?: string)
   return best
 }
 /** Up to 9 family buttons on keys 1..9. */
+/** Each family keeps ONE number all night (its position in the roster). A skipped family is left out, not renumbered. */
 export const familyKeys = (ctx: Ctx, id: string, label: (f: Family) => string, skip?: string): HostAction[] =>
-  ctx.families.filter((f) => f.name !== skip).slice(0, 9).map((f, i) => ({ id, label: label(f), keys: [String(i + 1)], tone: 'team' as const, team: f.team, arg: f.name }))
+  ctx.families.map((f, i) => ({ f, i })).filter(({ f, i }) => f.name !== skip && i < 9).map(({ f, i }) => ({ id, label: label(f), keys: [String(i + 1)], tone: 'team' as const, team: f.team, arg: f.name }))
+/** Numbered chips for the projector, so the crowd and host share the same numbers. */
+export const familyChips = (ctx: Ctx, out?: string) => ctx.families.filter((f) => !f.pseudo).slice(0, 9).map((f, i) => ({ n: i + 1, name: f.name, emoji: f.emoji, team: f.team, out: f.name === out || undefined }))

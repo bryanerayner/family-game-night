@@ -80,7 +80,7 @@ export function Console({ snap, overlay, stageOpen, muted, fire, cmd, d, onFamil
             <button className="btn back" onClick={cmd.back} disabled={!snap.canBack} data-testid="btn-back">◀ Back <span className="kbd">←</span></button>
             <button className="btn next" onClick={() => (primary?.prompt ? fire(primary) : cmd.advance())} disabled={primary?.disabled} data-testid="btn-next">{primary?.label ?? 'Next ▶'} <span className="kbd">Space</span></button>
           </div>
-          <div className="k-hints"><span><span className="kbd">←</span><span className="kbd">→</span> undo / next</span><span><span className="kbd">[</span><span className="kbd">]</span> prev / skip game</span><span><span className="kbd">B</span> blank</span><span><span className="kbd">Q</span><span className="kbd">W</span> ±1 point</span><span><span className="kbd">G</span> winner</span><span>click stage = next · right-click = back · wheel</span></div>
+          <div className="k-hints"><span><span className="kbd">←</span><span className="kbd">→</span> undo / next</span><span><span className="kbd">[</span><span className="kbd">]</span> prev / skip game</span><span><span className="kbd">B</span> blank</span><span><span className="kbd">⇧Q</span><span className="kbd">⇧W</span> +1 team win</span><span><span className="kbd">=</span> score pad</span><span><span className="kbd">G</span> winner</span><span>click stage = next · right-click = back · wheel</span></div>
         </div>
 
         <div className="c-right">
@@ -110,7 +110,7 @@ export function Console({ snap, overlay, stageOpen, muted, fire, cmd, d, onFamil
             <div className="scorebar">
               {snap.show.teams.map((t, i) => (
                 <div key={t.id} className="score-pill" style={teamStyle(t)}>
-                  {t.emoji}<button className="nudge" onClick={() => cmd.nudge(t.id, -1)} title={`⇧${['Q', 'W'][i]}`}>−</button><b data-testid={`c-score-${t.id}`}>{snap.scores[t.id] ?? 0}</b><button className="nudge" onClick={() => cmd.nudge(t.id, 1)} title={['Q', 'W'][i]}>+</button>
+                  {t.emoji}<button className="nudge" onClick={() => cmd.nudge(t.id, -1)} title="Remove this team's last win">−</button><b data-testid={`c-score-${t.id}`}>{snap.scores[t.id] ?? 0}</b><button className="nudge" onClick={() => cmd.nudge(t.id, 1)} title={`⇧${['Q', 'W'][i]}: +1 team win`}>+</button>
                 </div>
               ))}
               <button className="btn" onClick={cmd.winner} data-testid="btn-winner">🏆 Prize <span className="kbd">G</span></button>

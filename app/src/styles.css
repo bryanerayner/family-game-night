@@ -68,8 +68,8 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
 
 /* steps */
 .cols { display: flex; gap: 70px; flex: 1; min-height: 0; }
-.steps { flex: 1.4; display: flex; flex-direction: column; gap: 26px; }
-.step { display: flex; gap: 32px; align-items: center; font-size: 54px; font-weight: 800; line-height: 1.15; }
+.steps { flex: 1.4; display: flex; flex-direction: column; gap: 22px; }
+.step { display: flex; gap: 32px; align-items: center; font-size: 48px; font-weight: 800; line-height: 1.15; }
 .step i { flex: none; width: 92px; height: 92px; border-radius: 50%; background: var(--gold); color: var(--ink); display: grid; place-items: center; font-style: normal; font-family: var(--font-d); font-size: 54px; font-weight: 700; box-shadow: 0 8px 0 rgba(0,0,0,.28); }
 .side { flex: 1; display: flex; flex-direction: column; gap: 26px; justify-content: center; }
 .grid { display: grid; gap: 28px; flex: 1; min-height: 0; grid-auto-rows: minmax(0, 1fr); align-content: stretch; }
@@ -79,8 +79,9 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
 .team-panels { display: flex; gap: 56px; flex: 1; }
 .team-panel { --t: var(--red); flex: 1; border-radius: 56px; padding: 60px; display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; color: #fff; position: relative; overflow: hidden;
   background: linear-gradient(160deg, color-mix(in oklab, var(--t) 90%, white 10%), color-mix(in oklab, var(--t) 70%, black)); box-shadow: 0 22px 0 rgba(0,0,0,.28); }
-.team-panel .em { position: absolute; top: 24px; right: 40px; font-size: 240px; opacity: .95; filter: drop-shadow(0 18px 18px rgba(0,0,0,.35)); }
-.team-panel h3 { font-family: var(--font-d); font-weight: 700; font-size: 110px; line-height: 1; }
+.team-panel .tp-head { display: flex; align-items: center; gap: 22px; }
+.team-panel .em { font-size: 110px; line-height: 1; flex: none; filter: drop-shadow(0 12px 14px rgba(0,0,0,.35)); }
+.team-panel h3 { font-family: var(--font-d); font-weight: 700; font-size: 92px; line-height: 1; }
 .team-panel p { font-size: 44px; font-weight: 800; margin-top: 14px; opacity: .95; }
 
 /* question */
@@ -208,7 +209,7 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
 .now-title { font-family: var(--font-d); font-weight: 600; font-size: 30px; line-height: 1.1; }
 .hint { color: var(--mint); font-weight: 700; margin-top: 6px; }
 .actions { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 10px; }
-.act { --t: #2a5a45; position: relative; text-align: left; border-radius: 16px; padding: 14px 14px 14px 58px; font-weight: 800; font-size: 16px; line-height: 1.2; background: #17352a; border: 2px solid #26503f; transition: transform .12s var(--spring), background .15s; min-height: 62px; }
+.act { --t: #2a5a45; position: relative; display: flex; align-items: center; gap: 12px; text-align: left; border-radius: 16px; padding: 14px; font-weight: 800; font-size: 16px; line-height: 1.2; background: #17352a; border: 2px solid #26503f; transition: transform .12s var(--spring), background .15s; min-height: 62px; }
 .act:hover { background: #1f4636; transform: translateY(-2px); }
 .act:active { transform: scale(.97); }
 .act.tone-team { background: color-mix(in oklab, var(--t) 45%, #0c1914); border-color: color-mix(in oklab, var(--t) 80%, white 10%); }
@@ -217,7 +218,7 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
 .act.tone-primary { background: #5a4311; border-color: var(--gold); }
 .act.big { grid-column: 1 / -1; font-size: 22px; padding-top: 20px; padding-bottom: 20px; }
 .act:disabled { opacity: .35; cursor: not-allowed; }
-.act .caps { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); display: flex; gap: 4px; }
+.act .caps { display: flex; gap: 4px; flex: none; }
 .kbd { display: inline-grid; place-items: center; min-width: 30px; height: 30px; padding: 0 7px; border-radius: 8px; background: #05100b; border: 1px solid #355f4c; border-bottom-width: 3px; color: var(--cream); font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-weight: 800; font-size: 13px; }
 .script { white-space: pre-wrap; line-height: 1.5; color: #d8ece1; font-size: 16px; font-weight: 600; }
 .helper { background: #2b2410; border: 1px solid #6d5a1c; color: #ffe9a8; }
@@ -507,6 +508,21 @@ textarea.input { min-height: 180px; resize: vertical; font-size: 16px; }
 .prize-row .amt { grid-area: amt; font-family: var(--font-d); font-weight: 800; font-size: 44px; letter-spacing: -0.04em; color: var(--gold); }
 .prize-row .ttl { grid-area: ttl; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; font-size: 15px; opacity: .7; }
 .prize-row .fam { grid-area: fam; font-weight: 750; font-size: 28px; letter-spacing: -0.02em; }
+.prize-list.dense { gap: 6px; }
+.yt { position: relative; }
+.yt-poster { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+.race-win { position: absolute; left: 0; right: 0; top: 34px; margin: 0 auto; width: fit-content; max-width: 94%; text-align: center; font-size: 64px; position: relative; z-index: 8; background: var(--t, var(--gold)); color: #fff; }
+.num-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 22px; }
+.num-chip { --t: #888; display: inline-flex; align-items: center; gap: 10px; padding: 8px 20px 8px 8px; border-radius: 999px; font-weight: 750; font-size: 28px; background: rgba(255,255,255,.1); border: 2px solid var(--t); }
+.num-chip b { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; background: var(--t); color: #fff; font-family: var(--font-d); font-size: 26px; }
+.num-chip.out { opacity: .28; text-decoration: line-through; }
+.prize-list.dense .prize-row { padding: 5px 16px; grid-template-columns: 76px 1fr; border-radius: 14px; }
+.prize-list.dense .amt { font-size: 32px; }
+.prize-list.dense .fam { font-size: 22px; }
+.prize-list.dense .ttl { font-size: 12px; }
+.tie-banner { margin-top: 26px; display: inline-flex; flex-direction: column; align-items: center; gap: 4px; padding: 18px 44px; border-radius: 28px; background: linear-gradient(180deg, #fff1c6, var(--gold)); color: #1b1406; box-shadow: 0 20px 60px rgba(0,0,0,.45); }
+.tie-banner small { font-weight: 800; letter-spacing: .24em; text-transform: uppercase; font-size: 18px; opacity: .75; }
+.tie-banner b { font-family: var(--font-d); font-size: 56px; letter-spacing: -0.03em; }
 .c-right .hint { white-space: pre-line; }
 
 /* ===== AURORA theme: keynote polish + northern lights ===== */

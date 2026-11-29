@@ -24,7 +24,9 @@ export default function App({ engine, view }: { engine: Engine; view: 'host' | '
   // Every open gets a fresh id so a re-opened modal never reuses a stale (exiting) instance.
   // flushSync: the input must exist and hold focus before the host's next keystroke lands.
   const setModal = useCallback((m: Modal) => flushSync(() => setModalRaw(m && { ...m, id: Date.now() + Math.random() })), [])
-  const [present, setPresent] = useState(view === 'stage')
+  // Present mode survives a reload (in one-laptop mode the projector IS this screen).
+  const [present, setPresentRaw] = useState(() => { try { return view === 'stage' || sessionStorage.getItem('gamenight:present') === '1' } catch { return view === 'stage' } })
+  const setPresent = useCallback((f: (p: boolean) => boolean) => setPresentRaw((p) => { const v = f(p); try { sessionStorage.setItem('gamenight:present', v ? '1' : '0') } catch { /* ignore */ } return v }), [])
   const [peek, setPeek] = useState(false)
   const [muted, setMute] = useState(false)
   const [stageOpen, setStageOpen] = useState(false)
@@ -64,6 +66,7 @@ export default function App({ engine, view }: { engine: Engine; view: 'host' | '
 
   /* ---------------- keyboard ---------------- */
   const peekRef = useRef(false)
+  const lastAdvance = useRef(-Infinity)
   peekRef.current = peek
   const stateRef = useRef({ snap, modal, cmd, fire })
   stateRef.current = { snap, modal, cmd, fire }
@@ -81,7 +84,11 @@ export default function App({ engine, view }: { engine: Engine; view: 'host' | '
       if (c === 'ctrl+k' || c === '/') return go(cmd.palette)
       if (c === 'ctrl+z') return go(cmd.back)
       if (e.ctrlKey || e.metaKey || e.altKey) return
-      if (ADVANCE.has(c)) { const p = snap.actions.find((a) => a.primary); return go(() => (p?.prompt ? fire(p) : cmd.advance())) }
+      if (ADVANCE.has(c)) {
+        // A clicker double-tap must not hand out a free point: ignore a second 'next' within 350 ms.
+        const t = performance.now(); if (t - lastAdvance.current < 350) return go(() => {}); lastAdvance.current = t
+        const p = snap.actions.find((a) => a.primary); return go(() => (p?.prompt ? fire(p) : cmd.advance()))
+      }
       if (BACK.has(c)) return go(cmd.back)
       const a = matchAction(snap.actions, c)
       if (a) return go(() => fire(a))
@@ -89,21 +96,23 @@ export default function App({ engine, view }: { engine: Engine; view: 'host' | '
       switch (c) {
         case '[': return go(() => cmd.goto(snap.cursor - 1))
         case ']': return go(() => cmd.goto(snap.cursor + 1))
-        case 'home': return go(() => cmd.goto(0))
-        case 'end': return go(() => cmd.goto(snap.segments.length - 1))
+        // Big jumps need Shift so a stray key can't skip the night.
+        case 'shift+home': return go(() => cmd.goto(0))
+        case 'shift+end': return go(() => cmd.goto(snap.segments.length - 1))
         case 'tab': case 's': return go(cmd.board)
         case 'b': case '.': return go(cmd.black)
-        case 'p': case 'c': return go(cmd.present)
+        // Entering present is one key; LEAVING it needs Shift (a stray C won't show your notes to the room).
+        case 'p': return go(() => setPresent(() => true))
+        case 'shift+p': case 'shift+c': return go(() => setPresent(() => false))
         case 'h': return go(() => setPeek((v) => !v))
         case 'o': return go(cmd.popout)
         case 'f': return go(() => { if (document.fullscreenElement) void document.exitFullscreen(); else void document.documentElement.requestFullscreen?.() })
         case 'm': return go(cmd.mute)
         case 'g': return go(cmd.winner)
         case '?': case 'shift+?': case 'shift+/': return go(cmd.help)
-        case 'q': return go(() => cmd.nudge(t0, 1))
-        case 'shift+q': return go(() => cmd.nudge(t0, -1))
-        case 'w': return go(() => cmd.nudge(t1, 1))
-        case 'shift+w': return go(() => cmd.nudge(t1, -1))
+        // Team wins move every family's score: Shift required (a kid mashing Q/W does nothing).
+        case 'shift+q': return go(() => cmd.nudge(t0, 1))
+        case 'shift+w': return go(() => cmd.nudge(t1, 1))
         case 't': return go(() => cmd.timer('toggle'))
         case 'shift+t': return go(() => cmd.timer('reset'))
         case 'r': return go(cmd.cue)
