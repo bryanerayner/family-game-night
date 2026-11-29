@@ -163,6 +163,16 @@ Object.assign(segments, {
     { q: 'What animals pull Santa’s sleigh?', a: 'Reindeer' }, { q: 'How many legs does a reindeer have?', a: 'Four' },
     { q: 'What do snowmen often have for a nose?', a: 'A carrot' }, { q: 'What can you build out of gingerbread?', a: 'A gingerbread house (or a gingerbread man!)' },
     { q: 'Who was born in Bethlehem on the first Christmas?', a: 'Baby Jesus' }, { q: 'What shape is a candy cane?', a: 'Like a hook (or the letter J)' } ] }] },
+  'christmas-scripture': { type: 'quiz', kind: 'sit', title: 'Finish the Christmas verse', emoji: '📖', minutes: 3, mode: 'rotate', optional: true, eyebrow: 'Family trivia · finish the verse (KJV)', heading: 'Finish the Christmas Verse', perCorrect: 1, notes: 'King James wording. Accept modern translations’ equivalents (e.g. “peace to those on whom his favor rests”).', rounds: [{ questions: [
+    { q: '“For unto us a child is born, unto us a son is…” (Isaiah 9:6)', a: '…given' }, { q: '“Glory to God in the highest, and on earth…” (Luke 2:14)', a: '…peace, good will toward men' },
+    { q: '“Fear not: for, behold, I bring you good tidings of great…” (Luke 2:10)', a: '…joy' }, { q: '“Behold, a virgin shall conceive, and bear a son, and shall call his name…” (Isaiah 7:14)', a: '…Immanuel' },
+    { q: '“And the Word was made flesh, and dwelt…” (John 1:14)', a: '…among us' }, { q: '“Wonderful, Counsellor, The mighty God, The everlasting Father, The Prince of…” (Isaiah 9:6)', a: '…Peace' },
+    { q: '“But Mary kept all these things, and pondered them in her…” (Luke 2:19)', a: '…heart' }, { q: '“For God so loved the world, that he gave his only begotten…” (John 3:16)', a: '…Son' } ] }] },
+  'santa-names': { type: 'quiz', kind: 'sit', title: 'Santa around the world', emoji: '🎅', minutes: 3, mode: 'rotate', optional: true, eyebrow: 'Family trivia · who brings the gifts?', heading: 'Santa Around the World', perCorrect: 1, notes: 'Accept close pronunciations.', rounds: [{ questions: [
+    { q: 'In Britain, Santa is traditionally called…?', a: 'Father Christmas' }, { q: 'What do French children call Santa?', a: 'Père Noël' },
+    { q: 'In Brazil, Santa is called…?', a: 'Papai Noel' }, { q: 'Russia’s “Grandfather Frost” is called what in Russian?', a: 'Ded Moroz' },
+    { q: 'In Spain and much of Latin America, who bring gifts on January 6?', a: 'The Three Kings (los Reyes Magos)' }, { q: 'In Sweden, what gnome-like figure brings the presents?', a: 'Tomte (Jultomten)' },
+    { q: 'In parts of Germany, which gift-bringer’s name means “Christ Child”?', a: 'The Christkind' }, { q: 'The name “Santa Claus” comes from which saint?', a: 'St. Nicholas (Dutch “Sinterklaas”)' } ] }] },
   'prize-ceremony': { type: 'ceremony', kind: 'finale', title: 'Prize ceremony', emoji: '🎁', minutes: 6, eyebrow: 'Thank you for playing!', heading: 'The Prize Ceremony', strategy: 'everyone', prizes: [{ amount: 50, count: 1 }, { amount: 25, count: 3 }, { amount: 10, count: 5 }], notes: 'Nine gift cards, revealed smallest to biggest; the $50 Family of the Night is last. Every family takes at least one home. Space reveals each card: hand it over as it flips (no envelopes needed). Before the first reveal, J changes the plan (Everybody Wins, Podium, Spotlight). A host’s-choice card (Good Sport…) waits face-down: Space, type the person’s name, Enter. Dead-even tie: read the sudden-death question on screen, press the number of the family that answers first (C = coin flip).' },
   goodnight: { type: 'hero', kind: 'info', title: 'Goodnight', emoji: '🌟', minutes: 2, eyebrow: 'Thanks for coming', heading: 'Merry Christmas!', lede: '“For unto us a child is born, unto us a son is given.”', footnote: 'Isaiah 9:6', notes: 'Thank the helpers and whoever brought cookies. Invite everyone to one last hot chocolate and ask for hands to put the chairs back.' },
 })
@@ -227,6 +237,7 @@ const variants = [
       'by-the-numbers', 'reindeer-trivia', 'kids-trivia-2',
       'home-alone-trivia', 'finish-the-carol', rem(3),
       'carol-stories', 'movie-characters', 'kids-trivia-3', rem(4),
+      'christmas-scripture', 'santa-names',
       'grownups-trivia', 'pass-the-present',
       'board', 'awards', 'prize-ceremony', 'goodnight',
     ],
