@@ -198,6 +198,11 @@ Object.assign(segments, {
     { q: 'The first commercial Christmas card was printed in 1843 in which country?', a: 'England (Britain)' }, { q: 'Tinsel was first made from strands of which metal?', a: 'Silver' },
     { q: 'Christmas became a U.S. federal holiday in which year: 1870 or 1950?', a: '1870' }, { q: 'Nuremberg’s famous Christmas market is in which country?', a: 'Germany' },
     { q: 'What color are mistletoe berries?', a: 'White' }, { q: 'Which store founder, F. W. ___, began selling German glass ornaments in America in the 1880s?', a: 'Woolworth' } ] }] },
+  'church-calendar': { type: 'quiz', kind: 'sit', title: 'The church calendar at Christmas', emoji: '🕯️', minutes: 3, mode: 'rotate', optional: true, eyebrow: 'Family trivia · Advent to Epiphany', heading: 'The Church Calendar at Christmas', perCorrect: 1, notes: 'Traditions vary by church; accept reasonable answers (e.g. blue for Advent).', rounds: [{ questions: [
+    { q: 'The word “Advent” comes from Latin for what?', a: 'Coming (arrival)' }, { q: 'Which color do many churches use during Advent?', a: 'Purple (or blue)' },
+    { q: 'Which candle in the Advent wreath is lit on Christmas?', a: 'The Christ candle (the white one in the middle)' }, { q: 'The pink candle’s Sunday is called Gaudete. What does “Gaudete” mean?', a: 'Rejoice' },
+    { q: 'What feast on January 6 remembers the wise men’s visit?', a: 'Epiphany' }, { q: 'From Christmas Day to Epiphany, how many days of Christmas are there?', a: '12' },
+    { q: 'In “Xmas”, the X stands for which Greek letter, the first letter of “Christ”?', a: 'Chi' }, { q: 'The word “Noel” comes from the Latin for what?', a: 'Birth (natalis)' } ] }] },
   'prize-ceremony': { type: 'ceremony', kind: 'finale', title: 'Prize ceremony', emoji: '🎁', minutes: 6, eyebrow: 'Thank you for playing!', heading: 'The Prize Ceremony', strategy: 'everyone', prizes: [{ amount: 50, count: 1 }, { amount: 25, count: 3 }, { amount: 10, count: 5 }], notes: 'Nine gift cards, revealed smallest to biggest; the $50 Family of the Night is last. Every family takes at least one home. Space reveals each card: hand it over as it flips (no envelopes needed). Before the first reveal, J changes the plan (Everybody Wins, Podium, Spotlight). A host’s-choice card (Good Sport…) waits face-down: Space, type the person’s name, Enter. Dead-even tie: read the sudden-death question on screen, press the number of the family that answers first (C = coin flip).' },
   goodnight: { type: 'hero', kind: 'info', title: 'Goodnight', emoji: '🌟', minutes: 2, eyebrow: 'Thanks for coming', heading: 'Merry Christmas!', lede: '“For unto us a child is born, unto us a son is given.”', footnote: 'Isaiah 9:6', notes: 'Thank the helpers and whoever brought cookies. Invite everyone to one last hot chocolate and ask for hands to put the chairs back.' },
 })
@@ -264,7 +269,7 @@ const variants = [
       'carol-stories', 'movie-characters', rem(4), 'pop-the-wrap',
       'kids-trivia-3', 'christmas-scripture', rem(5),
       'santa-names', 'christmas-treats', rem(6), 'let-there-be-light',
-      'christmas-music', 'christmas-people', rem(7), 'winter-wonders', 'tradition-origins',
+      'christmas-music', 'christmas-people', rem(7), 'winter-wonders', 'tradition-origins', 'church-calendar',
       'grownups-trivia', 'pass-the-present',
       'board', 'awards', 'prize-ceremony', 'goodnight',
     ],
