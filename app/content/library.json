@@ -2734,6 +2734,57 @@
         }
       ]
     },
+    "more-movies": {
+      "type": "quiz",
+      "kind": "sit",
+      "title": "More Christmas movies",
+      "emoji": "🎞️",
+      "minutes": 3,
+      "mode": "rotate",
+      "optional": true,
+      "eyebrow": "Family trivia · movie night",
+      "heading": "More Christmas Movies",
+      "perCorrect": 1,
+      "notes": "Family films old and new. Accept close answers.",
+      "rounds": [
+        {
+          "questions": [
+            {
+              "q": "In “Elf”, how does baby Buddy end up at the North Pole?",
+              "a": "He crawls into Santa’s sack"
+            },
+            {
+              "q": "In “Elf”, what is the name of the store where Buddy works?",
+              "a": "Gimbels"
+            },
+            {
+              "q": "In “The Muppet Christmas Carol”, who plays Bob Cratchit?",
+              "a": "Kermit the Frog"
+            },
+            {
+              "q": "In “Mickey’s Christmas Carol”, which duck plays Scrooge?",
+              "a": "Scrooge McDuck"
+            },
+            {
+              "q": "In “Arthur Christmas”, who is Arthur?",
+              "a": "Santa’s (younger) son"
+            },
+            {
+              "q": "In “Klaus”, what job is Jesper sent to do in a cold town?",
+              "a": "Postman (mail carrier)"
+            },
+            {
+              "q": "In “Jingle All the Way”, which sold-out action figure does Dad hunt for?",
+              "a": "Turbo-Man"
+            },
+            {
+              "q": "In “The Year Without a Santa Claus”, which two brothers control the weather?",
+              "a": "Heat Miser and Snow Miser"
+            }
+          ]
+        }
+      ]
+    },
     "prize-ceremony": {
       "type": "ceremony",
       "kind": "finale",
