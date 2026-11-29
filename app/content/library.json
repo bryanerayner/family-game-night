@@ -2322,6 +2322,57 @@
         }
       ]
     },
+    "gifts-of-christmas": {
+      "type": "quiz",
+      "kind": "sit",
+      "title": "Gifts & giving",
+      "emoji": "💝",
+      "minutes": 3,
+      "mode": "rotate",
+      "optional": true,
+      "eyebrow": "Family trivia · the spirit of giving",
+      "heading": "Gifts & Giving",
+      "perCorrect": 1,
+      "notes": "Warm round for mixed ages. Accept close answers.",
+      "rounds": [
+        {
+          "questions": [
+            {
+              "q": "Finish the verse: “It is more blessed to give than to…” (Acts 20:35)",
+              "a": "…receive"
+            },
+            {
+              "q": "In O. Henry’s story “The Gift of the Magi”, what does Della sell to buy Jim’s present?",
+              "a": "Her hair"
+            },
+            {
+              "q": "In the carol “In the Bleak Midwinter”, what does the singer say they can give Him?",
+              "a": "My heart"
+            },
+            {
+              "q": "Which boy in the carol plays his drum for baby Jesus because he has no gift?",
+              "a": "The Little Drummer Boy"
+            },
+            {
+              "q": "Which charity is famous for its red kettles and bell-ringers at Christmas?",
+              "a": "The Salvation Army"
+            },
+            {
+              "q": "What do we call the day after Christmas, traditionally for giving to those in need?",
+              "a": "Boxing Day"
+            },
+            {
+              "q": "In “A Christmas Carol”, which boy does Scrooge send to buy the prize turkey?",
+              "a": "A boy in the street (he calls him a “remarkable boy”)"
+            },
+            {
+              "q": "Which saint was known for secretly giving gold to help a poor family?",
+              "a": "St. Nicholas"
+            }
+          ]
+        }
+      ]
+    },
     "prize-ceremony": {
       "type": "ceremony",
       "kind": "finale",
