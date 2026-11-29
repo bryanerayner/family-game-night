@@ -359,3 +359,103 @@ textarea.input { min-height: 180px; resize: vertical; font-size: 16px; }
 .clip-tuner { background: #1c1430; border: 1px solid #5d4aa8; }
 .clip-tuner .row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
 .clip-tuner .t { font-family: ui-monospace, Menlo, monospace; font-size: 13px; color: #cfc6ff; }
+
+/* =====================================================================
+   KEYNOTE PASS: one crisp typeface, velvet depth, frosted glass, soft light.
+   Overrides the playful base styles above; scoped to the projector stage.
+   ===================================================================== */
+.stage {
+  --font-d: 'Inter Variable', 'SF Pro Display', -apple-system, 'Segoe UI', system-ui, sans-serif;
+  --font-b: 'Inter Variable', 'SF Pro Text', -apple-system, 'Segoe UI', system-ui, sans-serif;
+  --champagne: #f4e3b8;
+  --gold: #e8c26a;
+  --gold2: #fff1c9;
+  --red: #e5484d;
+  --blue: #4c8dff;
+  --ink: #0d1411;
+  --glass: linear-gradient(180deg, rgba(255,255,255,.11), rgba(255,255,255,.035));
+  --glass-line: rgba(255,255,255,.14);
+  --lift: 0 40px 90px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.16);
+  font-family: var(--font-b);
+  background:
+    radial-gradient(1300px 900px at 12% -10%, rgba(30,110,78,.55), transparent 60%),
+    radial-gradient(1100px 800px at 100% 110%, rgba(120,24,36,.45), transparent 60%),
+    radial-gradient(900px 600px at 60% 40%, rgba(10,40,30,.6), transparent 70%),
+    #030806;
+}
+.stage::after { box-shadow: inset 0 0 260px rgba(0,0,0,.7); }
+.bokeh { position: absolute; inset: 0; pointer-events: none; filter: blur(2px); }
+.lights { display: none; }
+
+/* type */
+.stage .h1, .stage .h2, .stage .phase-banner, .stage .big-clock, .stage .rem .who { font-family: var(--font-d); font-weight: 800; letter-spacing: -0.045em; text-shadow: none; }
+.stage .h1 { font-size: 184px; line-height: .92; background: linear-gradient(180deg, #ffffff 35%, var(--champagne)); -webkit-background-clip: text; background-clip: text; color: transparent; padding-bottom: .06em; }
+.stage .h2 { font-size: 100px; letter-spacing: -0.04em; background: linear-gradient(180deg, #fff 40%, #e9e1cc); -webkit-background-clip: text; background-clip: text; color: transparent; padding-bottom: .05em; }
+.stage .h2 .gold { -webkit-text-fill-color: var(--gold); }
+.stage .eyebrow { font-family: var(--font-b); font-weight: 650; font-size: 24px; letter-spacing: .32em; color: var(--champagne); opacity: .9; }
+.stage .lede { font-family: var(--font-b); font-weight: 450; letter-spacing: -0.015em; color: rgba(255,255,255,.72); }
+.stage .hero .foot { font-weight: 550; color: rgba(255,255,255,.62); letter-spacing: -0.01em; }
+.stage .orn { opacity: .55; filter: blur(.5px) drop-shadow(0 20px 30px rgba(0,0,0,.5)); }
+
+/* frosted glass surfaces */
+.stage .card, .stage .q-card, .stage .tile, .stage .award, .stage .reel-box, .stage .stat, .stage .ring-table, .stage .st-row, .stage .vs-mid {
+  background: var(--glass); color: #fff; border: 1px solid var(--glass-line);
+  backdrop-filter: blur(28px) saturate(150%); -webkit-backdrop-filter: blur(28px) saturate(150%);
+  box-shadow: var(--lift);
+}
+.stage .card .label, .stage .award .label { color: var(--champagne); letter-spacing: .28em; font-weight: 700; font-size: 22px; }
+.stage .card .big, .stage .card .title { color: #fff; letter-spacing: -0.025em; font-weight: 750; }
+.stage .card .text, .stage .award .pz, .stage .tile .un, .stage .ring-table .u { color: rgba(255,255,255,.62); }
+.stage .q-card { border-radius: 44px; }
+.stage .q-text { color: #fff; font-weight: 700; letter-spacing: -0.03em; }
+.stage .q-ans, .stage .award .nm, .stage .tile .ct, .stage .ring-table .n, .stage .stat b { background: linear-gradient(180deg, #fff7dd, var(--gold)); -webkit-background-clip: text; background-clip: text; color: transparent; font-weight: 800; letter-spacing: -0.04em; }
+.stage .tile { border-top: 1px solid var(--glass-line); box-shadow: var(--lift), inset 0 6px 0 var(--t); }
+.stage .tile .nm { color: #fff; letter-spacing: -0.02em; font-weight: 750; }
+.stage .tile.win { outline: 2px solid var(--gold); box-shadow: 0 0 0 8px rgba(232,194,106,.18), 0 40px 120px rgba(232,194,106,.35), inset 0 6px 0 var(--t); }
+.stage .tile .key { background: rgba(255,255,255,.14); color: #fff; border: 1px solid var(--glass-line); backdrop-filter: blur(10px); font-family: var(--font-b); font-weight: 700; }
+.stage .step { font-weight: 650; letter-spacing: -0.02em; }
+.stage .step i { background: linear-gradient(180deg, #fff3d0, var(--gold)); box-shadow: 0 12px 30px rgba(232,194,106,.35); font-family: var(--font-b); font-weight: 800; }
+
+/* pills, banners, chips: soft light instead of hard cartoon shadows */
+.stage .banner, .stage .st-headline, .stage .prize, .stage .toast, .stage .q-round, .stage .pts-badge, .stage .pill, .stage .tile .rank, .stage .tile .pts, .stage .timer-chip {
+  font-family: var(--font-b); font-weight: 750; letter-spacing: -0.02em;
+  box-shadow: 0 18px 50px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.35);
+}
+.stage .banner, .stage .st-headline, .stage .prize, .stage .toast { background: linear-gradient(180deg, #fff1c6, var(--gold)); color: #1b1406; border-radius: 999px; }
+.stage .q-round { background: rgba(229,72,77,.9); }
+.stage .turn-chip, .stage .buzz-banner, .stage .fam-pop { font-family: var(--font-b); font-weight: 750; letter-spacing: -0.025em; box-shadow: 0 24px 70px rgba(0,0,0,.45), 0 0 120px color-mix(in oklab, var(--t) 55%, transparent), inset 0 1px 0 rgba(255,255,255,.35); }
+.stage .turn-chip .av, .stage .avatar, .stage .seat, .stage .fam-chip .av { background: rgba(255,255,255,.92); }
+.stage .seat { box-shadow: 0 14px 30px rgba(0,0,0,.4); }
+.stage .layer { box-shadow: none; border-radius: 12px; }
+.stage .timer-chip { background: rgba(255,255,255,.92); }
+
+/* team panels: lit velvet */
+.stage .team-panel { box-shadow: 0 50px 120px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.25); background: radial-gradient(900px 500px at 20% 0%, color-mix(in oklab, var(--t) 80%, white 15%), color-mix(in oklab, var(--t) 55%, black) 75%); }
+.stage .team-panel h3 { font-family: var(--font-d); font-weight: 800; letter-spacing: -0.045em; }
+.stage .vs-side { background: radial-gradient(800px 600px at 50% 0%, color-mix(in oklab, var(--t) 75%, white 10%), color-mix(in oklab, var(--t) 45%, black) 80%); }
+.stage .vs-side .nm { font-family: var(--font-d); font-weight: 800; letter-spacing: -0.04em; }
+
+/* HUD: a slim glass bar */
+.stage .hud { height: 140px; background: linear-gradient(0deg, rgba(3,8,6,.88), rgba(3,8,6,.55)); border-top: 1px solid rgba(255,255,255,.1); backdrop-filter: blur(20px); }
+.stage .hud-team::before { opacity: .45; }
+.stage .hud-name { font-family: var(--font-b); font-weight: 600; letter-spacing: -0.01em; font-size: 28px; color: rgba(255,255,255,.8); }
+.stage .hud-score { font-family: var(--font-d); font-weight: 800; letter-spacing: -0.05em; font-size: 88px; text-shadow: none; }
+.stage .hud-mid small { font-family: var(--font-b); letter-spacing: .3em; font-weight: 650; color: var(--champagne); opacity: .85; }
+.stage .hud-mid b { font-family: var(--font-b); font-weight: 650; letter-spacing: -0.015em; }
+.stage .hud-lead { font-family: var(--font-b); font-weight: 650; color: var(--champagne); }
+.stage .pop { font-family: var(--font-d); font-weight: 800; letter-spacing: -0.04em; text-shadow: 0 10px 40px rgba(0,0,0,.5); }
+
+/* standings: glass rows with a team glow */
+.stage .st-row { background: linear-gradient(90deg, color-mix(in oklab, var(--t) 22%, transparent), rgba(255,255,255,.05)); border: 1px solid var(--glass-line); box-shadow: var(--lift), inset 6px 0 0 var(--t); border-radius: 28px; }
+.stage .st-row .nm { font-family: var(--font-d); font-weight: 750; letter-spacing: -0.03em; }
+.stage .st-row .pts { font-family: var(--font-d); font-weight: 800; letter-spacing: -0.05em; text-shadow: none; }
+.stage .st-row.lead { background: linear-gradient(90deg, rgba(232,194,106,.32), rgba(232,194,106,.08)); border-color: rgba(232,194,106,.6); box-shadow: 0 0 0 6px rgba(232,194,106,.12), 0 40px 120px rgba(232,194,106,.3), inset 6px 0 0 var(--gold); }
+.stage .track { background: rgba(255,255,255,.08); height: 10px; }
+.stage .fill { background: linear-gradient(90deg, color-mix(in oklab, var(--t) 80%, white 10%), #fff); box-shadow: 0 0 18px color-mix(in oklab, var(--t) 70%, transparent); }
+.stage .st-row.lead .fill { background: linear-gradient(90deg, var(--gold), #fff6da); }
+.stage .bauble b { font-family: var(--font-d); font-weight: 800; letter-spacing: -0.05em; }
+.stage .bauble small, .stage .bauble .vs { font-family: var(--font-b); font-weight: 650; }
+.stage .new-leader { font-family: var(--font-d); font-weight: 800; letter-spacing: -0.045em; background: linear-gradient(180deg, #fff6d8, var(--gold)); box-shadow: 0 30px 90px rgba(0,0,0,.45), 0 0 160px rgba(232,194,106,.6); border-radius: 36px; }
+.stage .st-row .gain { background: #30c46b; box-shadow: 0 10px 30px rgba(48,196,107,.45); font-family: var(--font-b); font-weight: 800; }
+.stage .st-row .climb { font-family: var(--font-b); font-weight: 800; box-shadow: 0 10px 30px rgba(0,0,0,.3); }
+@media (prefers-reduced-motion: reduce) { .stage .bokeh { display: none; } }

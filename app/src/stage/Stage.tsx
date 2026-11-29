@@ -7,7 +7,7 @@ import { playSfx } from '../lib/sfx'
 import * as B from '../scenes/basic'
 import * as G from '../scenes/games'
 import { Standings } from '../scenes/standings'
-import { Lights, Snow } from './Backdrop'
+import { Bokeh, Snow } from './Backdrop'
 import { AudibleCtx, SnapCtx } from './ctx'
 import { Hud } from './Hud'
 
@@ -85,10 +85,10 @@ export function Stage({ snap, overlay, audible = true }: { snap: Snapshot; overl
     <SnapCtx.Provider value={snap}><AudibleCtx.Provider value={audible}>
       <div className="stage-fit" ref={ref} data-testid="stage">
         <motion.div className="stage" style={{ scale }}>
+          <Bokeh />
           <Snow />
-          <Lights />
           <AnimatePresence mode="wait">
-            <motion.div key={`${snap.cursor}-${snap.scene.type}`} style={{ position: 'absolute', inset: 0 }} initial={{ opacity: 0, x: 80 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -80 }} transition={{ duration: 0.28 }}>
+            <motion.div key={`${snap.cursor}-${snap.scene.type}`} style={{ position: 'absolute', inset: 0 }} initial={{ opacity: 0, scale: 1.03, filter: 'blur(14px)' }} animate={{ opacity: 1, scale: 1, filter: 'blur(0px)' }} exit={{ opacity: 0, scale: 0.985, filter: 'blur(10px)' }} transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}>
               <motion.div key={shake} style={{ position: 'absolute', inset: 0 }} animate={shake ? { x: [0, -24, 24, -16, 16, 0] } : undefined} transition={{ duration: 0.4 }}>
                 <SceneView scene={snap.scene} audible={audible} />
               </motion.div>

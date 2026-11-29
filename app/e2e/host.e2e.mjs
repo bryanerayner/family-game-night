@@ -10,7 +10,7 @@ const URL = `http://127.0.0.1:${PORT}/`
 let server, browser, ctx, page, errors
 
 before(async () => {
-  server = spawn('npx', ['vite', '--port', String(PORT), '--host', '127.0.0.1', '--strictPort'], { stdio: 'ignore' })
+  server = spawn('node_modules/.bin/vite', ['--port', String(PORT), '--host', '127.0.0.1', '--strictPort'], { stdio: 'ignore' })
   for (let i = 0; i < 80; i++) { try { if ((await fetch(URL)).ok) break } catch { /* wait */ } await new Promise((r) => setTimeout(r, 250)) }
   browser = await chromium.launch()
 })
