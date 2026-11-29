@@ -119,7 +119,8 @@ export function Heat({ s }: { s: HeatScene }) {
       <h2 className="h2" style={{ marginBottom: 10 }}>{s.title}{s.round && <span className="gold"> · {s.round}</span>}</h2>
       {s.banner && (() => {
         const [head, sub] = s.phase === 'result' ? s.banner.split(/ (?=\+\d)/) : [s.banner]
-        return <motion.div key={s.banner} className="banner" style={live ? { background: 'var(--red)', color: '#fff' } : undefined} {...pop}>{head}{sub && <small className="banner-sub">{sub}</small>}</motion.div>
+        const fit = head.length > 44 ? 50 : head.length > 36 ? 60 : head.length > 28 ? 70 : undefined
+        return <motion.div key={s.banner} className={`banner ${sub ? 'two' : ''}`} style={{ ...(live ? { background: 'var(--red)', color: '#fff' } : {}), ...(fit ? { fontSize: fit } : {}) }} {...pop}><span className="banner-head">{head}</span>{sub && <small className="banner-sub">{sub}</small>}</motion.div>
       })()}
       {live && s.endsAt && <div style={{ position: 'absolute', top: 100, right: 130 }}><Countdown endsAt={s.endsAt} /></div>}
       {n === 0 && IDLE[s.phase] && <p className="lede" style={{ marginTop: 40 }}>{IDLE[s.phase]}</p>}

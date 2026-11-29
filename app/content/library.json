@@ -852,8 +852,8 @@
       "eyebrow": "Check your name tag",
       "heading": "Tonight’s teams",
       "blurbs": {
-        "reindeer": "Red name tags · this side of the room",
-        "snow-leopards": "Blue name tags · that side of the room"
+        "reindeer": "Red name tags · this side",
+        "snow-leopards": "Blue name tags · that side"
       },
       "notes": "Have each team cheer when their name is called. Point to which side of the circle each team sits on."
     },

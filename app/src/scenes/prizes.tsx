@@ -17,7 +17,7 @@ function GiftCard({ card, big = false, closed = false }: { card: PrizeCard; big?
       <div className="gift-top"><span className="gift-amt">${card.amount}</span><span className="gift-bow">🎀</span></div>
       <div className="gift-title">{card.title}</div>
       <div className="gift-who" data-testid={closed ? 'gift-closed' : 'gift-who'} style={{ fontSize: closed ? 64 : fit }}>{closed ? '🥁 …' : who}</div>
-      <div className="gift-why">{closed ? 'And it goes to…' : card.hostPick ? (card.who ? `Host’s choice · ${card.title}` : '🤫 Who will it be…?') : card.reason}</div>
+      <div className="gift-why">{closed ? (card.hostPick && !card.who ? 'And it goes to… (host, type the name)' : 'And it goes to…') : card.hostPick ? (card.who ? `Host’s choice · ${card.title}` : '🤫 Who will it be…?') : card.reason}</div>
     </div>
   )
 }
@@ -26,21 +26,23 @@ function GiftCard({ card, big = false, closed = false }: { card: PrizeCard; big?
 function Reveal({ card, step, grand }: { card: PrizeCard; step: number; grand: boolean }) {
   const audible = useAudible()
   const snap = useSnap()
-  const [open, setOpen] = useState(false)
+  const [held, setHeld] = useState(false)
+  // A host's-choice card stays face-down ("And it goes to…") until the host types the name, THEN it flips.
+  const open = held && (!card.hostPick || !!card.who)
   useEffect(() => {
-    setOpen(false)
-    const t = setTimeout(() => {
-      setOpen(true)
-      if (!audible) return
+    setHeld(false)
+    const t = setTimeout(() => setHeld(true), grand ? 2500 : 1100)
+    return () => clearTimeout(t)
+  }, [step, grand])
+  useEffect(() => {
+    if (!open || !audible) return
       playSfx(grand ? 'win' : 'ding')
       const team = snap.show.teams.find((x) => x.id === card.team)
       const colors = grand ? ['#ffd45e', '#fff1c6', '#e8c26a', '#ffffff'] : team ? [team.color, '#ffd45e', '#ffffff'] : undefined
       void confetti({ particleCount: grand ? 260 : 110, spread: grand ? 120 : 80, startVelocity: grand ? 55 : 40, origin: { x: 0.36, y: 0.55 }, colors })
       if (grand) [250, 600].forEach((ms) => setTimeout(() => { void confetti({ particleCount: 160, angle: 60, spread: 80, origin: { x: 0, y: 0.7 }, colors }); void confetti({ particleCount: 160, angle: 120, spread: 80, origin: { x: 1, y: 0.7 }, colors }) }, ms))
-    }, grand ? 2500 : 1100)
-    return () => clearTimeout(t)
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [step])
+  }, [open])
   return (
     <AnimatePresence mode="wait">
       <motion.div key={open ? 'open' : 'closed'} data-testid={open ? 'gift-open' : undefined}
@@ -75,7 +77,7 @@ export function Prizes({ s }: { s: PrizesScene }) {
             })}
           </div>
           <motion.p className="lede" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.6 }}>{s.total} gift cards · ${s.totalValue} · every family takes one home</motion.p>
-          <AnimatePresence>
+          <div className="tie-slot"><AnimatePresence>
             {!s.tie && s.settled && <motion.div key={s.settled} className={`tie-banner settled ${s.settling ? 'hero' : ''}`} data-testid="tie-settled" initial={{ scale: 0.5, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={spring}><b>{s.settled}</b>{s.settling && s.settledSub && <small>{s.settledSub}</small>}</motion.div>}
             {s.tie && (
               <motion.div key="tie" className="tie-banner" data-testid="tie-banner" initial={{ scale: 0.6, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0.8, opacity: 0 }} transition={spring}>
@@ -83,11 +85,11 @@ export function Prizes({ s }: { s: PrizesScene }) {
                 <b>{s.tie.join(' vs ')}</b>
               </motion.div>
             )}
-          </AnimatePresence>
+          </AnimatePresence></div>
         </div>
       ) : (
         <div className="prize-main">
-          <div className="prize-stage">
+          <div className={`prize-stage ${s.current && s.step === s.total ? 'grand-open' : ''}`}>
             <AnimatePresence mode="wait">
               {s.current && (
                 <motion.div key={`${s.step}`} exit={{ opacity: 0, scale: 0.9, x: 300, transition: { duration: 0.25 } }}>

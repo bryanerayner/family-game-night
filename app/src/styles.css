@@ -82,7 +82,7 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
 .team-panel .tp-head { display: flex; align-items: center; gap: 22px; }
 .team-panel .em { font-size: 110px; line-height: 1; flex: none; filter: drop-shadow(0 12px 14px rgba(0,0,0,.35)); }
 .team-panel h3 { font-family: var(--font-d); font-weight: 700; font-size: 76px; line-height: 1; white-space: nowrap; }
-.team-panel p { font-size: 44px; font-weight: 800; margin-top: 14px; opacity: .95; }
+.team-panel p { font-size: 44px; font-weight: 800; margin-top: 14px; opacity: .95; text-wrap: balance; }
 
 /* question */
 .q-wrap { flex: 1; display: flex; flex-direction: column; gap: 34px; min-height: 0; }
@@ -133,7 +133,7 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
 .col.win .prize { animation: pulse .7s infinite; }
 
 /* tally / heat / knockout cards */
-.tiles { display: grid; gap: 30px 26px; flex: 1; min-height: 0; align-content: start; grid-auto-rows: minmax(0, 300px); }
+.tiles { display: grid; gap: 30px 26px; flex: 1; min-height: 0; align-content: start; grid-auto-rows: minmax(min-content, 300px); }
 .tile { display: flex; flex-direction: column; justify-content: center; min-height: 0; --t: #888; position: relative; background: var(--cream); color: var(--ink); border-radius: 36px; padding: 22px 28px; text-align: center; box-shadow: 0 14px 0 rgba(0,0,0,.25); border-top: 18px solid var(--t); transition: all .5s var(--spring); }
 .tile .nm { font-family: var(--font-d); font-weight: 700; font-size: 56px; line-height: 1.05; }
 .tile .ct { font-family: var(--font-d); font-weight: 700; font-size: 150px; line-height: 1; color: var(--red); font-variant-numeric: tabular-nums; }
@@ -488,7 +488,9 @@ textarea.input { min-height: 180px; resize: vertical; font-size: 16px; }
 .gift::after { content: ''; position: absolute; top: 0; bottom: 0; right: 120px; width: 34px; background: linear-gradient(180deg, #d13d45, #a42630); opacity: .85; }
 .gift.mid { background: linear-gradient(135deg, #f2f6ff 0%, #c9d6ee 45%, #8ea3c8 100%); }
 .gift:not(.mid):not(.grand) { background: linear-gradient(135deg, #e9fff2 0%, #b6e6c9 45%, #5fae82 100%); }
-.gift.grand { box-shadow: 0 50px 140px rgba(0,0,0,.6), 0 0 0 1px rgba(255,255,255,.5) inset, 0 0 200px rgba(232,194,106,.7); }
+.gift.grand { box-shadow: 0 50px 140px rgba(0,0,0,.6), 0 0 0 1px rgba(255,255,255,.5) inset, 0 0 120px rgba(232,194,106,.55); }
+.prize-stage, .prize-main { overflow: visible; }
+.prize-stage.grand-open .prize-count { margin-top: 44px; }
 .gift > * { position: relative; z-index: 1; }
 .gift-top { display: flex; justify-content: space-between; align-items: flex-start; }
 .gift-amt { font-family: var(--font-d); font-weight: 800; font-size: 120px; line-height: .9; letter-spacing: -0.05em; }
@@ -511,7 +513,9 @@ textarea.input { min-height: 180px; resize: vertical; font-size: 16px; }
 .prize-list.dense { gap: 6px; }
 .yt { position: relative; }
 .yt-poster { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
-.banner-sub { display: block; font-size: 40px; opacity: .8; margin-top: 2px; }
+.banner .banner-head { white-space: nowrap; }
+.banner.two { padding: 10px 48px 14px; border-radius: 28px; }
+.banner-sub { display: block; font-size: 36px; opacity: .8; margin-top: 2px; }
 .reel-name { min-width: 520px; padding: 16px 36px; border-radius: 30px; background: rgba(255,255,255,.1); border: 2px solid rgba(255,255,255,.25); font-family: var(--font-d); font-weight: 750; font-size: 76px; letter-spacing: -0.02em; text-align: center; white-space: nowrap; }
 .reel-name.spin { opacity: .75; }
 .opened { flex: 1; min-height: 0; display: grid; place-items: center; position: relative; }
@@ -528,6 +532,7 @@ textarea.input { min-height: 180px; resize: vertical; font-size: 16px; }
 .prize-list.dense .fam { font-size: 22px; }
 .prize-list.dense .ttl { font-size: 12px; }
 .tie-banner { margin-top: 26px; display: inline-flex; flex-direction: column; align-items: center; gap: 4px; padding: 18px 44px; border-radius: 28px; background: linear-gradient(180deg, #fff1c6, var(--gold)); color: #1b1406; box-shadow: 0 20px 60px rgba(0,0,0,.45); }
+.tie-slot { min-height: 130px; display: grid; place-items: start center; }
 .tie-banner.hero { position: absolute; left: 0; right: 0; top: 380px; margin: 0 auto; width: fit-content; max-width: 90%; z-index: 9; padding: 34px 70px; text-align: center; }
 .tie-banner.hero b { font-size: 84px; }
 .tie-banner.hero small { font-size: 26px; letter-spacing: .12em; margin-top: 6px; }

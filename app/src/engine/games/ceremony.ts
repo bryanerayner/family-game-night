@@ -94,7 +94,7 @@ export const ceremony: GameModule<CeremonyDef, CeremonyState> = {
     const finished = st.step > plan.length
     const shown = Math.min(st.step, plan.length)
     return {
-      type: 'prizes', title: d.heading ?? d.title, tie: st.step === 0 && !st.settling ? ties(st, d, c)[0]?.names : undefined, tieStakes: st.step === 0 && ties(st, d, c)[0] ? `for the $${ties(st, d, c)[0].high} card` : undefined, settled: st.step === 0 ? st.settled : undefined, settledSub: st.step === 0 ? st.settledSub : undefined, settling: st.step === 0 && !!st.settling, closing: d.closing, eyebrow: d.eyebrow ?? 'Thank you for playing!',
+      type: 'prizes', title: d.heading ?? d.title, tie: st.step === 0 && !st.settling ? ties(st, d, c)[0]?.names : undefined, tieStakes: st.step === 0 && ties(st, d, c)[0] ? `for the $${ties(st, d, c)[0].high} card` : undefined, settled: st.step === 0 && st.settling ? st.settled : undefined, settledSub: st.step === 0 && st.settling ? st.settledSub : undefined, settling: st.step === 0 && !!st.settling, closing: d.closing, eyebrow: d.eyebrow ?? 'Thank you for playing!',
       plan: planName(st.strategy),
       step: st.step, total: plan.length, totalValue: plan.reduce((n, p) => n + p.amount, 0),
       current: !finished && shown >= 1 ? decorate(plan[shown - 1], c, st.picks[shown]) : undefined,
