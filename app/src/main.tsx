@@ -1,5 +1,6 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
+import '@fontsource-variable/inter/opsz.css'
 import '@fontsource/fredoka/latin-400.css'
 import '@fontsource/fredoka/latin-600.css'
 import '@fontsource/fredoka/latin-700.css'

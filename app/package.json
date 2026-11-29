@@ -12,10 +12,11 @@
     "test": "vitest run",
     "typecheck": "tsc -b",
     "import-catalog": "node scripts/import-catalog.mjs",
-    "e2e": "node --test e2e/host.e2e.mjs e2e/full-night.e2e.mjs e2e/offline.e2e.mjs",
+    "e2e": "node --test --test-concurrency=1 e2e/host.e2e.mjs e2e/full-night.e2e.mjs e2e/offline.e2e.mjs",
     "e2e:night": "node --test e2e/full-night.e2e.mjs"
   },
   "dependencies": {
+    "@fontsource-variable/inter": "^5.3.0",
     "@fontsource/fredoka": "^5.3.0",
     "@fontsource/nunito": "^5.3.0",
     "canvas-confetti": "^1.9.4",
