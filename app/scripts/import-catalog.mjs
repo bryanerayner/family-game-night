@@ -208,6 +208,11 @@ Object.assign(segments, {
     { q: 'What big white bear lives in the Arctic?', a: 'The polar bear' }, { q: 'What do polar bears mostly eat?', a: 'Seals' },
     { q: 'What color is a polar bear’s skin under its fur?', a: 'Black' }, { q: 'What is a baby seal called?', a: 'A pup' },
     { q: 'In North America, wild reindeer are called what?', a: 'Caribou' }, { q: 'Which white owl lives in the Arctic?', a: 'The snowy owl' } ] }] },
+  'around-the-house': { type: 'quiz', kind: 'sit', title: 'Around the house at Christmas', emoji: '🏠', minutes: 3, mode: 'rotate', optional: true, eyebrow: 'Family trivia · what’s it called?', heading: 'Around the House at Christmas', perCorrect: 1, notes: 'Easy-medium; good for mixed ages.', rounds: [{ questions: [
+    { q: 'What do we call the ring of evergreen hung on the front door?', a: 'A wreath' }, { q: 'What do we call a long rope of greenery draped along a banister or mantel?', a: 'A garland' },
+    { q: 'What is a nutcracker actually for?', a: 'Cracking nuts' }, { q: 'What do you call the calendar with a little door to open each day of December?', a: 'An Advent calendar' },
+    { q: 'What do you call the decorative knot of ribbon on top of a present?', a: 'A bow' }, { q: 'In Britain, what paper tube pops when pulled and has a paper crown inside?', a: 'A Christmas cracker' },
+    { q: 'What do you call an orange studded with cloves, hung for its smell?', a: 'A pomander' }, { q: 'What is the little scene of Mary, Joseph and baby Jesus set up at home called?', a: 'A nativity set (a crèche)' } ] }] },
   'prize-ceremony': { type: 'ceremony', kind: 'finale', title: 'Prize ceremony', emoji: '🎁', minutes: 6, eyebrow: 'Thank you for playing!', heading: 'The Prize Ceremony', strategy: 'everyone', prizes: [{ amount: 50, count: 1 }, { amount: 25, count: 3 }, { amount: 10, count: 5 }], notes: 'Nine gift cards, revealed smallest to biggest; the $50 Family of the Night is last. Every family takes at least one home. Space reveals each card: hand it over as it flips (no envelopes needed). Before the first reveal, J changes the plan (Everybody Wins, Podium, Spotlight). A host’s-choice card (Good Sport…) waits face-down: Space, type the person’s name, Enter. Dead-even tie: read the sudden-death question on screen, press the number of the family that answers first (C = coin flip).' },
   goodnight: { type: 'hero', kind: 'info', title: 'Goodnight', emoji: '🌟', minutes: 2, eyebrow: 'Thanks for coming', heading: 'Merry Christmas!', lede: '“For unto us a child is born, unto us a son is given.”', footnote: 'Isaiah 9:6', notes: 'Thank the helpers and whoever brought cookies. Invite everyone to one last hot chocolate and ask for hands to put the chairs back.' },
 })
@@ -274,7 +279,7 @@ const variants = [
       'carol-stories', 'movie-characters', rem(4), 'pop-the-wrap',
       'kids-trivia-3', 'christmas-scripture', rem(5),
       'santa-names', 'christmas-treats', rem(6), 'let-there-be-light',
-      'christmas-music', 'christmas-people', rem(7), 'winter-wonders', 'tradition-origins', 'church-calendar', 'polar-animals',
+      'christmas-music', 'christmas-people', rem(7), 'winter-wonders', 'tradition-origins', 'church-calendar', 'polar-animals', 'around-the-house',
       'grownups-trivia', 'pass-the-present',
       'board', 'awards', 'prize-ceremony', 'goodnight',
     ],
