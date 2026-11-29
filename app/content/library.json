@@ -2428,6 +2428,57 @@
         }
       ]
     },
+    "christmas-geography": {
+      "type": "quiz",
+      "kind": "sit",
+      "title": "Christmas geography",
+      "emoji": "🗺️",
+      "minutes": 3,
+      "mode": "rotate",
+      "optional": true,
+      "eyebrow": "Family trivia · where in the world?",
+      "heading": "Christmas Geography",
+      "perCorrect": 1,
+      "notes": "Grown-up-leaning. Accept close answers.",
+      "rounds": [
+        {
+          "questions": [
+            {
+              "q": "Bethlehem is a few miles south of which famous city?",
+              "a": "Jerusalem"
+            },
+            {
+              "q": "Nazareth, where Mary and Joseph lived, is in which region?",
+              "a": "Galilee"
+            },
+            {
+              "q": "The North Pole sits in the middle of which ocean?",
+              "a": "The Arctic Ocean"
+            },
+            {
+              "q": "Which U.S. state has a town called North Pole?",
+              "a": "Alaska"
+            },
+            {
+              "q": "There is a town called Santa Claus in which U.S. state?",
+              "a": "Indiana"
+            },
+            {
+              "q": "Lapland, where many say Santa lives, is mostly in which country?",
+              "a": "Finland"
+            },
+            {
+              "q": "Christmas Island in the Indian Ocean belongs to which country?",
+              "a": "Australia"
+            },
+            {
+              "q": "Which ocean surrounds Antarctica?",
+              "a": "The Southern Ocean"
+            }
+          ]
+        }
+      ]
+    },
     "prize-ceremony": {
       "type": "ceremony",
       "kind": "finale",
