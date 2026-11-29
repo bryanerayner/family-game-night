@@ -99,6 +99,7 @@ test('Remember Me: own family hidden; another family +1', async () => {
 
 test('clip tuner: paste a YouTube link onto a question (works even with YouTube unreachable)', async () => {
   await page.getByTestId('seg-kids-trivia').click()
+  await page.getByTestId('clip-summary').click()          // folded away by default (no video tonight)
   await page.getByTestId('clip-url').fill('https://youtu.be/dQw4w9WgXcQ'); await key('Enter')
   await page.locator('[data-testid=yt-thumb], [data-testid=yt-player]').first().waitFor()
 })

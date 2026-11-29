@@ -19,8 +19,9 @@ export function ClipTuner({ snap, d }: { snap: Snapshot; d: (c: Command) => void
   const live = ytLive.player && ytLive.clipKey === key
   const now = live ? t : null
   return (
-    <section className="panel clip-tuner" data-testid="clip-tuner">
-      <h2>🎬 YouTube clip for this question</h2>
+    // Video is off tonight: the tuner stays folded away unless this question actually has a clip.
+    <details className="panel clip-tuner" data-testid="clip-tuner" open={!!v}>
+      <summary style={{ cursor: 'pointer', fontWeight: 800, opacity: v ? 1 : 0.6 }} data-testid="clip-summary">🎬 {v ? 'YouTube clip for this question' : 'Optional: add a video clip (off tonight)'}</summary>
       <div className="mini">
         <input className="input" placeholder="Paste a YouTube link…" value={url} onChange={(e) => setUrl(e.target.value)} onKeyDown={(e) => { if (e.key === 'Enter') { const id = youtubeId(url); if (id) { set({ id, start: 0, stop: 8 }); setUrl('') } } }} data-testid="clip-url" />
         <button className="btn" onClick={() => { const id = youtubeId(url); if (id) { set({ id, start: 0, stop: 8 }); setUrl('') } }}>Load</button>
@@ -45,6 +46,6 @@ export function ClipTuner({ snap, d }: { snap: Snapshot; d: (c: Command) => void
           {!live && <div className="t" style={{ marginTop: 6 }}>Press Play once so the tuner can read the video time{snap.scene.type === 'question' ? ' (it plays where the sound is: this window, or the projector window)' : ''}.</div>}
         </>
       ) : <div className="t" style={{ marginTop: 8 }}>No clip. The question works without one (read it aloud).</div>}
-    </section>
+    </details>
   )
 }
