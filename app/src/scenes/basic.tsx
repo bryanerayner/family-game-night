@@ -1,7 +1,7 @@
 import { AnimatePresence, motion } from 'motion/react'
 import { YouTubeClip } from '../lib/youtube'
 import type { CardsScene, HeroScene, QuestionScene, StepsScene, TeamsScene } from '../contract'
-import { teamStyle, useAudible, useSnap } from '../stage/ctx'
+import { teamStyle, useAudible, usePress, useSnap } from '../stage/ctx'
 import { Countdown, Eyebrow, FamilyChips, pop, spring } from './common'
 
 export function Hero({ s }: { s: HeroScene }) {
@@ -9,7 +9,7 @@ export function Hero({ s }: { s: HeroScene }) {
   return (
     <div className="scene hero">
       {decor.slice(0, 5).map((e, i) => (
-        <span key={i} className="orn" style={{ left: [90, 1640, 220, 1560, 940][i], top: [200, 260, 760, 700, 90][i], animationDelay: `${i * 0.7}s`, fontSize: [130, 150, 110, 120, 80][i] }}>{e}</span>
+        <span key={i} className="orn" style={{ left: [70, 1720, 110, 1690, 925][i], top: [110, 120, 790, 780, 40][i], animationDelay: `${i * 0.7}s`, fontSize: [120, 120, 104, 110, 70][i] }}>{e}</span>
       ))}
       <Eyebrow>{s.eyebrow}</Eyebrow>
       <motion.h1 className="h1" initial={{ scale: 0.7, opacity: 0, rotate: -3 }} animate={{ scale: 1, opacity: 1, rotate: 0 }} transition={spring}>{s.title}</motion.h1>
@@ -100,6 +100,7 @@ export function Teams({ s }: { s: TeamsScene }) {
 
 export function Question({ s }: { s: QuestionScene }) {
   const snap = useSnap()
+  const press = usePress()
   const audible = useAudible()
   const teamOf = (id?: string) => snap.show.teams.find((t) => t.id === id)
   if (s.interstitial) {
@@ -133,7 +134,7 @@ export function Question({ s }: { s: QuestionScene }) {
             {s.steal ? (
               <div className="turn-row" key="steal"><motion.div className="turn-chip steal" initial={{ y: -60, scale: 0.5 }} animate={{ y: 0, scale: 1 }} transition={spring} data-testid="steal">👀 STEAL! Anyone else?</motion.div></div>
             ) : s.turn ? (
-              <div className="turn-row" key={s.turn.family}><motion.div className="turn-chip" style={turnTeam ? teamStyle(turnTeam) : undefined} initial={{ y: -60, scale: 0.5 }} animate={{ y: 0, scale: [1, 1.08, 1] }} transition={spring} data-testid="turn"><span className="av">{s.turn.emoji}</span>{s.turn.family}, your turn!</motion.div></div>
+              <div className="turn-row" key={s.turn.family}><motion.div className="turn-chip" style={turnTeam ? teamStyle(turnTeam) : undefined} initial={{ y: -60, scale: 0.5 }} animate={{ y: 0, scale: [1, 1.08, 1] }} transition={spring} data-testid="turn"><span className="av">{s.turn.emoji}</span>{s.turn.family}, your turn!</motion.div>{press && <button className="wrong-chip" style={{ pointerEvents: 'auto' }} onClick={(e) => { e.stopPropagation(); press('n') }} data-testid="wrong-chip">✗ Wrong</button>}</div>
             ) : null}
           </AnimatePresence>
           {s.video ? <div className="q-media"><YouTubeClip clip={s.video} active={audible} />{text}</div> : text}

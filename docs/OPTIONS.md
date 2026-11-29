@@ -6,7 +6,7 @@ Live site: https://bryanerayner.github.io/family-game-night/
 
 ## 1. How the gift cards go out ($50, 3×$25, 5×$10)
 
-The **Prize Ceremony** slide comes right before Goodnight. Press **J** before the first reveal to cycle the plans. Press **Space** to reveal one card at a time, smallest first, with the $50 last. The plan freezes at the first reveal. The full envelope list sits in your private script panel (press **H** in present mode), so you can stuff envelopes while the board is up.
+The **Prize Ceremony** slide comes right before Goodnight. Press **J** before the first reveal to cycle the plans. Press **Space** to reveal one card at a time, smallest first, with the $50 last. The plan freezes at the first reveal. No envelopes needed: each card is revealed on screen. Hand it over as it flips. (Two-screen setup? The console shows the full list if you'd rather pre-stuff envelopes.) A dead-even tie gets a ready-made sudden-death question on screen: press the number of the family that answers first, or **C** for a coin flip.
 
 | Plan | How it works | Best when |
 |---|---|---|
@@ -27,6 +27,18 @@ Press **=**, or click ⚡ in the header, to open the score pad. You get a big ti
 - **Esc** or **=** closes the pad.
 
 Trivia, Remember Me, contests and races already score themselves from the normal Space/N flow. The pad is for anything off-script, like a bonus point or a correction. Every change shows on screen and can be undone (**←** or **⌫**, up to 30 steps).
+
+## 2b. Remember Me (after every trivia round)
+
+- **Arrival:** the first slide, "Ask everyone!", shows all four questions while people come in.
+- **Spotlight:** Space, then type 2–3 letters of a name and press Enter. Arrows or a click work too, and Enter on an empty box picks someone at random.
+- **The point:** when someone shouts the right answer, press **their family's number** (the numbered chips on screen). One key. Want their name on screen? Space, their name, then Enter. **X** means nobody knew.
+- **Own family:** the spotlight person's own family is greyed out and can't score.
+- **One laptop:** in one-laptop present mode the picker is a slim strip along the bottom, so the room can't read it and nothing is spoiled.
+
+## 2c. Host cue sheet
+
+Press Ctrl+K and choose **"Print host cue sheet"**. It prints every trivia question *with its answer* in run order, plus what to press at each step. In one-laptop mode it's the only place you can see an answer before you judge it.
 
 ## 3. Looks (themes)
 

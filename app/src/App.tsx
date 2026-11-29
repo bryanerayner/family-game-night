@@ -5,6 +5,7 @@ import type { ActionPrompt, Engine, HostAction } from './contract'
 import { Console } from './console/Console'
 import { Peek } from './console/Peek'
 import { Help, Palette, PromptModal, type PalItem } from './console/Modals'
+import { PressCtx } from './stage/ctx'
 import { FamiliesAdmin } from './console/Families'
 import { ScorePad } from './console/ScorePad'
 import { BACK, ADVANCE, combo, matchAction } from './console/keys'
@@ -15,7 +16,10 @@ import { Stage, THEMES } from './stage/Stage'
 import { showIds } from './engine/shows'
 
 const overlays = overlayStore()
-type Modal = null | { kind: 'prompt'; prompt: ActionPrompt; then: (t: string) => void; id?: number } | { kind: 'palette'; id?: number } | { kind: 'help'; id?: number } | { kind: 'families'; id?: number } | { kind: 'scorepad'; id?: number }
+type Modal = null | { kind: 'prompt'; prompt: ActionPrompt; then: (t: string) => void; id?: number; action?: string } | { kind: 'palette'; id?: number } | { kind: 'help'; id?: number } | { kind: 'families'; id?: number } | { kind: 'scorepad'; id?: number }
+
+/** A click on the stage itself (not a pop-up, the host peek, or any control) = next. */
+const fromStage = (e: React.MouseEvent) => !(e.target as HTMLElement).closest('.scrim, .peek, .name-strip, button, input, textarea, a, [role=dialog]')
 
 export default function App({ engine, view }: { engine: Engine; view: 'host' | 'stage' }) {
   const snap = useSnapshot(engine)
@@ -31,15 +35,16 @@ export default function App({ engine, view }: { engine: Engine; view: 'host' | '
   const [muted, setMute] = useState(false)
   const [stageOpen, setStageOpen] = useState(false)
   const popup = useRef<Window | null>(null)
-  const lastWheel = useRef(0)
   const stageView = view === 'stage'
 
   useEffect(() => (stageView ? undefined : hostBridge(engine, setStageOpen)), [engine, stageView])
   useEffect(() => { document.title = `${snap.show?.title ?? 'Game Night'} · ${stageView ? 'Projector' : 'Host Console'}` }, [snap.show?.title, stageView])
 
   const d = engine.dispatch
+  /** A clicked stage chip presses its key (team 1/2, family 1-9). */
+  const press = useCallback((key: string) => { const a = matchAction(snap.actions ?? [], key); if (!a || a.disabled) return false; fire(a); return true }, [snap.actions]) // eslint-disable-line react-hooks/exhaustive-deps
   const fire = useCallback((a: HostAction) => {
-    if (a.prompt) setModal({ kind: 'prompt', prompt: a.prompt, then: (text) => { setModal(null); d({ type: 'action', id: a.id, arg: a.arg, text }) } })
+    if (a.prompt) setModal({ kind: 'prompt', action: a.id, prompt: a.prompt, then: (text) => { setModal(null); d({ type: 'action', id: a.id, arg: a.arg, text }) } })
     else d({ type: 'action', id: a.id, arg: a.arg })
   }, [d])
 
@@ -63,6 +68,11 @@ export default function App({ engine, view }: { engine: Engine; view: 'host' | '
       cue: () => d({ type: 'cue', op: 'random-stop', minSec: 5, maxSec: 10 }),
     }
   }, [d, snap.recent, snap.roster])
+
+  // An action's picker closes by itself once that step is done another way (e.g. a family chip was clicked).
+  useEffect(() => {
+    if (modal?.kind === 'prompt' && modal.action && !snap.actions?.some((x) => x.id === modal.action)) setModal(null)
+  }, [snap.rev]) // eslint-disable-line react-hooks/exhaustive-deps
 
   /* ---------------- keyboard ---------------- */
   const peekRef = useRef(false)
@@ -106,7 +116,8 @@ export default function App({ engine, view }: { engine: Engine; view: 'host' | '
         case 'shift+p': case 'shift+c': return go(() => setPresent(() => false))
         case 'h': return go(() => setPeek((v) => !v))
         case 'o': return go(cmd.popout)
-        case 'f': return go(() => { if (document.fullscreenElement) void document.exitFullscreen(); else void document.documentElement.requestFullscreen?.() })
+        // Fullscreen, and keep Esc for closing pop-ups (so Esc never drops fullscreen in front of the room).
+        case 'f': return go(() => { if (document.fullscreenElement) void document.exitFullscreen(); else void document.documentElement.requestFullscreen?.().then(() => (navigator as Navigator & { keyboard?: { lock?: (k: string[]) => Promise<void> } }).keyboard?.lock?.(['Escape']).catch(() => {})) })
         case 'm': return go(cmd.mute)
         case 'g': return go(cmd.winner)
         case '?': case 'shift+?': case 'shift+/': return go(cmd.help)
@@ -135,6 +146,7 @@ export default function App({ engine, view }: { engine: Engine; view: 'host' | '
     { id: 'families', label: 'Families & teams (add people, set teams)', group: 'Setup', emoji: '👪', run: () => setModal({ kind: 'families' }) },
     ...THEMES.map((t): PalItem => ({ id: `theme-${t.id}`, label: `Look: ${t.name}${(overlays.get().theme ?? snap.show?.theme ?? 'keynote') === t.id ? ' (current)' : ''}`, group: 'Look', emoji: '🎨', run: () => overlays.set({ theme: t.id }) })),
     ...showIds().filter((id) => id !== snap.show?.id).map((id): PalItem => ({ id: `show-${id}`, label: `Open show: ${id}`, group: 'Shows', emoji: '📂', run: () => { location.search = `?show=${id}` } })),
+    { id: 'cues', label: 'Print host cue sheet (every trivia answer, what to press)', group: 'Setup', emoji: '🖨', run: () => { window.open(`?print=cues&show=${snap.show?.id ?? ''}`, '_blank') } },
     { id: 'board', label: 'Toggle big scoreboard', group: 'Show', emoji: '📊', run: cmd.board },
     { id: 'black', label: 'Blank / un-blank projector', group: 'Show', emoji: '⬛', run: cmd.black },
     { id: 'present', label: 'Present in this window', group: 'Show', emoji: '🖥', run: cmd.present },
@@ -147,7 +159,7 @@ export default function App({ engine, view }: { engine: Engine; view: 'host' | '
 
   const modalEl = (
     <AnimatePresence>
-      {modal?.kind === 'prompt' && <PromptModal key={`p${modal.id}`} prompt={modal.prompt} onSubmit={modal.then} onCancel={() => setModal(null)} />}
+      {modal?.kind === 'prompt' && <PromptModal key={`p${modal.id}`} prompt={modal.prompt} compact={present && !stageView} onSubmit={modal.then} onCancel={() => setModal(null)} />}
       {modal?.kind === 'palette' && <Palette key={`pal${modal.id}`} items={palItems} onClose={() => setModal(null)} />}
       {modal?.kind === 'help' && <Help key={`h${modal.id}`} onClose={() => setModal(null)} />}
       {modal?.kind === 'scorepad' && <ScorePad key={`s${modal.id}`} snap={snap} d={d} onClose={() => setModal(null)} />}
@@ -159,9 +171,11 @@ export default function App({ engine, view }: { engine: Engine; view: 'host' | '
 
   if (present || stageView) {
     return (
-      <div style={{ height: '100%' }} onClick={cmd.advance} onContextMenu={(e) => { e.preventDefault(); cmd.back() }}
-        onWheel={(e) => { const n = Date.now(); if (n - lastWheel.current < 450) return; lastWheel.current = n; if (e.deltaY > 0) cmd.advance(); else cmd.back() }} data-testid="present">
-        <Stage snap={snap} overlay={overlay} audible />
+      // Left click = exactly what Space does (opens the name picker when that's the next step); right click = back.
+      // No scroll-wheel stepping: a resting hand on a wireless mouse must never award a point.
+      <div style={{ height: '100%' }} onClick={(e) => { if (!fromStage(e)) return; const p = snap.actions?.find((a) => a.primary); if (p?.prompt) fire(p); else cmd.advance() }} onContextMenu={(e) => { if (!fromStage(e)) return; e.preventDefault(); cmd.back() }}
+        className={modal?.kind === 'prompt' && modal.prompt.grid ? 'picking' : undefined} data-testid="present">
+        <PressCtx.Provider value={press}><Stage snap={snap} overlay={overlay} audible host={!stageView} /></PressCtx.Provider>
         <AnimatePresence>{peek && <Peek key="peek" snap={snap} fire={fire} onClose={() => setPeek(false)} onBack={cmd.back} onNext={cmd.advance} d={d} onScorePad={() => setModal({ kind: 'scorepad' })} />}</AnimatePresence>
         {modalEl}
       </div>

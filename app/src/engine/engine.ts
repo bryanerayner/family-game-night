@@ -46,7 +46,8 @@ export const TIMER_PRESETS = [30, 60, 90, 120, 180, 300]
 const HISTORY_MAX = 30
 const SAVE_VERSION = 2
 /** Segments that are scored games (standings appear after them). */
-const SCORED = new Set(['quiz', 'contest', 'elimination', 'race', 'remember'])
+// Remember Me follows a trivia round that just showed the standings: no second standings screen.
+const SCORED = new Set(['quiz', 'contest', 'elimination', 'race'])
 
 /** Next unused family emoji, never a team's mascot (a Snow Leopards family shouldn't wear the Reindeer). */
 const pickEmoji = (taken: Family[], show?: Pick<ResolvedShow, 'teams'>) => { const avoid = new Set((show?.teams ?? []).map((t) => t.emoji)); const ok = FAMILY_EMOJI.filter((e) => !avoid.has(e)); return ok.find((e) => !taken.some((f) => f.emoji === e)) ?? ok[taken.length % ok.length] }
@@ -208,7 +209,7 @@ export function createEngine(opts: EngineOptions): Engine & { _core(): Core } {
         case 'played': core.recent = [...f.names, ...core.recent.filter((r) => !f.names.includes(r))].slice(0, 12); break
         case 'sfx': emit({ kind: 'sfx', name: f.name }); break
         case 'confetti': emit({ kind: 'confetti', team: f.team }); break
-        case 'toast': emit({ kind: 'toast', text: f.text }); break
+        case 'toast': emit({ kind: 'toast', text: f.text, host: f.host }); break
         case 'shake': emit({ kind: 'shake' }); break
       }
     }
@@ -328,18 +329,18 @@ export function createEngine(opts: EngineOptions): Engine & { _core(): Core } {
         if (g.done(st, s)) {
           const now = totals()
           if (SCORED.has(s.type) && core.segStart && changed(core.segStart, now)) { pushHistory(); core.interstitial = { ...core.segStart, headline: headlineFor(s.id) }; emit({ kind: 'sfx', name: 'jingle' }); return }
-          if (core.cursor >= show.segments.length - 1) { emit({ kind: 'toast', text: 'That’s the end of the show 🎄' }); return }
+          if (core.cursor >= show.segments.length - 1) { emit({ kind: 'toast', text: 'That’s the end of the show 🎄', host: true }); return }
           pushHistory(); go(core.cursor + 1); return
         }
         const prim = g.actions(st, s, ctx()).find((a: HostAction) => a.primary)
-        if (!prim) { emit({ kind: 'toast', text: '👇 Pick one first: press its number' }); return }
-        if (prim.disabled) { emit({ kind: 'toast', text: 'Not yet!' }); return }
+        if (!prim) { emit({ kind: 'toast', text: '👇 Pick one first: press its number', host: true }); return }
+        if (prim.disabled) { emit({ kind: 'toast', text: 'Not yet!', host: true }); return }
         runAction({ id: prim.id, arg: prim.arg })
         return
       }
       case 'back': {
         const prev = history[history.length - 1]
-        if (prev) { history = history.slice(0, -1); core = prev; ensureGame(core, core.cursor); emit({ kind: 'toast', text: '↶ Undone' }); return }
+        if (prev) { history = history.slice(0, -1); core = prev; ensureGame(core, core.cursor); emit({ kind: 'toast', text: '↶ Undone', host: true }); return }
         if (core.cursor > 0) go(core.cursor - 1)
         return
       }
@@ -375,6 +376,15 @@ export function createEngine(opts: EngineOptions): Engine & { _core(): Core } {
       case 'person': {
         const name = cmd.name.trim(); if (!name) return
         pushHistory()
+        const fam = cmd.op === 'add' ? cmd.family : undefined
+        const other = fam ? core.people.find((p) => p.name.toLowerCase() === name.toLowerCase() && p.family !== fam && core.families.some((f) => f.name === fam)) : undefined
+        if (other && fam) {
+          // Same name, different family: keep both, labelled by family initial.
+          core.people = core.people.map((p) => (p === other ? { ...p, name: `${p.name} ${p.family[0]}.` } : p))
+          core.people = [...core.people, { name: `${name} ${fam[0]}.`, family: fam }]
+          emit({ kind: 'toast', text: `Two ${name}s → “${name} ${other.family[0]}.” and “${name} ${fam[0]}.”`, host: true })
+          return
+        }
         core.people = core.people.filter((p) => p.name.toLowerCase() !== name.toLowerCase())
         if (cmd.op === 'add' && core.families.some((f) => f.name === cmd.family)) core.people = [...core.people, { name, family: cmd.family }]
         return
@@ -403,15 +413,20 @@ export function createEngine(opts: EngineOptions): Engine & { _core(): Core } {
         const people = parseRoster(cmd.text, show)
         core.roster = people
         const split: string[] = []
+        const dups: string[] = []
         for (const p of people) {
           if (!p.family) continue
+          // Two people with the same name in different families: label both "Ava M." / "Ava O." so points never go astray.
+          const clash = core.people.find((x) => x.name.toLowerCase() === p.name.toLowerCase() && x.family !== p.family)
+          if (clash) { const old = clash.name; core.people = core.people.map((x) => (x === clash ? { ...x, name: `${old} ${x.family[0]}.` } : x)); p.name = `${p.name} ${p.family[0]}.`; dups.push(old) }
           const fam = core.families.find((f) => f.name === p.family)
           if (fam && p.team && p.team !== fam.team) split.push(`${p.name} → ${p.family}`)
           if (!core.families.some((f) => f.name === p.family)) core.families = [...core.families, { name: p.family, team: p.team ?? teamIds[core.families.length % teamIds.length], emoji: pickEmoji(core.families, show) }]
           if (!core.people.some((x) => x.name === p.name)) core.people = [...core.people, { name: p.name, family: p.family }]
         }
         // A family plays on ONE team; a conflicting team on a later line is ignored, and we say so.
-        emit({ kind: 'toast', text: split.length ? `📋 ${people.length} loaded · ⚠️ families stay on one team: ${split.slice(0, 3).join(', ')}${split.length > 3 ? '…' : ''}` : `📋 ${people.length} people loaded` }); return
+        const warn = [split.length ? `⚠️ families stay on one team: ${split.slice(0, 3).join(', ')}${split.length > 3 ? '…' : ''}` : '', dups.length ? `two ${[...new Set(dups)].join(', ')}s → labelled by family` : ''].filter(Boolean).join(' · ')
+        emit({ kind: 'toast', text: `📋 ${people.length} loaded${warn ? ` · ${warn}` : ''}`, host: true }); return
       }
       case 'cue': {
         if (cmd.op === 'cancel') { core.cue = undefined; return }

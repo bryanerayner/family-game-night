@@ -110,13 +110,14 @@ export const contest: GameModule<ContestDef, ContestState> = {
   },
 
   scene: (st, d, c): HeatScene => {
-    const famCount = st.winner ? c.families.filter((f) => f.team === st.winner!.team).length : 0
+    // No roster tonight (each team is one stand-in family): the team win IS the news, no family count.
+    const famCount = st.winner ? c.families.filter((f) => f.team === st.winner!.team && !f.pseudo).length : 0
     const banner =
       st.phase === 'setup' ? (d.format === 'team' ? 'Teams, line up!' : 'Who’s playing?') :
       st.phase === 'ready' ? 'Ready… set…' :
       st.phase === 'live' ? 'GO GO GO! 🏃' :
       st.phase === 'pick' ? 'And the winner is… 🥁' :
-      st.phase === 'result' && st.winner ? `🏆 ${st.winner.entry !== undefined && d.format !== 'team' ? `${st.entries[st.winner.entry].name} wins it for ` : ''}${teamName(c, st.winner.team)}!${famCount ? ` +${d.teamWinPoints} to ${famCount === 1 ? 'their family' : famCount === 2 ? 'both families' : `all ${famCount} families`}` : ''}` : undefined
+      st.phase === 'result' && st.winner ? `🏆 ${st.winner.entry !== undefined && d.format !== 'team' ? `${st.entries[st.winner.entry].members.map((m) => m.split(/\s+/)[0]).join(' & ')} ${st.entries[st.winner.entry].members.length > 1 ? 'win' : 'wins'} it for ` : ''}${teamName(c, st.winner.team)}!${famCount ? ` +${d.teamWinPoints} to ${famCount === 1 ? 'their family' : famCount === 2 ? 'both families' : `all ${famCount} families`}` : ''}` : undefined
     return {
       type: 'heat', eyebrow: d.eyebrow ?? d.who, title: d.heading ?? d.title, round: st.heat > 1 ? `Heat ${st.heat}` : undefined,
       phase: st.phase, rules: d.rules, revealed: st.revealed, endsAt: st.endsAt, banner,

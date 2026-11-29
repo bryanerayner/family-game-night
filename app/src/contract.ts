@@ -230,6 +230,8 @@ export interface KnockoutScene {
 
 export interface RememberScene {
   type: 'remember'
+  /** The person who shouted the right answer. */
+  answeredPerson?: string
   phase: 'pick' | 'spinning' | 'asking' | 'done'
   who?: string
   /** Question category chosen. */
@@ -260,6 +262,8 @@ export interface BoardScene {
 export interface AwardsScene {
   type: 'awards'
   step: number
+  /** Only the team award (families get theirs in the prize ceremony). */
+  teamOnly?: boolean
   /** Revealed progressively. */
   team?: { winner?: TeamId; tie?: boolean; prize?: string }
   family?: { name: string; stars: number; prize?: string }
@@ -310,6 +314,15 @@ export interface PrizesScene {
   tie?: string[]
   /** How the last tie was settled (stays up until the first reveal). */
   settled?: string
+  /** e.g. "They move ahead for the $50 card" */
+  settledSub?: string
+  /** The settle moment is on screen right now (big, held until the host continues). */
+  settling?: boolean
+  /** What the current tie is for, e.g. "for the $50 card". */
+  tieStakes?: string
+  /** The sudden-death question to read out (its answer is on the cue sheet, never on stage). */
+  tieQuestion?: string
+  closing?: string
   type: 'prizes'
   title: string
   eyebrow?: string
@@ -356,6 +369,18 @@ export interface ActionPrompt {
   optional?: boolean
   /** Multi-line paste box (e.g. roster import). */
   multiline?: boolean
+  /** Show suggestions as a big grid of name cards: type to filter, arrows to move, Enter to pick. */
+  grid?: boolean
+  /** Small second line per suggestion, e.g. "Patel family · Reindeer". */
+  sub?: Record<string, string>
+  /** Suggestion to pre-select (grid). */
+  preselect?: string
+  /** Grid: a digit typed = this family ("3" → "Garcia"). */
+  digits?: Record<string, string>
+  /** Grid: a family digit submits "#Family" right away (award the family) instead of filtering. */
+  digitSubmits?: boolean
+  /** Grid: names that can't be picked here, with why ("the Harpers can't answer for their own"). */
+  blocked?: { family: string; names: string[] }
 }
 
 export interface HostAction {
@@ -408,6 +433,8 @@ export interface Fx {
   /** Monotonic id so the UI can play each event exactly once. */
   id: number
   kind: 'sfx' | 'confetti' | 'toast' | 'score' | 'shake' | 'family'
+  /** Host feedback only: never shown on the projector. */
+  host?: boolean
   /** sfx name | toast text | score payload */
   name?: string
   text?: string

@@ -44,30 +44,34 @@
   ],
   "roster": [],
   "run": [
-    "welcome",
     "mingle",
+    "welcome",
     "how-you-win",
     "teams",
     "candy-cane-grab",
     "finish-the-jingle",
-    "hook-the-ornaments",
     {
       "use": "remember",
       "id": "remember-1"
     },
+    "hook-the-ornaments",
     "snowball-on-a-plate",
     "kids-trivia",
+    {
+      "use": "remember",
+      "id": "remember-2"
+    },
     {
       "use": "board",
       "id": "board-mid"
     },
     "pop-the-wrap",
     "home-alone-trivia",
-    "let-there-be-light",
     {
       "use": "remember",
-      "id": "remember-2"
+      "id": "remember-3"
     },
+    "let-there-be-light",
     "pass-the-present",
     "board",
     "prize-ceremony",

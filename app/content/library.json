@@ -770,22 +770,23 @@
     },
     "welcome": {
       "type": "hero",
-      "kind": "mingle",
+      "kind": "info",
       "title": "Welcome",
       "emoji": "🎄",
-      "minutes": 20,
+      "minutes": 2,
       "eyebrow": "Family Christmas Game Night",
       "heading": "The Reindeer Games",
       "lede": "Reindeer vs. Snow Leopards",
       "footnote": "Grab a name tag · fill a mug · ask everyone four questions",
-      "notes": "Leave this up while people arrive (about 20 minutes). Greeters hand out name tags (name, family, team). Point people to the hot chocolate."
+      "notes": "Start of the show: welcome everyone, thank the helpers. (The “Ask everyone!” questions slide was up during arrival.)"
     },
     "mingle": {
       "type": "cards",
       "kind": "mingle",
-      "title": "Get to know you",
+      "showAll": true,
+      "title": "Ask everyone!",
       "emoji": "🗣️",
-      "minutes": 2,
+      "minutes": 20,
       "eyebrow": "Ask everyone!",
       "heading": "Ask everyone!",
       "lede": "Remember what people tell you. It’s worth points later!",
@@ -808,10 +809,10 @@
         {
           "emoji": "🎁",
           "label": "Ask",
-          "title": "What is the best gift you ever got for Christmas?"
+          "title": "Best Christmas gift ever?"
         }
       ],
-      "notes": "Say it out loud: “Remember what people tell you! We’ll ask the crowd about the players, and if you know their answer your team scores.”\nEveryone gives the SAME answer to everyone who asks."
+      "notes": "Leave this up while people arrive (about 20 minutes). All four questions are on screen. Say it out loud as people come in: “Ask everyone these four questions and REMEMBER the answers! After every trivia round we put someone in the spotlight, and if you know their answer, your family scores.” Everyone gives the SAME answer to everyone who asks."
     },
     "how-you-win": {
       "type": "steps",
@@ -852,8 +853,8 @@
       "eyebrow": "Check your name tag",
       "heading": "Tonight’s teams",
       "blurbs": {
-        "reindeer": "Red name tags · this side of the room",
-        "snow-leopards": "Blue name tags · that side of the room"
+        "reindeer": "Red name tags · this side",
+        "snow-leopards": "Blue name tags · that side"
       },
       "notes": "Have each team cheer when their name is called. Point to which side of the circle each team sits on."
     },
@@ -864,7 +865,7 @@
       "emoji": "🧠",
       "minutes": 1.5,
       "points": 1,
-      "notes": "Call out the person who just won (or anyone). The app picks one of the four questions. First hand up from a family that is NOT theirs, with the right answer: +1 for that family. Then call someone else (A) or move on."
+      "notes": "Space → type the spotlight person (or arrows / Enter; empty Enter = random). The app picks one of the four questions. Hands up! When someone shouts the right answer: Space → type 2–3 letters of THEIR name → Enter. +1 for their family (their own family can’t answer). X = nobody knew · A = ask about someone else."
     },
     "finish-the-jingle": {
       "type": "quiz",
@@ -1158,12 +1159,13 @@
     "awards": {
       "type": "awards",
       "kind": "finale",
-      "title": "Awards",
+      "title": "Team award",
       "emoji": "🏆",
-      "minutes": 5,
-      "teamPrize": "Bragging rights 🏆",
+      "minutes": 2,
+      "teamOnly": true,
+      "teamPrize": "Bragging rights!",
       "familyPrize": "Biggest gift card is coming up…",
-      "notes": "Read slowly for drama: the winning team ($25), then second place family, then the Family of the Night ($50). Hand out the Starbucks cards (Candy Cane champ, good sport, best last place, crowd favorite, best memory)."
+      "notes": "Announce the winning TEAM (bragging rights, no card). The families’ prizes are the gift-card ceremony next. Every card is revealed on screen one at a time: hand each one over as it flips."
     },
     "movie-quotes": {
       "type": "quiz",
@@ -1580,7 +1582,7 @@
           "count": 5
         }
       ],
-      "notes": "Nine gift cards, revealed smallest to biggest; the $50 Family of the Night is last. Every family takes at least one home. Before the first reveal you can press J to change the prize plan (Everybody Wins, Podium, Spotlight). Your envelope list is in the hint above. For a Host’s Choice card, press N and type the person (good sport, crowd favorite, best last place…)."
+      "notes": "Nine gift cards, revealed smallest to biggest; the $50 Family of the Night is last. Every family takes at least one home. Space reveals each card: hand it over as it flips (no envelopes needed). Before the first reveal, J changes the plan (Everybody Wins, Podium, Spotlight). A host’s-choice card (Good Sport…) waits face-down: Space, type the person’s name, Enter. Dead-even tie: read the sudden-death question on screen, press the number of the family that answers first (C = coin flip)."
     },
     "goodnight": {
       "type": "hero",

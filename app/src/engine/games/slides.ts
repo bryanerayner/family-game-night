@@ -30,7 +30,7 @@ export const steps: GameModule<StepsDef, StepsState> = {
 /* ---------- cards: grid revealed one at a time ---------- */
 export const cards: GameModule<CardsDef, StepsState> = {
   type: 'cards',
-  init: () => ({ shown: 0 }),
+  init: (d) => ({ shown: d.showAll ? d.cards.length : 0 }),
   actions: (st, d) => [st.shown < d.cards.length ? primary('reveal', `Reveal ${st.shown + 1} of ${d.cards.length} ▶`) : nextAction()],
   reduce: (st, a, d) => (a.id === 'reveal' && st.shown < d.cards.length ? { state: { shown: st.shown + 1 }, fx: [{ t: 'sfx', name: 'pop' }] } : { state: st }),
   scene: (st, d) => ({ type: 'cards', eyebrow: d.eyebrow, title: head(d), lede: d.lede, cards: d.cards, revealed: st.shown }),

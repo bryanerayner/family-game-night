@@ -42,10 +42,10 @@ const QA = z.object({ q: str, a: str, video: Video.optional() })
 
 export const Hero = z.object({ ...Base, type: z.literal('hero'), lede: z.string().optional(), footnote: z.string().optional(), countdownMinutes: z.number().positive().optional() })
 export const Steps = z.object({ ...Base, type: z.literal('steps'), steps: z.array(str).min(1), cards: z.array(Card).optional() })
-export const Cards = z.object({ ...Base, type: z.literal('cards'), lede: z.string().optional(), cards: z.array(Card).min(1) })
+export const Cards = z.object({ ...Base, type: z.literal('cards'), lede: z.string().optional(), cards: z.array(Card).min(1), /** All cards up at once (e.g. the arrival slide). */ showAll: z.boolean().default(false) })
 export const Teams = z.object({ ...Base, type: z.literal('teams'), blurbs: z.record(z.string(), z.string()).optional() })
 export const Board = z.object({ ...Base, type: z.literal('board') })
-export const Awards = z.object({ ...Base, type: z.literal('awards'), teamPrize: z.string().optional(), familyPrize: z.string().optional() })
+export const Awards = z.object({ ...Base, type: z.literal('awards'), teamPrize: z.string().optional(), familyPrize: z.string().optional(), /** Reveal only the winning team (the families' moment is the prize ceremony that follows). */ teamOnly: z.boolean().default(false) })
 
 export const Quiz = z.object({
   ...Base, type: z.literal('quiz'),
@@ -101,6 +101,16 @@ export const Ceremony = z.object({
   ...Base, type: z.literal('ceremony'),
   prizes: z.array(z.object({ amount: z.number().positive(), count: z.number().int().min(1) })).min(1).default([{ amount: 50, count: 1 }, { amount: 25, count: 3 }, { amount: 10, count: 5 }]),
   strategy: z.enum(['everyone', 'podium', 'spotlight']).default('everyone'),
+  /** Last screen of the ceremony. */
+  closing: z.string().default('Merry Christmas!'),
+  /** Ready-made sudden-death questions (one per tie, in order). The answers are on the host cue sheet. */
+  suddenDeath: z.array(z.object({ q: str, a: str })).default([
+    { q: 'How many points does a snowflake usually have?', a: '6' },
+    { q: 'What is the name of the Grinch’s dog?', a: 'Max' },
+    { q: 'In “Frosty the Snowman”, what is Frosty’s nose made of?', a: 'A button' },
+    { q: 'Which reindeer’s name means “thunder”?', a: 'Donner' },
+    { q: 'What town was Jesus born in?', a: 'Bethlehem' },
+  ]),
 })
 export const Remember = z.object({ ...Base, type: z.literal('remember'), points: z.number().min(0).default(1) })
 

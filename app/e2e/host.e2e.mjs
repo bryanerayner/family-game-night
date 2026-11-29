@@ -104,15 +104,15 @@ test('clip tuner: paste a YouTube link onto a question (works even with YouTube 
 })
 
 test('presenter clicker keys and undo', async () => {
-  await key('PageDown'); assert.equal(await cur(), 'Get to know you')
-  await key('PageUp'); assert.equal(await cur(), 'Welcome')
+  await key('PageDown'); assert.equal(await cur(), 'Welcome')
+  await key('PageUp'); assert.equal(await cur(), 'Ask everyone!')
   await key('.'); assert.equal(await page.getByTestId('blackout').count(), 1); await key('.')
   await key('q'); assert.equal(await wins(R), 0, 'plain Q is kid-proof')
   await key('Shift+Q'); assert.equal(await wins(R), 1); await key('ArrowLeft'); assert.equal(await wins(R), 0)
 })
 
 test('[ ] Home End; palette jumps anywhere by typing', async () => {
-  await key(']'); assert.equal(await cur(), 'Get to know you'); await key('[')
+  await key(']'); assert.equal(await cur(), 'Welcome'); await key('[')
   await key('End'); assert.notEqual(await cur(), 'Goodnight', 'plain End is ignored')
   await key('Shift+End'); assert.equal(await cur(), 'Goodnight'); await key('Shift+Home')
   await key('Control+k'); await page.getByTestId('palette').waitFor()
@@ -133,6 +133,10 @@ test('present mode: nothing host-only visible; peek shows script; Esc never leav
   await key('Escape'); await gone('peek'); await key('Escape')
   assert.equal(await page.getByTestId('present').count(), 1)
   await key('Tab'); await page.waitForFunction(() => document.querySelector('.overlay-board [data-testid=standings]'))
+  const hud = () => page.locator('[data-testid=present] .hud').last().innerText()
+  const here = await hud()
+  await key('Control+k'); await page.getByTestId('palette').locator('input').click(); await page.getByTestId('palette').locator('input').click()
+  await key('Escape'); await page.waitForTimeout(300); assert.equal(await hud(), here, 'clicking inside a pop-up never advances the show')
   await key('Escape'); await key('p'); assert.equal(await page.getByTestId('present').count(), 1, 'plain P keeps presenting')
   await page.reload(); await page.getByTestId('present').waitFor() // reload stays in present mode
   await key('Shift+P'); await page.getByTestId('console').waitFor()
@@ -144,7 +148,7 @@ test('a second (projector) window mirrors state and shares control', async () =>
   await key('Shift+Q')
   await stage.waitForFunction(() => document.querySelector('[data-testid=score-reindeer]')?.textContent === '1', null, { timeout: 5000 })
   await stage.keyboard.press('Space')
-  await page.waitForFunction(() => document.querySelector('.seg.cur .t')?.textContent?.includes('Get to know you'))
+  await page.waitForFunction(() => document.querySelector('.seg.cur .t')?.textContent?.includes('Welcome'))
 })
 
 test('rapid key mashing does not crash the app', async () => {

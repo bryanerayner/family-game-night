@@ -17,7 +17,7 @@ export function Peek({ snap, fire, onClose, onBack, onNext, d, onScorePad }: { s
     <motion.aside className="peek" data-testid="peek" initial={{ x: 520, opacity: 0 }} animate={{ x: 0, opacity: 1 }} exit={{ x: 520, opacity: 0 }} transition={{ type: 'spring', stiffness: 300, damping: 30 }}
       onClick={(e) => e.stopPropagation()} onContextMenu={(e) => e.stopPropagation()} onWheel={(e) => e.stopPropagation()}>
       <div className="peek-head"><b>{seg?.emoji} {seg?.title}</b><button className="nudge" onClick={onClose} title="Hide (H)">✕</button></div>
-      {snap.hint && <div className="hint">{snap.hint}</div>}
+      {snap.hint && <div className="hint">{/ENVELOPES/.test(snap.hint) ? 'The envelope list is hidden here because the room can see this screen. No envelopes needed: every card is revealed on screen. Hand each one over as it flips.' : snap.hint}</div>}
       <div className="peek-nav">
         <button className="btn" onClick={onBack} disabled={!snap.canBack}>◀ Back</button>
         <button className="btn next" onClick={() => (primary?.prompt ? fire(primary) : onNext())} disabled={primary?.disabled}>{primary?.label ?? 'Next ▶'}</button>

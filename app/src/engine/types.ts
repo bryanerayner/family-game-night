@@ -38,7 +38,7 @@ export type GameFx =
   | { t: 'turn'; family: string }
   | { t: 'sfx'; name: string }
   | { t: 'confetti'; team?: string }
-  | { t: 'toast'; text: string }
+  | { t: 'toast'; text: string; host?: boolean }
   | { t: 'shake' }
   | { t: 'played'; names: string[] }
 
