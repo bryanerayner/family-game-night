@@ -129,3 +129,41 @@ write({
   },
   run: ['nye-welcome', 'teams', 'balloon-keep-up', 'year-trivia', 'cup-stack', 'resolution-guess', 'board', 'midnight-race', 'awards', 'nye-prizes'],
 })
+
+/* ======================= EASTER FAMILY GAMES (spring) ======================= */
+// Proves the engine again: an elimination game re-skinned (eggs, not candy canes), pairs, a team relay,
+// two trivia rounds, Remember Me with spring questions, and a smaller prize set.
+write({
+  id: 'easter-family-games', title: 'Spring Egg-stravaganza', subtitle: 'Easter Family Games', theme: 'storybook', decor: ['🐣', '🌷', '🥚', '🐑', '☀️'],
+  teams: [{ id: 'lilies', name: 'Lilies', emoji: '🌷', color: '#d6457a' }, { id: 'lambs', name: 'Lambs', emoji: '🐑', color: '#3b82d6' }],
+  mingle: [
+    { id: 'candy', label: 'favorite Easter candy', emoji: '🍬', prompt: 'What is your favorite Easter candy?' },
+    { id: 'spring', label: 'favorite thing about spring', emoji: '🌸', prompt: 'What do you love most about spring?' },
+    { id: 'hymn', label: 'favorite Easter hymn', emoji: '🎵', prompt: 'What is your favorite Easter hymn or song?' },
+    { id: 'breakfast', label: 'dream Easter breakfast', emoji: '🥞', prompt: 'What is your dream Easter breakfast?' },
+  ],
+  segments: {
+    'ask-easter': { type: 'cards', kind: 'mingle', showAll: true, title: 'Ask everyone!', emoji: '🗣️', minutes: 15, eyebrow: 'Ask everyone!', heading: 'Ask everyone!', lede: 'Remember what people tell you. It’s worth points later!', cards: [
+      { emoji: '🍬', label: 'Ask', title: 'Favorite Easter candy?' }, { emoji: '🌸', label: 'Ask', title: 'Favorite thing about spring?' },
+      { emoji: '🎵', label: 'Ask', title: 'Favorite Easter hymn?' }, { emoji: '🥞', label: 'Ask', title: 'Dream Easter breakfast?' } ] },
+    'easter-welcome': hero('Welcome', { eyebrow: 'Easter Family Games', heading: 'Spring Egg-stravaganza', lede: 'Lilies vs. Lambs', footnote: 'He is risen! 🌅' }),
+    'egg-grab': { type: 'elimination', kind: 'active', title: 'Egg Grab', emoji: '🥚', minutes: 5, itemName: 'plastic egg', itemEmoji: '🥚', defaultPlayers: 6, placements: [1, 0], teamWinPoints: 1,
+      rules: ['One fewer egg than players', 'On GO, grab one. No egg? You’re out (just this game!)', 'Last one standing wins it for their team'] },
+    'spoon-race': contest('Egg & Spoon Waddle', 'solo', ['Carry a plastic egg on a spoon to the basket', 'Dropped it? Pick it up and keep going', 'First egg in the basket wins it for their team'], { emoji: '🥄', who: '6 players', eyebrow: 'Solo' }),
+    'bunny-hop': contest('Bunny Hop Pairs', 'pair', ['Pairs hop together to the line and back', 'Hold hands the whole way!', 'First pair home wins it for their team'], { emoji: '🐰', who: 'Pairs', eyebrow: 'Pairs', timerSeconds: 60 }),
+    'easter-story': quiz('The first Easter', [
+      ['On which day of the week did Jesus rise from the dead?', 'Sunday (the first day of the week)'], ['Who was the first person to see the risen Jesus, in John’s Gospel?', 'Mary Magdalene'],
+      ['Which disciple doubted until he saw Jesus’ hands?', 'Thomas'], ['On what animal did Jesus ride into Jerusalem on Palm Sunday?', 'A donkey (a colt)'],
+      ['What did the crowd wave as Jesus entered Jerusalem?', 'Palm branches'], ['What was rolled away from the tomb?', 'A (large) stone'],
+    ], { emoji: '🌅', eyebrow: 'Family trivia · the Easter story' }),
+    'spring-trivia': quiz('Spring fun', [
+      ['What do caterpillars turn into?', 'Butterflies (or moths)'], ['What baby animal is called a “kid”?', 'A baby goat'],
+      ['What color do you get mixing blue and yellow?', 'Green'], ['Which flower grows from a bulb and is famous in the Netherlands?', 'The tulip'],
+      ['What is a baby rabbit called?', 'A kit (or kitten)'], ['How many legs does an insect have?', 'Six'],
+    ], { emoji: '🌷', eyebrow: 'Family trivia · a KID answers' }),
+    'egg-relay': { type: 'race', kind: 'finale', title: 'Egg Hunt Relay', emoji: '🧺', minutes: 8, layers: 12, treats: [4, 8], prize: 'The golden egg!', points: 3,
+      rules: ['One hunter at a time finds an egg', 'Bring it back, tag the next hunter', 'First team to fill its basket with 12 eggs wins: +3 for every family on that team'] },
+    'easter-prizes': { type: 'ceremony', kind: 'finale', title: 'Prizes', emoji: '🐣', minutes: 4, heading: 'Basket Time', closing: 'Happy Easter! He is risen!', strategy: 'everyone', prizes: [{ amount: 20, count: 1 }, { amount: 10, count: 2 }, { amount: 5, count: 4 }] },
+  },
+  run: ['ask-easter', 'easter-welcome', 'teams', 'egg-grab', 'easter-story', remember(1), 'spoon-race', 'spring-trivia', remember(2), 'bunny-hop', 'board', 'egg-relay', 'awards', 'easter-prizes'],
+})
