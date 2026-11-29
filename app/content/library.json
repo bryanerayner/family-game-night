@@ -1920,6 +1920,108 @@
         }
       ]
     },
+    "christmas-people": {
+      "type": "quiz",
+      "kind": "sit",
+      "title": "People of the Christmas story",
+      "emoji": "👥",
+      "minutes": 3,
+      "mode": "rotate",
+      "optional": true,
+      "eyebrow": "Family trivia · Luke 1–2 & Matthew 1–2",
+      "heading": "People of the Christmas Story",
+      "perCorrect": 1,
+      "notes": "All from Luke 1–2 and Matthew 2. Accept Zacharias for Zechariah.",
+      "rounds": [
+        {
+          "questions": [
+            {
+              "q": "Which elderly man in the temple held baby Jesus and praised God?",
+              "a": "Simeon"
+            },
+            {
+              "q": "Which elderly prophetess also gave thanks when she saw baby Jesus at the temple?",
+              "a": "Anna"
+            },
+            {
+              "q": "What was the name of Elizabeth’s husband, the priest?",
+              "a": "Zechariah (Zacharias)"
+            },
+            {
+              "q": "Zechariah couldn’t speak until he wrote down which name for his son?",
+              "a": "John"
+            },
+            {
+              "q": "In which town did Mary and Joseph live before going to Bethlehem?",
+              "a": "Nazareth"
+            },
+            {
+              "q": "How were the wise men warned not to go back to Herod?",
+              "a": "In a dream"
+            },
+            {
+              "q": "What was baby Jesus wrapped in when he was laid in the manger (KJV)?",
+              "a": "Swaddling clothes"
+            },
+            {
+              "q": "Which wise men’s gift is a fragrant resin burned as incense?",
+              "a": "Frankincense"
+            }
+          ]
+        }
+      ]
+    },
+    "winter-wonders": {
+      "type": "quiz",
+      "kind": "sit",
+      "title": "Winter wonders",
+      "emoji": "❄️",
+      "minutes": 3,
+      "mode": "rotate",
+      "optional": true,
+      "eyebrow": "Family trivia · a KID answers",
+      "heading": "Winter Wonders",
+      "perCorrect": 1,
+      "notes": "Science of winter. Great for kids.",
+      "rounds": [
+        {
+          "questions": [
+            {
+              "q": "What do we call a frozen spike of water hanging from a roof?",
+              "a": "An icicle"
+            },
+            {
+              "q": "What is the coldest continent on Earth?",
+              "a": "Antarctica"
+            },
+            {
+              "q": "At what temperature does water freeze, in Fahrenheit?",
+              "a": "32°F (0°C)"
+            },
+            {
+              "q": "What is the shortest day of the year called?",
+              "a": "The winter solstice"
+            },
+            {
+              "q": "Name an animal that hibernates through the winter.",
+              "a": "Bears, hedgehogs, bats, groundhogs… (any one)"
+            },
+            {
+              "q": "Which fox turns white in winter: the Arctic fox or the red fox?",
+              "a": "The Arctic fox"
+            },
+            {
+              "q": "Which direction do many birds fly for the winter in North America?",
+              "a": "South"
+            },
+            {
+              "q": "Snow is made of tiny crystals of what?",
+              "a": "Ice (frozen water)"
+            }
+          ]
+        }
+      ]
+    },
     "prize-ceremony": {
       "type": "ceremony",
       "kind": "finale",

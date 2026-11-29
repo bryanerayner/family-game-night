@@ -50,9 +50,9 @@ Press **Ctrl+K** (or **/**) for the command palette and type "Look". The choice 
 
 ## 4. Extra trivia (the "vault")
 
-There are 15 bonus rounds in the library, marked *optional*. Two are already in the run order: **Movie Quotes** after the mid-show board, and **Finish the Carol** before Pass the Present. Skip either one with **]** if time is short. The rest can be added anywhere by putting their id in `shows/2026-christmas.json`:
+There are 17 bonus rounds in the library, marked *optional*. Two are already in the run order: **Movie Quotes** after the mid-show board, and **Finish the Carol** before Pass the Present. Skip either one with **]** if time is short. The rest can be added anywhere by putting their id in `shows/2026-christmas.json`:
 
-`nativity-trivia`, `around-the-world`, `emoji-christmas`, `by-the-numbers`, `reindeer-trivia`, `kids-trivia-2`, `carol-stories` (who wrote the carols), `movie-characters`, `kids-trivia-3`, `christmas-scripture` (finish the verse), `santa-names` (Santa around the world), `christmas-treats`, `christmas-music` (Nutcracker, Messiah, carols). All of them are in the `2026-christmas-trivia` lineup, and every answer is on the printable cue sheet.
+`nativity-trivia`, `around-the-world`, `emoji-christmas`, `by-the-numbers`, `reindeer-trivia`, `kids-trivia-2`, `carol-stories` (who wrote the carols), `movie-characters`, `kids-trivia-3`, `christmas-scripture` (finish the verse), `santa-names` (Santa around the world), `christmas-treats`, `christmas-music` (Nutcracker, Messiah, carols), `christmas-people` (Simeon, Anna, Zechariah…), `winter-wonders` (kids). All of them are in the `2026-christmas-trivia` lineup, and every answer is on the printable cue sheet.
 
 ## 5. Other shows (the engine works beyond Christmas)
 
