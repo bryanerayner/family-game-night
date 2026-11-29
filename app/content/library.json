@@ -2175,6 +2175,57 @@
         }
       ]
     },
+    "around-the-house": {
+      "type": "quiz",
+      "kind": "sit",
+      "title": "Around the house at Christmas",
+      "emoji": "🏠",
+      "minutes": 3,
+      "mode": "rotate",
+      "optional": true,
+      "eyebrow": "Family trivia · what’s it called?",
+      "heading": "Around the House at Christmas",
+      "perCorrect": 1,
+      "notes": "Easy-medium; good for mixed ages.",
+      "rounds": [
+        {
+          "questions": [
+            {
+              "q": "What do we call the ring of evergreen hung on the front door?",
+              "a": "A wreath"
+            },
+            {
+              "q": "What do we call a long rope of greenery draped along a banister or mantel?",
+              "a": "A garland"
+            },
+            {
+              "q": "What is a nutcracker actually for?",
+              "a": "Cracking nuts"
+            },
+            {
+              "q": "What do you call the calendar with a little door to open each day of December?",
+              "a": "An Advent calendar"
+            },
+            {
+              "q": "What do you call the decorative knot of ribbon on top of a present?",
+              "a": "A bow"
+            },
+            {
+              "q": "In Britain, what paper tube pops when pulled and has a paper crown inside?",
+              "a": "A Christmas cracker"
+            },
+            {
+              "q": "What do you call an orange studded with cloves, hung for its smell?",
+              "a": "A pomander"
+            },
+            {
+              "q": "What is the little scene of Mary, Joseph and baby Jesus set up at home called?",
+              "a": "A nativity set (a crèche)"
+            }
+          ]
+        }
+      ]
+    },
     "prize-ceremony": {
       "type": "ceremony",
       "kind": "finale",
