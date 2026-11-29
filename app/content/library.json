@@ -2479,6 +2479,57 @@
         }
       ]
     },
+    "little-ones-nativity": {
+      "type": "quiz",
+      "kind": "sit",
+      "title": "The first Christmas (little ones)",
+      "emoji": "👶",
+      "minutes": 2,
+      "mode": "rotate",
+      "optional": true,
+      "eyebrow": "Family trivia · the littlest kid answers",
+      "heading": "The First Christmas for Little Ones",
+      "perCorrect": 1,
+      "notes": "For ages 3–6. Everyone claps for every answer.",
+      "rounds": [
+        {
+          "questions": [
+            {
+              "q": "What was the name of baby Jesus’ mommy?",
+              "a": "Mary"
+            },
+            {
+              "q": "Where was baby Jesus laid to sleep?",
+              "a": "In a manger"
+            },
+            {
+              "q": "Who came from the fields to see baby Jesus?",
+              "a": "The shepherds"
+            },
+            {
+              "q": "What animals were the shepherds looking after?",
+              "a": "Sheep"
+            },
+            {
+              "q": "What shone in the sky to lead the wise men?",
+              "a": "A star"
+            },
+            {
+              "q": "The angels sang “Glory to…”?",
+              "a": "…God (in the highest)!"
+            },
+            {
+              "q": "Whose birthday do we celebrate at Christmas?",
+              "a": "Jesus’"
+            },
+            {
+              "q": "On what date is Christmas Day?",
+              "a": "December 25"
+            }
+          ]
+        }
+      ]
+    },
     "prize-ceremony": {
       "type": "ceremony",
       "kind": "finale",
