@@ -9,7 +9,7 @@ export function Hero({ s }: { s: HeroScene }) {
   return (
     <div className="scene hero">
       {decor.slice(0, 5).map((e, i) => (
-        <span key={i} className="orn" style={{ left: [90, 1640, 220, 1560, 940][i], top: [200, 260, 760, 700, 90][i], animationDelay: `${i * 0.7}s`, fontSize: [130, 150, 110, 120, 80][i] }}>{e}</span>
+        <span key={i} className="orn" style={{ left: [70, 1720, 110, 1690, 925][i], top: [110, 120, 790, 780, 40][i], animationDelay: `${i * 0.7}s`, fontSize: [120, 120, 104, 110, 70][i] }}>{e}</span>
       ))}
       <Eyebrow>{s.eyebrow}</Eyebrow>
       <motion.h1 className="h1" initial={{ scale: 0.7, opacity: 0, rotate: -3 }} animate={{ scale: 1, opacity: 1, rotate: 0 }} transition={spring}>{s.title}</motion.h1>

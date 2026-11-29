@@ -310,6 +310,13 @@ export interface PrizesScene {
   tie?: string[]
   /** How the last tie was settled (stays up until the first reveal). */
   settled?: string
+  /** e.g. "They move ahead for the $50 card" */
+  settledSub?: string
+  /** The settle moment is on screen right now (big, held until the host continues). */
+  settling?: boolean
+  /** What the current tie is for, e.g. "for the $50 card". */
+  tieStakes?: string
+  closing?: string
   type: 'prizes'
   title: string
   eyebrow?: string
@@ -408,6 +415,8 @@ export interface Fx {
   /** Monotonic id so the UI can play each event exactly once. */
   id: number
   kind: 'sfx' | 'confetti' | 'toast' | 'score' | 'shake' | 'family'
+  /** Host feedback only: never shown on the projector. */
+  host?: boolean
   /** sfx name | toast text | score payload */
   name?: string
   text?: string

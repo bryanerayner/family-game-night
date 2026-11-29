@@ -133,6 +133,10 @@ test('present mode: nothing host-only visible; peek shows script; Esc never leav
   await key('Escape'); await gone('peek'); await key('Escape')
   assert.equal(await page.getByTestId('present').count(), 1)
   await key('Tab'); await page.waitForFunction(() => document.querySelector('.overlay-board [data-testid=standings]'))
+  const hud = () => page.locator('[data-testid=present] .hud').last().innerText()
+  const here = await hud()
+  await key('Control+k'); await page.getByTestId('palette').locator('input').click(); await page.getByTestId('palette').locator('input').click()
+  await key('Escape'); await page.waitForTimeout(300); assert.equal(await hud(), here, 'clicking inside a pop-up never advances the show')
   await key('Escape'); await key('p'); assert.equal(await page.getByTestId('present').count(), 1, 'plain P keeps presenting')
   await page.reload(); await page.getByTestId('present').waitFor() // reload stays in present mode
   await key('Shift+P'); await page.getByTestId('console').waitFor()

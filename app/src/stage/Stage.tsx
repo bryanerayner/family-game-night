@@ -74,7 +74,7 @@ export function Stage({ snap, overlay, audible = true }: { snap: Snapshot; overl
         setPops((p) => [...p, f]); setTimeout(() => setPops((p) => p.filter((x) => x.id !== f.id)), 1600)
       }
       if (f.kind === 'family' && (f.points ?? 0) > 0) { setFamPops((p) => [...p.slice(-3), f]); setTimeout(() => setFamPops((p) => p.filter((x) => x.id !== f.id)), 2200) }
-      if (f.kind === 'toast') { setToast(f); setTimeout(() => setToast((t) => (t?.id === f.id ? null : t)), 2600) }
+      if (f.kind === 'toast' && !(f.host && audible)) { setToast(f); setTimeout(() => setToast((t) => (t?.id === f.id ? null : t)), 2600) }
       if (f.kind === 'shake') setShake((n) => n + 1)
       if (!audible) continue
       if (f.kind === 'sfx' && f.name) playSfx(f.name)
@@ -109,12 +109,12 @@ export function Stage({ snap, overlay, audible = true }: { snap: Snapshot; overl
           <GlobalTimer snap={snap} />
           <Hud pops={pops} />
           <AnimatePresence>
-            {(snap.scene.type === 'question' ? [] : famPops).map((f, i) => {
+            {(['question', 'heat', 'elimination', 'race', 'remember', 'versus', 'knockout', 'tally'].includes(snap.scene.type) ? [] : famPops).map((f, i) => {
               const t = snap.show.teams.find((x) => x.id === f.team)
               return <motion.div key={f.id} className="fam-pop" style={{ ...(t ? { ['--t' as string]: t.color } : {}), bottom: 190 + i * 86 }} initial={{ y: 80, opacity: 0, scale: 0.5 }} animate={{ y: 0, opacity: 1, scale: 1 }} exit={{ y: -60, opacity: 0 }} transition={{ type: 'spring', stiffness: 320, damping: 16 }} data-testid="fam-pop">+{f.points} {f.name}</motion.div>
             })}
           </AnimatePresence>
-          <AnimatePresence>{toast && <motion.div className="toast" key={toast.id} initial={{ y: 60, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: 30, opacity: 0 }}>{toast.text}</motion.div>}</AnimatePresence>
+          <AnimatePresence>{toast && <motion.div className="toast" style={snap.scene.type === "race" ? { top: 470, bottom: "auto" } : ["prizes", "heat"].includes(snap.scene.type) ? { top: 150, bottom: "auto" } : undefined} key={toast.id} initial={{ y: 60, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: 30, opacity: 0 }}>{toast.text}</motion.div>}</AnimatePresence>
           <AnimatePresence>
             {overlay.board && <motion.div className="overlay-board" key="board" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}><Snow /><Standings s={{ type: 'standings', title: 'The Standings', eyebrow: 'Where we stand', now: snap.families ?? [], prev: Object.fromEntries((snap.families ?? []).map((f) => [f.name, f.points])), teamWins: snap.scores, prevTeamWins: snap.scores }} audible={false} /><Hud pops={[]} /></motion.div>}
           </AnimatePresence>

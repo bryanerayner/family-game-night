@@ -17,6 +17,9 @@ import { showIds } from './engine/shows'
 const overlays = overlayStore()
 type Modal = null | { kind: 'prompt'; prompt: ActionPrompt; then: (t: string) => void; id?: number } | { kind: 'palette'; id?: number } | { kind: 'help'; id?: number } | { kind: 'families'; id?: number } | { kind: 'scorepad'; id?: number }
 
+/** A click on the stage itself (not a pop-up, the host peek, or any control) = next. */
+const fromStage = (e: React.MouseEvent) => !(e.target as HTMLElement).closest('.scrim, .peek, button, input, textarea, a, [role=dialog]')
+
 export default function App({ engine, view }: { engine: Engine; view: 'host' | 'stage' }) {
   const snap = useSnapshot(engine)
   const overlay = useSyncExternalStore(overlays.subscribe, overlays.get)
@@ -159,7 +162,7 @@ export default function App({ engine, view }: { engine: Engine; view: 'host' | '
 
   if (present || stageView) {
     return (
-      <div style={{ height: '100%' }} onClick={cmd.advance} onContextMenu={(e) => { e.preventDefault(); cmd.back() }}
+      <div style={{ height: '100%' }} onClick={(e) => { if (!fromStage(e)) return; cmd.advance() }} onContextMenu={(e) => { if (!fromStage(e)) return; e.preventDefault(); cmd.back() }}
         onWheel={(e) => { const n = Date.now(); if (n - lastWheel.current < 450) return; lastWheel.current = n; if (e.deltaY > 0) cmd.advance(); else cmd.back() }} data-testid="present">
         <Stage snap={snap} overlay={overlay} audible />
         <AnimatePresence>{peek && <Peek key="peek" snap={snap} fire={fire} onClose={() => setPeek(false)} onBack={cmd.back} onNext={cmd.advance} d={d} onScorePad={() => setModal({ kind: 'scorepad' })} />}</AnimatePresence>

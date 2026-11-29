@@ -110,7 +110,8 @@ export const contest: GameModule<ContestDef, ContestState> = {
   },
 
   scene: (st, d, c): HeatScene => {
-    const famCount = st.winner ? c.families.filter((f) => f.team === st.winner!.team).length : 0
+    // No roster tonight (each team is one stand-in family): the team win IS the news, no family count.
+    const famCount = st.winner ? c.families.filter((f) => f.team === st.winner!.team && !f.pseudo).length : 0
     const banner =
       st.phase === 'setup' ? (d.format === 'team' ? 'Teams, line up!' : 'Who’s playing?') :
       st.phase === 'ready' ? 'Ready… set…' :

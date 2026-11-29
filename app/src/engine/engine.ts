@@ -328,18 +328,18 @@ export function createEngine(opts: EngineOptions): Engine & { _core(): Core } {
         if (g.done(st, s)) {
           const now = totals()
           if (SCORED.has(s.type) && core.segStart && changed(core.segStart, now)) { pushHistory(); core.interstitial = { ...core.segStart, headline: headlineFor(s.id) }; emit({ kind: 'sfx', name: 'jingle' }); return }
-          if (core.cursor >= show.segments.length - 1) { emit({ kind: 'toast', text: 'That’s the end of the show 🎄' }); return }
+          if (core.cursor >= show.segments.length - 1) { emit({ kind: 'toast', text: 'That’s the end of the show 🎄', host: true }); return }
           pushHistory(); go(core.cursor + 1); return
         }
         const prim = g.actions(st, s, ctx()).find((a: HostAction) => a.primary)
-        if (!prim) { emit({ kind: 'toast', text: '👇 Pick one first: press its number' }); return }
-        if (prim.disabled) { emit({ kind: 'toast', text: 'Not yet!' }); return }
+        if (!prim) { emit({ kind: 'toast', text: '👇 Pick one first: press its number', host: true }); return }
+        if (prim.disabled) { emit({ kind: 'toast', text: 'Not yet!', host: true }); return }
         runAction({ id: prim.id, arg: prim.arg })
         return
       }
       case 'back': {
         const prev = history[history.length - 1]
-        if (prev) { history = history.slice(0, -1); core = prev; ensureGame(core, core.cursor); emit({ kind: 'toast', text: '↶ Undone' }); return }
+        if (prev) { history = history.slice(0, -1); core = prev; ensureGame(core, core.cursor); emit({ kind: 'toast', text: '↶ Undone', host: true }); return }
         if (core.cursor > 0) go(core.cursor - 1)
         return
       }

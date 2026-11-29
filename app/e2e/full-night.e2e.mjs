@@ -275,6 +275,10 @@ test('the whole Reindeer Games night, start to finish', { timeout: 600_000 }, as
     await page.locator('.preview [data-testid=tie-banner]').waitFor()
     await key('Space'); await page.getByTestId('prompt').waitFor()
     await page.locator('[data-testid=prompt] .chips .btn').first().click(); await gone('prompt')
+    // The result is held big on the projector until the host moves on.
+    await page.locator('.preview [data-testid=tie-settled].hero').waitFor()
+    assert.match(await nextText(), /Next tie|On to the prizes/)
+    await key('Space')
   }
   assert.ok(!(await nextText()).includes('Tie:'), 'all ties settled')
   const winners = new Set()

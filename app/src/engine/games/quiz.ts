@@ -110,7 +110,7 @@ export const quiz: GameModule<QuizDef, QuizState> = {
     const flat = flatten(d); const i = Math.min(st.i, flat.length - 1); const q = flat[i]
     const base = { type: 'question' as const, eyebrow: d.eyebrow ?? d.title, round: q.round, index: i, total: flat.length }
     if (st.phase === 'card') return { ...base, question: '', answerRevealed: false, interstitial: { title: q.round ?? d.title, text: q.intro } }
-    if (st.phase === 'finished') return { ...base, question: '', answerRevealed: false, interstitial: { title: 'Round over! 🎄', text: 'Let’s see the standings…' } }
+    if (st.phase === 'finished') return { ...base, question: '', answerRevealed: false, interstitial: { title: 'Round over! 🎉', text: 'Let’s see the standings…' } }
     const t = fam(c, st.turn); const by = fam(c, st.answeredBy)
     const revealed = st.phase === 'revealed'
     return {

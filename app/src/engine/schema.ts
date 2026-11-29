@@ -101,6 +101,8 @@ export const Ceremony = z.object({
   ...Base, type: z.literal('ceremony'),
   prizes: z.array(z.object({ amount: z.number().positive(), count: z.number().int().min(1) })).min(1).default([{ amount: 50, count: 1 }, { amount: 25, count: 3 }, { amount: 10, count: 5 }]),
   strategy: z.enum(['everyone', 'podium', 'spotlight']).default('everyone'),
+  /** Last screen of the ceremony. */
+  closing: z.string().default('Merry Christmas!'),
 })
 export const Remember = z.object({ ...Base, type: z.literal('remember'), points: z.number().min(0).default(1) })
 

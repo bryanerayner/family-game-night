@@ -41,7 +41,7 @@ write({
       ['Hoo-hoo! 🌙', 'Owl'], ['Ribbit! 🌿', 'Frog'], ['A howl at the moon 🌕', 'Wolf (or coyote)'], ['Quack! 💧', 'Duck'], ['Buzz! 🌼', 'Bee'], ['Chirp-chirp in the night 🌾', 'Cricket'],
     ], { emoji: '🐸', eyebrow: 'Family trivia · act it out!' }),
     'relay-finale': { type: 'race', kind: 'finale', title: 'Great Camp Relay', emoji: '🏁', minutes: 8, layers: 10, treats: [5], prize: 'Golden Marshmallow!', points: 3, eyebrow: 'Finale · +3 for every family on the winning team', rules: ['Ten legs: every leg is a different camper.', 'Tag your next teammate at the cone.', 'First team through all ten legs wins.'] },
-    'camp-prizes': { type: 'ceremony', kind: 'finale', title: 'Camp awards', emoji: '🏅', minutes: 5, heading: 'Camp Awards', strategy: 'everyone', prizes: [{ amount: 20, count: 1 }, { amount: 10, count: 2 }, { amount: 5, count: 4 }] },
+    'camp-prizes': { type: 'ceremony', kind: 'finale', title: 'Camp awards', emoji: '🏅', minutes: 5, heading: 'Camp Awards', closing: 'Happy trails, campers!', strategy: 'everyone', prizes: [{ amount: 20, count: 1 }, { amount: 10, count: 2 }, { amount: 5, count: 4 }] },
   },
   run: ['camp-welcome', 'camp-teams', 'egg-spoon', 'camp-trivia', 'three-legged', remember(1), 'musical-towels', 'animal-sounds', 'tug-of-war', 'board', 'relay-finale', 'awards', 'camp-prizes'],
 })
@@ -67,7 +67,7 @@ write({
       ['Which state grows the most cranberries?', 'Wisconsin'], ['What do you call the wattle-like thing on a turkey’s beak?', 'A snood'],
     ], { emoji: '🦃', eyebrow: 'Family trivia' }),
     'gratitude-round': { type: 'cards', kind: 'break', title: 'Thankful moment', emoji: '🙏', minutes: 4, heading: 'We’re Thankful For…', lede: 'Each family shares one thing', cards: [{ emoji: '🏡', title: 'Home' }, { emoji: '👨‍👩‍👧‍👦', title: 'Family' }, { emoji: '🍽️', title: 'Good food' }, { emoji: '🙌', title: 'Each other' }] },
-    'feast-prizes': { type: 'ceremony', kind: 'finale', title: 'Feast awards', emoji: '🏆', minutes: 5, heading: 'The Feast Awards', strategy: 'spotlight' },
+    'feast-prizes': { type: 'ceremony', kind: 'finale', title: 'Feast awards', emoji: '🏆', minutes: 5, heading: 'The Feast Awards', closing: 'Happy Thanksgiving!', strategy: 'spotlight' },
   },
   run: ['feast-welcome', 'teams', 'cranberry-toss', 'pilgrim-trivia', 'pass-the-pumpkin', remember(1), 'turkey-feather', 'gratitude-round', 'board', 'awards', 'feast-prizes'],
 })
@@ -99,7 +99,7 @@ write({
       ['“I am the way and the truth and the life.”', 'Jesus'], ['“Am I my brother’s keeper?”', 'Cain'],
     ], { emoji: '💬', eyebrow: 'Team trivia' }),
     'bowl-finale': { type: 'race', kind: 'finale', title: 'Verse Relay', emoji: '🏃', minutes: 8, layers: 12, treats: [4, 8], prize: 'Pizza for the team!', points: 3, rules: ['Each player memorizes one line of Psalm 23.', 'Say your line, tag the next player.', 'First team through all twelve lines wins.'] },
-    'bowl-prizes': { type: 'ceremony', kind: 'finale', title: 'Prizes', emoji: '🎁', minutes: 4, heading: 'Prize Time', strategy: 'podium', prizes: [{ amount: 15, count: 1 }, { amount: 10, count: 2 }, { amount: 5, count: 3 }] },
+    'bowl-prizes': { type: 'ceremony', kind: 'finale', title: 'Prizes', emoji: '🎁', minutes: 4, heading: 'Prize Time', closing: 'God bless, and goodnight!', strategy: 'podium', prizes: [{ amount: 15, count: 1 }, { amount: 10, count: 2 }, { amount: 5, count: 3 }] },
   },
   run: ['bowl-welcome', 'teams', 'ot-trivia', 'sword-drill', 'nt-trivia', 'books-order', 'who-said-it', remember(1), 'board', 'bowl-finale', 'awards', 'bowl-prizes'],
 })
@@ -125,7 +125,7 @@ write({
     ], { emoji: '📅', eyebrow: 'Family trivia' }),
     'resolution-guess': { type: 'remember', kind: 'remember', title: 'Whose resolution?', emoji: '📝', minutes: 2, points: 2 },
     'midnight-race': { type: 'race', kind: 'finale', title: 'Midnight Race', emoji: '🕛', minutes: 6, layers: 12, treats: [6], prize: 'Happy New Year!', points: 3, rules: ['Twelve chimes: pop a balloon for each.', 'One popper at a time, then tag the next.', 'First to twelve rings in the New Year!'] },
-    'nye-prizes': { type: 'ceremony', kind: 'finale', title: 'Prizes', emoji: '🥂', minutes: 4, heading: 'Prize Countdown', strategy: 'everyone', prizes: [{ amount: 25, count: 1 }, { amount: 10, count: 4 }] },
+    'nye-prizes': { type: 'ceremony', kind: 'finale', title: 'Prizes', emoji: '🥂', minutes: 4, heading: 'Prize Countdown', closing: 'Happy New Year!', strategy: 'everyone', prizes: [{ amount: 25, count: 1 }, { amount: 10, count: 4 }] },
   },
   run: ['nye-welcome', 'teams', 'balloon-keep-up', 'year-trivia', 'cup-stack', 'resolution-guess', 'board', 'midnight-race', 'awards', 'nye-prizes'],
 })

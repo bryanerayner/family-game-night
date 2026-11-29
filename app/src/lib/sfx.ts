@@ -35,6 +35,8 @@ const SOUNDS: Record<string, () => void> = {
   horn: () => { tone(220, 0, 0.7, 'sawtooth', 0.2); tone(277, 0, 0.7, 'sawtooth', 0.15) },
   siren: () => { for (let i = 0; i < 4; i++) tone(i % 2 ? 600 : 900, i * 0.18, 0.18, 'square', 0.1) },
   win: () => { [523, 659, 784, 1047, 1319].forEach((f, i) => tone(f, i * 0.11, 0.5, 'triangle', 0.2)) },
+  drumroll: () => { for (let i = 0; i < 15; i++) tone(95 + (i % 2) * 12, i * 0.068, 0.07, 'triangle', 0.1 + i * 0.008) },
+  drumrollLong: () => { for (let i = 0; i < 36; i++) tone(95 + (i % 2) * 12, i * 0.068, 0.07, 'triangle', 0.08 + i * 0.006) },
   jingle: () => { [659, 659, 659, 659, 659, 659, 659, 784, 523, 587, 659].forEach((f, i) => tone(f, i * 0.16, 0.2, 'triangle', 0.15)) },
 }
 
