@@ -32,7 +32,8 @@ export const Video = z.object({
   /** YouTube id or any youtube.com / youtu.be URL. */
   youtube: str,
   start: z.number().min(0).default(0),
-  stop: z.number().positive(),
+  /** Seconds into the video to pause. Negative = that many seconds BEFORE THE END (ads put the slogan last). */
+  stop: z.number(),
   end: z.number().positive().optional(),
   /** false = stop time is a placeholder; the console warns the host to tune it. */
   tuned: z.boolean().default(false),

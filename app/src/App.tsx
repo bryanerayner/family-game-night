@@ -127,7 +127,7 @@ export default function App({ engine, view }: { engine: Engine; view: 'host' | '
     { id: 'winner', label: 'Winner! family star + prize', group: 'Score', emoji: '🏆', run: cmd.winner },
     { id: 'star', label: 'Give a family +1 point', group: 'Score', emoji: '⭐', run: () => setModal({ kind: 'prompt', prompt: { title: 'Which family gets +1?', suggestions: (snap.families ?? []).map((f) => f.name) }, then: (family) => { setModal(null); d({ type: 'familyScore', family, delta: 1 }) } }) },
     { id: 'roster', label: 'Paste name-tag roster (Name, Family, Team)', group: 'Setup', emoji: '📋', run: () => setModal({ kind: 'prompt', prompt: { title: 'Paste roster: one per line, "Name, Family, Team"', multiline: true }, then: (text) => { setModal(null); d({ type: 'roster', text }) } }) },
-    { id: 'reset', label: 'Reset the show (new night)', group: 'Dev', emoji: '🧨', run: () => { if (confirm('Reset all scores and progress?')) d({ type: 'resetShow' }) } },
+    { id: 'reset', label: 'Reset the show (new night)', group: 'Dev', emoji: '🧨', run: () => setModal({ kind: 'prompt', prompt: { title: 'Reset all scores and progress? Families are kept. Type RESET to confirm.', placeholder: 'RESET' }, then: (t) => { setModal(null); if (t.trim().toUpperCase() === 'RESET') d({ type: 'resetShow' }) } }) },
   ], [snap.segments, snap.actions, snap.stars, snap.roster, cmd, fire, d])
 
   const modalEl = (
@@ -146,7 +146,7 @@ export default function App({ engine, view }: { engine: Engine; view: 'host' | '
       <div style={{ height: '100%' }} onClick={cmd.advance} onContextMenu={(e) => { e.preventDefault(); cmd.back() }}
         onWheel={(e) => { const n = Date.now(); if (n - lastWheel.current < 450) return; lastWheel.current = n; if (e.deltaY > 0) cmd.advance(); else cmd.back() }} data-testid="present">
         <Stage snap={snap} overlay={overlay} audible />
-        <AnimatePresence>{peek && <Peek key="peek" snap={snap} fire={fire} onClose={() => setPeek(false)} onBack={cmd.back} onNext={cmd.advance} />}</AnimatePresence>
+        <AnimatePresence>{peek && <Peek key="peek" snap={snap} fire={fire} onClose={() => setPeek(false)} onBack={cmd.back} onNext={cmd.advance} d={d} />}</AnimatePresence>
         {modalEl}
       </div>
     )

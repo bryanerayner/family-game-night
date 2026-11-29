@@ -27,8 +27,8 @@ export function ClipTuner({ snap, d }: { snap: Snapshot; d: (c: Command) => void
       </div>
       {v ? (
         <>
-          {!v.tuned && <div className="t" style={{ marginTop: 8, color: '#ffd45e', fontWeight: 900 }}>⚠️ Stop point not tuned yet: press Play, then tap STOP = now right before the slogan.</div>}
-          <div className="t" style={{ marginTop: 8 }}>start {v.start.toFixed(2)}s · STOP {v.stop.toFixed(2)}s{v.end ? ` · end ${v.end.toFixed(2)}s` : ''} · now {now === null ? '—' : `${now.toFixed(2)}s`}</div>
+          {!v.tuned && <div className="t" style={{ marginTop: 8, color: '#ffd45e', fontWeight: 900 }}>⚠️ Not tuned yet: it pauses a few seconds before the end. Press Play, then tap STOP = now right before the slogan.</div>}
+          <div className="t" style={{ marginTop: 8 }}>start {v.start.toFixed(2)}s · STOP {v.stop < 0 ? `auto: ${(-v.stop).toFixed(1)}s before the end${live && ytLive.resolvedStop ? ` (= ${ytLive.resolvedStop.toFixed(2)}s)` : ''}` : `${v.stop.toFixed(2)}s`}{v.end ? ` · end ${v.end.toFixed(2)}s` : ''} · now {now === null ? '—' : `${now.toFixed(2)}s`}</div>
           <div className="row">
             <button className="btn" onClick={() => d({ type: 'action', id: 'play' })}>▶ Play clip <span className="kbd">V</span></button>
             <button className="btn" disabled={now === null} onClick={() => now !== null && set({ start: now })}>⏮ START = now</button>
@@ -36,8 +36,8 @@ export function ClipTuner({ snap, d }: { snap: Snapshot; d: (c: Command) => void
             <button className="btn" disabled={now === null} onClick={() => now !== null && set({ end: now })}>🏁 END = now</button>
           </div>
           <div className="row">
-            <button className="btn" onClick={() => set({ stop: Math.max(0, v.stop - 0.25) })}>stop −¼s</button>
-            <button className="btn" onClick={() => set({ stop: v.stop + 0.25 })}>stop +¼s</button>
+            <button className="btn" onClick={() => set({ stop: (v.stop < 0 && ytLive.resolvedStop ? ytLive.resolvedStop : v.stop) - 0.25 })}>stop −¼s</button>
+            <button className="btn" onClick={() => set({ stop: (v.stop < 0 && ytLive.resolvedStop ? ytLive.resolvedStop : v.stop) + 0.25 })}>stop +¼s</button>
             <button className="btn" onClick={() => set({ start: Math.max(0, v.start - 1) })}>start −1s</button>
             <button className="btn" onClick={() => set({ start: v.start + 1 })}>start +1s</button>
             <button className="btn" onClick={() => d({ type: 'clip', key, patch: null })}>Reset</button>

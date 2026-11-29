@@ -2,13 +2,15 @@ import { motion } from 'motion/react'
 import type { HostAction, Snapshot } from '../contract'
 import { teamStyle } from '../stage/ctx'
 import { prettyKey } from './keys'
+import type { Command } from '../contract'
+import { FamilyScores } from './Families'
 
 /**
  * Single-screen mode: the monitor the audience sees IS the host's screen, so the
  * console can't stay open. Peek is a glanceable, auto-hiding panel over the stage
  * with exactly what the MC needs (buttons + keys, script, helpers, what's next).
  */
-export function Peek({ snap, fire, onClose, onBack, onNext }: { snap: Snapshot; fire: (a: HostAction) => void; onClose: () => void; onBack: () => void; onNext: () => void }) {
+export function Peek({ snap, fire, onClose, onBack, onNext, d }: { snap: Snapshot; fire: (a: HostAction) => void; onClose: () => void; onBack: () => void; onNext: () => void; d: (c: Command) => void }) {
   const seg = snap.segments[snap.cursor]
   const primary = snap.actions.find((a) => a.primary)
   return (
@@ -30,6 +32,7 @@ export function Peek({ snap, fire, onClose, onBack, onNext }: { snap: Snapshot; 
           )
         })}
       </div>
+      <div className="panel"><h2>Family points · team wins {snap.show.teams.map((t) => `${t.emoji}${snap.scores[t.id] ?? 0}`).join(' ')}</h2><FamilyScores snap={snap} d={d} /></div>
       {snap.cue && <div className="panel cue"><h2>🔒 Cue</h2><b>{snap.cue.label}</b></div>}
       {snap.helpers && <div className="panel helper"><h2>🙋 Helpers now</h2><div className="script">{snap.helpers}</div></div>}
       <div className="panel"><h2>Script</h2><div className="script" data-testid="peek-notes">{snap.notes || '—'}</div></div>

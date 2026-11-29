@@ -12,6 +12,7 @@ export function FamiliesAdmin({ snap, d, onClose }: { snap: Snapshot; d: (c: Com
   const [team, setTeam] = useState(snap.show.teams[0].id)
   const [who, setWho] = useState<Record<string, string>>({})
   const [paste, setPaste] = useState('')
+  const [armed, setArmed] = useState<string | null>(null)
   const real = snap.families.filter((f) => f.members.length > 0 || !snap.show.teams.some((t) => t.name === f.name))
   const add = () => { const n = name.trim(); if (!n) return; d({ type: 'family', op: 'set', name: n, team }); setName('') }
   const addPerson = (fam: string) => { const n = (who[fam] ?? '').trim(); if (!n) return; n.split(',').map((x) => x.trim()).filter(Boolean).forEach((p) => d({ type: 'person', op: 'add', name: p, family: fam })); setWho((w) => ({ ...w, [fam]: '' })) }
@@ -35,7 +36,7 @@ export function FamiliesAdmin({ snap, d, onClose }: { snap: Snapshot; d: (c: Com
                 <div key={f.name} className="fam-card" data-testid={`fam-${f.name}`}>
                   <header><span style={{ fontSize: 26 }}>{f.emoji}</span><span className="grow">{f.name} <span style={{ color: '#8fb3a1' }}>· {f.points} pts</span></span>
                     <button className="btn" title="Move to the other team" onClick={() => d({ type: 'family', op: 'set', name: f.name, team: other(f.team) })}>⇄ team</button>
-                    <button className="btn" title="Remove family" onClick={() => { if (confirm(`Remove the ${f.name} family?`)) d({ type: 'family', op: 'remove', name: f.name }) }}>🗑</button>
+                    <button className="btn" title="Remove family" style={armed === f.name ? { background: '#a3242e' } : undefined} onClick={() => { if (armed === f.name) { d({ type: 'family', op: 'remove', name: f.name }); setArmed(null) } else setArmed(f.name) }} data-testid={`remove-${f.name}`}>{armed === f.name ? 'Click again to remove' : '🗑'}</button>
                   </header>
                   <div className="people">{f.members.map((m) => <span key={m} className="person">{m}<button onClick={() => d({ type: 'person', op: 'remove', name: m })}>✕</button></span>)}{!f.members.length && <span style={{ color: '#8fb3a1', fontSize: 13 }}>No people yet</span>}</div>
                   <div className="mini"><input className="input" placeholder="Add people (comma separated)" value={who[f.name] ?? ''} onChange={(e) => setWho((w) => ({ ...w, [f.name]: e.target.value }))} onKeyDown={(e) => { if (e.key === 'Enter') addPerson(f.name) }} data-testid={`add-person-${f.name}`} /><button className="btn" onClick={() => addPerson(f.name)}>Add</button></div>
