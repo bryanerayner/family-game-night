@@ -47,5 +47,6 @@ self.addEventListener('fetch', (e) => {
 export default defineConfig({
   base: './',
   plugins: [react(), offlineServiceWorker()],
-  build: { target: 'es2022', sourcemap: false },
+  // One bundle is intentional (it is cached offline in one go); silence the size warning.
+  build: { target: 'es2022', sourcemap: false, chunkSizeWarningLimit: 900 },
 })
