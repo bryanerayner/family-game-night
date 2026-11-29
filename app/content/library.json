@@ -1352,7 +1352,7 @@
               "a": "Las Posadas"
             },
             {
-              "q": "In Italy, which kind old witch brings gifts on Epiphany?",
+              "q": "In Italy, which kind old witch brings gifts on January 6?",
               "a": "La Befana"
             },
             {
@@ -2039,7 +2039,7 @@
           "questions": [
             {
               "q": "Which saint is credited with the first live nativity scene, in 1223?",
-              "a": "St. Francis of Assisi"
+              "a": "St. Francis of Assisi (at Greccio)"
             },
             {
               "q": "Queen Victoria’s husband helped make Christmas trees popular in Britain. What was his name?",
@@ -2058,8 +2058,8 @@
               "a": "1870"
             },
             {
-              "q": "Nuremberg’s famous Christmas market is in which country?",
-              "a": "Germany"
+              "q": "Which German city is famous for its Christkindlesmarkt, one of the oldest Christmas markets?",
+              "a": "Nuremberg"
             },
             {
               "q": "What color are mistletoe berries?",
@@ -2097,8 +2097,8 @@
               "a": "Purple (or blue)"
             },
             {
-              "q": "Which candle in the Advent wreath is lit on Christmas?",
-              "a": "The Christ candle (the white one in the middle)"
+              "q": "On which Sunday of Advent is the pink candle lit?",
+              "a": "The third"
             },
             {
               "q": "The pink candle’s Sunday is called Gaudete. What does “Gaudete” mean?",
@@ -2109,8 +2109,8 @@
               "a": "Epiphany"
             },
             {
-              "q": "From Christmas Day to Epiphany, how many days of Christmas are there?",
-              "a": "12"
+              "q": "What is the evening of January 5, the end of the Christmas season’s twelve days, called?",
+              "a": "Twelfth Night"
             },
             {
               "q": "In “Xmas”, the X stands for which Greek letter, the first letter of “Christ”?",
@@ -2118,7 +2118,7 @@
             },
             {
               "q": "The word “Noel” comes from the Latin for what?",
-              "a": "Birth (natalis)"
+              "a": "Birth or birthday (natalis)"
             }
           ]
         }
