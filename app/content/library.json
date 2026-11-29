@@ -2022,6 +2022,57 @@
         }
       ]
     },
+    "tradition-origins": {
+      "type": "quiz",
+      "kind": "sit",
+      "title": "Where our traditions come from",
+      "emoji": "🕰️",
+      "minutes": 3,
+      "mode": "rotate",
+      "optional": true,
+      "eyebrow": "Family trivia · Christmas history",
+      "heading": "Where Our Traditions Come From",
+      "perCorrect": 1,
+      "notes": "History round for grown-ups. Accept close answers (e.g. “Britain” for England).",
+      "rounds": [
+        {
+          "questions": [
+            {
+              "q": "Which saint is credited with the first live nativity scene, in 1223?",
+              "a": "St. Francis of Assisi"
+            },
+            {
+              "q": "Queen Victoria’s husband helped make Christmas trees popular in Britain. What was his name?",
+              "a": "Prince Albert"
+            },
+            {
+              "q": "The first commercial Christmas card was printed in 1843 in which country?",
+              "a": "England (Britain)"
+            },
+            {
+              "q": "Tinsel was first made from strands of which metal?",
+              "a": "Silver"
+            },
+            {
+              "q": "Christmas became a U.S. federal holiday in which year: 1870 or 1950?",
+              "a": "1870"
+            },
+            {
+              "q": "Nuremberg’s famous Christmas market is in which country?",
+              "a": "Germany"
+            },
+            {
+              "q": "What color are mistletoe berries?",
+              "a": "White"
+            },
+            {
+              "q": "Which store founder, F. W. ___, began selling German glass ornaments in America in the 1880s?",
+              "a": "Woolworth"
+            }
+          ]
+        }
+      ]
+    },
     "prize-ceremony": {
       "type": "ceremony",
       "kind": "finale",

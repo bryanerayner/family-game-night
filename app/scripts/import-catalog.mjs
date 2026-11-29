@@ -193,6 +193,11 @@ Object.assign(segments, {
     { q: 'At what temperature does water freeze, in Fahrenheit?', a: '32°F (0°C)' }, { q: 'What is the shortest day of the year called?', a: 'The winter solstice (accept “solstice”)' },
     { q: 'Name an animal that hibernates through the winter.', a: 'Bears, hedgehogs, bats, groundhogs… (any one)' }, { q: 'Which fox turns white in winter: the Arctic fox or the red fox?', a: 'The Arctic fox' },
     { q: 'Which direction do many birds fly for the winter in North America?', a: 'South' }, { q: 'Snow is made of tiny crystals of what?', a: 'Ice (frozen water)' } ] }] },
+  'tradition-origins': { type: 'quiz', kind: 'sit', title: 'Where our traditions come from', emoji: '🕰️', minutes: 3, mode: 'rotate', optional: true, eyebrow: 'Family trivia · Christmas history', heading: 'Where Our Traditions Come From', perCorrect: 1, notes: 'History round for grown-ups. Accept close answers (e.g. “Britain” for England).', rounds: [{ questions: [
+    { q: 'Which saint is credited with the first live nativity scene, in 1223?', a: 'St. Francis of Assisi' }, { q: 'Queen Victoria’s husband helped make Christmas trees popular in Britain. What was his name?', a: 'Prince Albert' },
+    { q: 'The first commercial Christmas card was printed in 1843 in which country?', a: 'England (Britain)' }, { q: 'Tinsel was first made from strands of which metal?', a: 'Silver' },
+    { q: 'Christmas became a U.S. federal holiday in which year: 1870 or 1950?', a: '1870' }, { q: 'Nuremberg’s famous Christmas market is in which country?', a: 'Germany' },
+    { q: 'What color are mistletoe berries?', a: 'White' }, { q: 'Which store founder, F. W. ___, began selling German glass ornaments in America in the 1880s?', a: 'Woolworth' } ] }] },
   'prize-ceremony': { type: 'ceremony', kind: 'finale', title: 'Prize ceremony', emoji: '🎁', minutes: 6, eyebrow: 'Thank you for playing!', heading: 'The Prize Ceremony', strategy: 'everyone', prizes: [{ amount: 50, count: 1 }, { amount: 25, count: 3 }, { amount: 10, count: 5 }], notes: 'Nine gift cards, revealed smallest to biggest; the $50 Family of the Night is last. Every family takes at least one home. Space reveals each card: hand it over as it flips (no envelopes needed). Before the first reveal, J changes the plan (Everybody Wins, Podium, Spotlight). A host’s-choice card (Good Sport…) waits face-down: Space, type the person’s name, Enter. Dead-even tie: read the sudden-death question on screen, press the number of the family that answers first (C = coin flip).' },
   goodnight: { type: 'hero', kind: 'info', title: 'Goodnight', emoji: '🌟', minutes: 2, eyebrow: 'Thanks for coming', heading: 'Merry Christmas!', lede: '“For unto us a child is born, unto us a son is given.”', footnote: 'Isaiah 9:6', notes: 'Thank the helpers and whoever brought cookies. Invite everyone to one last hot chocolate and ask for hands to put the chairs back.' },
 })
@@ -259,7 +264,7 @@ const variants = [
       'carol-stories', 'movie-characters', rem(4), 'pop-the-wrap',
       'kids-trivia-3', 'christmas-scripture', rem(5),
       'santa-names', 'christmas-treats', rem(6), 'let-there-be-light',
-      'christmas-music', 'christmas-people', rem(7), 'winter-wonders',
+      'christmas-music', 'christmas-people', rem(7), 'winter-wonders', 'tradition-origins',
       'grownups-trivia', 'pass-the-present',
       'board', 'awards', 'prize-ceremony', 'goodnight',
     ],
