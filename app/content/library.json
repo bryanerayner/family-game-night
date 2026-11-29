@@ -2785,6 +2785,57 @@
         }
       ]
     },
+    "winter-sports": {
+      "type": "quiz",
+      "kind": "sit",
+      "title": "Winter sports",
+      "emoji": "⛸️",
+      "minutes": 3,
+      "mode": "rotate",
+      "optional": true,
+      "eyebrow": "Family trivia · on ice and snow",
+      "heading": "Winter Sports",
+      "perCorrect": 1,
+      "notes": "Teens love this one. The curling question ties in with Present Curling!",
+      "rounds": [
+        {
+          "questions": [
+            {
+              "q": "In which sport do players slide stones toward a target called the “house”?",
+              "a": "Curling"
+            },
+            {
+              "q": "Which Olympic sled is ridden lying face-down, head first?",
+              "a": "Skeleton"
+            },
+            {
+              "q": "What is a hockey puck made of?",
+              "a": "Rubber"
+            },
+            {
+              "q": "How many players per team are on the ice in hockey, counting the goalie?",
+              "a": "Six"
+            },
+            {
+              "q": "Which figure-skating jump is named after Axel Paulsen?",
+              "a": "The Axel"
+            },
+            {
+              "q": "Which country has won the most Winter Olympic medals?",
+              "a": "Norway"
+            },
+            {
+              "q": "What do you call a sled race down an icy track by a team of two or four?",
+              "a": "Bobsled (bobsleigh)"
+            },
+            {
+              "q": "What is the U-shaped course in snowboarding called?",
+              "a": "The halfpipe"
+            }
+          ]
+        }
+      ]
+    },
     "prize-ceremony": {
       "type": "ceremony",
       "kind": "finale",
