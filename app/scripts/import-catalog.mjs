@@ -257,8 +257,8 @@ Object.assign(segments, {
     { q: 'Who came from the fields to see baby Jesus?', a: 'The shepherds' }, { q: 'What animals were the shepherds looking after?', a: 'Sheep' },
     { q: 'What shone in the sky to lead the wise men?', a: 'A star' }, { q: 'The angels sang “Glory to…”?', a: '…God (in the highest)!' },
     { q: 'Whose birthday do we celebrate at Christmas?', a: 'Jesus’' }, { q: 'On what date is Christmas Day?', a: 'December 25' } ] }] },
-  'christmas-counting': { type: 'quiz', kind: 'sit', title: 'Christmas counting', emoji: '➕', minutes: 2, mode: 'rotate', optional: true, eyebrow: 'Family trivia · a KID answers (no fingers rule!)', heading: 'Christmas Counting', perCorrect: 1, notes: 'Kids’ mental maths. Fingers allowed, grown-ups may not help!', rounds: [{ questions: [
-    { q: 'You have 3 candy canes and get 2 more. How many now?', a: '5' }, { q: 'Santa leaves 10 cookies’ worth of crumbs… he ate 10, then 3 more. How many cookies did he eat?', a: '13' },
+  'christmas-counting': { type: 'quiz', kind: 'sit', title: 'Christmas counting', emoji: '➕', minutes: 2, mode: 'rotate', optional: true, eyebrow: 'Family trivia · a KID answers', heading: 'Christmas Counting', perCorrect: 1, notes: 'Kids’ mental maths. Fingers allowed, grown-ups may not help!', rounds: [{ questions: [
+    { q: 'You have 3 candy canes and get 2 more. How many now?', a: '5' }, { q: 'Santa eats 10 cookies at one house and 3 at the next. How many cookies is that?', a: '13' },
     { q: 'One snowman uses 3 snowballs. How many snowballs for 2 snowmen?', a: '6' }, { q: '4 stockings each have 2 oranges. How many oranges?', a: '8' },
     { q: '5 elves each make 2 toys. How many toys?', a: '10' }, { q: '9 reindeer, and 2 take a nap. How many pull the sleigh?', a: '7' },
     { q: 'There are 12 days of Christmas. After 6 days, how many are left?', a: '6' }, { q: 'A tree has 20 ornaments and 5 fall off. How many are left?', a: '15' } ] }] },

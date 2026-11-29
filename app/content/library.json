@@ -2538,7 +2538,7 @@
       "minutes": 2,
       "mode": "rotate",
       "optional": true,
-      "eyebrow": "Family trivia · a KID answers (no fingers rule!)",
+      "eyebrow": "Family trivia · a KID answers",
       "heading": "Christmas Counting",
       "perCorrect": 1,
       "notes": "Kids’ mental maths. Fingers allowed, grown-ups may not help!",
@@ -2550,7 +2550,7 @@
               "a": "5"
             },
             {
-              "q": "Santa leaves 10 cookies’ worth of crumbs… he ate 10, then 3 more. How many cookies did he eat?",
+              "q": "Santa eats 10 cookies at one house and 3 at the next. How many cookies is that?",
               "a": "13"
             },
             {
