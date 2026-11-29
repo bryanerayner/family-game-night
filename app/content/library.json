@@ -2581,6 +2581,57 @@
         }
       ]
     },
+    "what-am-i": {
+      "type": "quiz",
+      "kind": "sit",
+      "title": "What am I?",
+      "emoji": "❓",
+      "minutes": 2,
+      "mode": "rotate",
+      "optional": true,
+      "eyebrow": "Family trivia · a KID answers",
+      "heading": "What Am I?",
+      "perCorrect": 1,
+      "notes": "Christmas riddles for little ones. Read them with a mystery voice!",
+      "rounds": [
+        {
+          "questions": [
+            {
+              "q": "I’m round and shiny and I hang on the tree. What am I?",
+              "a": "An ornament"
+            },
+            {
+              "q": "I’m white and cold and I fall from the sky. What am I?",
+              "a": "Snow"
+            },
+            {
+              "q": "I have a red nose and I help pull a sleigh. Who am I?",
+              "a": "Rudolph"
+            },
+            {
+              "q": "I hang by the chimney and Santa fills me up. What am I?",
+              "a": "A stocking"
+            },
+            {
+              "q": "I’m a cookie shaped like a little man. What am I?",
+              "a": "A gingerbread man"
+            },
+            {
+              "q": "I jingle on Santa’s sleigh. What am I?",
+              "a": "Bells (sleigh bells)"
+            },
+            {
+              "q": "I’m a tall green tree that comes inside your house. What am I?",
+              "a": "A Christmas tree"
+            },
+            {
+              "q": "I’m wrapped in paper with a bow on top. What am I?",
+              "a": "A present"
+            }
+          ]
+        }
+      ]
+    },
     "prize-ceremony": {
       "type": "ceremony",
       "kind": "finale",
