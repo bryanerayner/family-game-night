@@ -2942,6 +2942,57 @@
         }
       ]
     },
+    "lights-of-christmas": {
+      "type": "quiz",
+      "kind": "sit",
+      "title": "Lights of Christmas",
+      "emoji": "✨",
+      "minutes": 3,
+      "mode": "rotate",
+      "optional": true,
+      "eyebrow": "Family trivia · let it shine",
+      "heading": "Lights of Christmas",
+      "perCorrect": 1,
+      "notes": "Mixed ages. Accept close answers.",
+      "rounds": [
+        {
+          "questions": [
+            {
+              "q": "Before electric lights, what did people put on Christmas trees?",
+              "a": "Candles"
+            },
+            {
+              "q": "Which inventor strung up electric Christmas lights outside his lab in 1880?",
+              "a": "Thomas Edison"
+            },
+            {
+              "q": "In John 8:12, Jesus says “I am the light of the…”",
+              "a": "…world"
+            },
+            {
+              "q": "Which famous New York City Christmas tree is lit up every year?",
+              "a": "The Rockefeller Center tree"
+            },
+            {
+              "q": "Paper-bag lanterns called luminarias are a Christmas tradition in which U.S. state?",
+              "a": "New Mexico"
+            },
+            {
+              "q": "Which December Jewish holiday is called the Festival of Lights?",
+              "a": "Hanukkah"
+            },
+            {
+              "q": "In an old Irish tradition, what is placed in the window on Christmas Eve?",
+              "a": "A (lit) candle"
+            },
+            {
+              "q": "Lights that blink on and off are often called what kind of lights?",
+              "a": "Twinkle (twinkling) lights"
+            }
+          ]
+        }
+      ]
+    },
     "prize-ceremony": {
       "type": "ceremony",
       "kind": "finale",
