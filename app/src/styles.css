@@ -141,6 +141,12 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
 .tile .key { position: absolute; top: -4px; left: 18px; background: var(--ink); color: var(--cream); font-family: var(--font-d); font-weight: 700; font-size: 44px; width: 64px; height: 64px; border-radius: 16px; display: grid; place-items: center; transform: translateY(-34px); }
 .tile.out { filter: grayscale(1); opacity: .25; transform: scale(.88); }
 .tile.win { outline: 12px solid var(--gold); outline-offset: -2px; box-shadow: 0 0 90px var(--gold); }
+.tiles.fit { grid-auto-rows: unset; max-height: 100%; }
+.tiles.fit .tile { min-height: 0; overflow: visible; padding: 14px 22px; }
+.tiles.fit .tile .nm { overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; word-break: break-word; }
+.tile-em { font-size: 64px; line-height: 1.1; }
+.tiles.multi .tile-em { font-size: 48px; }
+.tiles.multi .tile .un { font-size: 20px; letter-spacing: 3px; }
 .tile .crown { position: absolute; top: -70px; left: 50%; transform: translateX(-50%); font-size: 100px; }
 .banner { font-family: var(--font-d); font-weight: 700; font-size: 84px; background: var(--gold); color: var(--ink); border-radius: 30px; padding: 6px 40px; align-self: flex-start; box-shadow: 0 10px 0 rgba(0,0,0,.28); margin-bottom: 30px; }
 .clock-ring { font-family: var(--font-d); font-weight: 700; font-size: 200px; line-height: 1; color: var(--gold); font-variant-numeric: tabular-nums; text-align: center; }

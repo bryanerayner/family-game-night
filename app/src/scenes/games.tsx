@@ -112,7 +112,13 @@ export function Heat({ s }: { s: HeatScene }) {
   if (s.phase === 'rules') return <B.Steps s={{ type: 'steps', eyebrow: s.eyebrow, title: s.title, steps: s.rules ?? [], revealed: s.revealed ?? 0 }} />
   const n = s.contestants.length
   const cols = n <= 4 ? Math.max(2, n) : n <= 6 ? 3 : 4
+  const rows = Math.max(1, Math.ceil(n / cols))
   const live = s.phase === 'live'
+  // Names in lights, all of them: first names when space is tight (full name only if two share a first name).
+  const firsts = s.contestants.map((c) => c.name.split(' & ').map((m) => m.trim().split(/\s+/)[0]).join(' & '))
+  const tight = n > 6 || s.contestants.some((c) => c.name.length > 16)
+  const label = (i: number) => (tight && firsts.filter((f) => f === firsts[i]).length === 1 ? firsts[i] : s.contestants[i].name)
+  const nameSize = (t: string) => (t.length > 18 ? 36 : t.length > 13 ? 44 : rows > 1 && n > 6 ? 46 : 56)
   return (
     <div className="scene">
       <Eyebrow>{s.eyebrow}</Eyebrow>
@@ -124,7 +130,7 @@ export function Heat({ s }: { s: HeatScene }) {
       })()}
       {live && s.endsAt && <div style={{ position: 'absolute', top: 100, right: 130 }}><Countdown endsAt={s.endsAt} /></div>}
       {n === 0 && IDLE[s.phase] && <p className="lede" style={{ marginTop: 40 }}>{IDLE[s.phase]}</p>}
-      <div className="tiles" style={{ gridTemplateColumns: `repeat(${cols}, 1fr)`, paddingTop: 30 }}>
+      <div className={`tiles fit ${rows > 1 ? 'multi' : ''}`} style={{ gridTemplateColumns: `repeat(${cols}, 1fr)`, gridTemplateRows: `repeat(${rows}, minmax(0, 1fr))`, paddingTop: 30 }}>
         {s.contestants.map((c, i) => {
           const t = snap.show.teams.find((x) => x.id === c.team)
           const picked = c.rank !== undefined
@@ -133,8 +139,8 @@ export function Heat({ s }: { s: HeatScene }) {
             <motion.div key={i} className={`tile ${win ? 'win' : s.phase === 'result' ? 'out' : ''}`} style={{ ['--t' as string]: t?.color ?? '#999' }} {...pop} transition={{ ...spring, delay: Math.min(i, 8) * 0.05 }}>
               <span className="key">{i + 1}</span>
               {picked && <span className="rank">{c.rank === 'last' ? '😬 LAST' : RANK[(c.rank as number) - 1] ?? `${c.rank}th`}</span>}
-              <div style={{ fontSize: 64, lineHeight: 1.1 }}>{win ? '🏆' : t?.emoji ?? '🎄'}</div>
-              <div className="nm">{c.name}</div>
+              <div className="tile-em">{win ? '🏆' : t?.emoji ?? '🏅'}</div>
+              <div className="nm" style={{ fontSize: nameSize(label(i)) }}>{label(i)}</div>
               <div className="un" style={{ marginTop: 6 }}>{t?.name}{c.size && c.size > 1 ? ` · ${c.size} ${c.size === 2 ? 'people' : 'players'}` : ''}</div>
               {s.phase === 'result' && (c.points ?? 0) > 0 && <div className="pts">+{c.points}{c.size && c.size > 1 ? ' each' : ''}</div>}
             </motion.div>
@@ -299,7 +305,7 @@ export function Awards({ s }: { s: AwardsScene }) {
           <motion.div key={i} className={`card award ${x.name ? '' : 'hidden'}`} initial={{ y: 80, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ ...spring, delay: i * 0.1 }}>
             <div className="label">{x.k}</div>
             <div className="tr">{x.name ? x.tr : '🎁'}</div>
-            {x.name ? <motion.div className="nm" {...pop} style={i === 0 && !tie ? { color: win.color } : undefined}>{x.name}</motion.div> : <div className="nm" style={{ color: 'var(--cream)', opacity: 0.5 }}>???</div>}
+            {x.name ? <motion.div className="nm" {...pop} style={{ ...(i === 0 && !tie ? { color: win.color } : {}), ...(x.name.length > 22 ? { fontSize: 44 } : x.name.length > 14 ? { fontSize: 56 } : {}) }}>{x.name}</motion.div> : <div className="nm" style={{ color: 'var(--cream)', opacity: 0.5 }}>???</div>}
             {x.pz && <div className="pz">{x.pz}</div>}
           </motion.div>
         ))}

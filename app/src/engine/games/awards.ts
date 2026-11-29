@@ -43,7 +43,7 @@ export const awards: GameModule<AwardsDef, AwardsState> = {
     return {
       type: 'awards', step: st.step,
       team: st.step >= 1 ? { ...s.team, prize: d.teamPrize } : undefined,
-      bestMemory: st.step >= 2 ? { name: s.second ? s.second.names.join(' & ') : '—', count: s.second?.points ?? 0 } : undefined,
+      bestMemory: st.step >= 2 ? (s.first && s.first.names.length > 1 && !s.second ? { name: '🤝 Tied at the top!', count: s.first.points } : { name: s.second ? s.second.names.join(' & ') : '—', count: s.second?.points ?? 0 }) : undefined,
       family: st.step >= 3 ? { name: s.first ? s.first.names.join(' & ') : 'Everyone!', stars: s.first?.points ?? 0, prize: s.first && s.first.names.length > 1 ? 'Dead even! Sudden death at the prize ceremony…' : s.tiebreakWon ? `Won the tiebreak on trivia + memory · ${d.familyPrize}` : d.familyPrize } : undefined,
     }
   },

@@ -17,7 +17,7 @@ function GiftCard({ card, big = false, closed = false }: { card: PrizeCard; big?
       <div className="gift-top"><span className="gift-amt">${card.amount}</span><span className="gift-bow">🎀</span></div>
       <div className="gift-title">{card.title}</div>
       <div className="gift-who" data-testid={closed ? 'gift-closed' : 'gift-who'} style={{ fontSize: closed ? 64 : fit }}>{closed ? '🥁 …' : who}</div>
-      <div className="gift-why">{closed ? (card.hostPick && !card.who ? 'And it goes to… (host, type the name)' : 'And it goes to…') : card.hostPick ? (card.who ? `Host’s choice · ${card.title}` : '🤫 Who will it be…?') : card.reason}</div>
+      <div className="gift-why">{closed ? 'And it goes to…' : card.hostPick ? (card.who ? `Host’s choice · ${card.title}` : '🤫 Who will it be…?') : card.reason}</div>
     </div>
   )
 }
