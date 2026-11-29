@@ -80,8 +80,7 @@ export function Teams({ s }: { s: TeamsScene }) {
       <div className="team-panels">
         {snap.show.teams.map((t, i) => (
           <motion.div key={t.id} className="team-panel" style={teamStyle(t)} initial={{ y: 120, opacity: 0, rotate: i ? 2 : -2 }} animate={{ y: 0, opacity: 1, rotate: 0 }} transition={{ ...spring, delay: i * 0.15 }}>
-            <span className="em">{t.emoji}</span>
-            <h3>{t.name}</h3>
+            <div className="tp-head"><span className="em">{t.emoji}</span><h3>{t.name}</h3></div>
             <p>{s.blurbs[t.id]}</p>
             {!!s.families?.[t.id]?.length && (
               <div className="fam-list">

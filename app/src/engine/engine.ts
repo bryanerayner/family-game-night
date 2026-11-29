@@ -237,7 +237,9 @@ export function createEngine(opts: EngineOptions): Engine & { _core(): Core } {
   /** Every 'next' button says where it goes; a step that needs a choice says so instead of a dead Space. */
   function labelActions(list: HostAction[]): HostAction[] {
     const last = core.cursor >= show.segments.length - 1
-    const out = list.map((a) => (a.id === 'next' && a.primary ? (willShowStandings() ? { ...a, label: 'See the standings ▶' } : { ...a, label: nextLabel(), disabled: last || a.disabled }) : a))
+    // Only the button that LEAVES the game is relabelled; in-game "Next question ▶" etc. keep their own words.
+    const s = seg(); const leaving = mod().done(core.games[s.id].state, s)
+    const out = list.map((a) => (a.id === 'next' && a.primary && leaving ? (willShowStandings() ? { ...a, label: 'See the standings ▶' } : { ...a, label: nextLabel(), disabled: last || a.disabled }) : a))
     if (out.length && !out.some((a) => a.primary)) out.unshift({ id: 'choose', label: '👇 Choose below (press its number)', keys: [], tone: 'primary', primary: true, big: true, disabled: true })
     return out
   }

@@ -9,7 +9,7 @@ export const CROWD_RULES = {
   'jingle-bell-sort': ['Sort the bells into cups by color', 'Oven mitts on the whole time!', 'Wrong color in a cup? That cup goes back in the pile', 'First to finish wins it for their team'],
   'oven-mitt-unwrap': ['Unwrap the gift with oven mitts on', 'Mitts stay on, even for the tape', 'Hold the gift up high when you’re done', 'First gift in the air wins it for their team'],
   'bottom-up-gift-tower': ['Build a tower of boxes from the bottom up', 'It has to stand on its own', 'Little kids build 5 boxes', 'First tower standing wins it for their team'],
-  'present-curling': ['Slide your present toward the X. Push it, don’t throw it!', 'One slide each · the farthest few slide again', 'Closest to the X wins it for their team'],
+  'present-curling': ['Slide your present toward the X. Push it, don’t throw it!', 'One slide each, no running start', 'Closest to the X wins it for their team'],
   'reel-in-the-gift': ['Pairs: wind the spool to reel the gift across the line', 'Only the spool moves the gift', 'Kids turn, grown-ups hold the table', 'First pair home wins it for their team'],
   'lasso-the-gift': ['Pairs: toss the loop underhand over your gift box', 'It has to land from your line, no walking it over', 'Missed? Reel it in and toss again', 'First pair to pull the box back over the line wins it for their team'],
   'pass-the-snowballs': ['Front of the line scoops snowballs into a cup', 'Pass it back, over your head or side to side', 'Last person dumps it in the bowl · dropped ones go back', 'First line to the tape mark wins it for their team'],
@@ -32,5 +32,6 @@ export function fixScript(text = '', id = '') {
   return text
     .replace(/(?:The )?[Ll]ast [^.]*?scores no points this round\./g, id === 'present-curling' ? 'Closest to the center wins it for their team!' : 'First one done wins it for their team!')
     .replace(/Whoever ends up farthest from the center scores no points this round\./g, 'Closest to the center wins it for their team!')
+    .replace(/Then the two or three farthest from the center slide again\. ?/g, '')
     .replace(/wins 20 points\./g, 'wins, and every family on that team gets 3 points.')
 }

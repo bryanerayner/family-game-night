@@ -9,7 +9,7 @@ import { nextAction, primary } from '../types'
  * The plan is frozen at the first reveal so it can't shift mid-ceremony.
  * Before the first reveal, J cycles the prize plan (Everybody Wins / Podium / Spotlight).
  */
-export interface CeremonyState { step: number; strategy: PrizeStrategy; plan?: Award[]; picks: Record<number, string>; order?: string[] }
+export interface CeremonyState { step: number; strategy: PrizeStrategy; plan?: Award[]; picks: Record<number, string>; order?: string[]; settled?: string }
 
 const livePlan = (st: CeremonyState, d: CeremonyDef, c: Ctx) => st.plan ?? revealOrder(planPrizes(familyStats(c.families, c.log), d.prizes, st.strategy, st.order ?? []))
 /** Dead-even families that would get different cards: must be settled before the first reveal. */
@@ -29,9 +29,10 @@ export const ceremony: GameModule<CeremonyDef, CeremonyState> = {
     const out: HostAction[] = []
     const tie = st.step === 0 ? ties(st, d, c)[0] : undefined
     if (tie) {
-      out.push(primary('tiebreak', `⚖️ Tie: ${tie.join(' vs ')}. Ask a sudden-death question. Who won?`, {
+      const q = tie.ask === 'win' ? `Who won? (gets the $${tie.high})` : `Who missed it? (drops to the $${tie.low})`
+      out.push(primary('tiebreak', `⚖️ Tie: ${tie.names.join(' vs ')}. Ask a sudden-death question. ${q}`, {
         keys: [' ', 'enter', 'arrowright', 'pagedown', 'n'],
-        prompt: { title: `Sudden death! ${tie.join(' vs ')}: who won?`, suggestions: tie },
+        prompt: { title: `Sudden death! ${tie.names.join(' vs ')}: ${q}`, suggestions: tie.names },
       }))
       out.push({ id: 'coin', label: '🪙 Flip a coin instead', keys: ['shift+c'], tone: 'neutral' })
       out.push({ id: 'strategy', label: `Prize plan: ${planName(st.strategy)} (tap to change)`, keys: ['j'], tone: 'neutral' })
@@ -61,9 +62,11 @@ export const ceremony: GameModule<CeremonyDef, CeremonyState> = {
     if ((a.id === 'tiebreak' || a.id === 'coin') && st.step === 0) {
       const tie = ties(st, d, c)[0]; if (!tie) return { state: st }
       const typed = (a.text ?? '').trim().toLowerCase()
-      const won = a.id === 'coin' ? tie[Math.floor(c.rand * tie.length) % tie.length] : tie.find((n) => n.toLowerCase() === typed) ?? tie.find((n) => typed && n.toLowerCase().startsWith(typed))
-      if (!won) return { state: st }
-      return { state: { ...st, order: [...(st.order ?? []), won] }, fx: [{ t: 'sfx', name: 'win' }, { t: 'toast', text: `The ${won}${won.endsWith('s') ? '' : 's'} win the tiebreak!` }] }
+      const who = a.id === 'coin' ? tie.names[Math.floor(c.rand * tie.names.length) % tie.names.length] : tie.names.find((n) => n.toLowerCase() === typed) ?? tie.names.find((n) => typed && n.toLowerCase().startsWith(typed))
+      if (!who) return { state: st }
+      const the = `The ${who}${who.endsWith('s') ? '' : 's'}`
+      const settled = `${a.id === 'coin' ? '🪙 Coin flip: ' : '⚡ Sudden death: '}${the} ${tie.ask === 'win' ? `win the $${tie.high}!` : `take the $${tie.low}`}`
+      return { state: { ...st, order: [...(st.order ?? []), tie.ask === 'win' ? who : `!${who}`], settled }, fx: [{ t: 'sfx', name: 'win' }, { t: 'toast', text: settled }] }
     }
     if (a.id === 'pick' && st.step >= 1 && !(a.text ?? '').trim()) return { state: st }
     if (a.id === 'pick' && st.step >= 1) return { state: { ...st, picks: { ...st.picks, [st.step]: (a.text ?? '').trim() } }, fx: [{ t: 'sfx', name: 'pop' }] }
@@ -89,7 +92,7 @@ export const ceremony: GameModule<CeremonyDef, CeremonyState> = {
     const finished = st.step > plan.length
     const shown = Math.min(st.step, plan.length)
     return {
-      type: 'prizes', title: d.heading ?? d.title, tie: st.step === 0 ? ties(st, d, c)[0] : undefined, eyebrow: d.eyebrow ?? 'Thank you for playing!',
+      type: 'prizes', title: d.heading ?? d.title, tie: st.step === 0 ? ties(st, d, c)[0]?.names : undefined, settled: st.step === 0 ? st.settled : undefined, eyebrow: d.eyebrow ?? 'Thank you for playing!',
       plan: planName(st.strategy),
       step: st.step, total: plan.length, totalValue: plan.reduce((n, p) => n + p.amount, 0),
       current: !finished && shown >= 1 ? decorate(plan[shown - 1], c, st.picks[shown]) : undefined,
@@ -100,7 +103,7 @@ export const ceremony: GameModule<CeremonyDef, CeremonyState> = {
   done: (st) => !!st.plan && st.step > st.plan.length,
   hint: (st, d, c) => {
     const t = ties(st, d, c)
-    const tieLine = t.length ? `⚖️ TIE to settle first: ${t.map((g) => g.join(' vs ')).join('; ')}. Ask one sudden-death question; the first family with the right answer wins.\n${TIEBREAK_RULE} (already applied).\n\n` : ''
+    const tieLine = t.length ? `⚖️ TIE to settle first: ${t.map((g) => g.names.join(' vs ')).join('; ')}. Ask one sudden-death question; the first family with the right answer wins.\n${TIEBREAK_RULE} (already applied).\n\n` : ''
     return `${tieLine}ENVELOPES (${planName(st.strategy)}):\n${envelopeList(livePlan(st, d, c))}`
   },
 }

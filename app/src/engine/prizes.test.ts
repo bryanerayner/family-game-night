@@ -30,7 +30,7 @@ describe('prize plan', () => {
   })
   it('dead-even families at a money line must be settled; titles never split a tie', () => {
     const even = [fam('Harper', 22, 5, 0, 17), fam('Nguyen', 22, 5, 0, 17), fam('Miller', 21, 3, 0, 18), fam('Okafor', 21, 3, 0, 18), fam('Patel', 9, 3, 0, 6)]
-    expect(moneyTies(even, PRIZES, 'everyone')).toEqual([['Harper', 'Nguyen']]) // $50 vs $25
+    expect(moneyTies(even, PRIZES, 'everyone').map((t) => t.names)).toEqual([['Harper', 'Nguyen']]) // $50 vs $25
     const plan = planPrizes(even, PRIZES, 'everyone')
     // Miller & Okafor both get $25: same card, same title
     expect(plan.filter((a) => a.place && (a.family === 'Miller' || a.family === 'Okafor')).map((a) => a.title)).toEqual(['Tied for 3rd', 'Tied for 3rd'])
@@ -38,6 +38,17 @@ describe('prize plan', () => {
     expect(moneyTies(even, PRIZES, 'everyone', ['Nguyen'])).toEqual([])
     const settled = planPrizes(even, PRIZES, 'everyone', ['Nguyen'])
     expect(settled.find((a) => a.amount === 50)).toMatchObject({ family: 'Nguyen', reason: expect.stringMatching(/sudden death/) })
+  })
+  it('a five-way dead heat needs only two questions: who wins the $50, then who drops to $10', () => {
+    const five0 = ['A', 'B', 'C', 'D', 'E'].map((n) => fam(n, 0))
+    const t1 = moneyTies(five0, PRIZES, 'everyone')
+    expect(t1[0]).toMatchObject({ ask: 'win', high: 50 })
+    const t2 = moneyTies(five0, PRIZES, 'everyone', ['C'])
+    expect(t2[0]).toMatchObject({ ask: 'drop', low: 10, names: ['A', 'B', 'D', 'E'] })
+    expect(moneyTies(five0, PRIZES, 'everyone', ['C', '!E'])).toEqual([])
+    const plan = planPrizes(five0, PRIZES, 'everyone', ['C', '!E'])
+    expect(plan.find((a) => a.amount === 50)!.family).toBe('C')
+    expect(plan.find((a) => a.family === 'E')!.amount).toBe(10)
   })
   it('spotlight: $25s go to category champions', () => {
     const plan = planPrizes(five, PRIZES, 'spotlight')

@@ -95,7 +95,7 @@ Plan budget ≈ **$195 props/finale + $61 snacks + ~$32 tags/prizes**. Borrow fr
 **Pass the Present finale**
 - [ ] Wrapped mini chocolates, 24+ (Kisses/minis; go big, kids love it)
 - [ ] 2 small boxes for the parcel cores (shoeboxes fine)
-- [x] ~~2 center prizes~~ HAVE: one $25 gift card sealed in each parcel
+- [ ] 2 center prizes: a kitschy prize or candy bar sealed in the middle of each parcel (gift cards all go out in the ceremony)
 - [ ] 3 light boxes to wrap as curling "stones" (or use empty boxes from home)
 - [ ] Cardboard for arm-hole boards: grab 2 big flattened boxes (free)
 

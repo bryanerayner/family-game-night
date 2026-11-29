@@ -308,6 +308,8 @@ export interface PrizeCard {
 export interface PrizesScene {
   /** Dead-even families the host must settle before the first reveal. */
   tie?: string[]
+  /** How the last tie was settled (stays up until the first reveal). */
+  settled?: string
   type: 'prizes'
   title: string
   eyebrow?: string

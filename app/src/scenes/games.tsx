@@ -103,7 +103,7 @@ export function Tally({ s }: { s: TallyScene }) {
 /* ---------- Contest: rules, who's playing, live clock, results ---------- */
 const RANK = ['🥇 1st', '🥈 2nd', '🥉 3rd']
 /** What the crowd sees when the host didn't type names. */
-const IDLE: Partial<Record<HeatScene['phase'], string>> = { setup: 'Players, come on up! 👥', ready: 'On your marks… 👀', pick: 'And the winner is… 🥁' }
+const IDLE: Partial<Record<HeatScene['phase'], string>> = { setup: 'Players, come on up! 👥', ready: 'On your marks… 👀' }
 export function Heat({ s }: { s: HeatScene }) {
   const snap = useSnap()
   if (s.phase === 'rules') return <B.Steps s={{ type: 'steps', eyebrow: s.eyebrow, title: s.title, steps: s.rules ?? [], revealed: s.revealed ?? 0 }} />

@@ -39,27 +39,39 @@ export const earned = (f: FamilyStat) => f.trivia + f.memory
 export const TIEBREAK_RULE = 'Tiebreak: points your family earned itself (trivia + Remember Me)'
 const same = (a: FamilyStat, b: FamilyStat) => a.points === b.points && earned(a) === earned(b)
 
-/** Points desc, then the tiebreak, then the host's sudden-death order, then name (deterministic). */
-export const rankFamilies = (s: FamilyStat[], order: string[] = []) => {
-  const at = (n: string) => { const i = order.indexOf(n); return i < 0 ? Infinity : i }
-  return [...s].sort((a, b) => b.points - a.points || earned(b) - earned(a) || at(a.name) - at(b.name) || a.name.localeCompare(b.name))
-}
+/**
+ * Sudden-death results, in order. "Name" = won a sudden death (ranks ahead of its dead-even peers),
+ * "!Name" = dropped (ranks behind them). Whichever needs fewer questions is asked.
+ */
+export type TieOrder = string[]
+const settledAt = (order: TieOrder, n: string) => { const w = order.indexOf(n); if (w >= 0) return w; const d = order.indexOf(`!${n}`); return d >= 0 ? 1e6 + d : 1e5 }
+export const isSettled = (order: TieOrder, n: string) => order.includes(n) || order.includes(`!${n}`)
 
+/** Points desc, then the tiebreak, then the host's sudden-death results, then name (deterministic). */
+export const rankFamilies = (s: FamilyStat[], order: TieOrder = []) =>
+  [...s].sort((a, b) => b.points - a.points || earned(b) - earned(a) || settledAt(order, a.name) - settledAt(order, b.name) || a.name.localeCompare(b.name))
+
+export interface Tie { names: string[]; ask: 'win' | 'drop'; high: number; low: number }
 /**
  * Dead-even families (same points AND same tiebreak) that would get DIFFERENT cards.
- * The ceremony won't start until the host settles these (sudden-death question or coin flip).
+ * The ceremony won't start until the host settles these: "who won?" when only one moves up,
+ * "who drops to the lower card?" when only one moves down (fewest questions either way).
  */
-export function moneyTies(stats: FamilyStat[], prizes: { amount: number; count: number }[], strategy: PrizeStrategy, order: string[] = []): string[][] {
+export function moneyTies(stats: FamilyStat[], prizes: { amount: number; count: number }[], strategy: PrizeStrategy, order: TieOrder = []): Tie[] {
   const plan = planPrizes(stats, prizes, strategy, order)
   const ranked = rankFamilies(stats, order)
-  const placeAmt = (f: string) => plan.find((a) => a.family === f && a.place)?.amount
-  const out: string[][] = []
+  // A placing card if they have one, else their guaranteed card (the $10 for what they did best).
+  const placeAmt = (f: string) => plan.find((a) => a.family === f && a.place)?.amount ?? Math.max(0, ...plan.filter((a) => a.family === f).map((a) => a.amount))
+  const out: Tie[] = []
   for (const f of ranked) {
-    if (out.some((g) => g.includes(f.name))) continue
-    const group = ranked.filter((x) => same(x, f))
-    if (group.length < 2) continue
-    const open = group.filter((x) => !order.includes(x.name))
-    if (open.length > 1 && new Set(open.map((x) => placeAmt(x.name))).size > 1) out.push(open.map((x) => x.name))
+    if (out.some((g) => g.names.includes(f.name))) continue
+    const open = ranked.filter((x) => same(x, f) && !isSettled(order, x.name))
+    if (open.length < 2) continue
+    const amts = open.map((x) => placeAmt(x.name))
+    const high = Math.max(...amts), low = Math.min(...amts)
+    if (high === low) continue
+    const up = amts.filter((a) => a === high).length
+    out.push({ names: open.map((x) => x.name), ask: up <= open.length - up ? 'win' : 'drop', high, low })
   }
   return out
 }
@@ -76,7 +88,7 @@ const ordinal = (n: number) => ['Family of the Night', 'Second Place', 'Third Pl
 /** Expand [{amount, count}] to a list, biggest first. */
 export const expandPrizes = (prizes: { amount: number; count: number }[]) => prizes.flatMap((p) => Array<number>(p.count).fill(p.amount)).sort((a, b) => b - a)
 
-export function planPrizes(stats: FamilyStat[], prizes: { amount: number; count: number }[], strategy: PrizeStrategy = 'everyone', order: string[] = []): Award[] {
+export function planPrizes(stats: FamilyStat[], prizes: { amount: number; count: number }[], strategy: PrizeStrategy = 'everyone', order: TieOrder = []): Award[] {
   const cards = expandPrizes(prizes)
   const ranked = rankFamilies(stats, order)
   /** A placing card: title + reason that never contradict the scoreboard on a tie. */
@@ -85,7 +97,7 @@ export function planPrizes(stats: FamilyStat[], prizes: { amount: number; count:
     const dead = pts.filter((x) => same(x, f))
     let title = ordinal(i), reason = `${f.points} points`
     if (pts.length > 1 && dead.length === 1) reason += ` · tiebreak: ${earned(f)} trivia + memory`
-    else if (dead.length > 1 && dead.some((x) => order.includes(x.name))) { if (order.includes(f.name)) reason += ' · won the sudden death!' }
+    else if (dead.length > 1 && dead.some((x) => isSettled(order, x.name))) { if (order.includes(f.name)) reason += ' · won the sudden death!' }
     else if (dead.length > 1) title = `Tied for ${nth(ranked.indexOf(dead[0]) + 1)}`
     return { amount, title, reason, family: f.name, place: i + 1 }
   }

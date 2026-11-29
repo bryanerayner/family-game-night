@@ -12,7 +12,7 @@ export function PromptModal({ prompt, onSubmit, onCancel }: { prompt: ActionProm
   // Everyone is offered (20+ people is normal); the list scrolls. Typing narrows it.
   const matches = (prompt.suggestions ?? []).filter((s) => untouched || (s.toLowerCase().includes(v.toLowerCase()) && s !== v)).slice(0, 60)
   const [sel, setSel] = useState(-1)
-  useEffect(() => { setSel(-1) }, [v])
+  const edit = (x: string) => { setV(x); setSel(-1) }
   // Enter: the highlighted chip (↓/Tab), else the only match left, else exactly what was typed.
   const submit = () => {
     if (sel >= 0 && matches[sel]) return onSubmit(matches[sel])
@@ -29,8 +29,8 @@ export function PromptModal({ prompt, onSubmit, onCancel }: { prompt: ActionProm
       <motion.div className="modal" onMouseDown={(e) => e.stopPropagation()} initial={{ y: -30, opacity: 0, scale: 0.96 }} animate={{ y: 0, opacity: 1, scale: 1 }}>
         <h3>{prompt.title}</h3>
         {prompt.multiline
-          ? <textarea autoFocus ref={ref} className="input" value={v} placeholder={prompt.placeholder} onChange={(e) => setV(e.target.value)} onKeyDown={(e) => { if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) submit() }} />
-          : <input autoFocus ref={ref} className="input" value={v} placeholder={prompt.placeholder} onChange={(e) => setV(e.target.value)} onKeyDown={(e) => { nav(e); if (e.key === 'Enter') submit() }} />}
+          ? <textarea autoFocus ref={ref} className="input" value={v} placeholder={prompt.placeholder} onChange={(e) => edit(e.target.value)} onKeyDown={(e) => { if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) submit() }} />
+          : <input autoFocus ref={ref} className="input" value={v} placeholder={prompt.placeholder} onChange={(e) => edit(e.target.value)} onKeyDown={(e) => { nav(e); if (e.key === 'Enter') submit() }} />}
         {!!matches.length && <div className="chips" style={{ maxHeight: 260, overflowY: 'auto' }}>{matches.map((m, i) => <button key={m} className={`btn ${i === sel ? 'sel' : ''}`} style={i === sel ? { outline: '3px solid #e0a22c' } : undefined} onClick={() => onSubmit(m)}>{m}</button>)}</div>}
         <div className="modal-foot"><span>{prompt.multiline ? 'Ctrl+Enter to save' : '↓/Tab to pick · Enter to confirm'} · Esc to cancel{prompt.optional ? ' · empty = skip' : ''}</span>
           <span style={{ display: 'flex', gap: 10 }}><button className="btn" onClick={onCancel}>Cancel</button><button className="btn" style={{ background: '#e0a22c', color: '#2a1c02' }} onClick={submit}>OK</button></span></div>

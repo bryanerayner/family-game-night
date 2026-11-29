@@ -1,7 +1,7 @@
 import type { EliminationScene, HostAction, Scene } from '../../contract'
 import type { EliminationDef } from '../schema'
 import type { GameFx, GameModule } from '../types'
-import { nextAction, primary, teamKey } from '../types'
+import { familyOf, nextAction, primary, teamKey, teamOfFamily } from '../types'
 
 /** Candy Cane Grab: down to one. The last player's TEAM wins the game. */
 export interface ElimState {
@@ -39,7 +39,7 @@ export const elimination: GameModule<EliminationDef, ElimState> = {
         break
       case 'done':
         out.push(nextAction('See the standings ▶'))
-        out.push({ id: 'name', label: '✍️ Winner’s name (for Remember Me)', keys: ['g'], tone: 'neutral', prompt: { title: 'Who won Candy Cane Grab?', suggestions: [...c.recent, ...c.people.map((p) => p.name)], optional: true } })
+        out.push({ id: 'name', label: '✍️ Winner’s name (for Remember Me)', keys: ['g'], tone: 'neutral', prompt: { title: 'Who won Candy Cane Grab?', suggestions: [...new Set([...c.recent, ...c.people.map((p) => p.name)])].filter((n) => !st.winner || !c.people.some((p) => p.name === n) || teamOfFamily(c, familyOf(c, n)) === st.winner), optional: true } })
         out.push({ id: 'again', label: '🔁 Another heat', keys: ['a'], tone: 'neutral' })
         break
     }

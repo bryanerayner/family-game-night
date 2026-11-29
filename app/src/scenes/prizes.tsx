@@ -33,6 +33,7 @@ export function Prizes({ s }: { s: PrizesScene }) {
           </div>
           <motion.p className="lede" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.6 }}>{s.total} gift cards · ${s.totalValue} · every family takes one home</motion.p>
           <AnimatePresence>
+            {!s.tie && s.settled && <motion.div key={s.settled} className="tie-banner settled" data-testid="tie-settled" initial={{ scale: 0.6, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={spring}><b>{s.settled}</b></motion.div>}
             {s.tie && (
               <motion.div key="tie" className="tie-banner" data-testid="tie-banner" initial={{ scale: 0.6, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0.8, opacity: 0 }} transition={spring}>
                 <small>Dead even! Sudden death</small>
