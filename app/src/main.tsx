@@ -17,6 +17,7 @@ import { createFixtureEngine } from './engine/fixtures'
 import { loadShow } from './engine/shows'
 import { remoteEngine } from './lib/sync'
 import { CueSheet } from './console/CueSheet'
+import { Helper } from './helper/Helper'
 
 const q = new URLSearchParams(location.search)
 const view = q.get('view') === 'stage' ? 'stage' : 'host'
@@ -33,7 +34,12 @@ function Problem({ problems }: { problems: string[] }) {
   )
 }
 
-if (q.get('print') === 'cues') {
+if (q.get('view') === 'helper') {
+  // Phone helper mode: mounted instead of App so no host hotkeys are registered.
+  document.documentElement.classList.add('hp-page')
+  const loaded = loadShow(q.get('show'))
+  root.render(<StrictMode>{loaded.ok ? <ErrorBoundary><Helper show={loaded.show} /></ErrorBoundary> : <Problem problems={loaded.problems} />}</StrictMode>)
+} else if (q.get('print') === 'cues') {
   const loaded = loadShow(q.get('show'))
   root.render(loaded.ok ? <CueSheet show={loaded.show} /> : <Problem problems={loaded.problems} />)
 } else if (view === 'stage' && !fixture) {

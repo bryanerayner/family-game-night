@@ -15,7 +15,7 @@ export interface ElimState {
   winnerName?: string
 }
 
-const PLAYERS_PROMPT = { title: 'How many players?', placeholder: '6', optional: false, suggestions: ['4', '5', '6', '7', '8'] }
+const PLAYERS_PROMPT = { title: 'How many players?', placeholder: 'number of players (Enter = keep)', optional: true, suggestions: ['4', '5', '6', '7', '8'] }
 
 export const elimination: GameModule<EliminationDef, ElimState> = {
   type: 'elimination',
@@ -51,8 +51,9 @@ export const elimination: GameModule<EliminationDef, ElimState> = {
       case 'rule': if (st.phase === 'rules' && st.revealed < (d.rules?.length ?? 0)) return { state: { ...st, revealed: st.revealed + 1 }, fx: [{ t: 'sfx', name: 'pop' }] }; break
       case 'toSetup': if (st.phase === 'rules') return { state: { ...st, phase: 'setup' }, fx: [{ t: 'sfx', name: 'whoosh' }] }; break
       case 'players': {
+        if (!(a.text ?? '').trim()) return { state: st }
         const n = parseInt(a.text ?? '', 10)
-        if (st.phase === 'done' || st.phase === 'rules' || !Number.isFinite(n) || n < 2 || n > 40) return { state: st, fx: [{ t: 'toast', text: 'Enter a number from 2 to 40' }] }
+        if (st.phase === 'done' || st.phase === 'rules' || !Number.isFinite(n) || n < 2 || n > 40) return { state: st, fx: [{ t: 'toast', text: 'Enter a number from 2 to 40', host: true }] }
         return { state: { ...st, players: n, start: st.phase === 'setup' ? n : Math.max(st.start, n) }, fx: [{ t: 'sfx', name: 'pop' }] }
       }
       case 'start': if (st.phase === 'setup') return { state: { ...st, phase: 'music', start: st.players, round: 1 }, fx: [{ t: 'sfx', name: 'jingle' }] }; break

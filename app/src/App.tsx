@@ -77,6 +77,7 @@ export default function App({ engine, view }: { engine: Engine; view: 'host' | '
   /* ---------------- keyboard ---------------- */
   const peekRef = useRef(false)
   const lastAdvance = useRef(-Infinity)
+  const lastClick = useRef(-Infinity)
   peekRef.current = peek
   const stateRef = useRef({ snap, modal, cmd, fire })
   stateRef.current = { snap, modal, cmd, fire }
@@ -88,7 +89,7 @@ export default function App({ engine, view }: { engine: Engine; view: 'host' | '
       if (e.key === 'Escape') { if (modal) setModal(null); else if (overlays.get().board || overlays.get().black) overlays.set({ board: false, black: false }); else if (peekRef.current) setPeek(false); return } // Esc never leaves present mode: too easy to hit in front of the room
       if (modal || typing) return
       if (!snap.actions) return
-      if (e.repeat && (ADVANCE.has(e.key.toLowerCase()) || BACK.has(e.key.toLowerCase()))) return
+      if (e.repeat) return // a held key never fires twice (no double points)
       const c = combo(e)
       const go = (fn: () => void) => { e.preventDefault(); fn() }
       if (c === 'ctrl+k' || c === '/') return go(cmd.palette)
@@ -173,7 +174,7 @@ export default function App({ engine, view }: { engine: Engine; view: 'host' | '
     return (
       // Left click = exactly what Space does (opens the name picker when that's the next step); right click = back.
       // No scroll-wheel stepping: a resting hand on a wireless mouse must never award a point.
-      <div style={{ height: '100%' }} onClick={(e) => { if (!fromStage(e)) return; const p = snap.actions?.find((a) => a.primary); if (p?.prompt) fire(p); else cmd.advance() }} onContextMenu={(e) => { if (!fromStage(e)) return; e.preventDefault(); cmd.back() }}
+      <div style={{ height: '100%' }} onClick={(e) => { if (!fromStage(e)) return; const t = performance.now(); if (t - lastClick.current < 400) return; lastClick.current = t; const p = snap.actions?.find((a) => a.primary); if (p?.prompt) fire(p); else cmd.advance() }} onContextMenu={(e) => { e.preventDefault(); if (!fromStage(e)) return; cmd.back() }}
         className={modal?.kind === 'prompt' && modal.prompt.grid ? 'picking' : undefined} data-testid="present">
         <PressCtx.Provider value={stageView ? null : press}><Stage snap={snap} overlay={overlay} audible host={!stageView} /></PressCtx.Provider>
         <AnimatePresence>{peek && <Peek key="peek" snap={snap} fire={fire} onClose={() => setPeek(false)} onBack={cmd.back} onNext={cmd.advance} d={d} onScorePad={() => setModal({ kind: 'scorepad' })} />}</AnimatePresence>

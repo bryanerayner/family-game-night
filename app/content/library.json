@@ -959,7 +959,7 @@
               "a": "Bethlehem"
             },
             {
-              "q": "Name ONE of the gifts the wise men brought baby Jesus.",
+              "q": "Name ONE of the gifts the wise men brought to Jesus.",
               "a": "Gold, frankincense, or myrrh (any one)"
             },
             {
@@ -997,7 +997,7 @@
         {
           "questions": [
             {
-              "q": "Legend says St. Nicholas slapped a heretic at the Council of Nicaea. Who?",
+              "q": "Legend says St. Nicholas slapped a heretic at the Council of Nicaea (AD 325). Who was it: Arius, Athanasius, or Augustine?",
               "a": "Arius"
             },
             {
@@ -1079,8 +1079,8 @@
               "a": "Macaulay Culkin"
             },
             {
-              "q": "Where does Kevin end up in Home Alone 2?",
-              "a": "New York City"
+              "q": "Kevin’s mom rides home in a van with a traveling band. What kind of music do they play?",
+              "a": "Polka (Gus Polinski & the Kenosha Kickers)"
             }
           ]
         }
@@ -1234,7 +1234,7 @@
             },
             {
               "q": "Which Roman emperor ordered the census?",
-              "a": "Caesar Augustus (Augustus)"
+              "a": "Caesar Augustus (accept Augustus or Caesar)"
             },
             {
               "q": "Joseph was from the family line of which king?",
@@ -1249,11 +1249,11 @@
               "a": "A star"
             },
             {
-              "q": "Which king tried to find baby Jesus?",
+              "q": "Which king told the wise men to find baby Jesus and come back to tell him where he was?",
               "a": "King Herod"
             },
             {
-              "q": "Where did Joseph take Mary and Jesus to escape Herod?",
+              "q": "An angel told Joseph in a dream to take Mary and Jesus and flee to which country?",
               "a": "Egypt"
             },
             {
@@ -2882,6 +2882,214 @@
             {
               "q": "Which elf-style shoes curl up at the toes in pictures?",
               "a": "Elf shoes (curly, pointy shoes)"
+            }
+          ]
+        }
+      ]
+    },
+    "finish-the-carol-2": {
+      "type": "quiz",
+      "kind": "sit",
+      "title": "Finish the carol 2",
+      "emoji": "🎶",
+      "minutes": 3,
+      "mode": "rotate",
+      "optional": true,
+      "eyebrow": "Family trivia · sing the next word!",
+      "heading": "Finish the Carol 2",
+      "perCorrect": 1,
+      "notes": "Sing or read the start; the family finishes it. Bonus cheer if they sing it.",
+      "rounds": [
+        {
+          "questions": [
+            {
+              "q": "“It came upon the midnight…”",
+              "a": "…clear"
+            },
+            {
+              "q": "“God rest ye merry, gentlemen, let nothing you…”",
+              "a": "…dismay"
+            },
+            {
+              "q": "“O come, O come, Emmanuel, and ransom captive…”",
+              "a": "…Israel"
+            },
+            {
+              "q": "“The first Noel the angel did say was to certain poor…”",
+              "a": "…shepherds"
+            },
+            {
+              "q": "“While shepherds watched their flocks by…”",
+              "a": "…night"
+            },
+            {
+              "q": "“I heard the bells on Christmas Day, their old familiar carols…”",
+              "a": "…play"
+            },
+            {
+              "q": "“Let it snow! Let it snow! Let it…”",
+              "a": "…snow!"
+            },
+            {
+              "q": "“Rockin’ around the Christmas…”",
+              "a": "…tree"
+            },
+            {
+              "q": "“Have yourself a merry little…”",
+              "a": "…Christmas"
+            }
+          ]
+        }
+      ]
+    },
+    "lights-of-christmas": {
+      "type": "quiz",
+      "kind": "sit",
+      "title": "Lights of Christmas",
+      "emoji": "✨",
+      "minutes": 3,
+      "mode": "rotate",
+      "optional": true,
+      "eyebrow": "Family trivia · let it shine",
+      "heading": "Lights of Christmas",
+      "perCorrect": 1,
+      "notes": "Mixed ages. Accept close answers.",
+      "rounds": [
+        {
+          "questions": [
+            {
+              "q": "Before electric lights, what did people put on Christmas trees?",
+              "a": "Candles"
+            },
+            {
+              "q": "Which inventor strung up electric Christmas lights outside his lab in 1880?",
+              "a": "Thomas Edison"
+            },
+            {
+              "q": "In John 8:12, Jesus says “I am the light of the…”",
+              "a": "…world"
+            },
+            {
+              "q": "Which famous New York City Christmas tree is lit up every year?",
+              "a": "The Rockefeller Center tree"
+            },
+            {
+              "q": "Paper-bag lanterns called luminarias are a Christmas tradition in which U.S. state?",
+              "a": "New Mexico"
+            },
+            {
+              "q": "Which December Jewish holiday is called the Festival of Lights?",
+              "a": "Hanukkah"
+            },
+            {
+              "q": "In an old Irish tradition, what is placed in the window on Christmas Eve?",
+              "a": "A (lit) candle"
+            },
+            {
+              "q": "Lights that blink on and off are often called what kind of lights?",
+              "a": "Twinkle (twinkling) lights"
+            }
+          ]
+        }
+      ]
+    },
+    "winter-weather": {
+      "type": "quiz",
+      "kind": "sit",
+      "title": "Winter weather",
+      "emoji": "🌨️",
+      "minutes": 2,
+      "mode": "rotate",
+      "optional": true,
+      "eyebrow": "Family trivia · baby, it’s cold outside",
+      "heading": "Winter Weather",
+      "perCorrect": 1,
+      "notes": "Kid-friendly science round.",
+      "rounds": [
+        {
+          "questions": [
+            {
+              "q": "What do we call a snowstorm with strong winds where you can hardly see?",
+              "a": "A blizzard"
+            },
+            {
+              "q": "What do you call little frozen rain pellets?",
+              "a": "Sleet (or hail)"
+            },
+            {
+              "q": "What white, icy coating covers the grass on a cold morning?",
+              "a": "Frost"
+            },
+            {
+              "q": "What do you call a big pile of snow blown by the wind?",
+              "a": "A snowdrift"
+            },
+            {
+              "q": "Which tool tells you the temperature?",
+              "a": "A thermometer"
+            },
+            {
+              "q": "What do you call slippery ice on a road that’s hard to see?",
+              "a": "Black ice"
+            },
+            {
+              "q": "Which is colder: 32°F or 0°F?",
+              "a": "0°F"
+            },
+            {
+              "q": "What do you use to clear snow off the sidewalk?",
+              "a": "A shovel (or a snowblower)"
+            }
+          ]
+        }
+      ]
+    },
+    "all-about-rudolph": {
+      "type": "quiz",
+      "kind": "sit",
+      "title": "All about Rudolph",
+      "emoji": "🔴",
+      "minutes": 3,
+      "mode": "rotate",
+      "optional": true,
+      "eyebrow": "Family trivia · the song and the 1964 special",
+      "heading": "All About Rudolph",
+      "perCorrect": 1,
+      "notes": "From the song and the 1964 stop-motion TV special.",
+      "rounds": [
+        {
+          "questions": [
+            {
+              "q": "In the song, what did all of the other reindeer used to do?",
+              "a": "Laugh and call him names"
+            },
+            {
+              "q": "On what kind of Christmas Eve did Santa need Rudolph?",
+              "a": "A foggy one"
+            },
+            {
+              "q": "Rudolph’s nose is so bright, you would even say it…?",
+              "a": "…glows"
+            },
+            {
+              "q": "At the end of the song, Rudolph will go down in…?",
+              "a": "…history"
+            },
+            {
+              "q": "In the 1964 special, what is the island where unwanted toys live?",
+              "a": "The Island of Misfit Toys"
+            },
+            {
+              "q": "Which bearded prospector hunts for silver and gold?",
+              "a": "Yukon Cornelius"
+            },
+            {
+              "q": "What nickname is given to the Abominable Snow Monster?",
+              "a": "The Bumble"
+            },
+            {
+              "q": "Which friend of Rudolph would rather be a dentist than make toys?",
+              "a": "Hermey the elf"
             }
           ]
         }

@@ -19,7 +19,7 @@ export const race: GameModule<RaceDef, RaceState> = {
     if (st.phase === 'play') {
       c.teams.forEach((t, i) => out.push({ id: 'peel', label: `${t.emoji} ${t.name} tore a layer`, keys: [String(i + 1)], tone: 'team', team: t.id, arg: t.id, big: true }))
       c.teams.forEach((t, i) => out.push({ id: 'unpeel', label: `↩ ${t.emoji} put one back`, keys: [`shift+${i + 1}`], tone: 'neutral', arg: t.id }))
-      out.push({ id: 'split', label: '🤝 Both reached the center: both win', keys: ['v'], tone: 'neutral' })
+      out.push({ id: 'split', label: '🤝 Both reached the center: both win', keys: ['shift+v'], tone: 'neutral' })
     }
     if (st.phase === 'done') out.push(nextAction('See the standings ▶'))
     return out
@@ -59,5 +59,5 @@ export const race: GameModule<RaceDef, RaceState> = {
     return { type: 'race', eyebrow: d.eyebrow ?? `+${d.points} for every family on the winning team`, title: d.heading ?? d.title, layers: d.layers, peeled: st.peeled, treats: d.treats, prize: d.prize, winner: st.winner, split: st.split, points: d.points }
   },
   done: (st) => st.phase === 'done',
-  hint: (st) => (st.phase === 'play' ? 'Press 1 or 2 each time that team tears a layer' : undefined),
+  hint: (st) => (st.phase === 'play' ? 'Press 1 or 2 each time that team tears a layer · Shift+1/2 puts one back · Shift+V if both reach the center together' : undefined),
 }

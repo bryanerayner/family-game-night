@@ -317,6 +317,12 @@ export function createEngine(opts: EngineOptions): Engine & { _core(): Core } {
   const changed = (a: { fam: Record<string, number>; wins: Record<string, number> }, b: typeof a) => JSON.stringify(a) !== JSON.stringify(b)
   const headlineFor = (segId: string) => {
     const w = [...core.log].reverse().find((l) => l.kind === 'win' && l.seg === segId)
+    const ws = core.log.filter((l) => l.kind === 'win' && l.seg === segId)
+    const tally: Record<string, number> = {}
+    ws.forEach((l) => { if (l.kind === 'win') tally[l.team] = (tally[l.team] ?? 0) + 1 })
+    const best = Math.max(0, ...Object.values(tally)); const top = Object.keys(tally).filter((k) => tally[k] === best)
+    if (top.length > 1) return `${seg().title}: everybody scores!`
+    if (top.length === 1) { const t = show.teams.find((x) => x.id === top[0]); return `${t?.emoji ?? ''} ${t?.name ?? top[0]} won ${seg().title}!` }
     if (w && w.kind === 'win') { const t = show.teams.find((x) => x.id === w.team); return `${t?.emoji ?? ''} ${t?.name ?? w.team} won ${seg().title}!` }
     return `${seg().title}: points are in!`
   }
