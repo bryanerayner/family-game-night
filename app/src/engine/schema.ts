@@ -105,11 +105,11 @@ export const Ceremony = z.object({
   closing: z.string().default('Merry Christmas!'),
   /** Ready-made sudden-death questions (one per tie, in order). The answers are on the host cue sheet. */
   suddenDeath: z.array(z.object({ q: str, a: str })).default([
-    { q: 'How many points does a snowflake usually have?', a: '6' },
-    { q: 'What is the name of the Grinch’s dog?', a: 'Max' },
-    { q: 'In “Frosty the Snowman”, what is Frosty’s nose made of?', a: 'A button' },
-    { q: 'Which reindeer’s name means “thunder”?', a: 'Donner' },
     { q: 'Which carol asks for “figgy pudding”?', a: 'We Wish You a Merry Christmas' },
+    { q: 'In the song, what does Frosty promise as he waves goodbye?', a: 'I’ll be back again someday!' },
+    { q: 'What is a log-shaped Christmas cake called?', a: 'A Yule log (bûche de Noël)' },
+    { q: 'In It’s a Wonderful Life, what is the name of George Bailey’s guardian angel?', a: 'Clarence' },
+    { q: 'In A Christmas Carol, what is the name of Scrooge’s clerk?', a: 'Bob Cratchit' },
   ]),
 })
 export const Remember = z.object({ ...Base, type: z.literal('remember'), points: z.number().min(0).default(1) })

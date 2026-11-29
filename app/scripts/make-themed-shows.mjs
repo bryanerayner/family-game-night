@@ -33,7 +33,7 @@ write({
     'tug-of-war': contest('Tug of War', 'team', ['Equal numbers on each side.', 'Best of three pulls.', 'Winning side takes the point for the team.'], { emoji: '🪢', who: 'Whole teams', eyebrow: 'Teams', minutes: 5 }),
     'musical-towels': { type: 'elimination', kind: 'active', title: 'Musical Beach Towels', emoji: '🏖️', minutes: 5, itemName: 'towel', itemEmoji: '🏖️', defaultPlayers: 8, teamWinPoints: 1, rules: ['Towels on the grass, one fewer than players.', 'Walk around while the music plays.', 'Music stops: stand on a towel. No towel? You’re out.'] },
     'camp-trivia': quiz('Camp trivia', [
-      ['What do you call a tent’s wooden or metal anchors?', 'Stakes (tent pegs)'], ['Which direction does moss often grow on trees (in the northern hemisphere)?', 'North (shady side)'],
+      ['What do you call a tent’s wooden or metal anchors?', 'Stakes (tent pegs)'], ['What is a baby bear called?', 'A cub'],
       ['What three things does a fire need?', 'Fuel, heat, and oxygen'], ['What is a group of owls called?', 'A parliament'],
       ['How many legs does a spider have?', '8'], ['Which star stays almost still in the northern sky?', 'Polaris (the North Star)'],
     ], { emoji: '🧭', eyebrow: 'Family trivia' }),
@@ -63,8 +63,8 @@ write({
     'turkey-feather': contest('Pin the Feather', 'pair', ['One partner is blindfolded.', 'The other gives directions to pin a paper feather on the turkey.', 'Closest to the target wins.'], { emoji: '🪶', who: 'Pairs', eyebrow: 'Pairs' }),
     'pilgrim-trivia': quiz('Harvest trivia', [
       ['What was the name of the Pilgrims’ ship?', 'The Mayflower'], ['In what year did the Mayflower land?', '1620'],
-      ['Which president made Thanksgiving a national holiday in 1863?', 'Abraham Lincoln'], ['What is a baby turkey called?', 'A poult'],
-      ['Which state grows the most cranberries?', 'Wisconsin'], ['What do you call the wattle-like thing on a turkey’s beak?', 'A snood'],
+      ['Which president proclaimed a national Thanksgiving Day in 1863?', 'Abraham Lincoln'], ['What is a baby turkey called?', 'A poult (or chick)'],
+      ['Which state grows the most cranberries?', 'Wisconsin'], ['What is the fleshy flap that hangs over a turkey’s beak called?', 'A snood'],
     ], { emoji: '🦃', eyebrow: 'Family trivia' }),
     'gratitude-round': { type: 'cards', kind: 'break', title: 'Thankful moment', emoji: '🙏', minutes: 4, heading: 'We’re Thankful For…', lede: 'Each family shares one thing', cards: [{ emoji: '🏡', title: 'Home' }, { emoji: '👨‍👩‍👧‍👦', title: 'Family' }, { emoji: '🍽️', title: 'Good food' }, { emoji: '🙌', title: 'Each other' }] },
     'feast-prizes': { type: 'ceremony', kind: 'finale', title: 'Feast awards', emoji: '🏆', minutes: 5, heading: 'The Feast Awards', closing: 'Happy Thanksgiving!', strategy: 'spotlight' },
@@ -119,9 +119,9 @@ write({
     'balloon-keep-up': contest('Balloon Keep-Up', 'solo', ['Keep your balloon in the air.', 'One hand behind your back.', 'Last balloon up wins.'], { emoji: '🎈', who: '8 players', eyebrow: 'Solo' }),
     'cup-stack': contest('Cup Stack Countdown', 'pair', ['Stack 10 cups into a pyramid, then back down.', 'Partners take turns, one cup at a time.', 'Fastest pair wins.'], { emoji: '🥤', who: 'Pairs', eyebrow: 'Pairs', timerSeconds: 60 }),
     'year-trivia': quiz('Year in review', [
-      ['How many months have 31 days?', '7'], ['What is the first month of the year named after?', 'Janus, the Roman god of doors'],
+      ['How many months have 31 days?', '7'], ['What is the first month of the year named after?', 'Janus, Roman god of doors and beginnings'],
       ['In which city does a giant ball drop at midnight?', 'New York City (Times Square)'], ['What song is sung at midnight about old friends?', '“Auld Lang Syne”'],
-      ['How many seconds in a minute times minutes in an hour?', '3,600'], ['Which country celebrates New Year first: Australia, Japan or Kiribati?', 'Kiribati'],
+      ['How many seconds are in one hour?', '3,600'], ['Which country celebrates New Year first: Australia, Japan or Kiribati?', 'Kiribati'],
     ], { emoji: '📅', eyebrow: 'Family trivia' }),
     'resolution-guess': { type: 'remember', kind: 'remember', title: 'Whose resolution?', emoji: '📝', minutes: 2, points: 2 },
     'midnight-race': { type: 'race', kind: 'finale', title: 'Midnight Race', emoji: '🕛', minutes: 6, layers: 12, treats: [6], prize: 'Happy New Year!', points: 3, rules: ['Twelve chimes: pop a balloon for each.', 'One popper at a time, then tag the next.', 'First to twelve rings in the New Year!'] },
