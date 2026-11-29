@@ -10,7 +10,7 @@ import { FamilyScores } from './Families'
  * console can't stay open. Peek is a glanceable, auto-hiding panel over the stage
  * with exactly what the MC needs (buttons + keys, script, helpers, what's next).
  */
-export function Peek({ snap, fire, onClose, onBack, onNext, d }: { snap: Snapshot; fire: (a: HostAction) => void; onClose: () => void; onBack: () => void; onNext: () => void; d: (c: Command) => void }) {
+export function Peek({ snap, fire, onClose, onBack, onNext, d, onScorePad }: { snap: Snapshot; fire: (a: HostAction) => void; onClose: () => void; onBack: () => void; onNext: () => void; d: (c: Command) => void; onScorePad: () => void }) {
   const seg = snap.segments[snap.cursor]
   const primary = snap.actions.find((a) => a.primary)
   return (
@@ -32,6 +32,7 @@ export function Peek({ snap, fire, onClose, onBack, onNext, d }: { snap: Snapsho
           )
         })}
       </div>
+      <button className="btn" style={{ background: '#5a4311', justifyContent: 'center', fontSize: 18 }} onClick={onScorePad}>⚡ Score pad <span className="kbd">=</span></button>
       <div className="panel"><h2>Family points · team wins {snap.show.teams.map((t) => `${t.emoji}${snap.scores[t.id] ?? 0}`).join(' ')}</h2><FamilyScores snap={snap} d={d} /></div>
       {snap.cue && <div className="panel cue"><h2>🔒 Cue</h2><b>{snap.cue.label}</b></div>}
       {snap.helpers && <div className="panel helper"><h2>🙋 Helpers now</h2><div className="script">{snap.helpers}</div></div>}

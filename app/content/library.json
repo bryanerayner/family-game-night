@@ -1183,9 +1183,34 @@
       "title": "Awards",
       "emoji": "🏆",
       "minutes": 5,
-      "teamPrize": "$25 gift card + bragging rights",
-      "familyPrize": "$50 gift card",
+      "teamPrize": "Bragging rights 🏆",
+      "familyPrize": "Biggest gift card is coming up…",
       "notes": "Read slowly for drama: the winning team ($25), then second place family, then the Family of the Night ($50). Hand out the Starbucks cards (Candy Cane champ, good sport, best last place, crowd favorite, best memory)."
+    },
+    "prize-ceremony": {
+      "type": "ceremony",
+      "kind": "finale",
+      "title": "Prize ceremony",
+      "emoji": "🎁",
+      "minutes": 6,
+      "eyebrow": "Thank you for playing!",
+      "heading": "The Prize Ceremony",
+      "strategy": "everyone",
+      "prizes": [
+        {
+          "amount": 50,
+          "count": 1
+        },
+        {
+          "amount": 25,
+          "count": 3
+        },
+        {
+          "amount": 10,
+          "count": 5
+        }
+      ],
+      "notes": "Nine gift cards, revealed smallest to biggest; the $50 Family of the Night is last. Every family takes at least one home. Before the first reveal you can press J to change the prize plan (Everybody Wins, Podium, Spotlight). Your envelope list is in the hint above. For a Host’s Choice card, press N and type the person (good sport, crowd favorite, best last place…)."
     },
     "goodnight": {
       "type": "hero",

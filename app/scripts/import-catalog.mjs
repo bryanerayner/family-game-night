@@ -83,7 +83,8 @@ Object.assign(segments, {
     { q: 'What’s the name of Buzz’s pet tarantula?', a: 'Axl' }, { q: 'What’s the gangster movie Kevin watches?', a: 'Angels with Filthy Souls' }, { q: 'What’s Kevin’s last name?', a: 'McCallister' },
     { q: 'Who plays Kevin?', a: 'Macaulay Culkin' }, { q: 'Where does Kevin end up in Home Alone 2?', a: 'New York City' } ] }] },
   board: { type: 'board', kind: 'info', title: 'Big board', emoji: '📊', minutes: 1.5, eyebrow: 'Where we stand', heading: 'The Big Board', notes: 'Read the score out loud with energy. Pause for the cheers.' },
-  awards: { type: 'awards', kind: 'finale', title: 'Awards', emoji: '🏆', minutes: 5, teamPrize: '$25 gift card + bragging rights', familyPrize: '$50 gift card', notes: 'Read slowly for drama: the winning team ($25), then second place family, then the Family of the Night ($50). Hand out the Starbucks cards (Candy Cane champ, good sport, best last place, crowd favorite, best memory).' },
+  awards: { type: 'awards', kind: 'finale', title: 'Awards', emoji: '🏆', minutes: 5, teamPrize: 'Bragging rights 🏆', familyPrize: 'Biggest gift card is coming up…', notes: 'Read slowly for drama: the winning team ($25), then second place family, then the Family of the Night ($50). Hand out the Starbucks cards (Candy Cane champ, good sport, best last place, crowd favorite, best memory).' },
+  'prize-ceremony': { type: 'ceremony', kind: 'finale', title: 'Prize ceremony', emoji: '🎁', minutes: 6, eyebrow: 'Thank you for playing!', heading: 'The Prize Ceremony', strategy: 'everyone', prizes: [{ amount: 50, count: 1 }, { amount: 25, count: 3 }, { amount: 10, count: 5 }], notes: 'Nine gift cards, revealed smallest to biggest; the $50 Family of the Night is last. Every family takes at least one home. Before the first reveal you can press J to change the prize plan (Everybody Wins, Podium, Spotlight). Your envelope list is in the hint above. For a Host’s Choice card, press N and type the person (good sport, crowd favorite, best last place…).' },
   goodnight: { type: 'hero', kind: 'info', title: 'Goodnight', emoji: '🌟', minutes: 2, eyebrow: 'Thanks for coming', heading: 'Merry Christmas!', lede: '“For unto us a child is born, unto us a son is given.”', footnote: 'Isaiah 9:6', notes: 'Thank the helpers and whoever brought cookies. Invite everyone to one last hot chocolate and ask for hands to put the chairs back.' },
 })
 
@@ -107,7 +108,7 @@ const run = [
   'present-curling', rem(3),
   'lasso-the-gift', 'interlude-b-name-that-tune',
   'pass-the-present',
-  'board', 'awards', 'goodnight',
+  'board', 'awards', 'prize-ceremony', 'goodnight',
 ]
 
 const show = {

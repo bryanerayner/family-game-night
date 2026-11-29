@@ -7,6 +7,7 @@ import { playSfx } from '../lib/sfx'
 import * as B from '../scenes/basic'
 import * as G from '../scenes/games'
 import { Standings } from '../scenes/standings'
+import { Prizes } from '../scenes/prizes'
 import { Bokeh, Snow } from './Backdrop'
 import { AudibleCtx, SnapCtx } from './ctx'
 import { Hud } from './Hud'
@@ -16,6 +17,7 @@ export interface Overlay { board: boolean; black: boolean }
 function SceneView({ scene, audible }: { scene: Scene; audible: boolean }) {
   switch (scene.type) {
     case 'standings': return <Standings s={scene} audible={audible} />
+    case 'prizes': return <Prizes s={scene} />
     case 'hero': return <B.Hero s={scene} />
     case 'steps': return <B.Steps s={scene} />
     case 'cards': return <B.Cards s={scene} />

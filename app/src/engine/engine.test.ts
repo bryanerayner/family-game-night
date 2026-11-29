@@ -3,7 +3,7 @@ import type { Snapshot } from '../contract'
 import { freshCore, loadSaved, storageKey } from './engine'
 import { bundledShow, fullLibraryShow, memStorage, mk, pressPrimary, pressSomething, randomCommand, seeded } from './testkit'
 
-const SCENES = new Set(['hero', 'steps', 'cards', 'teams', 'question', 'elimination', 'race', 'tally', 'heat', 'knockout', 'versus', 'remember', 'board', 'awards', 'standings'])
+const SCENES = new Set(['hero', 'steps', 'cards', 'teams', 'question', 'elimination', 'race', 'tally', 'heat', 'knockout', 'versus', 'remember', 'board', 'awards', 'standings', 'prizes'])
 const R = 'reindeer', L = 'snow-leopards'
 type E = ReturnType<typeof mk>['engine']
 const jump = (e: E, id: string) => { const i = e.getSnapshot().segments.findIndex((s) => s.id === id); expect(i, id).toBeGreaterThanOrEqual(0); e.dispatch({ type: 'goto', index: i }) }

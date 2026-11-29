@@ -280,7 +280,33 @@ export interface HeatScene {
   banner?: string
 }
 
+export interface PrizeCard {
+  amount: number
+  title: string
+  reason: string
+  family?: string
+  emoji?: string
+  team?: TeamId
+  /** Host's choice card: the person the host picked. */
+  who?: string
+  hostPick?: boolean
+}
+/** Gift-card ceremony: cards revealed one at a time, smallest to biggest. */
+export interface PrizesScene {
+  type: 'prizes'
+  title: string
+  eyebrow?: string
+  plan: string
+  /** 0 = intro (cards face down). */
+  step: number
+  total: number
+  totalValue: number
+  current?: PrizeCard
+  given: PrizeCard[]
+}
+
 export type Scene =
+  | PrizesScene
   | StandingsScene
   | HeroScene
   | HeatScene

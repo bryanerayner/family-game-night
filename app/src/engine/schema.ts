@@ -97,9 +97,14 @@ export const Race = z.object({
   /** Points EVERY family on the winning team gets (the finale is worth more). */
   points: z.number().min(0).default(3),
 })
+export const Ceremony = z.object({
+  ...Base, type: z.literal('ceremony'),
+  prizes: z.array(z.object({ amount: z.number().positive(), count: z.number().int().min(1) })).min(1).default([{ amount: 50, count: 1 }, { amount: 25, count: 3 }, { amount: 10, count: 5 }]),
+  strategy: z.enum(['everyone', 'podium', 'spotlight']).default('everyone'),
+})
 export const Remember = z.object({ ...Base, type: z.literal('remember'), points: z.number().min(0).default(1) })
 
-export const Segment = z.discriminatedUnion('type', [Hero, Steps, Cards, Teams, Board, Awards, Quiz, Contest, Elimination, Race, Remember])
+export const Segment = z.discriminatedUnion('type', [Ceremony, Hero, Steps, Cards, Teams, Board, Awards, Quiz, Contest, Elimination, Race, Remember])
 export type SegmentDef = z.infer<typeof Segment>
 export type QuizDef = z.infer<typeof Quiz>
 export type ContestDef = z.infer<typeof Contest>
@@ -107,6 +112,7 @@ export type EliminationDef = z.infer<typeof Elimination>
 export type RaceDef = z.infer<typeof Race>
 export type RememberDef = z.infer<typeof Remember>
 export type AwardsDef = z.infer<typeof Awards>
+export type CeremonyDef = z.infer<typeof Ceremony>
 export type HeroDef = z.infer<typeof Hero>
 export type StepsDef = z.infer<typeof Steps>
 export type CardsDef = z.infer<typeof Cards>

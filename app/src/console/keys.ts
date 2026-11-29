@@ -27,6 +27,7 @@ export const HELP: { keys: string[]; what: string }[] = [
   { keys: [']'], what: 'Skip to next game' },
   { keys: ['Home', 'End'], what: 'First / last game' },
   { keys: ['1', '2'], what: 'Team actions in a game (see buttons)' },
+  { keys: ['='], what: 'Score pad: 1-9 = +1 family, ⇧ = −1, Z undo' },
   { keys: ['⇧F'], what: 'Families & teams (game-day roster)' },
   { keys: ['Q', 'W'], what: '+1 team WIN Reindeer / Leopards (⇧ = remove one)' },
   { keys: ['G'], what: 'Prize! remember a winner’s name' },

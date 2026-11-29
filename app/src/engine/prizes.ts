@@ -1,0 +1,115 @@
+/**
+ * PRIZE PLAN: how the gift cards go out, by family, so everyone leaves happy.
+ * Pure: same scores in -> same plan out (tested). Three strategies:
+ *
+ *  everyone (default)  $50 Family of the Night, $25s to 2nd-4th, then every family that
+ *                      still has nothing gets a $10 named for what they did best, and any
+ *                      cards left over become category / host's-choice awards.
+ *  podium              straight rank order: biggest card to the top family, down the list.
+ *  spotlight           $50 Family of the Night; $25s go to the Trivia, Memory and Team
+ *                      leaders; $10s guarantee every other family something.
+ */
+import type { LogEntry } from './types'
+
+export type PrizeStrategy = 'everyone' | 'podium' | 'spotlight'
+export const STRATEGIES: { id: PrizeStrategy; name: string; blurb: string }[] = [
+  { id: 'everyone', name: 'Everybody Wins', blurb: 'Top 4 by points, then every family gets something for what they did best' },
+  { id: 'podium', name: 'Podium', blurb: 'Straight ranking: biggest cards to the highest scores' },
+  { id: 'spotlight', name: 'Spotlight', blurb: '$25s go to the Trivia, Memory and Team champions' },
+]
+
+export interface FamilyStat { name: string; points: number; trivia: number; memory: number; team: number; emoji?: string; team_id?: string }
+export interface Award { amount: number; title: string; reason: string; family?: string; hostPick?: boolean }
+
+export function familyStats(families: { name: string; emoji?: string; team?: string }[], log: LogEntry[]): FamilyStat[] {
+  const m = new Map<string, FamilyStat>(families.map((f) => [f.name, { name: f.name, emoji: f.emoji, team_id: f.team, points: 0, trivia: 0, memory: 0, team: 0 }]))
+  for (const l of log) {
+    if (l.kind !== 'family') continue
+    const s = m.get(l.family); if (!s) continue
+    s.points += l.points
+    if (l.reason === 'Remember Me') s.memory += l.points
+    else if (/team win$/.test(l.reason)) s.team += l.points
+    else if (/right answer$/.test(l.reason)) s.trivia += l.points
+  }
+  return [...m.values()]
+}
+
+/** Points desc, then name (deterministic). */
+export const rankFamilies = (s: FamilyStat[]) => [...s].sort((a, b) => b.points - a.points || a.name.localeCompare(b.name))
+
+const CATEGORIES: { key: 'trivia' | 'memory' | 'team'; title: string; reason: (n: number) => string }[] = [
+  { key: 'trivia', title: 'Trivia Titans', reason: (n) => `${n} trivia point${n === 1 ? '' : 's'}` },
+  { key: 'memory', title: 'Memory Masters', reason: (n) => `remembered ${n} fact${n === 1 ? '' : 's'} about other people` },
+  { key: 'team', title: 'Team Players', reason: (n) => `${n} point${n === 1 ? '' : 's'} from team wins` },
+]
+const HOST_PICKS = ['Good Sport', 'Crowd Favorite', 'Best Last Place', 'Biggest Laugh', 'Loudest Cheer']
+const ordinal = (n: number) => ['Family of the Night', 'Second Place', 'Third Place', 'Fourth Place'][n] ?? `${n + 1}th Place`
+
+/** Expand [{amount, count}] to a list, biggest first. */
+export const expandPrizes = (prizes: { amount: number; count: number }[]) => prizes.flatMap((p) => Array<number>(p.count).fill(p.amount)).sort((a, b) => b - a)
+
+export function planPrizes(stats: FamilyStat[], prizes: { amount: number; count: number }[], strategy: PrizeStrategy = 'everyone'): Award[] {
+  const cards = expandPrizes(prizes)
+  const ranked = rankFamilies(stats)
+  const awards: Award[] = []
+  const count = (f: string) => awards.filter((a) => a.family === f).length
+  const takeBiggest = () => cards.shift()
+  const takeSmallest = () => cards.pop()
+  const bestCategory = (f: FamilyStat) => { const c = [...CATEGORIES].sort((a, b) => f[b.key] - f[a.key])[0]; return f[c.key] > 0 ? { title: c.title, reason: c.reason(f[c.key]) } : { title: 'Never Give Up', reason: 'played every game with heart' } }
+  /** Leader of a stat, preferring families that haven't won anything yet (spreads the joy). */
+  const leaderOf = (key: 'trivia' | 'memory' | 'team') => {
+    const has = stats.filter((s) => s[key] > 0)
+    const fresh = has.filter((s) => !count(s.name))
+    return [...(fresh.length ? fresh : has)].sort((a, b) => b[key] - a[key] || a.name.localeCompare(b.name))[0]
+  }
+
+  if (!cards.length) return []
+  if (!ranked.length) return cards.map((amount, i) => ({ amount, title: HOST_PICKS[i % HOST_PICKS.length], reason: 'host’s choice', hostPick: true }))
+
+  if (strategy === 'podium') {
+    ranked.forEach((f, i) => { const amt = takeBiggest(); if (amt !== undefined) awards.push({ amount: amt, title: ordinal(i), reason: `${f.points} points`, family: f.name }) })
+  } else if (strategy === 'spotlight') {
+    const top = ranked[0]
+    awards.push({ amount: takeBiggest()!, title: 'Family of the Night', reason: `${top.points} points`, family: top.name })
+    for (const c of CATEGORIES) {
+      if (!cards.length) break
+      const lead = leaderOf(c.key); if (!lead) continue
+      // Only double up if enough cards remain for every family still empty-handed.
+      const empty = stats.filter((x) => !count(x.name)).length
+      if (count(lead.name) && cards.length - 1 < empty) continue
+      awards.push({ amount: takeBiggest()!, title: c.title, reason: c.reason(lead[c.key]), family: lead.name })
+    }
+  } else {
+    // everyone: top 4 by rank
+    ranked.slice(0, 4).forEach((f, i) => { const amt = takeBiggest(); if (amt !== undefined) awards.push({ amount: amt, title: ordinal(i), reason: `${f.points} points`, family: f.name }) })
+  }
+
+  // Everyone gets something: families without an award get the smallest cards left.
+  for (const f of [...ranked].reverse()) {
+    if (count(f.name) || !cards.length) continue
+    const amt = takeSmallest()!
+    const isLast = f === ranked[ranked.length - 1] && ranked.length > 1
+    awards.push({ amount: amt, ...(isLast && f.points === Math.min(...ranked.map((r) => r.points)) ? { title: 'Never Give Up', reason: 'played every game with heart' } : bestCategory(f)), family: f.name })
+  }
+  // Leftover cards: category champions (spread out), then host's choice for individuals.
+  for (const c of CATEGORIES) {
+    if (!cards.length) break
+    if (awards.some((a) => a.title === c.title)) continue
+    const lead = leaderOf(c.key); if (!lead) continue
+    awards.push({ amount: takeSmallest()!, title: c.title, reason: c.reason(lead[c.key]), family: lead.name })
+  }
+  let h = 0
+  while (cards.length) awards.push({ amount: takeSmallest()!, title: HOST_PICKS[h++ % HOST_PICKS.length], reason: 'host’s choice: pick a person', hostPick: true })
+  return awards
+}
+
+/** Reveal order for the ceremony: smallest first, the $50 last. */
+export const revealOrder = (a: Award[]) => [...a].map((x, i) => ({ x, i })).sort((p, q) => p.x.amount - q.x.amount || q.i - p.i).map((p) => p.x)
+
+/** Host's envelope list, e.g. "$50 Miller · $25 Harper, Garcia · $10 Patel (Never Give Up)". */
+export function envelopeList(a: Award[]): string {
+  const by = new Map<number, string[]>()
+  for (const x of a) by.set(x.amount, [...(by.get(x.amount) ?? []), x.family ? `${x.family} (${x.title})` : `${x.title}: host picks`])
+  return [...by.entries()].sort((p, q) => q[0] - p[0]).map(([amt, who]) => `$${amt}: ${who.join(', ')}`).join('\n')
+}
+
