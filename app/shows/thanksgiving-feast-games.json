@@ -144,6 +144,18 @@
             {
               "q": "What is the fleshy flap that hangs over a turkey’s beak called?",
               "a": "A snood"
+            },
+            {
+              "q": "Which Native people joined the Pilgrims at the 1621 harvest feast?",
+              "a": "The Wampanoag"
+            },
+            {
+              "q": "Which Wampanoag man spoke English and helped the Pilgrims plant corn?",
+              "a": "Squanto (Tisquantum)"
+            },
+            {
+              "q": "On which Thursday of November is U.S. Thanksgiving?",
+              "a": "The fourth"
             }
           ]
         }

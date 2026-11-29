@@ -181,6 +181,18 @@
             {
               "q": "What was rolled away from the tomb?",
               "a": "A (large) stone"
+            },
+            {
+              "q": "In which garden did Jesus pray before he was arrested?",
+              "a": "Gethsemane"
+            },
+            {
+              "q": "Which disciple betrayed Jesus?",
+              "a": "Judas Iscariot"
+            },
+            {
+              "q": "Two disciples walked with the risen Jesus on the road to which village?",
+              "a": "Emmaus"
             }
           ]
         }
@@ -221,6 +233,18 @@
             {
               "q": "How many legs does an insect have?",
               "a": "Six"
+            },
+            {
+              "q": "What do bees make from flower nectar?",
+              "a": "Honey"
+            },
+            {
+              "q": "What is a baby sheep called?",
+              "a": "A lamb"
+            },
+            {
+              "q": "Which red-breasted bird is a famous sign of spring?",
+              "a": "The robin"
             }
           ]
         }
