@@ -134,7 +134,7 @@
             },
             {
               "q": "What did God give Moses on Mount Sinai?",
-              "a": "The Ten Commandments"
+              "a": "The Ten Commandments (the stone tablets)"
             },
             {
               "q": "Which city’s walls fell after the Israelites marched around it?",
@@ -186,11 +186,11 @@
             },
             {
               "q": "What was Jesus’ trade before his ministry?",
-              "a": "A carpenter (Mark 6:3)"
+              "a": "A carpenter (or builder; Mark 6:3)"
             },
             {
               "q": "In Jesus’ parable, who stopped to help the hurt man on the road?",
-              "a": "The Good Samaritan"
+              "a": "A Samaritan (the Good Samaritan)"
             }
           ]
         }
@@ -237,8 +237,8 @@
               "a": "David (Psalm 23)"
             },
             {
-              "q": "“Lord, save me!” (while sinking in the water)",
-              "a": "Peter"
+              "q": "“My soul magnifies the Lord.”",
+              "a": "Mary (Luke 1:46)"
             }
           ]
         }
