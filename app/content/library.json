@@ -2887,6 +2887,61 @@
         }
       ]
     },
+    "finish-the-carol-2": {
+      "type": "quiz",
+      "kind": "sit",
+      "title": "Finish the carol 2",
+      "emoji": "🎶",
+      "minutes": 3,
+      "mode": "rotate",
+      "optional": true,
+      "eyebrow": "Family trivia · sing the next word!",
+      "heading": "Finish the Carol 2",
+      "perCorrect": 1,
+      "notes": "Sing or read the start; the family finishes it. Bonus cheer if they sing it.",
+      "rounds": [
+        {
+          "questions": [
+            {
+              "q": "“It came upon the midnight…”",
+              "a": "…clear"
+            },
+            {
+              "q": "“God rest ye merry, gentlemen, let nothing you…”",
+              "a": "…dismay"
+            },
+            {
+              "q": "“O come, O come, Emmanuel, and ransom captive…”",
+              "a": "…Israel"
+            },
+            {
+              "q": "“The first Noel the angel did say was to certain poor…”",
+              "a": "…shepherds"
+            },
+            {
+              "q": "“While shepherds watched their flocks by…”",
+              "a": "…night"
+            },
+            {
+              "q": "“I heard the bells on Christmas Day, their old familiar carols…”",
+              "a": "…play"
+            },
+            {
+              "q": "“Let it snow! Let it snow! Let it…”",
+              "a": "…snow!"
+            },
+            {
+              "q": "“Rockin’ around the Christmas…”",
+              "a": "…tree"
+            },
+            {
+              "q": "“Have yourself a merry little…”",
+              "a": "…Christmas"
+            }
+          ]
+        }
+      ]
+    },
     "prize-ceremony": {
       "type": "ceremony",
       "kind": "finale",
