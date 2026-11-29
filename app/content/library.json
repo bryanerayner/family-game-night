@@ -2073,6 +2073,57 @@
         }
       ]
     },
+    "church-calendar": {
+      "type": "quiz",
+      "kind": "sit",
+      "title": "The church calendar at Christmas",
+      "emoji": "🕯️",
+      "minutes": 3,
+      "mode": "rotate",
+      "optional": true,
+      "eyebrow": "Family trivia · Advent to Epiphany",
+      "heading": "The Church Calendar at Christmas",
+      "perCorrect": 1,
+      "notes": "Traditions vary by church; accept reasonable answers (e.g. blue for Advent).",
+      "rounds": [
+        {
+          "questions": [
+            {
+              "q": "The word “Advent” comes from Latin for what?",
+              "a": "Coming (arrival)"
+            },
+            {
+              "q": "Which color do many churches use during Advent?",
+              "a": "Purple (or blue)"
+            },
+            {
+              "q": "Which candle in the Advent wreath is lit on Christmas?",
+              "a": "The Christ candle (the white one in the middle)"
+            },
+            {
+              "q": "The pink candle’s Sunday is called Gaudete. What does “Gaudete” mean?",
+              "a": "Rejoice"
+            },
+            {
+              "q": "What feast on January 6 remembers the wise men’s visit?",
+              "a": "Epiphany"
+            },
+            {
+              "q": "From Christmas Day to Epiphany, how many days of Christmas are there?",
+              "a": "12"
+            },
+            {
+              "q": "In “Xmas”, the X stands for which Greek letter, the first letter of “Christ”?",
+              "a": "Chi"
+            },
+            {
+              "q": "The word “Noel” comes from the Latin for what?",
+              "a": "Birth (natalis)"
+            }
+          ]
+        }
+      ]
+    },
     "prize-ceremony": {
       "type": "ceremony",
       "kind": "finale",
