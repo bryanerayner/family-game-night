@@ -1587,28 +1587,28 @@
               "a": "Charles Wesley"
             },
             {
-              "q": "Which songwriter wrote “White Christmas”?",
-              "a": "Irving Berlin"
+              "q": "Which songwriter wrote both “Rudolph the Red-Nosed Reindeer” and “Rockin’ Around the Christmas Tree”?",
+              "a": "Johnny Marks"
             },
             {
               "q": "Which singing cowboy made “Rudolph the Red-Nosed Reindeer” a hit in 1949?",
               "a": "Gene Autry"
             },
             {
-              "q": "“Joy to the World” is based on which book of the Bible?",
-              "a": "The Psalms (Psalm 98)"
+              "q": "“Away in a Manger” was long credited to which Reformer, though he didn’t write it?",
+              "a": "Martin Luther"
             },
             {
               "q": "In “The Twelve Days of Christmas”, what are there eight of?",
               "a": "Maids a-milking"
             },
             {
-              "q": "In “Deck the Halls”, what do we “don” now?",
-              "a": "Our gay apparel"
+              "q": "In “Good King Wenceslas”, on which feast day did the king look out?",
+              "a": "The Feast of Stephen (December 26)"
             },
             {
-              "q": "Phillips Brooks wrote which carol after visiting the Holy Land?",
-              "a": "O Little Town of Bethlehem"
+              "q": "“O Holy Night” was first written in which language?",
+              "a": "French (“Minuit, chrétiens”)"
             }
           ]
         }
@@ -1698,15 +1698,15 @@
             },
             {
               "q": "What do snowmen often have for a nose?",
-              "a": "A carrot"
+              "a": "A carrot (or a button)"
             },
             {
               "q": "What can you build out of gingerbread?",
               "a": "A gingerbread house (or a gingerbread man!)"
             },
             {
-              "q": "Who was born in Bethlehem on the first Christmas?",
-              "a": "Baby Jesus"
+              "q": "Who sang to the shepherds in the sky on the first Christmas?",
+              "a": "Angels"
             },
             {
               "q": "What shape is a candy cane?",
@@ -1745,7 +1745,7 @@
             },
             {
               "q": "“Behold, a virgin shall conceive, and bear a son, and shall call his name…” (Isaiah 7:14)",
-              "a": "…Immanuel"
+              "a": "…Immanuel (Emmanuel)"
             },
             {
               "q": "“And the Word was made flesh, and dwelt…” (John 1:14)",
@@ -1854,8 +1854,8 @@
               "a": "Peppermint"
             },
             {
-              "q": "Which spice gives gingerbread its name?",
-              "a": "Ginger"
+              "q": "What soft, spiced German Christmas gingerbread is sold at Christmas markets?",
+              "a": "Lebkuchen"
             },
             {
               "q": "Eggnog is made from eggs, sugar, spice and what?",
@@ -1964,8 +1964,8 @@
               "a": "Swaddling clothes"
             },
             {
-              "q": "Which wise men’s gift is a fragrant resin burned as incense?",
-              "a": "Frankincense"
+              "q": "What name did the angel tell Joseph to give the baby?",
+              "a": "Jesus"
             }
           ]
         }
@@ -2000,7 +2000,7 @@
             },
             {
               "q": "What is the shortest day of the year called?",
-              "a": "The winter solstice"
+              "a": "The winter solstice (accept “solstice”)"
             },
             {
               "q": "Name an animal that hibernates through the winter.",
