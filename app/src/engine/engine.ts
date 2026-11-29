@@ -187,9 +187,9 @@ export function createEngine(opts: EngineOptions): Engine & { _core(): Core } {
 
   const emit = (f: Omit<Fx, 'id'>) => { fxBuf = [...fxBuf.slice(-11), { ...f, id: ++fxSeq }] }
 
-  function addFamilyPoints(family: string, points: number, reason: string, segId: string, who?: string) {
+  function addFamilyPoints(family: string, points: number, reason: string, segId: string, who?: string, spot?: string) {
     if (!Number.isFinite(points) || points === 0) return
-    core.log = [...core.log, { kind: 'family', family, points, reason, who, seg: segId }]
+    core.log = [...core.log, { kind: 'family', family, points, reason, who, seg: segId, ...(spot ? { spot } : {}) }]
     const f = families().find((x) => x.name === family)
     emit({ kind: 'family', name: `${f?.emoji ?? ''} ${family}`.trim(), points, team: f?.team })
   }
@@ -204,7 +204,7 @@ export function createEngine(opts: EngineOptions): Engine & { _core(): Core } {
           for (const fam of families().filter((x) => x.team === f.team)) addFamilyPoints(fam.name, f.points, `${f.reason}: team win`, segId)
           break
         }
-        case 'family': if (families().some((x) => x.name === f.family)) addFamilyPoints(f.family, f.points, f.reason, segId, f.who); break
+        case 'family': if (families().some((x) => x.name === f.family)) addFamilyPoints(f.family, f.points, f.reason, segId, f.who, f.spot); break
         case 'turn': core.turns = { ...core.turns, [f.family]: (core.turns[f.family] ?? 0) + 1 }; break
         case 'played': core.recent = [...f.names, ...core.recent.filter((r) => !f.names.includes(r))].slice(0, 12); break
         case 'sfx': emit({ kind: 'sfx', name: f.name }); break

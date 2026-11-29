@@ -44,6 +44,7 @@ export function Elimination({ s }: { s: EliminationScene }) {
 /* ---------- Pass the Present race ---------- */
 export function Race({ s }: { s: RaceScene }) {
   const snap = useSnap()
+  const press = usePress()
   const winTeam = snap.show.teams.find((t) => t.id === s.winner)
   return (
     <div className="scene">
@@ -55,11 +56,13 @@ export function Race({ s }: { s: RaceScene }) {
           </motion.div>
         : <h2 className="h2" style={{ marginBottom: 14 }}>{s.title}</h2>}
       <div className="race">
-        {snap.show.teams.slice(0, 2).map((t) => {
+        {snap.show.teams.slice(0, 2).map((t, ti) => {
           const done = s.peeled[t.id] ?? 0
+          const live = !s.winner && !s.split
           return (
-            <div key={t.id} className={`col ${s.winner === t.id ? 'win' : ''}`} style={teamStyle(t)}>
-              <div className="col-head"><span className="em">{t.emoji}</span>{t.name}<span style={{ marginLeft: 'auto', color: 'var(--gold)' }}>{done}/{s.layers}</span></div>
+            // Click a team's column = that team tore a layer (same as pressing its number).
+            <div key={t.id} className={`col ${s.winner === t.id ? 'win' : ''}`} style={{ ...teamStyle(t), ...(press && live ? { cursor: 'pointer', pointerEvents: 'auto' } : {}) }} onClick={press && live ? (e) => { e.stopPropagation(); press(String(ti + 1)) } : undefined} data-testid={`race-col-${ti + 1}`}>
+              <div className="col-head">{live && <span className="key-badge" style={{ marginRight: 10, padding: '0 12px', borderRadius: 10, background: 'rgba(0,0,0,.35)', border: '2px solid rgba(255,255,255,.5)', fontWeight: 900 }}>{ti + 1}</span>}<span className="em">{t.emoji}</span>{t.name}<span style={{ marginLeft: 'auto', color: 'var(--gold)' }}>{done}/{s.layers}</span></div>
               {s.split || s.winner === t.id
                 ? <motion.div className="opened" initial={{ scale: 0.3, rotate: -8, opacity: 0 }} animate={{ scale: 1, rotate: 0, opacity: 1 }} transition={{ type: 'spring', stiffness: 220, damping: 12 }}><span className="gift-open">🎁</span><span className="trophy">🏆</span></motion.div>
                 : <div className="layers">
@@ -235,7 +238,7 @@ export function Remember({ s }: { s: RememberScene }) {
         <div>
           <Eyebrow>Remember Me · were you listening?</Eyebrow>
           <motion.h2 className="h1" style={{ fontSize: 150 }} {...pop}>Remember Me?</motion.h2>
-          {seen && s.phase === 'pick' && <p className="lede" style={{ marginTop: 30 }}>Who just played? Let’s see who was listening…</p>}
+          {seen && s.phase === 'pick' && <p className="lede" style={{ marginTop: 30 }}>Remember the mingle? Let’s see who was listening…</p>}
           {s.who && (
             <>
               <div className="reel">
@@ -247,6 +250,7 @@ export function Remember({ s }: { s: RememberScene }) {
                   <div className="ask">What is <span className="who" data-testid="who">{s.who}</span>’s<br />{s.category.label}?</div>
                   {s.answeredBy
                     ? <motion.div className="pts-badge" style={{ background: '#2fbf6a' }} {...pop}>🎉 {s.answeredPerson ? `${/ [A-Z]\.$/.test(s.answeredPerson) ? s.answeredPerson : s.answeredPerson.split(/\s+/)[0]} knew it! +${s.points} for the ${s.answeredBy}s` : `${s.answeredBy} remembered! +${s.points}`}</motion.div>
+                    : s.phase === 'done' ? <motion.div className="pts-badge" style={{ background: '#6b7a8f' }} {...pop}>😅 Nobody remembered!</motion.div>
                     : <><div className="pts-badge">First hand up · +{s.points} for your family{s.familyOf ? ` (not the ${s.familyOf}s!)` : ''}</div><FamilyChips chips={s.chips} /></>}
                 </motion.div>
               )}

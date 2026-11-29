@@ -2,7 +2,7 @@ import type { HostAction, Person, Scene, Team } from '../contract'
 
 /** Two kinds of score events: a family earned points, or a team won a game. */
 export type LogEntry =
-  | { kind: 'family'; family: string; points: number; reason: string; who?: string; seg?: string }
+  | { kind: 'family'; family: string; points: number; reason: string; who?: string; seg?: string; /** Remember Me: who was in the spotlight */ spot?: string }
   | { kind: 'win'; team: string; points: number; reason: string; seg?: string }
 export interface Family { name: string; team: string; emoji: string; /** stand-in when no families are set up */ pseudo?: boolean }
 export interface PersonT { name: string; family: string }
@@ -33,7 +33,7 @@ export interface Ctx {
 export type GameFx =
   /** A team won a game: logs the win and gives every family on that team `points`. */
   | { t: 'teamWin'; team: string; points: number; reason: string }
-  | { t: 'family'; family: string; points: number; reason: string; who?: string }
+  | { t: 'family'; family: string; points: number; reason: string; who?: string; spot?: string }
   /** A family used a trivia turn. */
   | { t: 'turn'; family: string }
   | { t: 'sfx'; name: string }

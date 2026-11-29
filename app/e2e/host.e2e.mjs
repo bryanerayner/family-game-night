@@ -109,6 +109,7 @@ test('Remember Me: own family hidden; another family +1', async () => {
   await setupFamilies()
   await page.getByTestId('seg-remember-1').click()
   await key('Space'); await page.getByTestId('prompt').waitFor(); await page.keyboard.type('Walt'); await key('Enter'); await gone('prompt')
+  await page.waitForTimeout(2900) // reels land first
   const btns = await page.getByTestId('act-award').allInnerTexts()
   assert.ok(!btns.some((t) => t.includes('Harper')), 'Walt’s family cannot answer')
   await page.getByTestId('act-award').filter({ hasText: 'Miller' }).click()

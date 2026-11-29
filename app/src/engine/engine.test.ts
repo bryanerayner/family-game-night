@@ -128,11 +128,23 @@ describe('SCORING: family trivia (fair turns, steals)', () => {
 
 describe('SCORING: Remember Me', () => {
   it('own family can’t answer; another family gets +1', () => {
-    const e = fresh(); jump(e, 'remember-1')
+    const m = mk(bundledShow()); const e = withFamilies(m.engine); jump(e, 'remember-1')
     act(e, 'who', { text: 'Walt' }) // Harper family
     expect(e.getSnapshot().actions.some((a) => a.id === 'award' && a.arg === 'Harper')).toBe(false)
+    act(e, 'award', { arg: 'Miller' }); expect(pts(e.getSnapshot()).Miller, 'no points while the reels still spin').toBe(0)
+    m.clock.tick(3000)
     act(e, 'award', { arg: 'Harper' }); expect(pts(e.getSnapshot()).Harper).toBe(0)
     act(e, 'award', { arg: 'Miller' }); expect(pts(e.getSnapshot()).Miller).toBe(1)
+  })
+  it('random picks skip people already in the spotlight', () => {
+    const m = mk(bundledShow()); const e = withFamilies(m.engine); jump(e, 'remember-1')
+    const seen = new Set<string>()
+    const n = e.getSnapshot().families?.flatMap((f) => f.members).length ?? 0
+    for (let i = 0; i < n; i++) {
+      act(e, 'who', { text: '' }); const s = e.getSnapshot().scene as { who?: string }
+      expect(seen.has(s.who!), `${s.who} picked twice`).toBe(false); seen.add(s.who!)
+      m.clock.tick(3000); act(e, 'award', { arg: e.getSnapshot().actions.find((a) => a.id === 'award')!.arg }); act(e, 'again')
+    }
   })
 })
 

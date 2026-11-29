@@ -33,16 +33,21 @@ export const remember: GameModule<RememberDef, RememberState> = {
     switch (a.id) {
       case 'who': {
         // Empty = let the dice pick someone from tonight's roster.
-        const pool = c.people.map((p) => p.name)
+        // Random picks skip anyone already in tonight's spotlight (falls back to everyone once all have had a turn).
+        const all = c.people.map((p) => p.name)
+        const asked = new Set(c.log.filter((l) => l.kind === 'family' && l.reason.startsWith('Remember Me') && l.spot).map((l) => (l.kind === 'family' ? l.spot : '')))
+        const fresh = all.filter((n) => !asked.has(n)); const pool = fresh.length ? fresh : all
         const who = (a.text ?? '').trim() || (pool.length ? pool[Math.floor(c.rand * pool.length) % pool.length] : '')
         if (st.phase !== 'pick' || !who) break
-        return { state: { phase: 'asking', who, cat: Math.floor(c.rand * c.mingle.length) % c.mingle.length, spunAt: c.now }, fx: [{ t: 'sfx', name: 'whoosh' }] }
+        // The question gets its own draw (not tied to which person was picked).
+        const r2 = (c.rand * 7919) % 1
+        return { state: { phase: 'asking', who, cat: Math.floor(r2 * c.mingle.length) % c.mingle.length, spunAt: c.now }, fx: [{ t: 'sfx', name: 'whoosh' }] }
       }
       case 'reroll': {
         if (st.phase !== 'asking') break
         const n = c.mingle.length
         const cat = n > 1 ? ((st.cat ?? 0) + 1 + Math.floor(c.rand * (n - 1))) % n : 0
-        return { state: { ...st, cat, spunAt: c.now }, fx: [{ t: 'sfx', name: 'whoosh' }] }
+        return { state: { ...st, cat, spunAt: c.now - SPIN_NAME_MS }, fx: [{ t: 'sfx', name: 'whoosh' }] }
       }
       case 'answer': {
         const raw = (a.text ?? '').trim()
@@ -52,16 +57,18 @@ export const remember: GameModule<RememberDef, RememberState> = {
         const fam = name && familyOf(c, name)
         const f = fam && c.families.find((x) => x.name === fam)
         if (!name || !f || fam === familyOf(c, st.who)) break
-        return { state: { ...st, phase: 'done', winner: f.team, answeredBy: f.name, answeredPerson: name }, fx: [{ t: 'family', family: f.name, points: d.points, reason: 'Remember Me', who: name }, { t: 'played', names: [name] }, { t: 'confetti', team: f.team }, { t: 'sfx', name: 'ding' }] }
+        return { state: { ...st, phase: 'done', winner: f.team, answeredBy: f.name, answeredPerson: name }, fx: [{ t: 'family', family: f.name, points: d.points, reason: 'Remember Me', who: name, spot: st.who }, { t: 'played', names: [name] }, { t: 'confetti', team: f.team }, { t: 'sfx', name: 'ding' }] }
       }
       case 'award': {
         const fam = String(a.arg)
         const f = c.families.find((x) => x.name === fam)
         if (st.phase !== 'asking' || !f || fam === familyOf(c, st.who)) break
-        return { state: { ...st, phase: 'done', winner: f.team, answeredBy: fam }, fx: [{ t: 'family', family: fam, points: d.points, reason: 'Remember Me', who: st.who }, { t: 'confetti', team: f.team }, { t: 'sfx', name: 'ding' }] }
+        if (spinning(st, c)) return { state: st, fx: [{ t: 'toast', text: 'Wait for the question to land…', host: true }] }
+        return { state: { ...st, phase: 'done', winner: f.team, answeredBy: fam }, fx: [{ t: 'family', family: fam, points: d.points, reason: 'Remember Me', who: st.who, spot: st.who }, { t: 'confetti', team: f.team }, { t: 'sfx', name: 'ding' }] }
       }
       case 'own': return { state: st, fx: [{ t: 'toast', text: `The ${familyOf(c, st.who)}s can’t answer for their own family`, host: true }] }
-      case 'nobody': if (st.phase === 'asking') return { state: { ...st, phase: 'done' }, fx: [{ t: 'sfx', name: 'wrong' }, { t: 'toast', text: 'Nobody remembered! 😅' }] }; break
+      case 'nobody': if (st.phase === 'asking' && spinning(st, c)) return { state: st, fx: [{ t: 'toast', text: 'Wait for the question to land…', host: true }] }
+        if (st.phase === 'asking') return { state: { ...st, phase: 'done' }, fx: [{ t: 'sfx', name: 'wrong' }, { t: 'toast', text: 'Nobody remembered! 😅' }] }; break
       case 'again': if (st.phase === 'done') return { state: { phase: 'pick' } }; break
     }
     return { state: st }
@@ -79,6 +86,10 @@ export const remember: GameModule<RememberDef, RememberState> = {
   done: (st) => st.phase === 'done',
   hint: (st) => (st.phase === 'asking' ? 'Hands up! Someone shouts it right → press THEIR FAMILY’S NUMBER (on screen), done. Or Space → 2–3 letters of their name → Enter. X = nobody · E = different question' : st.phase === 'pick' ? 'Space, then type the person’s name (or arrows / click), Enter. Empty Enter = random.' : undefined),
 }
+
+/** Matches the stage's name + question reels (NAME_MS + CAT_MS in scenes/games.tsx). */
+const SPIN_NAME_MS = 1500, SPIN_MS = 2800
+const spinning = (st: RememberState, c: Ctx) => !!st.spunAt && c.now - st.spunAt < SPIN_MS
 
 /** Everyone on tonight's roster, recent winners first. */
 /** Everyone on tonight's roster in a STABLE order, grouped by family (cards never shuffle between rounds). */

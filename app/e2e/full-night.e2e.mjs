@@ -147,6 +147,7 @@ test('the whole Reindeer Games night, start to finish', { timeout: 600_000 }, as
     await arrive(id)
     await key('Space'); await gridPick(person)
     await page.waitForFunction((p) => document.querySelector('.preview')?.innerText.includes(p), person)
+    await page.waitForTimeout(2900) // the name + question reels land before anyone can score
     if (!answerer) { await key('x') } else {
       const fam = familyOf(answerer)
       if (how === 'family') {
@@ -254,6 +255,7 @@ test('the whole Reindeer Games night, start to finish', { timeout: 600_000 }, as
   /* ================= FINAL BOARD + AWARDS ================= */
   assert.equal(await curId(), 'board')
   assert.ok(await standingsUp())
+  await page.waitForTimeout(700) // let the crossfade from the previous slide finish
   const rows = await page.locator('.preview .st-row .nm').allInnerTexts()
   const ranked = Object.entries(exp).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).map(([f]) => f)
   assert.deepEqual(rows, ranked, 'final standings order')
