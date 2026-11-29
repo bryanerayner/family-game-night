@@ -1,0 +1,297 @@
+{
+  "id": "easter-family-games",
+  "title": "Spring Egg-stravaganza",
+  "subtitle": "Easter Family Games",
+  "theme": "storybook",
+  "decor": [
+    "🐣",
+    "🌷",
+    "🥚",
+    "🐑",
+    "☀️"
+  ],
+  "teams": [
+    {
+      "id": "lilies",
+      "name": "Lilies",
+      "emoji": "🌷",
+      "color": "#d6457a"
+    },
+    {
+      "id": "lambs",
+      "name": "Lambs",
+      "emoji": "🐑",
+      "color": "#3b82d6"
+    }
+  ],
+  "mingle": [
+    {
+      "id": "candy",
+      "label": "favorite Easter candy",
+      "emoji": "🍬",
+      "prompt": "What is your favorite Easter candy?"
+    },
+    {
+      "id": "spring",
+      "label": "favorite thing about spring",
+      "emoji": "🌸",
+      "prompt": "What do you love most about spring?"
+    },
+    {
+      "id": "hymn",
+      "label": "favorite Easter hymn",
+      "emoji": "🎵",
+      "prompt": "What is your favorite Easter hymn or song?"
+    },
+    {
+      "id": "breakfast",
+      "label": "dream Easter breakfast",
+      "emoji": "🥞",
+      "prompt": "What is your dream Easter breakfast?"
+    }
+  ],
+  "segments": {
+    "ask-easter": {
+      "type": "cards",
+      "kind": "mingle",
+      "showAll": true,
+      "title": "Ask everyone!",
+      "emoji": "🗣️",
+      "minutes": 15,
+      "eyebrow": "Ask everyone!",
+      "heading": "Ask everyone!",
+      "lede": "Remember what people tell you. It’s worth points later!",
+      "cards": [
+        {
+          "emoji": "🍬",
+          "label": "Ask",
+          "title": "Favorite Easter candy?"
+        },
+        {
+          "emoji": "🌸",
+          "label": "Ask",
+          "title": "Favorite thing about spring?"
+        },
+        {
+          "emoji": "🎵",
+          "label": "Ask",
+          "title": "Favorite Easter hymn?"
+        },
+        {
+          "emoji": "🥞",
+          "label": "Ask",
+          "title": "Dream Easter breakfast?"
+        }
+      ]
+    },
+    "easter-welcome": {
+      "type": "hero",
+      "kind": "info",
+      "title": "Welcome",
+      "minutes": 2,
+      "eyebrow": "Easter Family Games",
+      "heading": "Spring Egg-stravaganza",
+      "lede": "Lilies vs. Lambs",
+      "footnote": "He is risen! 🌅"
+    },
+    "egg-grab": {
+      "type": "elimination",
+      "kind": "active",
+      "title": "Egg Grab",
+      "emoji": "🥚",
+      "minutes": 5,
+      "itemName": "plastic egg",
+      "itemEmoji": "🥚",
+      "defaultPlayers": 6,
+      "placements": [
+        1,
+        0
+      ],
+      "teamWinPoints": 1,
+      "rules": [
+        "One fewer egg than players",
+        "On GO, grab one. No egg? You’re out (just this game!)",
+        "Last one standing wins it for their team"
+      ]
+    },
+    "spoon-race": {
+      "type": "contest",
+      "kind": "active",
+      "title": "Egg & Spoon Waddle",
+      "format": "solo",
+      "rules": [
+        "Carry a plastic egg on a spoon to the basket",
+        "Dropped it? Pick it up and keep going",
+        "First egg in the basket wins it for their team"
+      ],
+      "teamWinPoints": 1,
+      "timerSeconds": 120,
+      "minutes": 4,
+      "emoji": "🥄",
+      "who": "6 players",
+      "eyebrow": "Solo"
+    },
+    "bunny-hop": {
+      "type": "contest",
+      "kind": "active",
+      "title": "Bunny Hop Pairs",
+      "format": "pair",
+      "rules": [
+        "Pairs hop together to the line and back",
+        "Hold hands the whole way!",
+        "First pair home wins it for their team"
+      ],
+      "teamWinPoints": 1,
+      "timerSeconds": 60,
+      "minutes": 4,
+      "emoji": "🐰",
+      "who": "Pairs",
+      "eyebrow": "Pairs"
+    },
+    "easter-story": {
+      "type": "quiz",
+      "kind": "sit",
+      "title": "The first Easter",
+      "mode": "rotate",
+      "perCorrect": 1,
+      "minutes": 3,
+      "rounds": [
+        {
+          "questions": [
+            {
+              "q": "On which day of the week did Jesus rise from the dead?",
+              "a": "Sunday (the first day of the week)"
+            },
+            {
+              "q": "Who was the first person to see the risen Jesus, in John’s Gospel?",
+              "a": "Mary Magdalene"
+            },
+            {
+              "q": "Which disciple doubted until he saw Jesus’ hands?",
+              "a": "Thomas"
+            },
+            {
+              "q": "On what animal did Jesus ride into Jerusalem on Palm Sunday?",
+              "a": "A donkey (a colt)"
+            },
+            {
+              "q": "What did the crowd wave as Jesus entered Jerusalem?",
+              "a": "Palm branches"
+            },
+            {
+              "q": "What was rolled away from the tomb?",
+              "a": "A (large) stone"
+            }
+          ]
+        }
+      ],
+      "emoji": "🌅",
+      "eyebrow": "Family trivia · the Easter story"
+    },
+    "spring-trivia": {
+      "type": "quiz",
+      "kind": "sit",
+      "title": "Spring fun",
+      "mode": "rotate",
+      "perCorrect": 1,
+      "minutes": 3,
+      "rounds": [
+        {
+          "questions": [
+            {
+              "q": "What do caterpillars turn into?",
+              "a": "Butterflies (or moths)"
+            },
+            {
+              "q": "What baby animal is called a “kid”?",
+              "a": "A baby goat"
+            },
+            {
+              "q": "What color do you get mixing blue and yellow?",
+              "a": "Green"
+            },
+            {
+              "q": "Which flower grows from a bulb and is famous in the Netherlands?",
+              "a": "The tulip"
+            },
+            {
+              "q": "What is a baby rabbit called?",
+              "a": "A kit (or kitten)"
+            },
+            {
+              "q": "How many legs does an insect have?",
+              "a": "Six"
+            }
+          ]
+        }
+      ],
+      "emoji": "🌷",
+      "eyebrow": "Family trivia · a KID answers"
+    },
+    "egg-relay": {
+      "type": "race",
+      "kind": "finale",
+      "title": "Egg Hunt Relay",
+      "emoji": "🧺",
+      "minutes": 8,
+      "layers": 12,
+      "treats": [
+        4,
+        8
+      ],
+      "prize": "The golden egg!",
+      "points": 3,
+      "rules": [
+        "One hunter at a time finds an egg",
+        "Bring it back, tag the next hunter",
+        "First team to fill its basket with 12 eggs wins: +3 for every family on that team"
+      ]
+    },
+    "easter-prizes": {
+      "type": "ceremony",
+      "kind": "finale",
+      "title": "Prizes",
+      "emoji": "🐣",
+      "minutes": 4,
+      "heading": "Basket Time",
+      "closing": "Happy Easter! He is risen!",
+      "strategy": "everyone",
+      "prizes": [
+        {
+          "amount": 20,
+          "count": 1
+        },
+        {
+          "amount": 10,
+          "count": 2
+        },
+        {
+          "amount": 5,
+          "count": 4
+        }
+      ]
+    }
+  },
+  "run": [
+    "ask-easter",
+    "easter-welcome",
+    "teams",
+    "egg-grab",
+    "easter-story",
+    {
+      "use": "remember",
+      "id": "remember-1"
+    },
+    "spoon-race",
+    "spring-trivia",
+    {
+      "use": "remember",
+      "id": "remember-2"
+    },
+    "bunny-hop",
+    "board",
+    "egg-relay",
+    "awards",
+    "easter-prizes"
+  ]
+}
