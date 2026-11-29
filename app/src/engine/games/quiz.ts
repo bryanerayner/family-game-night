@@ -1,7 +1,7 @@
 import type { HostAction, QuestionScene, VideoClip } from '../../contract'
 import { youtubeId, type QuizDef } from '../schema'
 import type { Ctx, GameFx, GameModule } from '../types'
-import { familyKeys, nextAction, nextTurn, primary } from '../types'
+import { familyChips, familyKeys, nextAction, nextTurn, primary } from '../types'
 
 /**
  * Family trivia. In 'rotate' mode the app calls one family at a time, always the
@@ -117,6 +117,7 @@ export const quiz: GameModule<QuizDef, QuizState> = {
       ...base, question: q.q, answer: revealed ? q.a : undefined, answerRevealed: revealed,
       turn: rotating(d) && t && !revealed ? { family: t.name, emoji: t.emoji, team: t.team } : undefined,
       steal: st.phase === 'steal',
+      chips: st.phase === 'steal' && rotating(d) ? familyChips(c, st.turn) : undefined,
       answeredBy: by ? { family: by.name, emoji: by.emoji, team: by.team } : undefined,
       verdict: revealed && by ? 'correct' : undefined,
       video: clipFor(d, i, c, st),

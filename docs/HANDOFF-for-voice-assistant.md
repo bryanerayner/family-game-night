@@ -1,4 +1,6 @@
 # HANDOFF: The Reindeer Games, church Christmas family game night
+
+> **Note (superseded):** the scoring and trivia scripts below are the original planning numbers. The app now scores differently: team win = +1 per family on the team, trivia by family turns, finale +3 per family. `docs/TONIGHT.md` and the app are the source of truth.
 ### Complete, authoritative brief (planning + shopping). Read top to bottom.
 
 ---

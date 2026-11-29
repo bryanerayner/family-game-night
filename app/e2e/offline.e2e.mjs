@@ -32,7 +32,7 @@ test('built site works under a sub-path and fully offline after the first visit'
     await page.evaluate(() => navigator.serviceWorker.ready)
     await page.waitForFunction(() => navigator.serviceWorker.controller || true)
     await page.reload(); await page.waitForSelector('[data-testid=console]')
-    await page.keyboard.press('q')
+    await page.keyboard.press('Shift+Q')
     await ctx.setOffline(true)
     server.close()
     await page.reload(); await page.waitForSelector('[data-testid=console]', { timeout: 10000 })

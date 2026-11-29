@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { envelopeList, planPrizes, revealOrder, type FamilyStat } from './prizes'
+import { envelopeList, moneyTies, planPrizes, revealOrder, type FamilyStat } from './prizes'
 
 const PRIZES = [{ amount: 50, count: 1 }, { amount: 25, count: 3 }, { amount: 10, count: 5 }]
 const fam = (name: string, points: number, trivia = 0, memory = 0, team = 0): FamilyStat => ({ name, points, trivia, memory, team })
@@ -22,9 +22,22 @@ describe('prize plan', () => {
   it('everyone: $50 to the top family, $25s to the next three, last place gets "Never Give Up"', () => {
     const plan = planPrizes(five, PRIZES, 'everyone')
     expect(plan.find((a) => a.amount === 50)!.family).toBe('Miller')
-    expect(plan.filter((a) => a.amount === 25).map((a) => a.family)).toEqual(['Harper', 'Nguyen', 'Garcia'])
+    // Harper & Nguyen tie on 18: Nguyen has more trivia + memory, so ranks ahead (the stated tiebreak)
+    expect(plan.filter((a) => a.amount === 25).map((a) => a.family)).toEqual(['Nguyen', 'Harper', 'Garcia'])
+    expect(plan.find((a) => a.family === 'Nguyen')!.reason).toMatch(/tiebreak/)
     expect(plan.find((a) => a.family === 'Patel')).toMatchObject({ amount: 10, title: 'Never Give Up' })
     expect(plan.filter((a) => a.hostPick).length).toBeGreaterThan(0)
+  })
+  it('dead-even families at a money line must be settled; titles never split a tie', () => {
+    const even = [fam('Harper', 22, 5, 0, 17), fam('Nguyen', 22, 5, 0, 17), fam('Miller', 21, 3, 0, 18), fam('Okafor', 21, 3, 0, 18), fam('Patel', 9, 3, 0, 6)]
+    expect(moneyTies(even, PRIZES, 'everyone')).toEqual([['Harper', 'Nguyen']]) // $50 vs $25
+    const plan = planPrizes(even, PRIZES, 'everyone')
+    // Miller & Okafor both get $25: same card, same title
+    expect(plan.filter((a) => a.place && (a.family === 'Miller' || a.family === 'Okafor')).map((a) => a.title)).toEqual(['Tied for 3rd', 'Tied for 3rd'])
+    // host settles with a sudden-death question
+    expect(moneyTies(even, PRIZES, 'everyone', ['Nguyen'])).toEqual([])
+    const settled = planPrizes(even, PRIZES, 'everyone', ['Nguyen'])
+    expect(settled.find((a) => a.amount === 50)).toMatchObject({ family: 'Nguyen', reason: expect.stringMatching(/sudden death/) })
   })
   it('spotlight: $25s go to category champions', () => {
     const plan = planPrizes(five, PRIZES, 'spotlight')

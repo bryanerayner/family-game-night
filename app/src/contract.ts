@@ -100,6 +100,8 @@ export interface QuestionScene {
   turn?: { family: string; emoji: string; team: TeamId }
   /** Wrong answer: anyone may steal. */
   steal?: boolean
+  /** Numbered family chips for the crowd (during a steal). */
+  chips?: FamilyChip[]
   /** Family that got the point. */
   answeredBy?: { family: string; emoji: string; team: TeamId }
   /** YouTube clip: play from start, auto-pause at stop; on reveal play stop->end. */
@@ -125,6 +127,8 @@ export interface VideoClip {
 
 export interface FamilyRow {
   name: string
+  /** The family's number all night (keys 1-9 everywhere: steals, score pad, Remember Me). */
+  n: number
   emoji: string
   team: TeamId
   points: number
@@ -170,6 +174,10 @@ export interface RaceScene {
   treats: number[]
   prize: string
   winner?: TeamId
+  /** Both teams reached the middle on the same stop. */
+  split?: boolean
+  /** Points each family on the winning team gets. */
+  points?: number
 }
 
 export interface TallyEntry {
@@ -236,7 +244,12 @@ export interface RememberScene {
   answeredBy?: string
   /** The person's own family (can't answer). */
   familyOf?: string
+  /** Numbered family chips for the crowd while asking. */
+  chips?: FamilyChip[]
 }
+
+/** A family with its fixed number; `out` = can't answer right now (greyed, not renumbered). */
+export interface FamilyChip { n: number; name: string; emoji: string; team: TeamId; out?: boolean }
 
 export interface BoardScene {
   type: 'board'
@@ -293,6 +306,8 @@ export interface PrizeCard {
 }
 /** Gift-card ceremony: cards revealed one at a time, smallest to biggest. */
 export interface PrizesScene {
+  /** Dead-even families the host must settle before the first reveal. */
+  tie?: string[]
   type: 'prizes'
   title: string
   eyebrow?: string

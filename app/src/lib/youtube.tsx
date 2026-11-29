@@ -103,6 +103,7 @@ export function YouTubeClip({ clip, active }: { clip: VideoClip; active: boolean
   return (
     <div className="yt" data-testid="yt-player">
       <div ref={host} />
+      {!ready && <img className="yt-poster" src={`https://i.ytimg.com/vi/${clip.id}/hqdefault.jpg`} alt="" onError={(e) => { (e.target as HTMLImageElement).style.display = 'none' }} />}
       {paused && <div className="paused">🤔 Finish it!</div>}
     </div>
   )

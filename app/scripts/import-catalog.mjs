@@ -5,6 +5,7 @@
 import { readFileSync, writeFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { dirname, join } from 'node:path'
+import { CROWD_RULES, FINALE_RULES, WIN_LINE, fixScript } from './crowd-rules.mjs'
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..', '..')
 const app = join(root, 'app')
@@ -30,32 +31,50 @@ const segments = {}
 for (const g of cat.games) {
   const id = g.id
   const players = `${v(g.people.minPlayers)}–${v(g.people.maxPlayers)} players`
-  const setup = g.setupSteps?.length ? `SET UP:\n${g.setupSteps.map((s) => `• ${s}`).join('\n')}` : ''
-  const reset = g.resetSteps?.length ? `RESET:\n${g.resetSteps.map((s) => `• ${s}`).join('\n')}` : ''
+  const setup = g.setupSteps?.length ? `SET UP:\n${g.setupSteps.map((s) => `• ${s.replace(/during Interlude [A-Z]/g, 'before the show').replace(/Mitts stay on from Jingle Bell Sort\./, 'Mitts on.')}`).join('\n')}` : ''
+  const reset = g.resetSteps?.length ? `RESET:\n${g.resetSteps.map((s) => `• ${s.replace(/\b(the )?\d+ to \d+ minute Interlude [A-Z] reset/g, 'the next sit-down round').replace(/Interlude [A-Z]/g, 'the next sit-down round')}`).join('\n')}` : ''
   const safety = g.carpetAndSafety?.length ? `SAFETY:\n${g.carpetAndSafety.map((s) => `• ${s}`).join('\n')}` : ''
-  const notes = [g.hostScript, `WIN: ${g.winCondition}`, safety, reset].filter(Boolean).join('\n\n')
+  const planning = g.rules?.length ? `PLANNING NOTES (not shown to the crowd):\n${g.rules.map((r) => `• ${r}`).join('\n')}` : ''
+  const notes = [fixScript(g.hostScript, id), `SCORING: ${WIN_LINE}.`, safety, reset, planning].filter(Boolean).join('\n\n')
   const props = (g.materials ?? []).map((m) => `${v(m.total) ?? ''} ${m.name}`.trim()).join(' · ')
   const common = { title: g.christmasName, emoji: EMOJI[id] ?? '🎄', who: players, notes, helpers: setup, props, minutes: mins(((g.time.explainS.max + g.time.playHeatS.max) / 2) + 60), eyebrow: `${g.format === 'solo' ? 'Solo' : g.format === 'pair' ? 'Pairs' : 'Teams'} · ${players}` }
   if (id === 'candy-cane-grab') {
     const t = g.scoring.teamPoints
-    segments[id] = { type: 'elimination', kind: 'active', ...common, rules: g.rules, itemName: 'candy cane', itemEmoji: '🍬', defaultPlayers: v(g.people.idealPlayers), placements: [v(t.first), v(t.middle)], teamWinPoints: 1 }
+    segments[id] = { type: 'elimination', kind: 'active', ...common, rules: CROWD_RULES[id] ?? [], itemName: 'candy cane', itemEmoji: '🍬', defaultPlayers: v(g.people.idealPlayers), placements: [v(t.first), v(t.middle)], teamWinPoints: 1 }
   } else {
-    segments[id] = { type: 'contest', kind: 'active', ...common, format: g.format, rules: g.rules, scoring: scoringOf(g), perPerson: true, teamWinPoints: 1, timerSeconds: g.time.playHeatS.max, defaultSideSize: 4 }
+    segments[id] = { type: 'contest', kind: 'active', ...common, format: g.format, rules: CROWD_RULES[id] ?? [], scoring: scoringOf(g), perPerson: true, teamWinPoints: 1, timerSeconds: g.time.playHeatS.max, defaultSideSize: 4 }
   }
   if (g.status === 'on_hold') segments[id].optional = true
 }
 
 /* ---------- interludes ---------- */
 for (const i of cat.interludes) {
-  const base = { kind: 'sit', minutes: mins((i.durationS.min + i.durationS.max) / 2), notes: i.hostScript, optional: true }
+  const TURNS = 'Families take turns (the screen shows whose turn). Space = right, +1 for that family. N = wrong: anyone can steal (press their number), or Space for nobody.'
+  const notes = i.kind === 'name-that-tune' ? `Play 8 to 10 seconds of the tune (songs grandparents know). If nobody has it, play 5 more seconds. ${TURNS}` : i.kind === 'trivia' ? `${TURNS} Too hard? Show the answer and move on.` : i.hostScript
+  const base = { kind: 'sit', minutes: mins((i.durationS.min + i.durationS.max) / 2), notes, optional: true }
   if (i.kind === 'trivia') segments[i.id] = { type: 'quiz', ...base, title: i.name, emoji: '🎄', mode: 'trivia', eyebrow: 'Family trivia · +1 for your family', mode: 'rotate', rounds: [{ questions: i.sampleQuestions.map((q) => ({ q: q.prompt, a: q.answer })) }], perCorrect: 1, winBonus: 0 }
   else if (i.kind === 'name-that-tune') segments[i.id] = { type: 'quiz', ...base, title: i.name, emoji: '🎵', mode: 'rotate', eyebrow: 'Name that tune · +1 for your family', rounds: [{ questions: i.songTitles.map((t, n) => ({ q: `🎵 Tune #${n + 1}: name that song!`, a: t })) }], perCorrect: 1, winBonus: 0 }
   else if (i.kind === 'karaoke-or-singalong') segments[i.id] = { type: 'cards', ...base, kind: 'break', title: i.name, emoji: '🎤', eyebrow: 'Break', heading: 'Sing along!', lede: 'Grab your cocoa and sing', cards: i.songTitles.map((t) => ({ emoji: '🎶', title: t })) }
 }
 
+// Interlude question sets, rewritten so they don't repeat the kids' round and every question reads cleanly.
+const INTERLUDE_QUESTIONS = {
+  'interlude-a-trivia': [
+    { q: 'What was the name of Mary’s husband?', a: 'Joseph' }, { q: 'What animals were the shepherds watching at night?', a: 'Sheep (their flocks)' },
+    { q: 'What do we call the four weeks before Christmas?', a: 'Advent' }, { q: 'Which plant do people kiss under at Christmas?', a: 'Mistletoe' },
+    { q: 'In the song, what wouldn’t the other reindeer let Rudolph join in?', a: 'Any reindeer games' }, { q: 'What color are holly berries?', a: 'Red' },
+  ],
+  'interlude-e-trivia': [
+    { q: 'What does the name “Emmanuel” mean?', a: 'God with us' }, { q: 'Which two Gospels tell the story of Jesus’ birth?', a: 'Matthew and Luke' },
+    { q: 'On the first day of Christmas, what did my true love give to me?', a: 'A partridge in a pear tree' }, { q: 'What is the name of the town the Grinch looks down on?', a: 'Whoville' },
+    { q: 'Which red-and-green Christmas flower comes from Mexico?', a: 'The poinsettia' }, { q: 'Name any two of Santa’s reindeer, not Rudolph.', a: 'Dasher, Dancer, Prancer, Vixen, Comet, Cupid, Donner, Blitzen' },
+  ],
+}
+for (const [id, questions] of Object.entries(INTERLUDE_QUESTIONS)) if (segments[id]) segments[id].rounds = [{ questions }]
+
 /* ---------- finale ---------- */
 const f = cat.finale
-segments['pass-the-present'] = { type: 'race', kind: 'finale', title: f.name, emoji: '🎁', who: 'Whole teams', minutes: mins((plan.totals.finaleDurationS)), eyebrow: 'The finale · +3 for every family on the winning team', notes: [f.hostScript, ...f.rules.map((r) => `• ${r}`)].join('\n'), props: '2 giant wrapped parcels, 14 layers each, chocolates between layers', rules: f.rules.slice(0, 3), layers: 14, treats: [3, 6, 9, 12], prize: 'The prize in the middle!', points: 3 }
+segments['pass-the-present'] = { type: 'race', kind: 'finale', title: f.name, emoji: '🎁', who: 'Whole teams', minutes: mins((plan.totals.finaleDurationS)), eyebrow: 'The finale · +3 for every family on the winning team', notes: [fixScript(f.hostScript), 'SCORING: the team that reaches the middle first wins: +3 for every family on it. Both on the same stop → both teams win.'].join('\n\n'), props: '2 giant wrapped parcels, 14 layers each, chocolates between layers', rules: FINALE_RULES, layers: 14, treats: [3, 6, 9, 12], prize: 'The prize in the middle!', points: 3 }
 
 /* ---------- hand-written slides ---------- */
 const mingleCards = cat.mingle.questions.map((q) => ({ emoji: { song: '🎵', movie: '🎬', food: '🍪', gift: '🎁' }[q.id] ?? '❓', label: 'Ask', title: q.prompt.replace(/^What is your /, '').replace(/\?$/, '?').replace(/^./, (c) => c.toUpperCase()) }))

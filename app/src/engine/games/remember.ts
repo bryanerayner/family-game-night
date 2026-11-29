@@ -1,7 +1,7 @@
 import type { HostAction, RememberScene } from '../../contract'
 import type { RememberDef } from '../schema'
 import type { GameModule } from '../types'
-import { familyKeys, familyOf, nextAction, primary } from '../types'
+import { familyChips, familyKeys, familyOf, nextAction, primary } from '../types'
 
 /** Remember Me: call out a person, the app picks one of the 4 mingle questions.
  *  First family (not the person's own) with the right answer gets `points`. */
@@ -56,6 +56,7 @@ export const remember: GameModule<RememberDef, RememberState> = {
       type: 'remember', phase: st.phase === 'pick' ? 'pick' : st.phase === 'done' ? 'done' : 'spinning',
       who: st.who, category: st.cat === undefined ? undefined : cats[st.cat], categories: cats, points: d.points, spunAt: st.spunAt, winner: st.winner,
       answeredBy: st.answeredBy, familyOf: familyOf(c, st.who),
+      chips: st.phase === 'asking' ? familyChips(c, familyOf(c, st.who)) : undefined,
     }
   },
   done: (st) => st.phase === 'done',

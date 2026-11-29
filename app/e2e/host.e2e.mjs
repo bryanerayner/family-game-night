@@ -28,7 +28,8 @@ const cur = async (p = page) => (await p.locator('.seg.cur .t').innerText()).rep
 const fam = async (f) => Number(await page.getByTestId(`fam-pts-${f}`).innerText())
 const wins = async (t) => Number(await page.getByTestId(`c-score-${t}`).innerText())
 const R = 'reindeer', L = 'snow-leopards'
-const key = (k) => page.keyboard.press(k)
+// Space/→/Enter/PgDn are debounced 350 ms in the app (clicker double-tap guard): pace them like a human.
+const key = async (k) => { await page.keyboard.press(k); if (/^(Space|Enter|ArrowRight|PageDown)$/.test(k)) await page.waitForTimeout(360) }
 
 /** Game-day setup through the Families screen, mouse + keyboard. */
 async function setupFamilies() {
@@ -106,12 +107,14 @@ test('presenter clicker keys and undo', async () => {
   await key('PageDown'); assert.equal(await cur(), 'Get to know you')
   await key('PageUp'); assert.equal(await cur(), 'Welcome')
   await key('.'); assert.equal(await page.getByTestId('blackout').count(), 1); await key('.')
-  await key('q'); assert.equal(await wins(R), 1); await key('ArrowLeft'); assert.equal(await wins(R), 0)
+  await key('q'); assert.equal(await wins(R), 0, 'plain Q is kid-proof')
+  await key('Shift+Q'); assert.equal(await wins(R), 1); await key('ArrowLeft'); assert.equal(await wins(R), 0)
 })
 
 test('[ ] Home End; palette jumps anywhere by typing', async () => {
   await key(']'); assert.equal(await cur(), 'Get to know you'); await key('[')
-  await key('End'); assert.equal(await cur(), 'Goodnight'); await key('Home')
+  await key('End'); assert.notEqual(await cur(), 'Goodnight', 'plain End is ignored')
+  await key('Shift+End'); assert.equal(await cur(), 'Goodnight'); await key('Shift+Home')
   await key('Control+k'); await page.getByTestId('palette').waitFor()
   await page.keyboard.type('pass the present'); await key('Enter'); assert.equal(await cur(), 'Pass the Present')
 })
@@ -130,13 +133,15 @@ test('present mode: nothing host-only visible; peek shows script; Esc never leav
   await key('Escape'); await gone('peek'); await key('Escape')
   assert.equal(await page.getByTestId('present').count(), 1)
   await key('Tab'); await page.waitForFunction(() => document.querySelector('.overlay-board [data-testid=standings]'))
-  await key('Escape'); await key('p'); await page.getByTestId('console').waitFor()
+  await key('Escape'); await key('p'); assert.equal(await page.getByTestId('present').count(), 1, 'plain P keeps presenting')
+  await page.reload(); await page.getByTestId('present').waitFor() // reload stays in present mode
+  await key('Shift+P'); await page.getByTestId('console').waitFor()
 })
 
 test('a second (projector) window mirrors state and shares control', async () => {
   const stage = await ctx.newPage(); stage.on('pageerror', (e) => errors.push(e.message))
   await stage.goto(`${URL}?view=stage`); await stage.getByTestId('present').waitFor()
-  await key('q')
+  await key('Shift+Q')
   await stage.waitForFunction(() => document.querySelector('[data-testid=score-reindeer]')?.textContent === '1', null, { timeout: 5000 })
   await stage.keyboard.press('Space')
   await page.waitForFunction(() => document.querySelector('.seg.cur .t')?.textContent?.includes('Get to know you'))

@@ -75,7 +75,7 @@ export function Stage({ snap, overlay, audible = true }: { snap: Snapshot; overl
       if (f.kind === 'shake') setShake((n) => n + 1)
       if (!audible) continue
       if (f.kind === 'sfx' && f.name) playSfx(f.name)
-      if (f.kind === 'confetti') {
+      if (f.kind === 'confetti' && !blackRef.current) {
         const team = snap.show.teams.find((t) => t.id === f.team)
         const colors = team ? [team.color, '#ffd45e', '#ffffff'] : undefined
         void confetti({ particleCount: 140, spread: 90, origin: { y: 0.65 }, colors })
@@ -84,6 +84,10 @@ export function Stage({ snap, overlay, audible = true }: { snap: Snapshot; overl
       }
     }
   }, [snap.fx, snap.show.teams, audible])
+  // Blank means BLANK: clear any confetti still falling, and don't start more while blanked.
+  const blackRef = useRef(false)
+  blackRef.current = !!overlay.black
+  useEffect(() => { if (overlay.black) confetti.reset() }, [overlay.black])
 
   return (
     <SnapCtx.Provider value={snap}><AudibleCtx.Provider value={audible}>

@@ -79,7 +79,7 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
 .team-panels { display: flex; gap: 56px; flex: 1; }
 .team-panel { --t: var(--red); flex: 1; border-radius: 56px; padding: 60px; display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; color: #fff; position: relative; overflow: hidden;
   background: linear-gradient(160deg, color-mix(in oklab, var(--t) 90%, white 10%), color-mix(in oklab, var(--t) 70%, black)); box-shadow: 0 22px 0 rgba(0,0,0,.28); }
-.team-panel .em { position: absolute; top: 24px; right: 40px; font-size: 240px; opacity: .95; filter: drop-shadow(0 18px 18px rgba(0,0,0,.35)); }
+.team-panel .em { align-self: flex-end; margin-bottom: auto; font-size: 170px; line-height: 1; opacity: .95; filter: drop-shadow(0 18px 18px rgba(0,0,0,.35)); }
 .team-panel h3 { font-family: var(--font-d); font-weight: 700; font-size: 110px; line-height: 1; }
 .team-panel p { font-size: 44px; font-weight: 800; margin-top: 14px; opacity: .95; }
 
@@ -507,6 +507,21 @@ textarea.input { min-height: 180px; resize: vertical; font-size: 16px; }
 .prize-row .amt { grid-area: amt; font-family: var(--font-d); font-weight: 800; font-size: 44px; letter-spacing: -0.04em; color: var(--gold); }
 .prize-row .ttl { grid-area: ttl; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; font-size: 15px; opacity: .7; }
 .prize-row .fam { grid-area: fam; font-weight: 750; font-size: 28px; letter-spacing: -0.02em; }
+.prize-list.dense { gap: 6px; }
+.yt { position: relative; }
+.yt-poster { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+.race-win { position: absolute; left: 0; right: 0; margin: 0 auto; width: fit-content; top: 40px; z-index: 8; white-space: nowrap; background: var(--t, var(--gold)); color: #fff; }
+.num-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 22px; }
+.num-chip { --t: #888; display: inline-flex; align-items: center; gap: 10px; padding: 8px 20px 8px 8px; border-radius: 999px; font-weight: 750; font-size: 28px; background: rgba(255,255,255,.1); border: 2px solid var(--t); }
+.num-chip b { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; background: var(--t); color: #fff; font-family: var(--font-d); font-size: 26px; }
+.num-chip.out { opacity: .28; text-decoration: line-through; }
+.prize-list.dense .prize-row { padding: 5px 16px; grid-template-columns: 76px 1fr; border-radius: 14px; }
+.prize-list.dense .amt { font-size: 32px; }
+.prize-list.dense .fam { font-size: 22px; }
+.prize-list.dense .ttl { font-size: 12px; }
+.tie-banner { margin-top: 26px; display: inline-flex; flex-direction: column; align-items: center; gap: 4px; padding: 18px 44px; border-radius: 28px; background: linear-gradient(180deg, #fff1c6, var(--gold)); color: #1b1406; box-shadow: 0 20px 60px rgba(0,0,0,.45); }
+.tie-banner small { font-weight: 800; letter-spacing: .24em; text-transform: uppercase; font-size: 18px; opacity: .75; }
+.tie-banner b { font-family: var(--font-d); font-size: 56px; letter-spacing: -0.03em; }
 .c-right .hint { white-space: pre-line; }
 
 /* ===== AURORA theme: keynote polish + northern lights ===== */

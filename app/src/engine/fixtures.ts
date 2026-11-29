@@ -14,8 +14,8 @@ const CATS = [{ id: 'song', label: 'favorite Christmas song', emoji: '🎵' }, {
 const far = () => Date.now() + 47_000
 
 const FAMS = [
-  { name: 'Miller', emoji: '🎅', team: R, points: 7 }, { name: 'Harper', emoji: '🤶', team: L, points: 9 }, { name: 'Garcia', emoji: '⛄', team: L, points: 6 },
-  { name: 'Nguyen', emoji: '🦌', team: R, points: 5 }, { name: 'Okonkwo', emoji: '🎁', team: R, points: 4 }, { name: 'Patel', emoji: '🍪', team: L, points: 2 },
+  { n: 1, name: 'Miller', emoji: '🎅', team: R, points: 7 }, { n: 2, name: 'Harper', emoji: '🤶', team: L, points: 9 }, { n: 3, name: 'Garcia', emoji: '⛄', team: L, points: 6 },
+  { n: 4, name: 'Nguyen', emoji: '🦌', team: R, points: 5 }, { n: 5, name: 'Okonkwo', emoji: '🎁', team: R, points: 4 }, { n: 6, name: 'Patel', emoji: '🍪', team: L, points: 2 },
 ]
 export const FIXTURES: Record<string, Scene> = {
   'prizes-intro': { type: 'prizes', title: 'The Prize Ceremony', eyebrow: 'Thank you for playing!', plan: 'Everybody Wins', step: 0, total: 9, totalValue: 175, given: [] },

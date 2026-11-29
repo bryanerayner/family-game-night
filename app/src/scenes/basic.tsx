@@ -2,7 +2,7 @@ import { AnimatePresence, motion } from 'motion/react'
 import { YouTubeClip } from '../lib/youtube'
 import type { CardsScene, HeroScene, QuestionScene, StepsScene, TeamsScene } from '../contract'
 import { teamStyle, useAudible, useSnap } from '../stage/ctx'
-import { Countdown, Eyebrow, pop, spring } from './common'
+import { Countdown, Eyebrow, FamilyChips, pop, spring } from './common'
 
 export function Hero({ s }: { s: HeroScene }) {
   const decor = useSnap().show.decor ?? ['🎄', '🦌', '❄️', '🎁', '⭐']
@@ -138,6 +138,7 @@ export function Question({ s }: { s: QuestionScene }) {
             ) : null}
           </AnimatePresence>
           {s.video ? <div className="q-media"><YouTubeClip clip={s.video} active={audible} />{text}</div> : text}
+          {s.steal && <FamilyChips chips={s.chips} />}
         </motion.div>
       </div>
     </div>

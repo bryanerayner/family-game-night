@@ -7,13 +7,13 @@ const spring = { type: 'spring', stiffness: 220, damping: 18 } as const
 function GiftCard({ card, big = false }: { card: PrizeCard; big?: boolean }) {
   const snap = useSnap()
   const t = snap.show.teams.find((x) => x.id === card.team)
-  const who = card.family ? `${card.emoji ?? ''} The ${card.family}${card.family.endsWith('s') ? '' : 's'}` : card.who ? card.who : 'Host’s choice'
+  const who = card.family ? `${card.emoji ?? ''} The ${card.family}${card.family.endsWith('s') ? '' : 's'}` : card.who ? card.who : '…'
   return (
     <div className={`gift ${big ? 'big' : ''} ${card.amount >= 50 ? 'grand' : card.amount >= 25 ? 'mid' : ''}`} style={t ? { ['--t' as string]: t.color } : undefined}>
       <div className="gift-top"><span className="gift-amt">${card.amount}</span><span className="gift-bow">🎀</span></div>
       <div className="gift-title">{card.title}</div>
       <div className="gift-who" data-testid="gift-who">{who}</div>
-      <div className="gift-why">{card.hostPick && card.who ? `${card.title}: ${card.who}` : card.reason}</div>
+      <div className="gift-why">{card.hostPick ? (card.who ? `Host’s choice · ${card.title}` : '🤫 Who will it be…?') : card.reason}</div>
     </div>
   )
 }
@@ -32,6 +32,14 @@ export function Prizes({ s }: { s: PrizesScene }) {
             })}
           </div>
           <motion.p className="lede" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.6 }}>{s.total} gift cards · ${s.totalValue} · every family takes one home</motion.p>
+          <AnimatePresence>
+            {s.tie && (
+              <motion.div key="tie" className="tie-banner" data-testid="tie-banner" initial={{ scale: 0.6, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0.8, opacity: 0 }} transition={spring}>
+                <small>Dead even! Sudden death</small>
+                <b>{s.tie.join(' vs ')}</b>
+              </motion.div>
+            )}
+          </AnimatePresence>
         </div>
       ) : (
         <div className="prize-main">
@@ -52,13 +60,13 @@ export function Prizes({ s }: { s: PrizesScene }) {
             </AnimatePresence>
             <div className="prize-count">{Math.min(s.step, s.total)} / {s.total} · {s.plan}</div>
           </div>
-          <div className="prize-list">
+          <div className={`prize-list ${s.total > 6 ? 'dense' : ''}`}>
             <AnimatePresence initial={false}>
               {[...s.given].reverse().map((g, i) => (
                 <motion.div key={`${s.given.length - i}`} layout className="prize-row" initial={{ x: 80, opacity: 0 }} animate={{ x: 0, opacity: 1 }} transition={spring}>
                   <span className="amt">${g.amount}</span>
                   <span className="ttl">{g.title}</span>
-                  <span className="fam">{g.family ? `${g.emoji ?? ''} ${g.family}` : g.who || 'Host’s choice'}</span>
+                  <span className="fam">{g.family ? `${g.emoji ?? ''} ${g.family}` : g.who || '—'}</span>
                 </motion.div>
               ))}
             </AnimatePresence>

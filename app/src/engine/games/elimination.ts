@@ -39,7 +39,7 @@ export const elimination: GameModule<EliminationDef, ElimState> = {
         break
       case 'done':
         out.push(nextAction('See the standings ▶'))
-        out.push({ id: 'name', label: '✍️ Winner’s name (for Remember Me)', keys: ['w'], tone: 'neutral', prompt: { title: 'Who won Candy Cane Grab?', suggestions: [...c.recent, ...c.people.map((p) => p.name)], optional: true } })
+        out.push({ id: 'name', label: '✍️ Winner’s name (for Remember Me)', keys: ['g'], tone: 'neutral', prompt: { title: 'Who won Candy Cane Grab?', suggestions: [...c.recent, ...c.people.map((p) => p.name)], optional: true } })
         out.push({ id: 'again', label: '🔁 Another heat', keys: ['a'], tone: 'neutral' })
         break
     }

@@ -12,14 +12,15 @@ import { teamStyle } from '../stage/ctx'
  * Points also fly onto the projector ("+1 Miller"), so the room sees them land.
  */
 export function ScorePad({ snap, d, onClose }: { snap: Snapshot; d: (c: Command) => void; onClose: () => void }) {
-  const fams = [...snap.families].sort((a, b) => a.name.localeCompare(b.name))
+  const fams = [...snap.families].sort((a, b) => a.n - b.n)
   const [flash, setFlash] = useState<string | null>(null)
   const bump = (name: string, delta: number) => { d({ type: 'familyScore', family: name, delta }); setFlash(`${delta > 0 ? '+' : ''}${delta} ${name}`); setTimeout(() => setFlash(null), 900) }
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       const digit = e.code.startsWith('Digit') ? Number(e.code.slice(5)) : NaN
-      if (digit >= 1 && digit <= 9 && fams[digit - 1]) { e.preventDefault(); e.stopPropagation(); bump(fams[digit - 1].name, e.shiftKey ? -1 : 1); return }
+      const hit = fams.find((f) => f.n === digit)
+      if (hit) { e.preventDefault(); e.stopPropagation(); bump(hit.name, e.shiftKey ? -1 : 1); return }
       if (e.key === 'z' || e.key === 'Z' || e.key === 'Backspace') { e.preventDefault(); e.stopPropagation(); d({ type: 'back' }); setFlash('↶ undone'); setTimeout(() => setFlash(null), 900) }
       if (e.key === '=' ) { e.preventDefault(); e.stopPropagation(); onClose() }
     }
@@ -35,13 +36,13 @@ export function ScorePad({ snap, d, onClose }: { snap: Snapshot; d: (c: Command)
           <span className="pad-flash" data-testid="pad-flash">{flash}</span>
         </div>
         <div className="pad-grid">
-          {fams.map((f, i) => {
+          {fams.map((f) => {
             const t = snap.show.teams.find((x) => x.id === f.team)
             return (
               <button key={f.name} className="pad-tile" style={t ? teamStyle(t) : undefined} data-testid={`pad-${f.name}`}
                 onClick={(e) => bump(f.name, e.shiftKey ? -1 : 1)}
                 onContextMenu={(e) => { e.preventDefault(); bump(f.name, -1) }}>
-                <span className="kbd">{i + 1}</span>
+                <span className="kbd">{f.n}</span>
                 <span className="pad-em">{f.emoji}</span>
                 <span className="pad-nm">{f.name}</span>
                 <b className="pad-pts">{f.points}</b>

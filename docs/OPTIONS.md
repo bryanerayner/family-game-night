@@ -23,7 +23,7 @@ Press **=**, or click ⚡ in the header, to open the score pad. You get a big ti
 - Click a tile, or press **1–9**, for **+1**.
 - **Shift**+click, right-click, or the −1 link removes a point.
 - **Z** or **Backspace** undoes.
-- **Q** / **W** (outside the pad too) give a team win to the left or right team.
+- **Shift+Q** / **Shift+W** (anywhere) give a team win to the left or right team. Plain Q/W do nothing, so a kid can't score by mashing.
 - **Esc** or **=** closes the pad.
 
 Trivia, Remember Me, contests and races already score themselves from the normal Space/N flow. The pad is for anything off-script, like a bonus point or a correction. Every change shows on screen and can be undone (**←** or **⌫**, up to 30 steps).
