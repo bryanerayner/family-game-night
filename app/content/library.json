@@ -2632,6 +2632,57 @@
         }
       ]
     },
+    "christmas-books": {
+      "type": "quiz",
+      "kind": "sit",
+      "title": "Christmas books",
+      "emoji": "📚",
+      "minutes": 3,
+      "mode": "rotate",
+      "optional": true,
+      "eyebrow": "Family trivia · stories we read",
+      "heading": "Christmas Books",
+      "perCorrect": 1,
+      "notes": "Mixed ages; the Narnia ones are great for older kids.",
+      "rounds": [
+        {
+          "questions": [
+            {
+              "q": "Who wrote “A Christmas Carol”?",
+              "a": "Charles Dickens"
+            },
+            {
+              "q": "What was the name of Scrooge’s late business partner?",
+              "a": "Jacob Marley"
+            },
+            {
+              "q": "“’Twas the night before Christmas, when all through the house, not a creature was stirring, not even a…”",
+              "a": "…mouse"
+            },
+            {
+              "q": "Who wrote and illustrated the book “The Polar Express”?",
+              "a": "Chris Van Allsburg"
+            },
+            {
+              "q": "In “The Gift of the Magi”, what does Jim sell to buy Della’s combs?",
+              "a": "His (gold) watch"
+            },
+            {
+              "q": "In “The Best Christmas Pageant Ever”, which troublemaking family takes over the pageant?",
+              "a": "The Herdmans"
+            },
+            {
+              "q": "In Narnia, the White Witch makes it “always winter and never…”?",
+              "a": "…Christmas"
+            },
+            {
+              "q": "Who arrives in Narnia with gifts when the witch’s spell starts to break?",
+              "a": "Father Christmas"
+            }
+          ]
+        }
+      ]
+    },
     "prize-ceremony": {
       "type": "ceremony",
       "kind": "finale",
