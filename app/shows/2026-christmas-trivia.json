@@ -76,6 +76,13 @@
       "use": "remember",
       "id": "remember-3"
     },
+    "carol-stories",
+    "movie-characters",
+    "kids-trivia-3",
+    {
+      "use": "remember",
+      "id": "remember-4"
+    },
     "grownups-trivia",
     "pass-the-present",
     "board",

@@ -148,6 +148,21 @@ Object.assign(segments, {
     { q: 'What color is Santa’s suit?', a: 'Red' }, { q: 'What goes on top of the Christmas tree?', a: 'A star (or an angel)' }, { q: 'What is red on Rudolph?', a: 'His nose' },
     { q: 'Where does Santa live?', a: 'The North Pole' }, { q: 'Who helps Santa make the toys?', a: 'Elves' }, { q: 'What do we leave out for Santa?', a: 'Cookies and milk' },
     { q: 'How does Santa get into the house?', a: 'Down the chimney' }, { q: 'What is Frosty’s nose made of?', a: 'A button' } ] }] },
+  'carol-stories': { type: 'quiz', kind: 'sit', title: 'Stories behind the carols', emoji: '📜', minutes: 3, mode: 'rotate', optional: true, eyebrow: 'Family trivia · who wrote it?', heading: 'Stories Behind the Carols', perCorrect: 1, notes: 'A grown-up round. After each answer, a one-line story is a nice touch (Watts wrote Joy to the World as a paraphrase of Psalm 98).', rounds: [{ questions: [
+    { q: 'Who wrote the words to “Joy to the World”?', a: 'Isaac Watts' }, { q: '“Hark! The Herald Angels Sing” was written by which famous hymn-writer, brother of John Wesley?', a: 'Charles Wesley' },
+    { q: 'Which songwriter wrote “White Christmas”?', a: 'Irving Berlin' }, { q: 'Which singing cowboy made “Rudolph the Red-Nosed Reindeer” a hit in 1949?', a: 'Gene Autry' },
+    { q: '“Joy to the World” is based on which book of the Bible?', a: 'The Psalms (Psalm 98)' }, { q: 'In “The Twelve Days of Christmas”, what are there eight of?', a: 'Maids a-milking' },
+    { q: 'In “Deck the Halls”, what do we “don” now?', a: 'Our gay apparel' }, { q: 'Phillips Brooks wrote which carol after visiting the Holy Land?', a: 'O Little Town of Bethlehem' } ] }] },
+  'movie-characters': { type: 'quiz', kind: 'sit', title: 'Christmas movie characters', emoji: '🍿', minutes: 3, mode: 'rotate', optional: true, eyebrow: 'Family trivia · the movies', heading: 'Christmas Movie Characters', perCorrect: 1, notes: 'Accept close answers. Kids often know these better than grown-ups.', rounds: [{ questions: [
+    { q: 'In “A Christmas Story”, what does Ralphie want for Christmas?', a: 'A Red Ryder BB gun' }, { q: 'In the 1964 “Rudolph” special, what does Hermey the elf want to be?', a: 'A dentist' },
+    { q: 'In “Elf”, what is Buddy’s dad’s job?', a: 'He publishes children’s books' }, { q: 'In “The Polar Express”, what is the first gift of Christmas the boy chooses?', a: 'A bell from Santa’s sleigh' },
+    { q: 'In the 1969 “Frosty the Snowman” cartoon, which magician wants the hat back?', a: 'Professor Hinkle' }, { q: 'In “Elf”, which sea creature does Buddy say goodbye to at the North Pole?', a: 'A narwhal (Mr. Narwhal)' },
+    { q: 'In “The Santa Clause”, what is Scott Calvin’s son called?', a: 'Charlie' }, { q: 'In “A Charlie Brown Christmas”, which friend recites the Christmas story from Luke?', a: 'Linus' } ] }] },
+  'kids-trivia-3': { type: 'quiz', kind: 'sit', title: 'Kids’ trivia 3', emoji: '🧒', minutes: 3, mode: 'rotate', optional: true, eyebrow: 'Family trivia · a KID answers', heading: 'Kids’ Christmas Trivia 3', perCorrect: 1, notes: 'For the littlest players. Grown-ups may not whisper!', rounds: [{ questions: [
+    { q: 'What do we hang by the fireplace for Santa to fill?', a: 'Stockings' }, { q: 'What color is the Grinch?', a: 'Green' },
+    { q: 'What animals pull Santa’s sleigh?', a: 'Reindeer' }, { q: 'How many legs does a reindeer have?', a: 'Four' },
+    { q: 'What do snowmen often have for a nose?', a: 'A carrot' }, { q: 'What can you build out of gingerbread?', a: 'A gingerbread house (or a gingerbread man!)' },
+    { q: 'Who was born in Bethlehem on the first Christmas?', a: 'Baby Jesus' }, { q: 'What shape is a candy cane?', a: 'Like a hook (or the letter J)' } ] }] },
   'prize-ceremony': { type: 'ceremony', kind: 'finale', title: 'Prize ceremony', emoji: '🎁', minutes: 6, eyebrow: 'Thank you for playing!', heading: 'The Prize Ceremony', strategy: 'everyone', prizes: [{ amount: 50, count: 1 }, { amount: 25, count: 3 }, { amount: 10, count: 5 }], notes: 'Nine gift cards, revealed smallest to biggest; the $50 Family of the Night is last. Every family takes at least one home. Space reveals each card: hand it over as it flips (no envelopes needed). Before the first reveal, J changes the plan (Everybody Wins, Podium, Spotlight). A host’s-choice card (Good Sport…) waits face-down: Space, type the person’s name, Enter. Dead-even tie: read the sudden-death question on screen, press the number of the family that answers first (C = coin flip).' },
   goodnight: { type: 'hero', kind: 'info', title: 'Goodnight', emoji: '🌟', minutes: 2, eyebrow: 'Thanks for coming', heading: 'Merry Christmas!', lede: '“For unto us a child is born, unto us a son is given.”', footnote: 'Isaiah 9:6', notes: 'Thank the helpers and whoever brought cookies. Invite everyone to one last hot chocolate and ask for hands to put the chairs back.' },
 })
@@ -211,6 +226,7 @@ const variants = [
       { use: 'board', id: 'board-mid' },
       'by-the-numbers', 'reindeer-trivia', 'kids-trivia-2',
       'home-alone-trivia', 'finish-the-carol', rem(3),
+      'carol-stories', 'movie-characters', 'kids-trivia-3', rem(4),
       'grownups-trivia', 'pass-the-present',
       'board', 'awards', 'prize-ceremony', 'goodnight',
     ],
