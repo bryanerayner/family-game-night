@@ -203,6 +203,11 @@ Object.assign(segments, {
     { q: 'On which Sunday of Advent is the pink candle lit?', a: 'The third' }, { q: 'The pink candle’s Sunday is called Gaudete. What does “Gaudete” mean?', a: 'Rejoice' },
     { q: 'What feast on January 6 remembers the wise men’s visit?', a: 'Epiphany' }, { q: 'What is the evening of January 5, the end of the Christmas season’s twelve days, called?', a: 'Twelfth Night' },
     { q: 'In “Xmas”, the X stands for which Greek letter, the first letter of “Christ”?', a: 'Chi' }, { q: 'The word “Noel” comes from the Latin for what?', a: 'Birth or birthday (natalis)' } ] }] },
+  'polar-animals': { type: 'quiz', kind: 'sit', title: 'Polar animals', emoji: '🐧', minutes: 3, mode: 'rotate', optional: true, eyebrow: 'Family trivia · a KID answers', heading: 'Polar Animals', perCorrect: 1, notes: 'A kids’ round. Grown-ups may not whisper!', rounds: [{ questions: [
+    { q: 'Which bird can’t fly but swims in the icy sea near Antarctica?', a: 'The penguin' }, { q: 'Do penguins live near the North Pole or the South Pole?', a: 'The South Pole (the southern half of the world)' },
+    { q: 'What big white bear lives in the Arctic?', a: 'The polar bear' }, { q: 'What do polar bears mostly eat?', a: 'Seals' },
+    { q: 'What color is a polar bear’s skin under its fur?', a: 'Black' }, { q: 'What is a baby seal called?', a: 'A pup' },
+    { q: 'In North America, wild reindeer are called what?', a: 'Caribou' }, { q: 'Which white owl lives in the Arctic?', a: 'The snowy owl' } ] }] },
   'prize-ceremony': { type: 'ceremony', kind: 'finale', title: 'Prize ceremony', emoji: '🎁', minutes: 6, eyebrow: 'Thank you for playing!', heading: 'The Prize Ceremony', strategy: 'everyone', prizes: [{ amount: 50, count: 1 }, { amount: 25, count: 3 }, { amount: 10, count: 5 }], notes: 'Nine gift cards, revealed smallest to biggest; the $50 Family of the Night is last. Every family takes at least one home. Space reveals each card: hand it over as it flips (no envelopes needed). Before the first reveal, J changes the plan (Everybody Wins, Podium, Spotlight). A host’s-choice card (Good Sport…) waits face-down: Space, type the person’s name, Enter. Dead-even tie: read the sudden-death question on screen, press the number of the family that answers first (C = coin flip).' },
   goodnight: { type: 'hero', kind: 'info', title: 'Goodnight', emoji: '🌟', minutes: 2, eyebrow: 'Thanks for coming', heading: 'Merry Christmas!', lede: '“For unto us a child is born, unto us a son is given.”', footnote: 'Isaiah 9:6', notes: 'Thank the helpers and whoever brought cookies. Invite everyone to one last hot chocolate and ask for hands to put the chairs back.' },
 })
@@ -269,7 +274,7 @@ const variants = [
       'carol-stories', 'movie-characters', rem(4), 'pop-the-wrap',
       'kids-trivia-3', 'christmas-scripture', rem(5),
       'santa-names', 'christmas-treats', rem(6), 'let-there-be-light',
-      'christmas-music', 'christmas-people', rem(7), 'winter-wonders', 'tradition-origins', 'church-calendar',
+      'christmas-music', 'christmas-people', rem(7), 'winter-wonders', 'tradition-origins', 'church-calendar', 'polar-animals',
       'grownups-trivia', 'pass-the-present',
       'board', 'awards', 'prize-ceremony', 'goodnight',
     ],
