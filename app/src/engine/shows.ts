@@ -17,9 +17,13 @@ export function loadAll(): Loaded[] {
   })
 }
 
-/** Pick ?show=<id>, else the first show. Never throws. */
+/** The show that opens with no ?show= in the URL. */
+export const DEFAULT_SHOW = '2026-christmas'
+
+/** Pick ?show=<id>, else DEFAULT_SHOW, else the first show. Never throws. */
 export function loadShow(wanted?: string | null): Loaded {
   const all = loadAll()
-  const found = (wanted && all.find((l) => l.ok && l.show.id === wanted)) || all[0]
+  const byId = (id: string) => all.find((l) => l.ok && l.show.id === id)
+  const found = (wanted && byId(wanted)) || byId(DEFAULT_SHOW) || all[0]
   return found ?? { ok: false, id: '-', problems: ['No show files found in /shows'] }
 }

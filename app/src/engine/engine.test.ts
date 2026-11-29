@@ -35,6 +35,17 @@ describe('game-day roster', () => {
     engine.dispatch({ type: 'roster', text: 'Ava, Miller, reindeer\nWalt, Harper, leo\nBen, Miller,' })
     expect(engine.getSnapshot().families.map((f) => [f.name, f.team, f.members])).toEqual([['Harper', L, ['Walt']], ['Miller', R, ['Ava', 'Ben']]])
   })
+  it('switching to another show with the same teams keeps the roster (not the scores)', () => {
+    const st = memStorage()
+    const { engine } = mk(bundledShow(), st)
+    engine.dispatch({ type: 'roster', text: 'Ava, Miller, reindeer\nWalt, Harper, leo' })
+    engine.dispatch({ type: 'familyScore', family: 'Miller', delta: 2 })
+    const short = allShows().find((x) => x.id === '2026-christmas-short')!
+    const s2 = mk(short, st).engine.getSnapshot()
+    expect(s2.families.map((f) => [f.name, f.points, f.members])).toEqual([['Harper', 0, ['Walt']], ['Miller', 0, ['Ava']]])
+    const camp = allShows().find((x) => x.id === 'summer-camp-olympics')!
+    expect(mk(camp, st).engine.getSnapshot().families.some((f) => f.name === 'Miller')).toBe(false)
+  })
   it('with no families set up, each team acts as one "family" so nothing breaks', () => {
     const { engine } = mk(bundledShow())
     expect(engine.getSnapshot().families.map((f) => f.name)).toEqual(['Reindeer', 'Snow Leopards'])

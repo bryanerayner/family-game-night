@@ -49,12 +49,14 @@ Press **Ctrl+K**, type "Open show". Each show has its own teams, look, decoratio
 | Show | Look | Highlights |
 |---|---|---|
 | `2026-christmas` | Keynote | Tonight's show |
+| `2026-christmas-short` | Keynote | **Express lineup, about 60 min**: 6 team games, 4 trivia rounds, 2 Remember Me, ceremony |
+| `2026-christmas-trivia` | Keynote | **Sit-down trivia night**: 12 trivia rounds, 3 Remember Me, just 2 active games (good for a small room or bad weather) |
 | `summer-camp-olympics` | Aurora | Red Foxes vs Blue Bears: egg & spoon, three-legged race, tug of war, musical beach towels, camp trivia, relay |
 | `thanksgiving-feast-games` | Storybook | Gobblers vs Pie Crusts: pass the pumpkin, cranberry toss, harvest trivia, a thankful moment |
 | `youth-bible-bowl` | Keynote | Lions vs Lambs: sword drill, books in order, Old/New Testament and "Who said it?" trivia, verse relay |
 | `new-years-eve` | Aurora | Sparklers vs Confetti: balloon keep-up, cup stack, year-in-review trivia, "Whose resolution?" memory round |
 
-Every show is played start to finish and fuzzed with random key mashing in the automated tests, so a new show file that passes `npm test` is safe to use.
+Switching between the three Christmas lineups keeps your family roster (scores start fresh), so you can change your mind on the day without retyping names. Every show is played start to finish and fuzzed with random key mashing in the automated tests, so a new show file that passes `npm test` is safe to use.
 
 ## 6. If something goes wrong
 

@@ -94,6 +94,21 @@ export function sanitizeCore(raw: unknown, show: ResolvedShow): Core | null {
 }
 
 export const storageKey = (showId: string) => `gamenight:v${SAVE_VERSION}:${showId}`
+/** Last game-day roster, shared across shows that use the same teams (e.g. lineup variants). */
+export const ROSTER_KEY = 'gamenight:roster'
+
+/** A fresh show with no families of its own borrows the last roster if its teams match. */
+export function carryRoster(storage: Pick<Storage, 'getItem'> | null, show: ResolvedShow, base: Core): Core {
+  if (!storage || base.families.length) return base
+  try {
+    const raw: unknown = JSON.parse(storage.getItem(ROSTER_KEY) ?? 'null')
+    if (!isObj(raw) || !Array.isArray(raw.teams)) return base
+    const want = show.teams.map((t) => t.id).sort().join('|')
+    if ([...raw.teams].map(String).sort().join('|') !== want) return base
+    const c = sanitizeCore({ cursor: 0, games: {}, log: [], timer: {}, families: raw.families, people: raw.people }, show)
+    return c && c.families.length ? { ...base, families: c.families, people: c.people } : base
+  } catch { return base }
+}
 
 export function loadSaved(storage: Pick<Storage, 'getItem'> | null, show: ResolvedShow): { core: Core; history: Core[]; fxSeq: number } | null {
   if (!storage) return null
@@ -141,7 +156,7 @@ export function createEngine(opts: EngineOptions): Engine & { _core(): Core } {
   const teamIds = show.teams.map((t) => t.id)
 
   const saved = loadSaved(storage, show)
-  let core: Core = saved?.core ?? freshCore(show)
+  let core: Core = saved?.core ?? carryRoster(storage, show, freshCore(show))
   let history: Core[] = saved?.history ?? []
   let fxSeq = saved?.fxSeq ?? 0
   let fxBuf: Fx[] = []
@@ -203,6 +218,7 @@ export function createEngine(opts: EngineOptions): Engine & { _core(): Core } {
   function persist() {
     if (!storage) return
     try { storage.setItem(storageKey(show.id), JSON.stringify({ v: SAVE_VERSION, showId: show.id, core, history, fxSeq } satisfies Saved)) } catch { /* private mode / quota */ }
+    if (core.families.length) try { storage.setItem(ROSTER_KEY, JSON.stringify({ teams: teamIds, families: core.families, people: core.people })) } catch { /* ignore */ }
   }
 
   function standingsScene(prev: { fam: Record<string, number>; wins: Record<string, number> }, title: string, eyebrow?: string, headline?: string): StandingsScene {

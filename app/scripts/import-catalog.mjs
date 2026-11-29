@@ -157,6 +157,41 @@ const show = {
   run,
 }
 writeFileSync(join(app, 'shows/2026-christmas.json'), JSON.stringify(show, null, 2) + '\n')
+/* ---------- lineup variants: same families, teams and scoring; different run ---------- */
+const variants = [
+  {
+    id: '2026-christmas-short', title: 'The Reindeer Games', subtitle: 'Express Edition · about 60 minutes',
+    run: [
+      'welcome', 'mingle', 'how-you-win', 'teams',
+      'candy-cane-grab', 'finish-the-jingle',
+      'hook-the-ornaments', rem(1),
+      'snowball-on-a-plate', 'kids-trivia',
+      { use: 'board', id: 'board-mid' },
+      'pop-the-wrap', 'home-alone-trivia',
+      'let-there-be-light', rem(2),
+      'pass-the-present',
+      'board', 'prize-ceremony', 'goodnight',
+    ],
+  },
+  {
+    id: '2026-christmas-trivia', title: 'Reindeer Trivia Night', subtitle: 'Sit-down edition · great for small rooms',
+    run: [
+      'welcome', 'mingle', 'how-you-win', 'teams',
+      'finish-the-jingle', 'kids-trivia', rem(1),
+      'movie-quotes', 'emoji-christmas', 'squat-a-duck',
+      'nativity-trivia', 'around-the-world', rem(2),
+      { use: 'board', id: 'board-mid' },
+      'by-the-numbers', 'reindeer-trivia', 'kids-trivia-2',
+      'home-alone-trivia', 'finish-the-carol', rem(3),
+      'grownups-trivia', 'pass-the-present',
+      'board', 'awards', 'prize-ceremony', 'goodnight',
+    ],
+  },
+]
+for (const v of variants) {
+  writeFileSync(join(app, `shows/${v.id}.json`), JSON.stringify({ ...show, ...v }, null, 2) + '\n')
+  console.log(`${v.id}: ${v.run.length} items`)
+}
 console.log(`library: ${Object.keys(segments).length} segments · show: ${run.length} items`)
 console.log(run.map((r) => (typeof r === 'string' ? r : r.id)).join(' → '))
 void plan

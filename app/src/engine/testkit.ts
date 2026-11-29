@@ -2,7 +2,7 @@ import type { Command, Engine, HostAction } from '../contract'
 import library from '../../content/library.json'
 import { createEngine } from './engine'
 import { resolveShow, type ResolvedShow } from './schema'
-import { loadAll } from './shows'
+import { loadAll, loadShow } from './shows'
 
 export const memStorage = (init: Record<string, string> = {}) => {
   const m = new Map(Object.entries(init))
@@ -12,7 +12,7 @@ export const memStorage = (init: Record<string, string> = {}) => {
 /** mulberry32: small seeded PRNG so fuzz failures are reproducible. */
 export const seeded = (seed: number) => () => { seed |= 0; seed = (seed + 0x6d2b79f5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296 }
 
-export const bundledShow = (): ResolvedShow => { const s = loadAll().find((l) => l.ok); if (!s || !s.ok) throw new Error('no valid show'); return s.show }
+export const bundledShow = (): ResolvedShow => { const s = loadShow(null); if (!s || !s.ok) throw new Error('no valid show'); return s.show }
 
 /** A show containing EVERY library segment once, so tests cover games the 2026 plan doesn't use. */
 export function fullLibraryShow(): ResolvedShow {

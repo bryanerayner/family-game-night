@@ -1,0 +1,76 @@
+{
+  "id": "2026-christmas-short",
+  "title": "The Reindeer Games",
+  "subtitle": "Express Edition · about 60 minutes",
+  "teams": [
+    {
+      "id": "reindeer",
+      "name": "Reindeer",
+      "emoji": "🦌",
+      "color": "#d1414b"
+    },
+    {
+      "id": "snow-leopards",
+      "name": "Snow Leopards",
+      "emoji": "❄️",
+      "color": "#3b82d6"
+    }
+  ],
+  "mingle": [
+    {
+      "id": "song",
+      "label": "favorite Christmas song",
+      "emoji": "🎵",
+      "prompt": "What is your favorite Christmas song?"
+    },
+    {
+      "id": "movie",
+      "label": "favorite Christmas movie",
+      "emoji": "🎬",
+      "prompt": "What is your favorite Christmas movie?"
+    },
+    {
+      "id": "food",
+      "label": "favorite Christmas food",
+      "emoji": "🍪",
+      "prompt": "What is your favorite Christmas food?"
+    },
+    {
+      "id": "gift",
+      "label": "best Christmas gift ever",
+      "emoji": "🎁",
+      "prompt": "What is the best gift you ever got for Christmas?"
+    }
+  ],
+  "roster": [],
+  "run": [
+    "welcome",
+    "mingle",
+    "how-you-win",
+    "teams",
+    "candy-cane-grab",
+    "finish-the-jingle",
+    "hook-the-ornaments",
+    {
+      "use": "remember",
+      "id": "remember-1"
+    },
+    "snowball-on-a-plate",
+    "kids-trivia",
+    {
+      "use": "board",
+      "id": "board-mid"
+    },
+    "pop-the-wrap",
+    "home-alone-trivia",
+    "let-there-be-light",
+    {
+      "use": "remember",
+      "id": "remember-2"
+    },
+    "pass-the-present",
+    "board",
+    "prize-ceremony",
+    "goodnight"
+  ]
+}
