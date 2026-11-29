@@ -1,6 +1,6 @@
 # Reindeer Games: the plan on one page
 
-**Shape:** ~20 min arrival with the four Remember Me questions on screen → 11 games with a trivia round + Remember Me after most of them → Pass the Present finale → team award → the gift-card ceremony. Host doesn't play. Projector runs the app (`P` to present).
+**Shape:** ~20 min arrival with the four Remember Me questions on screen → 6 physical games, each followed by a trivia round + Remember Me → Pass the Present finale → team award → the gift-card ceremony. Host doesn't play. Projector runs the app (`P` to present).
 
 **Headcount:** ~5 families, ~20 people. **Each family plays on ONE team** (the app scores by family; a family's points and its team's wins go together). Balance the two teams by family size. Game props don't change with headcount: each game runs 5–8 players.
 
@@ -72,7 +72,7 @@ Trivia fills the gaps (Finish the Jingle read aloud, Kids', Home Alone, Grinch, 
 - **Fullscreen:** press **F** (Esc then closes pop-ups without leaving fullscreen), or use the browser's F11.
 
 **Crew (5):** door/name tags · cocoa/coffee/cookies · scoreboard (or just the app) · 2 on props/reset.
-**Safety:** no water, no glass, no throwing at people, lights stay on, sweep the carpet after cotton/magnets/tape.
+**Safety:** no water, no glass, no throwing at people, lights stay on, walk don't run, canes stay wrapped, sweep up marshmallows and tape after.
 
 ---
 
@@ -81,43 +81,34 @@ Trivia fills the gaps (Finish the Jingle read aloud, Kids', Home Alone, Grinch, 
 Plan budget ≈ **$195 props/finale + $61 snacks + ~$32 tags/prizes**. Borrow from church: chairs, 3 folding tables, speaker, mic, markers, trash bags, scissors.
 
 **Seasonal / Christmas**
-- [ ] Candy canes, 24 (+ a box extra for kids who lose)
+- [ ] Candy canes, 24 for Candy Cane Grab (+ a box extra for kids who lose)
+- [ ] Mini candy canes (kids' ornament hooks) + JUMBO candy canes (grown-ups' hooks), ~8 each
+- [ ] A box or bag per team (ornament drop zones)
+- [ ] Mini marshmallows, 2 big bags (Marshmallow Madness) + 2 bowls + 2 big flat spoons/scoops + 2 crazy eye masks + wipes
+- [ ] ~24 empty light boxes for Elf Factory (shoeboxes, cereal boxes; skip the game with `]` if you don't have them)
+- [ ] Music on a phone/speaker (Candy Cane Grab + Pass the Present: you start/stop it)
 - [ ] Shatterproof ornaments **with loops/hangers**, 24
 - [ ] Wrapping paper, 4 rolls (3 for parcels, 1 for curling boxes)
-- [ ] Gift bags or small baskets, 6
 - [ ] Bows (optional)
 
 **Office / school**
 - [ ] Clear tape, 3 rolls
 - [ ] Painter's tape, 2 rolls (blue, carpet-safe)
-- [ ] Jumbo paperclips, 1 box (bend into hooks; tape the points)
 - [ ] Index cards, 1 pack
 - [ ] Name tags, 30 (white is fine; red/blue dot stickers or markers for team)
 - [ ] Gold star stickers, 1–2 packs
 - [ ] Poster board, 2 (scoreboard + family stars) *if you want a physical board*
 
 **Hardware / crafts**
-- [ ] Wooden dowels ~18–24", 6 (hook poles)
-- [ ] Ribbon spool, enough for 6 × 3–4 ft waist ties
-- [ ] Plastic S-hooks or shower-curtain hooks, 6 (waist hooks)
-- [ ] Soft rope / clothesline ~30 ft (3 lassos, 8–10 ft each)
-- [ ] Large magnets, 48 (craft/locker magnets, at least quarter-sized)
 - [ ] Bubble wrap, ~8 sheets' worth (one roll, cut to equal size)
 
 **Electronics**
-- [ ] Matching cheap flashlights, 6 (AA)
-- [ ] AA batteries, 24
 
 **Sporting goods / toys**
-- [ ] Ping-pong balls, 12 (white)
-- [ ] Cotton balls, 1 big bag (200+)
 
 **Kitchen / cleaning**
-- [ ] Dry sponges, 12
-- [ ] Paper plates (sturdy), 12
 - [ ] Plastic cups, 40 (games) + 40 hot cups (drinks)
 - [ ] Mixing bowls or small buckets, 2
-- [ ] Laundry baskets or bins, 2
 - [ ] Dish towels, 6 (ornament mats, cleanup)
 
 **Pass the Present finale**
@@ -125,7 +116,6 @@ Plan budget ≈ **$195 props/finale + $61 snacks + ~$32 tags/prizes**. Borrow fr
 - [ ] 2 small boxes for the parcel cores (shoeboxes fine)
 - [ ] 2 center prizes: a kitschy prize or candy bar sealed in the middle of each parcel (gift cards all go out in the ceremony)
 - [ ] 3 light boxes to wrap as curling "stones" (or use empty boxes from home)
-- [ ] Cardboard for arm-hole boards: grab 2 big flattened boxes (free)
 
 **Snacks / drinks (expecting ~20, shop for ~30)**
 - [ ] Hot cocoa mix, ~30 servings
