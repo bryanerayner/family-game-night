@@ -604,4 +604,5 @@ textarea.input { min-height: 180px; resize: vertical; font-size: 16px; }
 
 /* mouse-only trivia: a clickable 'wrong' chip; chip rows swallow near-miss clicks */
 .num-chips { pointer-events: auto; }
-.wrong-chip { position: absolute; right: 40px; top: -46px; z-index: 4; cursor: pointer; padding: 6px 18px; border-radius: 999px; background: rgba(209,65,75,.9); color: #fff; font-family: var(--font-b); font-weight: 800; font-size: 22px; border: 2px solid rgba(255,255,255,.5); }
+.wrong-chip { position: absolute; right: 40px; top: -46px; z-index: 4; cursor: pointer; padding: 6px 18px; border-radius: 999px; background: rgba(0,0,0,.35); color: rgba(255,255,255,.7); font-family: var(--font-b); font-weight: 700; font-size: 18px; border: 1px solid rgba(255,255,255,.25); }
+.strip-card.dim { opacity: .45; }

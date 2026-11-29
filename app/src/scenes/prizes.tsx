@@ -83,7 +83,7 @@ export function Prizes({ s }: { s: PrizesScene }) {
             {s.tie && (
               <motion.div key="tie" className="tie-banner" data-testid="tie-banner" initial={{ scale: 0.6, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0.8, opacity: 0 }} transition={spring}>
                 <small>Dead even! Sudden death {s.tieStakes ?? ''}</small>
-                <div className="tie-names">{s.tie.map((n, i) => <button key={n} className="tie-name" onClick={(e) => { e.stopPropagation(); press?.(String(i + 1)) }}><i>{i + 1}</i>{n}</button>)}{press && <button className="tie-name coin" onClick={(e) => { e.stopPropagation(); press('c') }}><i>C</i>🪙</button>}</div>
+                <div className="tie-names">{s.tie.map((n, i) => <button key={n} className="tie-name" onClick={(e) => { e.stopPropagation(); press?.(String(i + 1)) }}><i>{i + 1}</i>{n}</button>)}{press && <button className="tie-name coin" onClick={(e) => { e.stopPropagation(); press('c') }}><i>C</i>🪙 Coin flip</button>}</div>
                 {s.tieQuestion && <span className="tie-q">❓ {s.tieQuestion}</span>}
               </motion.div>
             )}
