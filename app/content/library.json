@@ -2683,6 +2683,57 @@
         }
       ]
     },
+    "true-or-false": {
+      "type": "quiz",
+      "kind": "sit",
+      "title": "True or false?",
+      "emoji": "✅",
+      "minutes": 2,
+      "mode": "rotate",
+      "optional": true,
+      "eyebrow": "Family trivia · true or false?",
+      "heading": "True or False?",
+      "perCorrect": 1,
+      "notes": "Fast round, great for all ages. After each, add the one-line “why”.",
+      "rounds": [
+        {
+          "questions": [
+            {
+              "q": "True or false: the Bible says there were exactly three wise men.",
+              "a": "FALSE (it names three gifts, not how many men)"
+            },
+            {
+              "q": "True or false: Jesus was born in Nazareth.",
+              "a": "FALSE (Bethlehem; he grew up in Nazareth)"
+            },
+            {
+              "q": "True or false: penguins live at the North Pole.",
+              "a": "FALSE (they live in the southern half of the world)"
+            },
+            {
+              "q": "True or false: reindeer can live in very cold places.",
+              "a": "TRUE"
+            },
+            {
+              "q": "True or false: “Silent Night” was first sung in German.",
+              "a": "TRUE"
+            },
+            {
+              "q": "True or false: most snowflakes have six sides.",
+              "a": "TRUE"
+            },
+            {
+              "q": "True or false: Rudolph appears in the poem “’Twas the Night Before Christmas”.",
+              "a": "FALSE (he came along over 100 years later)"
+            },
+            {
+              "q": "True or false: Frosty the Snowman came to life with a magic hat.",
+              "a": "TRUE"
+            }
+          ]
+        }
+      ]
+    },
     "prize-ceremony": {
       "type": "ceremony",
       "kind": "finale",
