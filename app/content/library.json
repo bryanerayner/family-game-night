@@ -2124,6 +2124,57 @@
         }
       ]
     },
+    "polar-animals": {
+      "type": "quiz",
+      "kind": "sit",
+      "title": "Polar animals",
+      "emoji": "🐧",
+      "minutes": 3,
+      "mode": "rotate",
+      "optional": true,
+      "eyebrow": "Family trivia · a KID answers",
+      "heading": "Polar Animals",
+      "perCorrect": 1,
+      "notes": "A kids’ round. Grown-ups may not whisper!",
+      "rounds": [
+        {
+          "questions": [
+            {
+              "q": "Which bird can’t fly but swims in the icy sea near Antarctica?",
+              "a": "The penguin"
+            },
+            {
+              "q": "Do penguins live near the North Pole or the South Pole?",
+              "a": "The South Pole (the southern half of the world)"
+            },
+            {
+              "q": "What big white bear lives in the Arctic?",
+              "a": "The polar bear"
+            },
+            {
+              "q": "What do polar bears mostly eat?",
+              "a": "Seals"
+            },
+            {
+              "q": "What color is a polar bear’s skin under its fur?",
+              "a": "Black"
+            },
+            {
+              "q": "What is a baby seal called?",
+              "a": "A pup"
+            },
+            {
+              "q": "In North America, wild reindeer are called what?",
+              "a": "Caribou"
+            },
+            {
+              "q": "Which white owl lives in the Arctic?",
+              "a": "The snowy owl"
+            }
+          ]
+        }
+      ]
+    },
     "prize-ceremony": {
       "type": "ceremony",
       "kind": "finale",
