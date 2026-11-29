@@ -173,6 +173,16 @@ Object.assign(segments, {
     { q: 'In Brazil, Santa is called…?', a: 'Papai Noel' }, { q: 'Russia’s “Grandfather Frost” is called what in Russian?', a: 'Ded Moroz' },
     { q: 'In Spain and much of Latin America, who bring gifts on January 6?', a: 'The Three Kings (los Reyes Magos)' }, { q: 'In Sweden, what gnome-like figure brings the presents?', a: 'Tomte (Jultomten)' },
     { q: 'In parts of Germany, which gift-bringer’s name means “Christ Child”?', a: 'The Christkind' }, { q: 'The name “Santa Claus” comes from which saint?', a: 'St. Nicholas (Dutch “Sinterklaas”)' } ] }] },
+  'christmas-treats': { type: 'quiz', kind: 'sit', title: 'Christmas treats', emoji: '🍪', minutes: 3, mode: 'rotate', optional: true, eyebrow: 'Family trivia · tasty traditions', heading: 'Christmas Treats Around the World', perCorrect: 1, notes: 'Great right before the cookie break.', rounds: [{ questions: [
+    { q: 'What Italian sweet bread with dried fruit is a Christmas favorite?', a: 'Panettone' }, { q: 'What German Christmas bread is full of fruit and dusted with powdered sugar?', a: 'Stollen' },
+    { q: 'Which Mexican Christmas dish is corn dough wrapped in a corn husk?', a: 'Tamales' }, { q: 'What British dessert is set alight before it’s served on Christmas Day?', a: 'Christmas pudding (plum pudding)' },
+    { q: 'Candy canes are traditionally flavored with what?', a: 'Peppermint' }, { q: 'Which spice gives gingerbread its name?', a: 'Ginger' },
+    { q: 'Eggnog is made from eggs, sugar, spice and what?', a: 'Milk (and/or cream)' }, { q: 'Which fruit is a traditional treat in the toe of a Christmas stocking?', a: 'An orange (or tangerine)' } ] }] },
+  'christmas-music': { type: 'quiz', kind: 'sit', title: 'Christmas music & the Nutcracker', emoji: '🎻', minutes: 3, mode: 'rotate', optional: true, eyebrow: 'Family trivia · the music of Christmas', heading: 'Christmas Music & the Nutcracker', perCorrect: 1, notes: 'If you can, hum a bar of Sugar Plum after that one.', rounds: [{ questions: [
+    { q: 'Who composed The Nutcracker ballet?', a: 'Tchaikovsky' }, { q: 'In The Nutcracker, what is the young girl usually called?', a: 'Clara (or Marie)' },
+    { q: 'Finish the title: “Dance of the ___ Fairy”', a: 'Sugar Plum' }, { q: 'Who composed “Messiah”, with its famous Hallelujah chorus?', a: 'George Frideric Handel' },
+    { q: 'What do audiences traditionally do during the Hallelujah chorus?', a: 'Stand up' }, { q: '“Carol of the Bells” comes from a folk song from which country?', a: 'Ukraine' },
+    { q: 'Who sings “All I Want for Christmas Is You” (1994)?', a: 'Mariah Carey' }, { q: 'Which “King of Rock and Roll” made “Blue Christmas” famous?', a: 'Elvis Presley' } ] }] },
   'prize-ceremony': { type: 'ceremony', kind: 'finale', title: 'Prize ceremony', emoji: '🎁', minutes: 6, eyebrow: 'Thank you for playing!', heading: 'The Prize Ceremony', strategy: 'everyone', prizes: [{ amount: 50, count: 1 }, { amount: 25, count: 3 }, { amount: 10, count: 5 }], notes: 'Nine gift cards, revealed smallest to biggest; the $50 Family of the Night is last. Every family takes at least one home. Space reveals each card: hand it over as it flips (no envelopes needed). Before the first reveal, J changes the plan (Everybody Wins, Podium, Spotlight). A host’s-choice card (Good Sport…) waits face-down: Space, type the person’s name, Enter. Dead-even tie: read the sudden-death question on screen, press the number of the family that answers first (C = coin flip).' },
   goodnight: { type: 'hero', kind: 'info', title: 'Goodnight', emoji: '🌟', minutes: 2, eyebrow: 'Thanks for coming', heading: 'Merry Christmas!', lede: '“For unto us a child is born, unto us a son is given.”', footnote: 'Isaiah 9:6', notes: 'Thank the helpers and whoever brought cookies. Invite everyone to one last hot chocolate and ask for hands to put the chairs back.' },
 })
@@ -237,7 +247,7 @@ const variants = [
       'by-the-numbers', 'reindeer-trivia', 'kids-trivia-2',
       'home-alone-trivia', 'finish-the-carol', rem(3),
       'carol-stories', 'movie-characters', 'kids-trivia-3', rem(4),
-      'christmas-scripture', 'santa-names',
+      'christmas-scripture', 'santa-names', 'christmas-treats', 'christmas-music',
       'grownups-trivia', 'pass-the-present',
       'board', 'awards', 'prize-ceremony', 'goodnight',
     ],
