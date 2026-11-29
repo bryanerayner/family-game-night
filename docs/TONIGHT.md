@@ -2,6 +2,8 @@
 
 **Shape:** ~20 min arrival/mingle → 11 games in 4 prop blocks (~57 min) with 3 short breaks → Pass the Present finale (~10 min) → awards. Host doesn't play. Projector runs the app (`P` to present).
 
+**Headcount:** ~5 families, ~20 people (teams of ~10; split every family across both teams). Game props don't change with headcount: each game runs 5–8 players.
+
 **Teams:** Red tags = Reindeer, blue tags = Snow Leopards. Mix families and ages on both sides.
 **Rule everyone hears:** last place isn't "out of the night", it just scores 0. Sitting out = 0, not last. Kids get an easier target (named in each game).
 
@@ -48,7 +50,7 @@ Plan budget ≈ **$195 props/finale + $61 snacks + ~$32 tags/prizes**. Borrow fr
 - [ ] Painter's tape, 2 rolls (blue, carpet-safe)
 - [ ] Jumbo paperclips, 1 box (bend into hooks; tape the points)
 - [ ] Index cards, 1 pack
-- [ ] Name tags, 40+ (white is fine; red/blue dot stickers or markers for team)
+- [ ] Name tags, 30 (white is fine; red/blue dot stickers or markers for team)
 - [ ] Gold star stickers, 1–2 packs
 - [ ] Poster board, 2 (scoreboard + family stars) *if you want a physical board*
 
@@ -71,7 +73,7 @@ Plan budget ≈ **$195 props/finale + $61 snacks + ~$32 tags/prizes**. Borrow fr
 **Kitchen / cleaning**
 - [ ] Dry sponges, 12
 - [ ] Paper plates (sturdy), 12
-- [ ] Plastic cups, 40 (games) + 50 hot cups (drinks)
+- [ ] Plastic cups, 40 (games) + 40 hot cups (drinks)
 - [ ] Mixing bowls or small buckets, 2
 - [ ] Laundry baskets or bins, 2
 - [ ] Dish towels, 6 (ornament mats, cleanup)
@@ -83,11 +85,11 @@ Plan budget ≈ **$195 props/finale + $61 snacks + ~$32 tags/prizes**. Borrow fr
 - [ ] 3 light boxes to wrap as curling "stones" (or use empty boxes from home)
 - [ ] Cardboard for arm-hole boards: grab 2 big flattened boxes (free)
 
-**Snacks / drinks (~40 people)**
-- [ ] Hot cocoa mix, ~40 servings
-- [ ] Coffee, ~20 servings + creamer
-- [ ] Cookies, ~4 dozen
-- [ ] Mini marshmallows, 1 bag · whipped cream, 2 cans
+**Snacks / drinks (expecting ~20, shop for ~30)**
+- [ ] Hot cocoa mix, ~30 servings
+- [ ] Coffee, ~12–15 servings + creamer
+- [ ] Cookies, ~2½–3 dozen
+- [ ] Mini marshmallows, 1 bag · whipped cream, 1 can
 - [ ] Napkins, 1 pack
 
 **Prizes (already have)**
