@@ -1818,6 +1818,108 @@
         }
       ]
     },
+    "christmas-treats": {
+      "type": "quiz",
+      "kind": "sit",
+      "title": "Christmas treats",
+      "emoji": "🍪",
+      "minutes": 3,
+      "mode": "rotate",
+      "optional": true,
+      "eyebrow": "Family trivia · tasty traditions",
+      "heading": "Christmas Treats Around the World",
+      "perCorrect": 1,
+      "notes": "Great right before the cookie break.",
+      "rounds": [
+        {
+          "questions": [
+            {
+              "q": "What Italian sweet bread with dried fruit is a Christmas favorite?",
+              "a": "Panettone"
+            },
+            {
+              "q": "What German Christmas bread is full of fruit and dusted with powdered sugar?",
+              "a": "Stollen"
+            },
+            {
+              "q": "Which Mexican Christmas dish is corn dough wrapped in a corn husk?",
+              "a": "Tamales"
+            },
+            {
+              "q": "What British dessert is set alight before it’s served on Christmas Day?",
+              "a": "Christmas pudding (plum pudding)"
+            },
+            {
+              "q": "Candy canes are traditionally flavored with what?",
+              "a": "Peppermint"
+            },
+            {
+              "q": "Which spice gives gingerbread its name?",
+              "a": "Ginger"
+            },
+            {
+              "q": "Eggnog is made from eggs, sugar, spice and what?",
+              "a": "Milk (and/or cream)"
+            },
+            {
+              "q": "Which fruit is a traditional treat in the toe of a Christmas stocking?",
+              "a": "An orange (or tangerine)"
+            }
+          ]
+        }
+      ]
+    },
+    "christmas-music": {
+      "type": "quiz",
+      "kind": "sit",
+      "title": "Christmas music & the Nutcracker",
+      "emoji": "🎻",
+      "minutes": 3,
+      "mode": "rotate",
+      "optional": true,
+      "eyebrow": "Family trivia · the music of Christmas",
+      "heading": "Christmas Music & the Nutcracker",
+      "perCorrect": 1,
+      "notes": "If you can, hum a bar of Sugar Plum after that one.",
+      "rounds": [
+        {
+          "questions": [
+            {
+              "q": "Who composed The Nutcracker ballet?",
+              "a": "Tchaikovsky"
+            },
+            {
+              "q": "In The Nutcracker, what is the young girl usually called?",
+              "a": "Clara (or Marie)"
+            },
+            {
+              "q": "Finish the title: “Dance of the ___ Fairy”",
+              "a": "Sugar Plum"
+            },
+            {
+              "q": "Who composed “Messiah”, with its famous Hallelujah chorus?",
+              "a": "George Frideric Handel"
+            },
+            {
+              "q": "What do audiences traditionally do during the Hallelujah chorus?",
+              "a": "Stand up"
+            },
+            {
+              "q": "“Carol of the Bells” comes from a folk song from which country?",
+              "a": "Ukraine"
+            },
+            {
+              "q": "Who sings “All I Want for Christmas Is You” (1994)?",
+              "a": "Mariah Carey"
+            },
+            {
+              "q": "Which “King of Rock and Roll” made “Blue Christmas” famous?",
+              "a": "Elvis Presley"
+            }
+          ]
+        }
+      ]
+    },
     "prize-ceremony": {
       "type": "ceremony",
       "kind": "finale",
