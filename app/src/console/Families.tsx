@@ -17,17 +17,63 @@ export function FamiliesAdmin({ snap, d, onClose }: { snap: Snapshot; d: (c: Com
   const add = () => { const n = name.trim(); if (!n) return; d({ type: 'family', op: 'set', name: n, team }); setName('') }
   const addPerson = (fam: string) => { const n = (who[fam] ?? '').trim(); if (!n) return; n.split(',').map((x) => x.trim()).filter(Boolean).forEach((p) => d({ type: 'person', op: 'add', name: p, family: fam })); setWho((w) => ({ ...w, [fam]: '' })) }
   const other = (t: string) => snap.show.teams.find((x) => x.id !== t)!.id
+  // ---- QUICK ADD: one family per line, "Miller: Ava, Ben, Nate" (or just "Miller"). Teams fill themselves. ----
+  const [quick, setQuick] = useState('')
+  const headcount = () => {
+    const n: Record<string, number> = Object.fromEntries(snap.show.teams.map((t) => [t.id, 0]))
+    for (const f of real) n[f.team] = (n[f.team] ?? 0) + Math.max(1, f.members.length)
+    return n
+  }
+  const quickAdd = () => {
+    const n = headcount()
+    const lines = quick.split('\n').map((l) => l.trim()).filter(Boolean)
+    for (const line of lines) {
+      const m = line.match(/^([^:\-–—]+?)\s*(?:[:\-–—]\s*(.*))?$/)
+      const fam = (m?.[1] ?? line).replace(/\s+family$/i, '').trim(); if (!fam) continue
+      const people = (m?.[2] ?? '').split(/[,;]+|\s+and\s+|\s*&\s*/i).map((x) => x.trim()).filter(Boolean)
+      const existing = real.find((f) => f.name.toLowerCase() === fam.toLowerCase())
+      // New families go to whichever team has fewer people right now.
+      const team = existing?.team ?? snap.show.teams.map((t) => t.id).sort((a, b) => (n[a] ?? 0) - (n[b] ?? 0))[0]
+      const name = existing?.name ?? fam
+      if (!existing) d({ type: 'family', op: 'set', name, team })
+      people.forEach((p) => d({ type: 'person', op: 'add', name: p, family: name }))
+      n[team] = (n[team] ?? 0) + Math.max(1, people.length)
+    }
+    setQuick('')
+  }
+  /** Even the teams by headcount: biggest families first, each to the smaller team. */
+  const balance = () => {
+    const n: Record<string, number> = Object.fromEntries(snap.show.teams.map((t) => [t.id, 0]))
+    for (const f of [...real].sort((a, b) => b.members.length - a.members.length || a.name.localeCompare(b.name))) {
+      const team = snap.show.teams.map((t) => t.id).sort((a, b) => n[a] - n[b])[0]
+      if (team !== f.team) d({ type: 'family', op: 'set', name: f.name, team })
+      n[team] += Math.max(1, f.members.length)
+    }
+  }
+  const hc = headcount()
 
   return (
     <div className="scrim" onMouseDown={onClose} data-testid="families">
       <motion.div className="modal fam-admin" onMouseDown={(e) => e.stopPropagation()} initial={{ y: -30, opacity: 0 }} animate={{ y: 0, opacity: 1 }}>
         <h3>👪 Families &amp; teams</h3>
         <p style={{ color: '#8fb3a1', fontWeight: 700, marginBottom: 12 }}>Families are the scoring unit. Put each family on a team. When a team wins a game, every family on it gets a point. Trivia and Remember Me points go to the family that answered.</p>
-        <div className="mini" style={{ marginBottom: 14 }}>
-          <input autoFocus className="input" placeholder="New family name (e.g. Miller)" value={name} onChange={(e) => setName(e.target.value)} onKeyDown={(e) => { if (e.key === 'Enter') add() }} data-testid="fam-name" />
+        <div className="quick-add">
+          <b>⚡ Quick add: one family per line</b>
+          <textarea autoFocus className="input" rows={5} value={quick} onChange={(e) => setQuick(e.target.value)} data-testid="quick-add"
+            onKeyDown={(e) => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); quickAdd() } }}
+            placeholder={'Miller: Ava, Ben, Nate\nHarper: Walt, Kay\nGarcia\n(people are optional; teams fill themselves)'} />
+          <div style={{ display: 'flex', gap: 10, alignItems: 'center', flexWrap: 'wrap' }}>
+            <button className="btn" style={{ background: '#e0a22c', color: '#2a1c02', fontSize: 18 }} onClick={quickAdd} data-testid="quick-add-go">➕ Add families (Ctrl+Enter)</button>
+            <button className="btn" onClick={balance} data-testid="balance">⚖️ Balance teams</button>
+            <span style={{ color: '#8fb3a1', fontWeight: 700 }}>{snap.show.teams.map((t) => `${t.emoji} ${t.name}: ${hc[t.id] ?? 0} people`).join('  ·  ')}</span>
+          </div>
+        </div>
+        <details style={{ marginBottom: 12 }}><summary style={{ cursor: 'pointer', fontWeight: 800 }} data-testid="one-at-a-time">Add one family at a time instead</summary>
+        <div className="mini" style={{ marginTop: 8 }}>
+          <input className="input" placeholder="New family name (e.g. Miller)" value={name} onChange={(e) => setName(e.target.value)} onKeyDown={(e) => { if (e.key === 'Enter') add() }} data-testid="fam-name" />
           {snap.show.teams.map((t) => <button key={t.id} className="btn" style={{ ...teamStyle(t), background: team === t.id ? t.color : undefined }} onClick={() => setTeam(t.id)}>{t.emoji} {t.name}</button>)}
           <button className="btn" style={{ background: '#e0a22c', color: '#2a1c02' }} onClick={add} data-testid="fam-add">Add family</button>
-        </div>
+        </div></details>
         <div className="fam-cols">
           {snap.show.teams.map((t) => (
             <div key={t.id} className="fam-col">

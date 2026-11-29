@@ -47,6 +47,18 @@
 
 **Planned: about 100 minutes** including ~20 min of arrival. Short on time? Skip bonus rounds with `]`, or open the 60-minute express lineup (`2026-christmas-short`, Ctrl+K → Open show; your family roster comes with you).
 
+## Add the families (2 minutes)
+
+Press **Shift+F** (or the gold "Add tonight's families" bar). In the big box, type one family per line and press **Ctrl+Enter**:
+
+```
+Miller: Ava, Ben, Nate
+Harper: Walt, Kay
+Garcia
+```
+
+People are optional. Teams fill themselves by headcount; **⇄ team** flips a family; **⚖️ Balance teams** evens it all out. Late arrivals: same box, same format (adding people to an existing family works too). (Quick add families)
+
 ## Final games (day-of notes)
 
 1. **Candy Cane Grab**: musical chairs; grab a candy cane when the music stops.

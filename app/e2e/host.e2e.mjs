@@ -34,6 +34,7 @@ const key = async (k) => { await page.keyboard.press(k); if (/^(Space|Enter|Arro
 /** Game-day setup through the Families screen, mouse + keyboard. */
 async function setupFamilies() {
   await key('Shift+F'); await page.getByTestId('families').waitFor()
+  await page.getByTestId('one-at-a-time').click()
   for (const [f, team] of [['Miller', /Reindeer/], ['Harper', /Snow Leopards/], ['Garcia', /Snow Leopards/]]) {
     await page.getByTestId('fam-name').fill(f)
     await page.getByTestId('families').getByRole('button', { name: team }).first().click()
@@ -43,6 +44,23 @@ async function setupFamilies() {
   await page.getByTestId('add-person-Harper').fill('Walt'); await key('Enter')
   await key('Escape'); await gone('families')
 }
+
+test('quick add: one family per line, teams fill themselves, balance evens them', async () => {
+  assert.equal(await page.getByTestId('need-families').count(), 1, 'console asks for families first')
+  await page.getByTestId('need-families').click(); await page.getByTestId('quick-add').waitFor()
+  await page.keyboard.type('Miller: Ava, Ben, Nate, Jordan\nHarper - Walt, Kay\nGarcia: Marco & Elena\nOkonkwo family: Chidi, Ada\nPatel')
+  await key('Control+Enter')
+  const text = await page.getByTestId('families').innerText()
+  for (const f of ['Miller', 'Harper', 'Garcia', 'Okonkwo', 'Patel']) assert.ok(text.includes(f), f)
+  for (const p of ['Jordan', 'Kay', 'Elena', 'Chidi']) assert.ok(text.includes(p), p)
+  const counts = [...text.matchAll(/: (\d+) people/g)].map((m) => Number(m[1]))
+  assert.ok(Math.abs(counts[0] - counts[1]) <= 2, `teams roughly even: ${counts}`)
+  await page.getByTestId('balance').click()
+  await key('Escape'); await gone('families')
+  assert.equal(await page.getByTestId('need-families').count(), 0)
+  for (const f of ['Miller', 'Okonkwo', 'Patel']) assert.equal(await fam(f), 0)
+  await page.evaluate(() => localStorage.clear()); await page.reload(); await page.waitForSelector('[data-testid=console]')
+})
 
 test('game day: add families + people; they show on the console leaderboard and survive reload', async () => {
   await setupFamilies()
@@ -122,7 +140,7 @@ test('[ ] Home End; palette jumps anywhere by typing', async () => {
 
 test('typing in a prompt or the families screen never triggers hotkeys', async () => {
   await key('Shift+F'); await page.getByTestId('families').waitFor()
-  await page.getByTestId('fam-name').fill(''); await page.getByTestId('fam-name').type('bqw p]/ ')
+  await page.getByTestId('quick-add').fill(''); await page.getByTestId('quick-add').type('bqw p]/ ')
   assert.equal(await page.getByTestId('blackout').count(), 0); assert.equal(await wins(R), 0)
   await key('Escape')
 })

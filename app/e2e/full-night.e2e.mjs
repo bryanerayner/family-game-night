@@ -173,6 +173,7 @@ test('the whole Reindeer Games night, start to finish', { timeout: 600_000 }, as
 
   /* ================= GAME DAY SETUP (⇧F) ================= */
   await key('Shift+F'); await page.getByTestId('families').waitFor()
+  await page.getByTestId('one-at-a-time').click()
   for (const [name, f] of Object.entries(FAMILIES)) {
     await page.getByTestId('fam-name').fill(name)
     await page.getByTestId('families').getByRole('button', { name: f.team === R ? /Reindeer/ : /Snow Leopards/ }).first().click()
