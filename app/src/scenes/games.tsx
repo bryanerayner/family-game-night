@@ -245,7 +245,7 @@ export function Remember({ s }: { s: RememberScene }) {
                 <motion.div {...pop}>
                   <div className="ask">What is <span className="who" data-testid="who">{s.who}</span>’s<br />{s.category.label}?</div>
                   {s.answeredBy
-                    ? <motion.div className="pts-badge" style={{ background: '#2fbf6a' }} {...pop}>🎉 {s.answeredBy} remembered! +{s.points}</motion.div>
+                    ? <motion.div className="pts-badge" style={{ background: '#2fbf6a' }} {...pop}>🎉 {s.answeredPerson ? `${s.answeredPerson.split(/\s+/)[0]} knew it! +${s.points} for the ${s.answeredBy}s` : `${s.answeredBy} remembered! +${s.points}`}</motion.div>
                     : <><div className="pts-badge">First hand up · +{s.points} for your family{s.familyOf ? ` (not the ${s.familyOf}s!)` : ''}</div><FamilyChips chips={s.chips} /></>}
                 </motion.div>
               )}

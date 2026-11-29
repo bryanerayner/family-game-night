@@ -46,7 +46,8 @@ export const TIMER_PRESETS = [30, 60, 90, 120, 180, 300]
 const HISTORY_MAX = 30
 const SAVE_VERSION = 2
 /** Segments that are scored games (standings appear after them). */
-const SCORED = new Set(['quiz', 'contest', 'elimination', 'race', 'remember'])
+// Remember Me follows a trivia round that just showed the standings: no second standings screen.
+const SCORED = new Set(['quiz', 'contest', 'elimination', 'race'])
 
 /** Next unused family emoji, never a team's mascot (a Snow Leopards family shouldn't wear the Reindeer). */
 const pickEmoji = (taken: Family[], show?: Pick<ResolvedShow, 'teams'>) => { const avoid = new Set((show?.teams ?? []).map((t) => t.emoji)); const ok = FAMILY_EMOJI.filter((e) => !avoid.has(e)); return ok.find((e) => !taken.some((f) => f.emoji === e)) ?? ok[taken.length % ok.length] }

@@ -4,6 +4,7 @@ import type { ActionPrompt } from '../contract'
 import { HELP } from './keys'
 
 export function PromptModal({ prompt, onSubmit, onCancel }: { prompt: ActionPrompt; onSubmit: (text: string) => void; onCancel: () => void }) {
+  if (prompt.grid) return <NameGrid prompt={prompt} onSubmit={onSubmit} onCancel={onCancel} />
   const [v, setV] = useState(prompt.initial ?? '')
   const ref = useRef<HTMLInputElement & HTMLTextAreaElement>(null)
   useEffect(() => { ref.current?.focus(); ref.current?.select() }, [])
@@ -33,6 +34,60 @@ export function PromptModal({ prompt, onSubmit, onCancel }: { prompt: ActionProm
           : <input autoFocus ref={ref} className="input" value={v} placeholder={prompt.placeholder} onChange={(e) => edit(e.target.value)} onKeyDown={(e) => { nav(e); if (e.key === 'Enter') submit() }} />}
         {!!matches.length && <div className="chips" style={{ maxHeight: 260, overflowY: 'auto' }}>{matches.map((m, i) => <button key={m} className={`btn ${i === sel ? 'sel' : ''}`} style={i === sel ? { outline: '3px solid #e0a22c' } : undefined} onClick={() => onSubmit(m)}>{m}</button>)}</div>}
         <div className="modal-foot"><span>{prompt.multiline ? 'Ctrl+Enter to save' : '↓/Tab to pick · Enter to confirm'} · Esc to cancel{prompt.optional ? ' · empty = skip' : ''}</span>
+          <span style={{ display: 'flex', gap: 10 }}><button className="btn" onClick={onCancel}>Cancel</button><button className="btn" style={{ background: '#e0a22c', color: '#2a1c02' }} onClick={submit}>OK</button></span></div>
+      </motion.div>
+    </div>
+  )
+}
+
+/**
+ * Big name cards for picking a person fast while your eyes are on the room:
+ * type 2–3 letters (first match is already highlighted) + Enter, or arrows + Enter, or click.
+ */
+const COLS = 5
+function NameGrid({ prompt, onSubmit, onCancel }: { prompt: ActionPrompt; onSubmit: (text: string) => void; onCancel: () => void }) {
+  const all = prompt.suggestions ?? []
+  const [q, setQ] = useState('')
+  const list = useMemo(() => {
+    const t = q.trim().toLowerCase(); if (!t) return all
+    const starts = all.filter((n) => n.toLowerCase().split(/\s+/).some((w) => w.startsWith(t)) || n.toLowerCase().startsWith(t))
+    const rest = all.filter((n) => !starts.includes(n) && `${n} ${prompt.sub?.[n] ?? ''}`.toLowerCase().includes(t))
+    return [...starts, ...rest]
+  }, [q, all, prompt.sub])
+  const [sel, setSel] = useState(() => Math.max(-1, prompt.preselect ? all.indexOf(prompt.preselect) : -1))
+  const ref = useRef<HTMLInputElement>(null)
+  const selRef = useRef<HTMLButtonElement | null>(null)
+  useEffect(() => { ref.current?.focus() }, [])
+  useEffect(() => { selRef.current?.scrollIntoView({ block: 'nearest' }) }, [sel])
+  const type = (x: string) => { setQ(x); setSel(x.trim() ? 0 : -1) }
+  const submit = () => {
+    if (sel >= 0 && list[sel]) return onSubmit(list[sel])
+    if (q.trim() && list.length) return onSubmit(list[0])
+    if (prompt.optional) onSubmit('')
+  }
+  const key = (e: React.KeyboardEvent) => {
+    const n = list.length; if (e.key === 'Enter') { e.preventDefault(); return submit() }
+    if (!n) return
+    const move = (d: number) => { e.preventDefault(); setSel((i) => (i < 0 ? 0 : Math.min(n - 1, Math.max(0, i + d)))) }
+    if (e.key === 'ArrowRight' || (e.key === 'Tab' && !e.shiftKey)) move(1)
+    if (e.key === 'ArrowLeft' || (e.key === 'Tab' && e.shiftKey)) move(-1)
+    if (e.key === 'ArrowDown') move(COLS)
+    if (e.key === 'ArrowUp') move(-COLS)
+  }
+  return (
+    <div className="scrim" onMouseDown={onCancel} data-testid="prompt">
+      <motion.div className="modal grid-modal" onMouseDown={(e) => e.stopPropagation()} initial={{ y: -30, opacity: 0, scale: 0.96 }} animate={{ y: 0, opacity: 1, scale: 1 }}>
+        <h3>{prompt.title}</h3>
+        <input ref={ref} autoFocus className="input" value={q} placeholder="Type a few letters of the name…" onChange={(e) => type(e.target.value)} onKeyDown={key} data-testid="grid-input" />
+        <div className="name-grid" style={{ gridTemplateColumns: `repeat(${COLS}, 1fr)` }}>
+          {list.map((m, i) => (
+            <button key={m} ref={i === sel ? selRef : undefined} className={`name-card ${i === sel ? 'sel' : ''}`} onClick={() => onSubmit(m)} onMouseMove={() => { if (sel !== i) setSel(i) }} data-testid="name-card">
+              <b>{m}</b>{prompt.sub?.[m] && <small>{prompt.sub[m]}</small>}
+            </button>
+          ))}
+          {!list.length && <div style={{ gridColumn: '1 / -1', opacity: 0.6, padding: 14 }}>No one matches “{q}”</div>}
+        </div>
+        <div className="modal-foot"><span>Type → Enter picks the highlighted card · ← ↑ → ↓ move · click works too · Esc cancel{prompt.optional ? ' · empty Enter = random' : ''}</span>
           <span style={{ display: 'flex', gap: 10 }}><button className="btn" onClick={onCancel}>Cancel</button><button className="btn" style={{ background: '#e0a22c', color: '#2a1c02' }} onClick={submit}>OK</button></span></div>
       </motion.div>
     </div>

@@ -42,7 +42,7 @@ const QA = z.object({ q: str, a: str, video: Video.optional() })
 
 export const Hero = z.object({ ...Base, type: z.literal('hero'), lede: z.string().optional(), footnote: z.string().optional(), countdownMinutes: z.number().positive().optional() })
 export const Steps = z.object({ ...Base, type: z.literal('steps'), steps: z.array(str).min(1), cards: z.array(Card).optional() })
-export const Cards = z.object({ ...Base, type: z.literal('cards'), lede: z.string().optional(), cards: z.array(Card).min(1) })
+export const Cards = z.object({ ...Base, type: z.literal('cards'), lede: z.string().optional(), cards: z.array(Card).min(1), /** All cards up at once (e.g. the arrival slide). */ showAll: z.boolean().default(false) })
 export const Teams = z.object({ ...Base, type: z.literal('teams'), blurbs: z.record(z.string(), z.string()).optional() })
 export const Board = z.object({ ...Base, type: z.literal('board') })
 export const Awards = z.object({ ...Base, type: z.literal('awards'), teamPrize: z.string().optional(), familyPrize: z.string().optional() })

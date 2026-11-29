@@ -134,16 +134,41 @@ test('the whole Reindeer Games night, start to finish', { timeout: 600_000 }, as
     if (await standingsUp()) { await key('Space'); await page.locator('.preview [data-testid=standings]').waitFor({ state: 'detached' }) }
     return turns
   }
-  async function remember(id, person, rememberedBy) {
+  /** Pick a name from the big name-card grid by typing a few letters + Enter (the host's fast path). */
+  async function gridPick(name, letters = name.slice(0, 3)) {
+    await page.getByTestId('grid-input').waitFor()
+    await page.keyboard.type(letters); await key('Enter'); await gone('prompt')
+  }
+  /**
+   * Remember Me after a trivia round: spotlight `person`; `answerer` shouts the right answer (null = nobody).
+   * `how`: 'type' (letters + Enter), 'arrows' (arrow keys + Enter), 'family' (number-key fallback).
+   */
+  async function remember(id, person, answerer, how = 'type') {
     await arrive(id)
-    await key('Space'); await prompt(person)
-    const own = familyOf(person)
-    const offered = await page.getByTestId('act-award').allInnerTexts()
-    assert.ok(!offered.some((t) => t.includes(own)), `${person}'s own family (${own}) must not be able to answer`)
-    await page.getByTestId('act-award').filter({ hasText: rememberedBy }).click()
-    exp[rememberedBy]++
+    await key('Space'); await gridPick(person)
+    await page.waitForFunction((p) => document.querySelector('.preview')?.innerText.includes(p), person)
+    if (!answerer) { await key('x') } else {
+      const fam = familyOf(answerer)
+      if (how === 'family') {
+        const offered = await page.getByTestId('act-award').allInnerTexts()
+        assert.ok(!offered.some((t) => t.includes(familyOf(person))), `${person}'s own family must not be able to answer`)
+        await page.getByTestId('act-award').filter({ hasText: fam }).click()
+      } else {
+        await key('Space'); await page.getByTestId('grid-input').waitFor()
+        const cards = await page.getByTestId('name-card').allInnerTexts()
+        assert.ok(!cards.some((t) => FAMILIES[familyOf(person)].people.some((p) => t.startsWith(p))), `${person}'s own family is not offered`)
+        if (how === 'arrows') {
+          const idx = cards.findIndex((t) => t.startsWith(answerer)); assert.ok(idx >= 0)
+          for (let i = 0; i <= idx; i++) await page.keyboard.press('ArrowRight') // first press lands on card 1
+          await page.keyboard.press('Enter'); await gone('prompt')
+        } else await gridPick(answerer)
+        await page.waitForFunction((a) => document.querySelector('.preview')?.innerText.includes(`${a} knew it`), answerer)
+      }
+      exp[fam]++
+    }
     await check(id)
-    await standingsThenNext(id)
+    await key('Space')                                  // no extra standings: straight on
+    assert.notEqual(await curId(), id)
   }
 
   /* ================= GAME DAY SETUP (⇧F) ================= */
@@ -158,7 +183,9 @@ test('the whole Reindeer Games night, start to finish', { timeout: 600_000 }, as
   await check('setup')
 
   /* ================= ARRIVAL + WELCOME ================= */
-  assert.equal(await curId(), 'welcome')
+  // Arrival: the four questions are all on screen at once.
+  assert.equal(await curId(), 'mingle')
+  assert.equal(await page.locator('.preview .card').count() >= 4, true, 'all four questions up during arrival')
   await arrive('teams')
   await page.waitForFunction((fams) => fams.every((f) => document.querySelector('.preview')?.innerText.includes(f)), Object.keys(FAMILIES), { timeout: 5000 })
 
@@ -179,24 +206,26 @@ test('the whole Reindeer Games night, start to finish', { timeout: 600_000 }, as
 
   // Finish the Jingle (12 ads). Scripted: a few steals and one nobody.
   await trivia('finish-the-jingle', ['Harper', 'Miller', null, 'Garcia', 'Patel', 'Nguyen', 'Okonkwo', 'Miller', 'Harper', null, 'Garcia', 'Nguyen'])
+  // Remember Me after every trivia round. Jordan just won Candy Cane Grab; Kay knows his favorite song.
+  await remember('remember-1', 'Jordan', 'Kay')
 
   // Hook the Ornaments: Minh finishes first (Nguyen -> Snow Leopards); Kay is last.
   await contest('hook-the-ornaments', ['Priya', 'Minh', 'Nate', 'Elena', 'Ada', 'Kay'], 1, L)
 
   // Kids' trivia: a kid answers for each family.
   await trivia('kids-trivia', ['Miller', 'Harper', 'Okonkwo', 'Nguyen', 'Garcia', 'Patel'])
+  await remember('remember-2', 'Walt', 'Maya', 'arrows')
 
   // Squat a Duck: Linh finishes first (Nguyen -> Snow Leopards); Ba watches.
   await contest('squat-a-duck', ['Leo', 'Jordan', 'Alicia', 'Chidi', 'Linh'], 4, L)
 
-  // Remember Me: Walt's favorite food is pecan pie. Leo (Harper) can't answer about his grandpa; Maya (Miller) does.
-  await remember('remember-1', 'Walt', 'Miller')
 
   /* ================= BLOCK 2 ================= */
   // Pass the Snowballs: Snow Leopards fill the bowl first.
   await relay('pass-the-snowballs', L)
   // Christmas trivia A: Priya (Gabriel), Elena (Bethlehem), Minh (wise men), Kay (Silent Night).
   await trivia('interlude-a-trivia', ['Patel', 'Garcia', 'Nguyen', 'Harper'])
+  await remember('remember-3', 'Minh', 'Priya')
   // Snow Sponge Pass: Reindeer line finishes.
   await relay('snow-sponge-pass', R)
 
@@ -212,33 +241,35 @@ test('the whole Reindeer Games night, start to finish', { timeout: 600_000 }, as
 
   // Bonus round (skippable in the show; played here): Movie Quotes.
   await trivia('movie-quotes', ['Garcia', null, 'Okonkwo', 'Harper'])
+  await remember('remember-4', 'Chidi', null)              // nobody knew
 
   /* ================= BLOCK 3 ================= */
   // Snowball on a Plate: Priya finishes clean first (Patel -> Reindeer); Walt last.
   await contest('snowball-on-a-plate', ['Maya', 'Priya', 'Minh', 'Elena', 'Chidi', 'Walt'], 1, R)
   await trivia('home-alone-trivia', ['Patel', 'Harper', 'Miller'])
+  await remember('remember-5', 'Priya', 'Jordan')
   // Spaced-Out Snowflakes: Jordan finishes first (Miller -> Reindeer); Nate last.
   await contest('spaced-out-snowflakes', ['Jordan', 'Kay', 'Alicia', 'Leo', 'Ada', 'Nate'], 0, R)
-  // Remember Me: Priya's favorite movie is Home Alone. Jordan (Miller) remembers.
-  await remember('remember-2', 'Priya', 'Miller')
   // Pop the Wrap: Marco finishes first (Garcia -> Snow Leopards); Elena last.
   await contest('pop-the-wrap', ['Maya', 'Jordan', 'Marco', 'Linh', 'Walt', 'Elena'], 2, L)
   await trivia('grownups-trivia', ['Harper', null, 'Miller'])
+  await remember('remember-6', 'Linh', 'Ada', 'family')
   // Let There Be Light: Priya's light comes on first (Patel -> Reindeer); Leo last.
   await contest('let-there-be-light', ['Chidi', 'Priya', 'Minh', 'Nate', 'Kay', 'Leo'], 1, R)
   // More trivia: angels (Walt/Harper), Emmanuel (Minh/Nguyen), manger (Maya/Miller).
   await trivia('interlude-e-trivia', ['Harper', 'Nguyen', 'Miller'])
+  await remember('remember-7', 'Elena', 'Nate')
 
   /* ================= BLOCK 4 ================= */
   // Present Curling: Elena is closest to the X (Garcia -> Snow Leopards); Kay last in the playoff.
   await contest('present-curling', ['Maya', 'Jordan', 'Linh', 'Marco', 'Elena', 'Chidi', 'Kay'], 4, L)
-  // Remember Me: Elena's best gift was a blue bicycle. Nate (Miller) remembers.
-  await remember('remember-3', 'Elena', 'Miller')
   // Lasso the Gift: Jordan & Priya first (Jordan's family -> Reindeer).
   await contest('lasso-the-gift', ['Jordan & Priya', 'Nate & Maya', 'Marco & Elena'], 0, R)
   await trivia('interlude-b-name-that-tune')
+  await remember('remember-8', 'Ada', 'Leo')
   // Bonus round: Finish the Carol.
   await trivia('finish-the-carol', ['Nguyen', 'Patel', null])
+  await remember('remember-9', 'Marco', 'Bea')
 
   /* ================= FINALE ================= */
   // Pass the Present: both teams tear the last layer on the same stop -> both win (+3 each family).

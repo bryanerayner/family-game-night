@@ -44,8 +44,8 @@
   ],
   "roster": [],
   "run": [
-    "welcome",
     "mingle",
+    "welcome",
     "how-you-win",
     "teams",
     "finish-the-jingle",

@@ -770,22 +770,23 @@
     },
     "welcome": {
       "type": "hero",
-      "kind": "mingle",
+      "kind": "info",
       "title": "Welcome",
       "emoji": "🎄",
-      "minutes": 20,
+      "minutes": 2,
       "eyebrow": "Family Christmas Game Night",
       "heading": "The Reindeer Games",
       "lede": "Reindeer vs. Snow Leopards",
       "footnote": "Grab a name tag · fill a mug · ask everyone four questions",
-      "notes": "Leave this up while people arrive (about 20 minutes). Greeters hand out name tags (name, family, team). Point people to the hot chocolate."
+      "notes": "Start of the show: welcome everyone, thank the helpers. (The “Ask everyone!” questions slide was up during arrival.)"
     },
     "mingle": {
       "type": "cards",
       "kind": "mingle",
-      "title": "Get to know you",
+      "showAll": true,
+      "title": "Ask everyone!",
       "emoji": "🗣️",
-      "minutes": 2,
+      "minutes": 20,
       "eyebrow": "Ask everyone!",
       "heading": "Ask everyone!",
       "lede": "Remember what people tell you. It’s worth points later!",
@@ -811,7 +812,7 @@
           "title": "What is the best gift you ever got for Christmas?"
         }
       ],
-      "notes": "Say it out loud: “Remember what people tell you! We’ll ask the crowd about the players, and if you know their answer your team scores.”\nEveryone gives the SAME answer to everyone who asks."
+      "notes": "Leave this up while people arrive (about 20 minutes). All four questions are on screen. Say it out loud as people come in: “Ask everyone these four questions and REMEMBER the answers! After every trivia round we put someone in the spotlight, and if you know their answer, your family scores.” Everyone gives the SAME answer to everyone who asks."
     },
     "how-you-win": {
       "type": "steps",
@@ -864,7 +865,7 @@
       "emoji": "🧠",
       "minutes": 1.5,
       "points": 1,
-      "notes": "Call out the person who just won (or anyone). The app picks one of the four questions. First hand up from a family that is NOT theirs, with the right answer: +1 for that family. Then call someone else (A) or move on."
+      "notes": "Space → type the spotlight person (or arrows / Enter; empty Enter = random). The app picks one of the four questions. Hands up! When someone shouts the right answer: Space → type 2–3 letters of THEIR name → Enter. +1 for their family (their own family can’t answer). X = nobody knew · A = ask about someone else."
     },
     "finish-the-jingle": {
       "type": "quiz",

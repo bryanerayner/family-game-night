@@ -230,6 +230,8 @@ export interface KnockoutScene {
 
 export interface RememberScene {
   type: 'remember'
+  /** The person who shouted the right answer. */
+  answeredPerson?: string
   phase: 'pick' | 'spinning' | 'asking' | 'done'
   who?: string
   /** Question category chosen. */
@@ -363,6 +365,12 @@ export interface ActionPrompt {
   optional?: boolean
   /** Multi-line paste box (e.g. roster import). */
   multiline?: boolean
+  /** Show suggestions as a big grid of name cards: type to filter, arrows to move, Enter to pick. */
+  grid?: boolean
+  /** Small second line per suggestion, e.g. "Patel family · Reindeer". */
+  sub?: Record<string, string>
+  /** Suggestion to pre-select (grid). */
+  preselect?: string
 }
 
 export interface HostAction {

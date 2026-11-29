@@ -81,11 +81,11 @@ segments['pass-the-present'] = { type: 'race', kind: 'finale', title: f.name, em
 /* ---------- hand-written slides ---------- */
 const mingleCards = cat.mingle.questions.map((q) => ({ emoji: { song: '🎵', movie: '🎬', food: '🍪', gift: '🎁' }[q.id] ?? '❓', label: 'Ask', title: q.prompt.replace(/^What is your /, '').replace(/\?$/, '?').replace(/^./, (c) => c.toUpperCase()) }))
 Object.assign(segments, {
-  welcome: { type: 'hero', kind: 'mingle', title: 'Welcome', emoji: '🎄', minutes: 20, eyebrow: 'Family Christmas Game Night', heading: 'The Reindeer Games', lede: 'Reindeer vs. Snow Leopards', footnote: 'Grab a name tag · fill a mug · ask everyone four questions', notes: 'Leave this up while people arrive (about 20 minutes). Greeters hand out name tags (name, family, team). Point people to the hot chocolate.' },
-  mingle: { type: 'cards', kind: 'mingle', title: 'Get to know you', emoji: '🗣️', minutes: 2, eyebrow: 'Ask everyone!', heading: 'Ask everyone!', lede: 'Remember what people tell you. It’s worth points later!', cards: mingleCards, notes: 'Say it out loud: “Remember what people tell you! We’ll ask the crowd about the players, and if you know their answer your team scores.”\nEveryone gives the SAME answer to everyone who asks.' },
+  welcome: { type: 'hero', kind: 'info', title: 'Welcome', emoji: '🎄', minutes: 2, eyebrow: 'Family Christmas Game Night', heading: 'The Reindeer Games', lede: 'Reindeer vs. Snow Leopards', footnote: 'Grab a name tag · fill a mug · ask everyone four questions', notes: 'Start of the show: welcome everyone, thank the helpers. (The “Ask everyone!” questions slide was up during arrival.)' },
+  mingle: { type: 'cards', kind: 'mingle', showAll: true, title: 'Ask everyone!', emoji: '🗣️', minutes: 20, eyebrow: 'Ask everyone!', heading: 'Ask everyone!', lede: 'Remember what people tell you. It’s worth points later!', cards: mingleCards, notes: 'Leave this up while people arrive (about 20 minutes). All four questions are on screen. Say it out loud as people come in: “Ask everyone these four questions and REMEMBER the answers! After every trivia round we put someone in the spotlight, and if you know their answer, your family scores.” Everyone gives the SAME answer to everyone who asks.' },
   'how-you-win': { type: 'steps', kind: 'info', title: 'How you win', emoji: '🏆', minutes: 3, eyebrow: 'How scoring works', heading: 'How you win tonight', steps: ['Your TEAM wins a game → every family on it +1', 'Trivia: get it right → +1 for YOUR family', 'Remember Me: know their answer → +1 (not your own family!)', 'Finale: Pass the Present → +3 per family'], cards: [{ label: 'Most family points', text: 'wins the $50 gift card' }, { label: 'Next three families', text: 'win $25 gift cards' }, { label: 'Every other family', text: 'takes home a $10 card' }], notes: 'Say it simply: “Your team wins games, your family wins points. When your team wins, every family on it gets a point. In trivia, families take turns, and a right answer is a point for your family. Remember Me: if you remember something about the person I call out, and you are not in their family, your family gets a point. The finale is worth three.”' },
   teams: { type: 'teams', kind: 'info', title: 'Teams', emoji: '🦌', minutes: 2, eyebrow: 'Check your name tag', heading: 'Tonight’s teams', blurbs: { reindeer: 'Red name tags · this side', 'snow-leopards': 'Blue name tags · that side' }, notes: 'Have each team cheer when their name is called. Point to which side of the circle each team sits on.' },
-  remember: { type: 'remember', kind: 'remember', title: 'Remember Me?', emoji: '🧠', minutes: 1.5, points: 1, notes: 'Call out the person who just won (or anyone). The app picks one of the four questions. First hand up from a family that is NOT theirs, with the right answer: +1 for that family. Then call someone else (A) or move on.' },
+  remember: { type: 'remember', kind: 'remember', title: 'Remember Me?', emoji: '🧠', minutes: 1.5, points: 1, notes: 'Space → type the spotlight person (or arrows / Enter; empty Enter = random). The app picks one of the four questions. Hands up! When someone shouts the right answer: Space → type 2–3 letters of THEIR name → Enter. +1 for their family (their own family can’t answer). X = nobody knew · A = ask about someone else.' },
   'finish-the-jingle': { type: 'quiz', kind: 'sit', title: 'Finish the Jingle', emoji: '📺', minutes: 4, mode: 'rotate', eyebrow: 'Family trivia · +1 for your family', heading: 'Finish the Jingle!', perCorrect: 1, notes: 'Families take turns. Play the clip (V): it stops right before the slogan. The family finishes it. Space = right, N = wrong (anyone can steal). No clip loaded? Read the line out loud. To load a clip: paste a YouTube link in the clip tuner (console) and set where it should stop.', rounds: [
     { label: 'Round 1: the classics', intro: 'We play the ad. You finish the jingle!', questions: [
       { video: { youtube: 'S7LXSQ85jpw', start: 0, stop: -4, tuned: false }, q: '“The best part of wakin’ up is…”', a: 'Folgers in your cup!' }, { video: { youtube: 'qBBYI4AaIPE', start: 0, stop: -4, tuned: false }, q: '“Easy, breezy, beautiful…”', a: 'CoverGirl!' }, { video: { youtube: 'RL-5acsOA8A', start: 0, stop: -4, tuned: false }, q: '“Like a good neighbor…”', a: 'State Farm is there!' },
@@ -152,20 +152,21 @@ writeFileSync(join(app, 'content/library.json'), JSON.stringify({ segments }, nu
 // Sit-down rounds give helpers time to reset props for the next active game.
 const rem = (n) => ({ use: 'remember', id: `remember-${n}` })
 const run = [
-  'welcome', 'mingle', 'how-you-win', 'teams',
-  'candy-cane-grab', 'finish-the-jingle',
-  'hook-the-ornaments', 'kids-trivia',
-  'squat-a-duck', rem(1),
-  'pass-the-snowballs', 'interlude-a-trivia',
+  // Up while people arrive: the four questions everyone asks everyone (all at once).
+  'mingle', 'welcome', 'how-you-win', 'teams',
+  'candy-cane-grab', 'finish-the-jingle', rem(1),
+  'hook-the-ornaments', 'kids-trivia', rem(2),
+  'squat-a-duck',
+  'pass-the-snowballs', 'interlude-a-trivia', rem(3),
   'snow-sponge-pass', 'interlude-d-singalong',
   { use: 'board', id: 'board-mid' },
-  'movie-quotes',
-  'snowball-on-a-plate', 'home-alone-trivia',
-  'spaced-out-snowflakes', rem(2),
-  'pop-the-wrap', 'grownups-trivia',
-  'let-there-be-light', 'interlude-e-trivia',
-  'present-curling', rem(3),
-  'lasso-the-gift', 'interlude-b-name-that-tune', 'finish-the-carol',
+  'movie-quotes', rem(4),
+  'snowball-on-a-plate', 'home-alone-trivia', rem(5),
+  'spaced-out-snowflakes',
+  'pop-the-wrap', 'grownups-trivia', rem(6),
+  'let-there-be-light', 'interlude-e-trivia', rem(7),
+  'present-curling',
+  'lasso-the-gift', 'interlude-b-name-that-tune', rem(8), 'finish-the-carol', rem(9),
   'pass-the-present',
   'board', 'awards', 'prize-ceremony', 'goodnight',
 ]
@@ -183,13 +184,13 @@ const variants = [
   {
     id: '2026-christmas-short', title: 'The Reindeer Games', subtitle: 'Express Edition · about 60 minutes',
     run: [
-      'welcome', 'mingle', 'how-you-win', 'teams',
-      'candy-cane-grab', 'finish-the-jingle',
-      'hook-the-ornaments', rem(1),
-      'snowball-on-a-plate', 'kids-trivia',
+      'mingle', 'welcome', 'how-you-win', 'teams',
+      'candy-cane-grab', 'finish-the-jingle', rem(1),
+      'hook-the-ornaments',
+      'snowball-on-a-plate', 'kids-trivia', rem(2),
       { use: 'board', id: 'board-mid' },
-      'pop-the-wrap', 'home-alone-trivia',
-      'let-there-be-light', rem(2),
+      'pop-the-wrap', 'home-alone-trivia', rem(3),
+      'let-there-be-light',
       'pass-the-present',
       'board', 'prize-ceremony', 'goodnight',
     ],
@@ -197,7 +198,7 @@ const variants = [
   {
     id: '2026-christmas-trivia', title: 'Reindeer Trivia Night', subtitle: 'Sit-down edition · great for small rooms',
     run: [
-      'welcome', 'mingle', 'how-you-win', 'teams',
+      'mingle', 'welcome', 'how-you-win', 'teams',
       'finish-the-jingle', 'kids-trivia', rem(1),
       'movie-quotes', 'emoji-christmas', 'squat-a-duck',
       'nativity-trivia', 'around-the-world', rem(2),
