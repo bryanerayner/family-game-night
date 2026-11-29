@@ -12,7 +12,8 @@
     "test": "vitest run",
     "typecheck": "tsc -b",
     "import-catalog": "node scripts/import-catalog.mjs",
-    "e2e": "node --test e2e/host.e2e.mjs e2e/offline.e2e.mjs"
+    "e2e": "node --test e2e/host.e2e.mjs e2e/full-night.e2e.mjs e2e/offline.e2e.mjs",
+    "e2e:night": "node --test e2e/full-night.e2e.mjs"
   },
   "dependencies": {
     "@fontsource/fredoka": "^5.3.0",
