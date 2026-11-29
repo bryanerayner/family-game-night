@@ -959,7 +959,7 @@
               "a": "Bethlehem"
             },
             {
-              "q": "Name ONE of the gifts the wise men brought baby Jesus.",
+              "q": "Name ONE of the gifts the wise men brought to Jesus.",
               "a": "Gold, frankincense, or myrrh (any one)"
             },
             {
@@ -997,7 +997,7 @@
         {
           "questions": [
             {
-              "q": "Legend says St. Nicholas slapped a heretic at the Council of Nicaea. Who?",
+              "q": "Legend says St. Nicholas slapped a heretic at the Council of Nicaea (AD 325). Who was it: Arius, Athanasius, or Augustine?",
               "a": "Arius"
             },
             {
@@ -1079,8 +1079,8 @@
               "a": "Macaulay Culkin"
             },
             {
-              "q": "Where does Kevin end up in Home Alone 2?",
-              "a": "New York City"
+              "q": "Kevin’s mom rides home in a van with a traveling band. What kind of music do they play?",
+              "a": "Polka (Gus Polinski & the Kenosha Kickers)"
             }
           ]
         }
@@ -1234,7 +1234,7 @@
             },
             {
               "q": "Which Roman emperor ordered the census?",
-              "a": "Caesar Augustus (Augustus)"
+              "a": "Caesar Augustus (accept Augustus or Caesar)"
             },
             {
               "q": "Joseph was from the family line of which king?",
@@ -1249,11 +1249,11 @@
               "a": "A star"
             },
             {
-              "q": "Which king tried to find baby Jesus?",
+              "q": "Which king told the wise men to find baby Jesus and come back to tell him where he was?",
               "a": "King Herod"
             },
             {
-              "q": "Where did Joseph take Mary and Jesus to escape Herod?",
+              "q": "An angel told Joseph in a dream to take Mary and Jesus and flee to which country?",
               "a": "Egypt"
             },
             {

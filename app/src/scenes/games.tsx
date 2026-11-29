@@ -27,7 +27,7 @@ export function Elimination({ s }: { s: EliminationScene }) {
           <div className="ring-table"><div><div className="n">{s.items}</div><div className="u">{s.itemEmoji} {s.itemName}s</div></div></div>
         </div>
         <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: 34 }}>
-          <AnimatePresence mode="wait">
+          <AnimatePresence mode="popLayout">
             {s.phase === 'setup' && <motion.div key="s" className="phase-banner" {...pop}>Get ready to walk! 🚶</motion.div>}
             {s.phase === 'music' && <motion.div key="m" className="phase-banner" {...pop}>🎵 Music playing…<div className="lede" style={{ marginTop: 14 }}>Hands behind your backs!</div></motion.div>}
             {s.phase === 'grab' && <motion.div key="g" className="phase-banner grab" initial={{ scale: 0.4 }} animate={{ scale: 1 }} transition={spring}>🛑 GRAB ONE!</motion.div>}

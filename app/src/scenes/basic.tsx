@@ -130,7 +130,7 @@ export function Question({ s }: { s: QuestionScene }) {
           <div className="dots">{Array.from({ length: s.total }, (_, i) => <span key={i} className={`dot ${i === s.index ? 'on' : i < s.index ? 'done' : ''}`} />)}</div>
         </div>
         <motion.div className="q-card" key={s.index} initial={{ scale: 0.92, opacity: 0, rotate: -1 }} animate={{ scale: 1, opacity: 1, rotate: 0 }} transition={spring} style={{ marginTop: 40 }}>
-          <AnimatePresence mode="wait">
+          <AnimatePresence mode="popLayout">
             {s.steal ? (
               <div className="turn-row" key="steal"><motion.div className="turn-chip steal" initial={{ y: -60, scale: 0.5 }} animate={{ y: 0, scale: 1 }} transition={spring} data-testid="steal">👀 STEAL! Anyone else?</motion.div></div>
             ) : s.turn ? (

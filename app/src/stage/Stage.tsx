@@ -103,7 +103,8 @@ export function Stage({ snap, overlay, audible = true, host = true }: { snap: Sn
           <Bokeh />
           <Snow />
           <Lights />
-          <AnimatePresence mode="wait">
+          {/* Crossfade (no "wait"): a fast second Space during a transition must never leave a slide stuck invisible. */}
+          <AnimatePresence initial={false}>
             <motion.div key={`${snap.cursor}-${snap.scene.type}`} style={{ position: 'absolute', inset: 0 }} initial={{ opacity: 0, scale: 1.03, filter: 'blur(14px)' }} animate={{ opacity: 1, scale: 1, filter: 'blur(0px)' }} exit={{ opacity: 0, scale: 0.985, filter: 'blur(10px)' }} transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}>
               <motion.div key={shake} style={{ position: 'absolute', inset: 0 }} animate={shake ? { x: [0, -24, 24, -16, 16, 0] } : undefined} transition={{ duration: 0.4 }}>
                 <SceneView scene={snap.scene} audible={audible} />

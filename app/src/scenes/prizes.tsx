@@ -44,7 +44,7 @@ function Reveal({ card, step, grand }: { card: PrizeCard; step: number; grand: b
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open])
   return (
-    <AnimatePresence mode="wait">
+    <AnimatePresence mode="popLayout">
       <motion.div key={open ? 'open' : 'closed'} data-testid={open ? 'gift-open' : undefined}
         initial={open ? { rotateY: -90, scale: grand ? 1.02 : 0.96 } : { y: 120, opacity: 0, scale: 0.85 }}
         animate={open ? { rotateY: 0, scale: grand ? 1.1 : 1 } : { y: 0, opacity: 1, scale: grand ? [1, 1.03, 1] : 1 }}
@@ -92,7 +92,7 @@ export function Prizes({ s }: { s: PrizesScene }) {
       ) : (
         <div className="prize-main">
           <div className={`prize-stage ${s.current && s.step === s.total ? 'grand-open' : ''}`}>
-            <AnimatePresence mode="wait">
+            <AnimatePresence mode="popLayout">
               {s.current && (
                 <motion.div key={`${s.step}`} exit={{ opacity: 0, scale: 0.9, x: 300, transition: { duration: 0.25 } }}>
                   <Reveal card={s.current} step={s.step} grand={s.step === s.total} />

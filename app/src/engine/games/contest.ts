@@ -33,7 +33,7 @@ export function teamOfPerson(name: string, c: Ctx): string | undefined {
 export function parseEntries(text: string, d: Pick<ContestDef, 'format'>, c: Ctx): Entry[] {
   if (d.format === 'team') return c.teams.map((t) => ({ name: t.name, team: t.id, members: [] }))
   const out: Entry[] = []
-  text.split(/[,\n;]+/).map((s) => s.trim()).filter(Boolean).slice(0, 24).forEach((tok, i) => {
+  text.split(/[,\n;]+/).map((s) => s.trim()).filter(Boolean).slice(0, 8).forEach((tok, i) => {
     const m = tok.match(/^(.*?)(?:\s*:\s*([^:]+))?$/)
     const name = (m?.[1] ?? tok).trim(); if (!name || /^\d+$/.test(name)) return
     const members = d.format === 'pair' ? splitPair(name) : [name]
@@ -133,7 +133,8 @@ export const contest: GameModule<ContestDef, ContestState> = {
   done: (st) => st.phase === 'result',
   hint: (st, d) => {
     if (st.phase === 'setup') return d.format === 'team' ? 'Space when both teams are lined up' : 'Names are optional (N). Space to start without them.'
-    if (st.phase === 'pick') return 'Press the winner. Their TEAM wins: every family on it gets a point. (Both finalists on one team? That team has already won. Play the final for glory and the prize table.)'
+    if (st.phase === 'live') return 'Space = stop the clock, then press 1/2 for the winner'
+    if (st.phase === 'pick') return d.format === 'team' ? 'Press 1 or 2 for the winning team: every family on it gets a point.' : 'Press the winner. Their TEAM wins: every family on it gets a point.'
     return undefined
   },
 }

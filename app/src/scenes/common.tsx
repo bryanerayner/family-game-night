@@ -15,7 +15,7 @@ export function Countdown({ endsAt, className = 'clock-ring' }: { endsAt?: numbe
   const now = useNow(200)
   if (!endsAt) return null
   const left = endsAt - now
-  return <div className={`${className} ${left < 10000 ? 'low' : ''}`} data-testid="countdown">{fmtClock(left)}</div>
+  return <div className={`${className} ${left < 10000 ? 'low' : ''}`} data-testid="countdown">{left <= 0 ? 'TIME!' : fmtClock(left)}</div>
 }
 
 /** Numbered family chips: the crowd sees the same number the host presses. */
