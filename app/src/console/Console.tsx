@@ -72,6 +72,12 @@ export function Console({ snap, overlay, stageOpen, muted, fire, cmd, d, onFamil
 
       <div className="c-main">
         <div className="c-left">
+          {!snap.families.some((f) => f.members.length > 0 || !snap.show.teams.some((t) => t.name === f.name)) && (
+            <div className="need-families" onClick={onFamilies} data-testid="need-families">
+              <span>👪 First: add tonight’s families. One per line, “Miller: Ava, Ben”. Teams fill themselves.</span>
+              <span className="btn" style={{ background: '#e0a22c', color: '#2a1c02' }}>Add families <span className="kbd">⇧F</span></span>
+            </div>
+          )}
           <div className="preview" data-testid="preview" onClick={cmd.advance} onContextMenu={(e) => { e.preventDefault(); cmd.back() }}
             onWheel={(e) => { const n = Date.now(); if (n - lastWheel.current < 450) return; lastWheel.current = n; if (e.deltaY > 0) cmd.advance(); else cmd.back() }}>
             <Stage snap={snap} overlay={overlay} audible={!stageOpen} />
