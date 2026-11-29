@@ -144,3 +144,5 @@ Print the host sheet from Plan. It includes the order, the time total, the props
 `host/NOTES.md` records how the page calls the planner and what it does not change in `core/` or `data/`.
 
 Checks: `node --test host/test/host.test.js` and `python3 host/test_serve.py`.
+
+- **[app/](app/)**: the host app (React, static build for GitHub Pages): runs the night from the catalog and keeps score. See [app/README.md](app/README.md).
