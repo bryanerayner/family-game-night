@@ -3044,6 +3044,57 @@
         }
       ]
     },
+    "all-about-rudolph": {
+      "type": "quiz",
+      "kind": "sit",
+      "title": "All about Rudolph",
+      "emoji": "🔴",
+      "minutes": 3,
+      "mode": "rotate",
+      "optional": true,
+      "eyebrow": "Family trivia · the song and the 1964 special",
+      "heading": "All About Rudolph",
+      "perCorrect": 1,
+      "notes": "From the song and the 1964 stop-motion TV special.",
+      "rounds": [
+        {
+          "questions": [
+            {
+              "q": "In the song, what did all of the other reindeer used to do?",
+              "a": "Laugh and call him names"
+            },
+            {
+              "q": "On what kind of Christmas Eve did Santa need Rudolph?",
+              "a": "A foggy one"
+            },
+            {
+              "q": "Rudolph’s nose is so bright, you would even say it…?",
+              "a": "…glows"
+            },
+            {
+              "q": "At the end of the song, Rudolph will go down in…?",
+              "a": "…history"
+            },
+            {
+              "q": "In the 1964 special, what is the island where unwanted toys live?",
+              "a": "The Island of Misfit Toys"
+            },
+            {
+              "q": "Which bearded prospector hunts for silver and gold?",
+              "a": "Yukon Cornelius"
+            },
+            {
+              "q": "What nickname is given to the Abominable Snow Monster?",
+              "a": "The Bumble"
+            },
+            {
+              "q": "Which friend of Rudolph would rather be a dentist than make toys?",
+              "a": "Hermey the elf"
+            }
+          ]
+        }
+      ]
+    },
     "prize-ceremony": {
       "type": "ceremony",
       "kind": "finale",
