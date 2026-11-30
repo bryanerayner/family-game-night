@@ -44,7 +44,10 @@ function GlobalTimer({ snap }: { snap: Snapshot }) {
   if (!t) return null
   const left = t.endsAt ? t.endsAt - now : t.leftMs
   if (left === undefined || (t.endsAt === undefined && t.leftMs === t.totalMs)) return null
-  return <div className={`timer-chip ${left < 10000 ? 'low' : ''}`} data-testid="timer">⏱ {fmtClock(left)}</div>
+  if (left < -8000) return null // ran out a while ago: get off the screen (Shift+T still resets it)
+  // A game with its own clock owns the top-right corner: the T timer moves to the top-left.
+  const sceneClock = !!(snap.scene as { endsAt?: number }).endsAt
+  return <div className={`timer-chip ${sceneClock ? 'side' : ''} ${left < 10000 ? 'low' : ''}`} data-testid="timer">⏱ {left <= 0 ? 'TIME!' : fmtClock(left)}</div>
 }
 
 /**

@@ -48,6 +48,7 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
 .blackout { position: absolute; inset: 0; background: #000; z-index: 40; }
 .overlay-board { position: absolute; inset: 0; z-index: 30; background: radial-gradient(1400px 900px at 50% 30%, var(--bg2), var(--bg0)); }
 .timer-chip { position: absolute; top: 108px; right: 90px; z-index: 12; background: var(--cream); color: var(--ink); border-radius: 36px; padding: 10px 40px; font-family: var(--font-d); font-weight: 700; font-size: 110px; box-shadow: 0 14px 0 rgba(0,0,0,.25); font-variant-numeric: tabular-nums; }
+.timer-chip.side { top: 310px; right: 130px; font-size: 56px; padding: 6px 24px; }
 .timer-chip.low { background: var(--red); color: #fff; animation: pulse .6s ease-in-out infinite; }
 @keyframes pulse { 50% { transform: scale(1.06); } }
 .toast { position: absolute; left: 50%; bottom: 190px; transform: translateX(-50%); z-index: 20; background: var(--gold); color: var(--ink); font-family: var(--font-d); font-weight: 700; font-size: 52px; padding: 16px 48px; border-radius: 999px; box-shadow: 0 12px 0 rgba(0,0,0,.3); white-space: nowrap; }

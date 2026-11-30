@@ -145,7 +145,7 @@ export function Heat({ s }: { s: HeatScene }) {
               {picked && <span className="rank">{c.rank === 'last' ? '😬 LAST' : RANK[(c.rank as number) - 1] ?? `${c.rank}th`}</span>}
               <div className="tile-em">{win ? '🏆' : t?.emoji ?? '🏅'}</div>
               <div className="nm" style={{ fontSize: nameSize(label(i)) }}>{label(i)}</div>
-              <div className="un" style={{ marginTop: 6 }}>{t?.name}{c.size && c.size > 1 ? ` · ${c.size} ${c.size === 2 ? 'people' : 'players'}` : ''}</div>
+              {c.name !== t?.name && <div className="un" style={{ marginTop: 6 }}>{t?.name}{c.size && c.size > 1 ? ` · ${c.size} ${c.size === 2 ? 'people' : 'players'}` : ''}</div>}
               {s.phase === 'result' && (c.points ?? 0) > 0 && <div className="pts">+{c.points}{c.size && c.size > 1 ? ' each' : ''}</div>}
             </motion.div>
           )
