@@ -3456,6 +3456,108 @@
         }
       ]
     },
+    "bible-who-am-i": {
+      "type": "quiz",
+      "kind": "sit",
+      "title": "Bible: who am I?",
+      "emoji": "🕵️",
+      "minutes": 3,
+      "mode": "rotate",
+      "optional": true,
+      "eyebrow": "Family trivia · guess the Bible person",
+      "heading": "Who Am I?",
+      "perCorrect": 1,
+      "notes": "Read it in first person, with drama! Kids first.",
+      "rounds": [
+        {
+          "questions": [
+            {
+              "q": "I built a giant boat and filled it with animals. Who am I?",
+              "a": "Noah"
+            },
+            {
+              "q": "I spent the night in a den of lions. Who am I?",
+              "a": "Daniel"
+            },
+            {
+              "q": "I beat a giant with a sling and a stone. Who am I?",
+              "a": "David"
+            },
+            {
+              "q": "I led God’s people out of Egypt. Who am I?",
+              "a": "Moses"
+            },
+            {
+              "q": "My brothers sold me, and I had a colorful coat. Who am I?",
+              "a": "Joseph"
+            },
+            {
+              "q": "I was short, so I climbed a tree to see Jesus. Who am I?",
+              "a": "Zacchaeus"
+            },
+            {
+              "q": "I walked on water toward Jesus, then started to sink. Who am I?",
+              "a": "Peter"
+            },
+            {
+              "q": "I was a brave queen who saved my people. Who am I?",
+              "a": "Esther"
+            }
+          ]
+        }
+      ]
+    },
+    "christmas-math": {
+      "type": "quiz",
+      "kind": "sit",
+      "title": "Christmas math",
+      "emoji": "➕",
+      "minutes": 3,
+      "mode": "rotate",
+      "optional": true,
+      "eyebrow": "Family trivia · KIDS answer!",
+      "heading": "Christmas Math",
+      "perCorrect": 1,
+      "notes": "Kids only answer (grown-ups may hold up fingers to help the littlest). Read slowly.",
+      "rounds": [
+        {
+          "questions": [
+            {
+              "q": "Santa has 9 reindeer. If 2 take a nap, how many are still flying?",
+              "a": "7"
+            },
+            {
+              "q": "Three wise men each bring one gift. How many gifts?",
+              "a": "3"
+            },
+            {
+              "q": "A snowman is made of 3 snowballs. How many snowballs make 2 snowmen?",
+              "a": "6"
+            },
+            {
+              "q": "5 candy canes plus 5 more candy canes is…?",
+              "a": "10"
+            },
+            {
+              "q": "Today is December 20th. How many days until Christmas (the 25th)?",
+              "a": "5"
+            },
+            {
+              "q": "An elf wraps 4 presents every hour. How many in 2 hours?",
+              "a": "8"
+            },
+            {
+              "q": "You leave 10 cookies for Santa and he eats half. How many are left?",
+              "a": "5"
+            },
+            {
+              "q": "How many days are in “The Twelve Days of Christmas”?",
+              "a": "12"
+            }
+          ]
+        }
+      ]
+    },
     "all-about-rudolph": {
       "type": "quiz",
       "kind": "sit",
