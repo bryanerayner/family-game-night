@@ -61,8 +61,9 @@ export const contest: GameModule<ContestDef, ContestState> = {
         if (d.format !== 'team') out.push({ id: 'players', label: st.entries.length ? '👥 Change players' : '👥 Add player names (optional)', keys: ['n'], tone: 'neutral', prompt: { title: d.format === 'pair' ? 'Pairs playing? (Ana & Ben, Cy & Di)' : 'Who’s playing? (names, comma separated)', placeholder: 'Ava, Ben, Cal…', suggestions: [...new Set([...c.recent, ...c.people.map((p) => p.name)])], optional: true } })
         break
       case 'ready': out.push(primary('go', '🏁 GO! ▶')); break
-      case 'live': out.push(primary('stop', '🏆 Who won? ▶')); break
-      case 'pick':
+      case 'live': case 'pick':
+        // From GO, the winner's key works straight away (stops the clock and scores in one press).
+        if (st.phase === 'live') out.push(primary('stop', '🏆 Who won? ▶'))
         if (st.entries.length && d.format !== 'team') st.entries.slice(0, 9).forEach((e, i) => out.push({ id: 'win', label: `🏆 ${e.name}`, keys: [String(i + 1)], tone: 'team', team: e.team, arg: i, big: false }))
         c.teams.forEach((t, i) => out.push({ id: 'winTeam', label: `🏆 ${t.emoji} ${t.name} won`, keys: st.entries.length && d.format !== 'team' ? [] : [String(i + 1)], tone: 'team', team: t.id, arg: t.id, big: !st.entries.length || d.format === 'team' }))
         break
@@ -96,12 +97,12 @@ export const contest: GameModule<ContestDef, ContestState> = {
       case 'stop': if (st.phase === 'live') return { state: { ...st, phase: 'pick', endsAt: undefined }, fx: [{ t: 'sfx', name: 'buzz' }] }; break
       case 'win': {
         const i = Number(a.arg)
-        if (st.phase !== 'pick' || !Number.isInteger(i) || !st.entries[i]) break
+        if ((st.phase !== 'pick' && st.phase !== 'live') || !Number.isInteger(i) || !st.entries[i]) break
         return finish(st.entries[i].team, i)
       }
       case 'winTeam': {
         const t = String(a.arg)
-        if (st.phase !== 'pick' || !c.teams.some((x) => x.id === t)) break
+        if ((st.phase !== 'pick' && st.phase !== 'live') || !c.teams.some((x) => x.id === t)) break
         return finish(t, d.format === 'team' ? st.entries.findIndex((e) => e.team === t) : undefined)
       }
       case 'again': if (st.phase === 'result') return { state: { ...st, phase: 'setup', winner: undefined, entries: d.format === 'team' ? st.entries : [], heat: st.heat + 1 } }; break
@@ -124,7 +125,7 @@ export const contest: GameModule<ContestDef, ContestState> = {
       contestants: (d.format === 'team' || st.entries.length ? st.entries : []).map((e, i) => ({
         name: e.name, team: e.team, size: e.members.length || undefined,
         rank: st.phase === 'result' && st.winner && (st.winner.entry === i || (st.winner.entry === undefined && false)) ? 1 : undefined,
-        points: st.phase === 'result' && st.winner && st.winner.team === e.team ? d.teamWinPoints : undefined,
+        points: st.phase === 'result' && st.winner && st.winner.team === e.team && (d.format === 'team' || st.winner.entry === undefined || st.winner.entry === i) ? d.teamWinPoints : undefined,
       })),
       winner: st.winner?.entry,
     }
@@ -133,7 +134,7 @@ export const contest: GameModule<ContestDef, ContestState> = {
   done: (st) => st.phase === 'result',
   hint: (st, d) => {
     if (st.phase === 'setup') return d.format === 'team' ? 'Space when both teams are lined up' : 'Names are optional (N). Space to start without them.'
-    if (st.phase === 'live') return 'Space = stop the clock, then press 1/2 for the winner'
+    if (st.phase === 'live') return 'Press the winner’s number the moment it’s decided (it stops the clock), or Space to stop the clock first'
     if (st.phase === 'pick') return d.format === 'team' ? 'Press 1 or 2 for the winning team: every family on it gets a point.' : 'Press the winner. Their TEAM wins: every family on it gets a point.'
     return undefined
   },

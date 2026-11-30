@@ -140,7 +140,7 @@ export function Heat({ s }: { s: HeatScene }) {
           const picked = c.rank !== undefined
           const win = s.phase === 'result' && (c.points ?? 0) > 0
           return (
-            <motion.div key={i} className={`tile ${win ? 'win' : s.phase === 'result' ? 'out' : ''}`} onClick={(e) => { if (s.phase !== 'pick' || !press) return; e.stopPropagation(); press(String(i + 1)) }} style={{ ['--t' as string]: t?.color ?? '#999' }} {...pop} transition={{ ...spring, delay: Math.min(i, 8) * 0.05 }}>
+            <motion.div key={i} className={`tile ${win ? 'win' : s.phase === 'result' ? 'out' : ''}`} onClick={(e) => { if ((s.phase !== 'pick' && s.phase !== 'live') || !press) return; e.stopPropagation(); press(String(i + 1)) }} style={{ ['--t' as string]: t?.color ?? '#999' }} {...pop} transition={{ ...spring, delay: Math.min(i, 8) * 0.05 }}>
               <span className="key">{i + 1}</span>
               {picked && <span className="rank">{c.rank === 'last' ? '😬 LAST' : RANK[(c.rank as number) - 1] ?? `${c.rank}th`}</span>}
               <div className="tile-em">{win ? '🏆' : t?.emoji ?? '🏅'}</div>

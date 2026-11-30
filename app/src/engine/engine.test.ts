@@ -343,3 +343,16 @@ describe('EVERY show file is a complete, playable night (the engine is general-p
     }, 120_000)
   }
 })
+
+describe('fast scoring: the winner key works straight from GO', () => {
+  it('pressing a team number while the clock runs stops it and scores in one press', () => {
+    const e = withFamilies(mk(bundledShow()).engine); jump(e, 'hook-the-ornaments')
+    for (let i = 0; i < 12 && e.getSnapshot().scene.type === 'heat' && (e.getSnapshot().scene as { phase?: string }).phase !== 'live'; i++) pressPrimary(e)
+    expect((e.getSnapshot().scene as { phase?: string }).phase).toBe('live')
+    const win = e.getSnapshot().actions.find((a) => a.id === 'winTeam' && a.arg === R)!
+    expect(win, 'winner key offered during GO').toBeTruthy()
+    act(e, 'winTeam', { arg: R })
+    expect((e.getSnapshot().scene as { phase?: string }).phase).toBe('result')
+    expect(pts(e.getSnapshot()).Miller).toBe(1)
+  })
+})
