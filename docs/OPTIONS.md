@@ -83,6 +83,7 @@ It never touches the show. Open it in the same browser as the host and it also s
   - a "Nobody remembered!" end state
 - **Pass the Present:** clickable team columns with 1 and 2 badges.
 - **Finish the Jingle:** the "Eggo" jingle, which gave itself away, is replaced.
+- **Gift cards:** a champion title (Trivia Titans, Memory Masters, Team Players) now goes only to the family that really led that stat. Runner-ups get an honest title (Quiz Whizzes, Great Listeners, Team Spirit), no family gets a third card, and "Best Last Place" is gone from the host's-choice titles.
 
 ## 5. Other shows (the engine works beyond Christmas)
 

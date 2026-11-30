@@ -284,11 +284,11 @@ test('the whole Reindeer Games night, start to finish', { timeout: 600_000 }, as
     await key('Space')
   }
   assert.ok(!/SUDDEN DEATH/.test(await hint()), 'all ties settled')
-  const winners = new Set()
+  const winners = new Set(); let hostPick = false
   for (let i = 0; i < 9; i++) {
     await key('Space')
     await page.waitForFunction((n) => document.querySelector('.preview .prize-count')?.textContent?.startsWith(`${n} /`), i + 1, { timeout: 5000 })
-    if ((await nextText()).includes('Who gets')) { await key('Space'); await prompt('Walt') } // host's-choice card: Space asks for the name
+    if ((await nextText()).includes('Who gets')) { hostPick = true; await key('Space'); await prompt('Walt') } // host's-choice card: Space asks for the name
   }
   await key('Space')                                 // finish: every card listed
   await page.locator('.preview .prize-done').waitFor()
@@ -296,7 +296,7 @@ test('the whole Reindeer Games night, start to finish', { timeout: 600_000 }, as
   for (const w of await page.locator('.preview .prize-row .fam').allInnerTexts()) winners.add(w.trim())
   assert.equal(winners.size >= Object.keys(FAMILIES).length, true, `cards listed: ${[...winners].join(' | ')}`)
   for (const f of Object.keys(FAMILIES)) assert.ok([...winners].some((w) => w.includes(f)), `the ${f} family gets a gift card: ${[...winners].join(' | ')}`)
-  assert.ok([...winners].some((w) => w.includes('Walt')), 'the host’s-choice card went to the person the host picked')
+  if (hostPick) assert.ok([...winners].some((w) => w.includes('Walt')), 'the host’s-choice card went to the person the host picked')
   log.push(`prize ceremony: ${[...winners].join(' | ')}`)
   await key('Space')
   assert.equal(await curId(), 'goodnight')

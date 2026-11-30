@@ -64,7 +64,7 @@ describe('prize plan', () => {
     const plan = planPrizes(five, PRIZES, 'spotlight')
     const t = Object.fromEntries(plan.filter((a) => a.amount === 25).map((a) => [a.title, a.family]))
     expect(t['Memory Masters']).toBe('Miller')
-    expect(t['Trivia Titans']).toBe('Nguyen') // Miller already has the $50, so the next trivia leader
+    expect(t['Quiz Whizzes']).toBe('Nguyen') // Miller (the true Trivia Titan) already has the $50: the runner-up gets the $25 under an honest title
   })
   it('deterministic, and reveal goes smallest to biggest', () => {
     expect(planPrizes(five, PRIZES)).toEqual(planPrizes(five, PRIZES))
@@ -75,5 +75,20 @@ describe('prize plan', () => {
   it('no families or no prizes never breaks', () => {
     expect(planPrizes([], PRIZES).length).toBe(9)
     expect(planPrizes(five, [])).toEqual([])
+  })
+})
+
+describe('champion titles are earned', () => {
+  it('“Trivia Titans” / “Memory Masters” / “Team Players” only go to a family that really led that stat', () => {
+    const fams = [fam('A', 30, 10, 5, 15), fam('B', 25, 4, 9, 12), fam('C', 20, 9, 1, 10), fam('D', 12, 2, 0, 10), fam('E', 8, 3, 0, 5), fam('F', 6, 1, 2, 3), fam('G', 4, 0, 0, 4)]
+    for (const strategy of ['everyone', 'podium', 'spotlight'] as const) {
+      const plan = planPrizes(fams, PRIZES, strategy)
+      for (const [title, key] of [['Trivia Titans', 'trivia'], ['Memory Masters', 'memory'], ['Team Players', 'team']] as const) {
+        for (const a of plan.filter((x) => x.title === title)) {
+          const f = fams.find((x) => x.name === a.family)!
+          expect(f[key], `${strategy}: ${title} → ${a.family}`).toBe(Math.max(...fams.map((x) => x[key])))
+        }
+      }
+    }
   })
 })

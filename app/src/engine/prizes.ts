@@ -77,12 +77,12 @@ export function moneyTies(stats: FamilyStat[], prizes: { amount: number; count: 
   return out
 }
 
-const CATEGORIES: { key: 'trivia' | 'memory' | 'team'; title: string; reason: (n: number) => string }[] = [
-  { key: 'trivia', title: 'Trivia Titans', reason: (n) => `${n} trivia point${n === 1 ? '' : 's'}` },
-  { key: 'memory', title: 'Memory Masters', reason: (n) => `remembered ${n} fact${n === 1 ? '' : 's'} about other people` },
-  { key: 'team', title: 'Team Players', reason: (n) => `${n} point${n === 1 ? '' : 's'} from team wins` },
+const CATEGORIES: { key: 'trivia' | 'memory' | 'team'; title: string; /** honest title for a family that shone here but isn't the champion */ star: string; reason: (n: number) => string }[] = [
+  { key: 'trivia', title: 'Trivia Titans', star: 'Quiz Whizzes', reason: (n) => `${n} trivia point${n === 1 ? '' : 's'}` },
+  { key: 'memory', title: 'Memory Masters', star: 'Great Listeners', reason: (n) => `remembered ${n} fact${n === 1 ? '' : 's'} about other people` },
+  { key: 'team', title: 'Team Players', star: 'Team Spirit', reason: (n) => `${n} point${n === 1 ? '' : 's'} from team wins` },
 ]
-const HOST_PICKS = ['Good Sport', 'Crowd Favorite', 'Best Last Place', 'Biggest Laugh', 'Loudest Cheer']
+const HOST_PICKS = ['Good Sport', 'Crowd Favorite', 'Biggest Laugh', 'Loudest Cheer', 'Best Helper']
 const nth = (n: number) => `${n}${n % 10 === 1 && n % 100 !== 11 ? 'st' : n % 10 === 2 && n % 100 !== 12 ? 'nd' : n % 10 === 3 && n % 100 !== 13 ? 'rd' : 'th'}`
 const ordinal = (n: number) => ['Family of the Night', 'Second Place', 'Third Place', 'Fourth Place'][n] ?? `${n + 1}th Place`
 
@@ -106,7 +106,14 @@ export function planPrizes(stats: FamilyStat[], prizes: { amount: number; count:
   const count = (f: string) => awards.filter((a) => a.family === f).length
   const takeBiggest = () => cards.shift()
   const takeSmallest = () => cards.pop()
-  const bestCategory = (f: FamilyStat) => { const c = [...CATEGORIES].sort((a, b) => f[b.key] - f[a.key])[0]; return f[c.key] > 0 ? { title: c.title, reason: c.reason(f[c.key]) } : { title: 'Never Give Up', reason: 'played every game with heart' } }
+  // A champion title ("Trivia Titans") only for the family that actually led that stat; otherwise an honest "star" title.
+  const topOf = (key: 'trivia' | 'memory' | 'team') => Math.max(0, ...stats.map((x) => x[key]))
+  const bestCategory = (f: FamilyStat) => {
+    const c = [...CATEGORIES].sort((a, b) => f[b.key] - f[a.key])[0]
+    if (f[c.key] <= 0) return { title: 'Never Give Up', reason: 'played every game with heart' }
+    const champ = f[c.key] === topOf(c.key) && !awards.some((a) => a.title === c.title)
+    return { title: champ ? c.title : c.star, reason: c.reason(f[c.key]) }
+  }
   /** Leader of a stat, preferring families that haven't won anything yet (spreads the joy). */
   const leaderOf = (key: 'trivia' | 'memory' | 'team') => {
     const has = stats.filter((s) => s[key] > 0)
@@ -128,7 +135,7 @@ export function planPrizes(stats: FamilyStat[], prizes: { amount: number; count:
       // Only double up if enough cards remain for every family still empty-handed.
       const empty = stats.filter((x) => !count(x.name)).length
       if (count(lead.name) && cards.length - 1 < empty) continue
-      awards.push({ amount: takeBiggest()!, title: c.title, reason: c.reason(lead[c.key]), family: lead.name })
+      awards.push({ amount: takeBiggest()!, title: lead[c.key] === topOf(c.key) ? c.title : c.star, reason: c.reason(lead[c.key]), family: lead.name })
     }
   } else {
     // everyone: top 4 by rank
@@ -148,11 +155,12 @@ export function planPrizes(stats: FamilyStat[], prizes: { amount: number; count:
     if (awards.some((a) => a.title === c.title)) continue
     // Spread the joy: only families with the fewest cards so far, and never the top family.
     const top = awards.find((a) => a.place === 1)?.family
+    // The champion is whoever really led the stat (ties: fewest cards so far). Never a third card.
     const pool = stats.filter((s) => s[c.key] > 0 && s.name !== top)
-    const least = Math.min(...pool.map((s) => count(s.name)))
-    const lead = pool.filter((s) => count(s.name) === least && least < 2).sort((a, b) => b[c.key] - a[c.key] || a.name.localeCompare(b.name))[0]
+    const best = Math.max(0, ...pool.map((s) => s[c.key]))
+    const lead = pool.filter((s) => s[c.key] === best && count(s.name) < 2).sort((a, b) => count(a.name) - count(b.name) || a.name.localeCompare(b.name))[0]
     if (!lead) continue
-    awards.push({ amount: takeSmallest()!, title: c.title, reason: c.reason(lead[c.key]), family: lead.name })
+    awards.push({ amount: takeSmallest()!, title: lead[c.key] === topOf(c.key) ? c.title : c.star, reason: c.reason(lead[c.key]), family: lead.name })
   }
   let h = 0
   while (cards.length) awards.push({ amount: takeSmallest()!, title: HOST_PICKS[h++ % HOST_PICKS.length], reason: 'host’s choice: pick a person', hostPick: true })
