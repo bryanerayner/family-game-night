@@ -77,7 +77,7 @@ export function Standings({ s, audible = true }: { s: StandingsScene; audible?: 
         </div>
       </div>
       <AnimatePresence>
-        {s.headline && <motion.div className="st-headline" initial={{ y: -20, opacity: 0, scale: 0.9 }} animate={{ y: 0, opacity: 1, scale: 1 }} transition={{ delay: 0.2 }}>{s.headline}</motion.div>}
+        {s.headline && <motion.div key="headline" className="st-headline" initial={{ y: -20, opacity: 0, scale: 0.9 }} animate={{ y: 0, opacity: 1, scale: 1 }} transition={{ delay: 0.2 }}>{s.headline}</motion.div>}
       </AnimatePresence>
       <LayoutGroup>
         <div className={`st-rows ${dense ? 'dense' : ''}`} style={{ gridTemplateRows: `repeat(${rows.length}, minmax(0, ${dense ? 72 : 92}px))` }}>
@@ -99,8 +99,8 @@ export function Standings({ s, audible = true }: { s: StandingsScene; audible?: 
                 <div className="tm">{t?.emoji}</div>
                 <div className="pts"><AnimatedNumber value={shown} duration={0.9} /></div>
                 <AnimatePresence>
-                  {beat >= 1 && gained > 0 && <motion.div className="gain" initial={{ scale: 0, y: 20 }} animate={{ scale: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ type: 'spring', stiffness: 400, damping: 12 }}>+{gained}</motion.div>}
-                  {moved > 0 && <motion.div className="climb" initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ delay: 0.3, type: 'spring' }}>▲{moved}</motion.div>}
+                  {beat >= 1 && gained > 0 && <motion.div key="gain" className="gain" initial={{ scale: 0, y: 20 }} animate={{ scale: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ type: 'spring', stiffness: 400, damping: 12 }}>+{gained}</motion.div>}
+                  {moved > 0 && <motion.div key="climb" className="climb" initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ delay: 0.3, type: 'spring' }}>▲{moved}</motion.div>}
                 </AnimatePresence>
               </motion.div>
             )
@@ -108,7 +108,7 @@ export function Standings({ s, audible = true }: { s: StandingsScene; audible?: 
         </div>
       </LayoutGroup>
       <AnimatePresence>
-        {beat >= 2 && newLeader && banner && <motion.div className="new-leader" initial={{ scale: 0, rotate: -10 }} animate={{ scale: 1, rotate: -4 }} exit={{ opacity: 0 }} transition={{ type: 'spring', stiffness: 260, damping: 11 }}>NEW LEADER! 👑</motion.div>}
+        {beat >= 2 && newLeader && banner && <motion.div key="new-leader" className="new-leader" initial={{ scale: 0, rotate: -10 }} animate={{ scale: 1, rotate: -4 }} exit={{ opacity: 0 }} transition={{ type: 'spring', stiffness: 260, damping: 11 }}>NEW LEADER! 👑</motion.div>}
       </AnimatePresence>
     </div>
   )

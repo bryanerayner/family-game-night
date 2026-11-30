@@ -40,6 +40,7 @@ test('the whole Reindeer Games night, start to finish', { timeout: 600_000 }, as
   const page = await ctx.newPage()
   const errors = []
   page.on('pageerror', (e) => errors.push(e.message))
+  page.on('console', (m) => { if (m.type() === 'error' && /same key/.test(m.text())) errors.push(m.text().slice(0, 200)) }) // React key warnings can drop rows
   await page.goto(URL); await page.waitForSelector('[data-testid=console]')
 
   /* ---------- independent expected tally ---------- */
