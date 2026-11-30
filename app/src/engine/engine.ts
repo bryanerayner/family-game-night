@@ -334,7 +334,9 @@ export function createEngine(opts: EngineOptions): Engine & { _core(): Core } {
         const s = seg(); const g = mod(); const st = core.games[s.id].state
         if (g.done(st, s)) {
           const now = totals()
-          if (SCORED.has(s.type) && core.segStart && changed(core.segStart, now)) { pushHistory(); core.interstitial = { ...core.segStart, headline: headlineFor(s.id) }; emit({ kind: 'sfx', name: 'jingle' }); return }
+          // No in-between standings when the very next slide IS the big board (it would show the same numbers twice).
+          const boardNext = show.segments[core.cursor + 1]?.type === 'board'
+          if (SCORED.has(s.type) && !boardNext && core.segStart && changed(core.segStart, now)) { pushHistory(); core.interstitial = { ...core.segStart, headline: headlineFor(s.id) }; emit({ kind: 'sfx', name: 'jingle' }); return }
           if (core.cursor >= show.segments.length - 1) { emit({ kind: 'toast', text: 'That’s the end of the show 🎄', host: true }); return }
           pushHistory(); go(core.cursor + 1); return
         }

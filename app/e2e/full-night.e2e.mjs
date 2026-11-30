@@ -251,7 +251,7 @@ test('the whole Reindeer Games night, start to finish', { timeout: 600_000 }, as
   await key('Shift+V')                              // both reached the center
   teamWin(R, 3); teamWin(L, 3)
   await check('pass-the-present')
-  await standingsThenNext('pass-the-present')
+  await key('Space')                                  // straight to the big board: no duplicate standings right before it
 
   /* ================= FINAL BOARD + AWARDS ================= */
   assert.equal(await curId(), 'board')
