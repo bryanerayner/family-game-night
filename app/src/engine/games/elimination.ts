@@ -74,7 +74,7 @@ export const elimination: GameModule<EliminationDef, ElimState> = {
   scene: (st, d): Scene => {
     if (st.phase === 'rules') return { type: 'steps', eyebrow: d.eyebrow ?? d.who, title: d.heading ?? d.title, steps: d.rules ?? [], revealed: st.revealed }
     const s: EliminationScene = {
-      type: 'elimination', eyebrow: d.eyebrow ?? d.who, title: d.heading ?? d.title, heat: st.heat > 1 ? `Heat ${st.heat}` : st.winnerName ? `${st.winnerName} wins!` : undefined,
+      type: 'elimination', eyebrow: d.eyebrow ?? d.who, title: d.heading ?? d.title, heat: [st.heat > 1 ? `Heat ${st.heat}` : '', st.winnerName ? `${st.winnerName} wins!` : ''].filter(Boolean).join(' · ') || undefined,
       phase: st.phase === 'setup' ? 'setup' : st.phase === 'music' ? 'music' : st.phase === 'done' ? 'won' : 'grab',
       players: st.phase === 'done' ? 1 : st.players, startPlayers: st.start, itemEmoji: d.itemEmoji, itemName: d.itemName,
       items: st.phase === 'done' ? 0 : Math.max(0, st.players - 1), round: st.round, winner: st.winner, stopCall: d.stopCall,

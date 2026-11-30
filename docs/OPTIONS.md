@@ -84,6 +84,7 @@ It never touches the show. Open it in the same browser as the host and it also s
   - a "Nobody remembered!" end state
 - **Pass the Present:** clickable team columns with 1 and 2 badges.
 - **Finish the Jingle:** the "Eggo" jingle, which gave itself away, is replaced.
+- **Candy Cane Grab:** the counter reads "N still in" (no more "2 player left" while it animates). The winner's name stays up in later heats ("Heat 2 · Ava wins!"). The heading no longer says "5–8 players".
 - **No double standings:** when the next slide is the big board, the in-between standings screen is skipped. The board animates the new points itself.
 - **Pass the Present tie:** if both teams tear their last layer on the same stop, press 1 then 2 (or 2 then 1) within about 5 seconds and both teams win. Shift+V still works too.
 - **T timer:** during a game with its own clock, the T chip sits below that clock instead of on top of it. It says TIME! at zero, then leaves the screen after a few seconds. Team tiles show the team name once, not twice.

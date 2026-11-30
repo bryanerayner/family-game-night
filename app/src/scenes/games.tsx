@@ -33,7 +33,7 @@ export function Elimination({ s }: { s: EliminationScene }) {
             {s.phase === 'grab' && <motion.div key="g" className="phase-banner grab" initial={{ scale: 0.4 }} animate={{ scale: 1 }} transition={spring}>{s.stopCall ?? '🛑 GRAB ONE!'}</motion.div>}
             {s.phase === 'won' && <motion.div key="w" className="phase-banner" {...pop}>🏆 We have a winner!{s.winner && <div className="lede" style={{ color: win.color, marginTop: 10 }}>{win.emoji} {win.name}</div>}</motion.div>}
           </AnimatePresence>
-          <div className="stat"><b><AnimatedNumber value={s.players} duration={0.4} /></b><span>{s.players === 1 ? 'player left' : 'players left'}</span></div>
+          <div className="stat"><b><AnimatedNumber value={s.players} duration={0.4} /></b><span>still in</span></div>
           <div className="stat"><span>Round</span><b>{s.round}</b></div>
         </div>
       </div>
