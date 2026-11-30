@@ -77,7 +77,7 @@ export const elimination: GameModule<EliminationDef, ElimState> = {
       type: 'elimination', eyebrow: d.eyebrow ?? d.who, title: d.heading ?? d.title, heat: st.heat > 1 ? `Heat ${st.heat}` : st.winnerName ? `${st.winnerName} wins!` : undefined,
       phase: st.phase === 'setup' ? 'setup' : st.phase === 'music' ? 'music' : st.phase === 'done' ? 'won' : 'grab',
       players: st.phase === 'done' ? 1 : st.players, startPlayers: st.start, itemEmoji: d.itemEmoji, itemName: d.itemName,
-      items: st.phase === 'done' ? 0 : Math.max(0, st.players - 1), round: st.round, winner: st.winner,
+      items: st.phase === 'done' ? 0 : Math.max(0, st.players - 1), round: st.round, winner: st.winner, stopCall: d.stopCall,
     }
     return s
   },

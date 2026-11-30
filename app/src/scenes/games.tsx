@@ -30,7 +30,7 @@ export function Elimination({ s }: { s: EliminationScene }) {
           <AnimatePresence mode="popLayout">
             {s.phase === 'setup' && <motion.div key="s" className="phase-banner" {...pop}>Get ready to walk! 🚶</motion.div>}
             {s.phase === 'music' && <motion.div key="m" className="phase-banner" {...pop}>🎵 Music playing…<div className="lede" style={{ marginTop: 14 }}>Hands behind your backs!</div></motion.div>}
-            {s.phase === 'grab' && <motion.div key="g" className="phase-banner grab" initial={{ scale: 0.4 }} animate={{ scale: 1 }} transition={spring}>🛑 GRAB ONE!</motion.div>}
+            {s.phase === 'grab' && <motion.div key="g" className="phase-banner grab" initial={{ scale: 0.4 }} animate={{ scale: 1 }} transition={spring}>{s.stopCall ?? '🛑 GRAB ONE!'}</motion.div>}
             {s.phase === 'won' && <motion.div key="w" className="phase-banner" {...pop}>🏆 We have a winner!{s.winner && <div className="lede" style={{ color: win.color, marginTop: 10 }}>{win.emoji} {win.name}</div>}</motion.div>}
           </AnimatePresence>
           <div className="stat"><b><AnimatedNumber value={s.players} duration={0.4} /></b><span>{s.players === 1 ? 'player left' : 'players left'}</span></div>

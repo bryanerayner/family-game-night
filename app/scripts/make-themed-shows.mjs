@@ -258,3 +258,36 @@ write({
   },
   run: ['val-welcome', 'val-teams', 'heart-stack', 'sweet-trivia', remember(1), 'cupid-toss', 'love-trivia', remember(2), 'musical-hearts', 'pass-the-heart', 'board', 'val-finale', 'awards', 'val-prizes'],
 })
+
+/* ======================= VBS KICKOFF ======================= */
+write({
+  id: 'vbs-kickoff', title: 'VBS Kickoff', subtitle: 'Vacation Bible School Family Night', theme: 'aurora', decor: ['🦸', '⭐', '📖', '🛡️', '⚡'],
+  teams: [{ id: 'shields', name: 'Shields of Faith', emoji: '🛡️', color: '#2e86de' }, { id: 'swords', name: 'Swords of the Spirit', emoji: '⚔️', color: '#e67e22' }],
+  mingle: [
+    { id: 'power', label: 'superpower they’d pick', emoji: '⚡', prompt: 'If you could have one superpower, what would it be?' },
+    { id: 'hero', label: 'favorite Bible hero', emoji: '📖', prompt: 'Who is your favorite Bible hero?' },
+    { id: 'snack', label: 'favorite VBS snack', emoji: '🍪', prompt: 'What is your favorite snack?' },
+    { id: 'helper', label: 'everyday hero in their life', emoji: '🦸', prompt: 'Who is an everyday hero in your life?' },
+  ],
+  segments: {
+    'vbs-welcome': hero('Welcome', { kind: 'mingle', minutes: 15, eyebrow: 'VBS Family Night', heading: 'Heroes of Faith', lede: 'Shields vs. Swords', footnote: 'Grab a name tag · ask everyone four questions' }),
+    'vbs-teams': { type: 'teams', kind: 'info', title: 'Teams', emoji: '🛡️', minutes: 2, eyebrow: 'Check your cape', heading: 'Your teams', blurbs: { shields: 'Blue capes', swords: 'Orange capes' } },
+    'cape-relay': contest('Cape Relay', 'team', ['First runner wears the cape.', 'Run to the cone and back, hand the cape to the next hero.', 'First team with every hero back wins it for the team.'], { emoji: '🦸', who: 'Whole teams', eyebrow: 'Teams', props: '2 capes (or towels + clothespins) · 2 cones' }),
+    'stone-toss': contest('David’s Stone Toss', 'solo', ['Toss 3 beanbag “stones” at the cardboard Goliath.', 'Head 3 · body 2 · legs 1.', 'Highest score wins it for the team.'], { emoji: '🪨', who: '6–8 players', eyebrow: 'Solo · 6–8 players', props: 'Cardboard Goliath · 3 beanbags' }),
+    'walls-of-jericho': contest('Walls of Jericho', 'team', ['Build a wall of paper cups together (60 seconds).', 'Then march around it and SHOUT!', 'Tallest wall still standing before the shout wins it for the team.'], { emoji: '🧱', who: 'Whole teams', eyebrow: 'Teams · build, march, shout', timerSeconds: 60, props: '50+ paper cups per team' }),
+    'freeze-hero': { type: 'elimination', kind: 'active', title: 'Hero Freeze', emoji: '🧊', minutes: 5, itemName: 'pose', itemEmoji: '🦸', stopCall: '🧊 FREEZE!', defaultPlayers: 10, teamWinPoints: 1, rules: ['Dance while the music plays.', 'Music stops: freeze in your best hero pose.', 'Wiggle or giggle? You’re out. Last hero standing wins.'] },
+    'heroes-trivia': quiz('Heroes of the Bible', [
+      ['Who was the strongest man in the Bible?', 'Samson'], ['Who stood up to the giant Goliath?', 'David'],
+      ['Who prayed even when it meant the lions’ den?', 'Daniel'], ['Which three friends walked out of the fiery furnace?', 'Shadrach, Meshach and Abednego'],
+      ['Who marched around Jericho until the walls fell?', 'Joshua (and the Israelites)'], ['Which brave queen spoke up to save her people?', 'Esther'],
+    ], { emoji: '🦸', eyebrow: 'Family trivia' }),
+    'armor-trivia': quiz('The armor of God', [
+      ['Finish it: the belt of…', 'Truth'], ['Finish it: the breastplate of…', 'Righteousness'],
+      ['Finish it: the shield of…', 'Faith'], ['Finish it: the helmet of…', 'Salvation'],
+      ['Finish it: the sword of the Spirit, which is…', 'The word of God'], ['Which book of the Bible lists the armor of God?', 'Ephesians (chapter 6)'],
+    ], { emoji: '🛡️', eyebrow: 'Family trivia · Ephesians 6' }),
+    'vbs-finale': { type: 'race', kind: 'finale', title: 'Hero Relay', emoji: '🏁', minutes: 8, layers: 10, treats: [5], prize: 'The Golden Shield!', points: 3, eyebrow: 'Finale · +3 for every family on the winning team', rules: ['Ten legs: every leg is a different hero.', 'Tag your next teammate at the cone.', 'First team through all ten legs wins.'] },
+    'vbs-prizes': { type: 'ceremony', kind: 'finale', title: 'Prizes', emoji: '🏅', minutes: 5, heading: 'Hero Awards', closing: 'Be strong and courageous! See you at VBS!', strategy: 'everyone', prizes: [{ amount: 20, count: 1 }, { amount: 10, count: 2 }, { amount: 5, count: 4 }] },
+  },
+  run: ['vbs-welcome', 'vbs-teams', 'cape-relay', 'heroes-trivia', remember(1), 'stone-toss', 'armor-trivia', remember(2), 'freeze-hero', 'walls-of-jericho', 'board', 'vbs-finale', 'awards', 'vbs-prizes'],
+})

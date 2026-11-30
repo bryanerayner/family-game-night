@@ -82,6 +82,8 @@ export const Elimination = z.object({
   ...Base, type: z.literal('elimination'),
   rules: z.array(str).optional(),
   itemName: str.default('candy cane'), itemEmoji: str.default('🍬'),
+  /** What the screen shouts when the music stops (default "🛑 GRAB ONE!"), e.g. "🧊 FREEZE!". */
+  stopCall: str.optional(),
   defaultPlayers: z.number().int().min(2).max(24).default(6),
   /** Team points for winner, runner-up. */
   placements: z.array(z.number().min(0)).min(1).default([2, 1]),

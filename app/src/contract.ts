@@ -161,6 +161,8 @@ export interface EliminationScene {
   items: number
   round: number
   winner?: TeamId
+  /** Banner when the music stops. */
+  stopCall?: string
 }
 
 export interface RaceScene {
