@@ -52,7 +52,37 @@ Press **Ctrl+K** (or **/**) for the command palette and type "Look". The choice 
 
 There are 23 bonus rounds in the library, marked *optional*. Two are already in the run order: **Movie Quotes** after the mid-show board, and **Finish the Carol** before Pass the Present. Skip either one with **]** if time is short. The rest can be added anywhere by putting their id in `shows/2026-christmas.json`:
 
-`nativity-trivia`, `around-the-world`, `emoji-christmas`, `by-the-numbers`, `reindeer-trivia`, `kids-trivia-2`, `carol-stories` (who wrote the carols), `movie-characters`, `kids-trivia-3`, `christmas-scripture` (finish the verse), `santa-names` (Santa around the world), `christmas-treats`, `christmas-music` (Nutcracker, Messiah, carols), `christmas-people` (Simeon, Anna, Zechariah…), `winter-wonders` (kids), `tradition-origins` (Christmas history), `church-calendar` (Advent to Epiphany), `polar-animals` (kids), `around-the-house`, `snowman-fun` (kids), `christmas-colors` (littlest kids). All of them are in the `2026-christmas-trivia` lineup, and every answer is on the printable cue sheet.
+`nativity-trivia`, `around-the-world`, `emoji-christmas`, `by-the-numbers`, `reindeer-trivia`, `kids-trivia-2`, `carol-stories` (who wrote the carols), `movie-characters`, `kids-trivia-3`, `christmas-scripture` (finish the verse), `santa-names` (Santa around the world), `christmas-treats`, `christmas-music` (Nutcracker, Messiah, carols), `christmas-people` (Simeon, Anna, Zechariah…), `winter-wonders` (kids), `tradition-origins` (Christmas history), `church-calendar` (Advent to Epiphany), `polar-animals` (kids), `around-the-house`, `snowman-fun` (kids), `christmas-colors` (littlest kids). Added on the night: `charlie-brown-christmas` (the 1965 special), `polar-express` (book + movie), plus `finish-the-carol-2`, `lights-of-christmas`, `winter-weather` and `all-about-rudolph`. All of them are in the `2026-christmas-trivia` lineup, and every answer is on the printable cue sheet.
+
+## 4b. Helper phone (added the night of the event)
+
+`?view=helper` (https://bryanerayner.github.io/family-game-night/?view=helper) is a read-only run sheet for a second person's phone. It shows:
+
+- the timeline, with the physical games highlighted
+- for each segment: SET UP, PROPS, who plays and the rules, in big text, plus the host notes
+- Prev/Next buttons and swipe, search by name, and **⏭ Next game to set up**
+
+It never touches the show. Open it in the same browser as the host and it also shows "Now playing".
+
+## 4c. Fixes from the per-game QA pass
+
+**Live on the night:**
+- **Fast clicks:** no more blank or stuck slides when you click quickly through a transition.
+- **Candy Cane Grab:** Enter on an empty player count keeps the current count.
+- **Mouse and keys:** a double-click counts once, and a held key fires once. Right-click never opens the browser menu.
+- **Timers:** the clock shows **TIME!** at 0:00.
+- **Pass the Present:** a tie is now Shift+V.
+- **Standings:** the headline names the team that won the most heats.
+- **Trivia:** Home Alone, Grown-ups and Nativity questions corrected.
+
+**On the branch afterwards:**
+- **Remember Me:**
+  - random picks never repeat a person, and the question is drawn separately
+  - E spins only the question
+  - no scoring until the reels land
+  - a "Nobody remembered!" end state
+- **Pass the Present:** clickable team columns with 1 and 2 badges.
+- **Finish the Jingle:** the "Eggo" jingle, which gave itself away, is replaced.
 
 ## 5. Other shows (the engine works beyond Christmas)
 
