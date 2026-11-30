@@ -359,6 +359,16 @@ Object.assign(segments, {
     { q: 'A snowman is made of 3 snowballs. How many snowballs make 2 snowmen?', a: '6' }, { q: '5 candy canes plus 5 more candy canes is…?', a: '10' },
     { q: 'Today is December 20th. How many days until Christmas (the 25th)?', a: '5' }, { q: 'An elf wraps 4 presents every hour. How many in 2 hours?', a: '8' },
     { q: 'You leave 10 cookies for Santa and he eats half. How many are left?', a: '5' }, { q: 'How many days are in “The Twelve Days of Christmas”?', a: '12' } ] }] },
+  'fruit-of-the-spirit': { type: 'quiz', kind: 'sit', title: 'Fruit of the Spirit', emoji: '🍇', minutes: 3, mode: 'rotate', optional: true, eyebrow: 'Family trivia · Galatians 5 and the Beatitudes', heading: 'Fruit of the Spirit', perCorrect: 1, notes: 'Galatians 5:22–23 and Matthew 5. Accept close wording.', rounds: [{ questions: [
+    { q: 'How many fruits of the Spirit are listed?', a: 'Nine' }, { q: 'Which fruit of the Spirit is listed first?', a: 'Love' },
+    { q: 'Finish it: love, joy, …', a: 'Peace' }, { q: 'Which fruit of the Spirit is listed last?', a: 'Self-control' },
+    { q: 'Which book of the Bible lists the fruit of the Spirit?', a: 'Galatians (chapter 5)' }, { q: 'Which fruit means waiting without grumbling?', a: 'Patience' },
+    { q: '“Blessed are the peacemakers, for they will be called…”', a: '“…children of God”' }, { q: '“Blessed are the meek, for they will inherit…”', a: '“…the earth”' } ] }] },
+  'snack-attack': { type: 'quiz', kind: 'sit', title: 'Snack attack', emoji: '🍿', minutes: 3, mode: 'rotate', optional: true, eyebrow: 'Family trivia · food!', heading: 'Snack Attack', perCorrect: 1, notes: 'Food trivia for all ages. Accept close answers.', rounds: [{ questions: [
+    { q: 'What is the main ingredient in guacamole?', a: 'Avocado' }, { q: 'Which country does pizza come from?', a: 'Italy' },
+    { q: 'Which vegetable can make you cry when you cut it?', a: 'An onion' }, { q: 'Which fruit wears its seeds on the outside?', a: 'A strawberry' },
+    { q: 'Popcorn is a kind of which grain?', a: 'Corn' }, { q: 'What color is the inside of a kiwi?', a: 'Green' },
+    { q: 'Which spice gives gingerbread its name?', a: 'Ginger' }, { q: 'Which nut is the star of a classic Southern pie?', a: 'Pecan' } ] }] },
   'all-about-rudolph': { type: 'quiz', kind: 'sit', title: 'All about Rudolph', emoji: '🔴', minutes: 3, mode: 'rotate', optional: true, eyebrow: 'Family trivia · the song and the 1964 special', heading: 'All About Rudolph', perCorrect: 1, notes: 'From the song and the 1964 stop-motion TV special.', rounds: [{ questions: [
     { q: 'In the song, what did all of the other reindeer used to do?', a: 'Laugh and call him names' }, { q: 'On what kind of Christmas Eve did Santa need Rudolph?', a: 'A foggy one' },
     { q: 'Rudolph’s nose is so bright, you would even say it…?', a: '…glows' }, { q: 'At the end of the song, Rudolph will go down in…?', a: '…history' },
