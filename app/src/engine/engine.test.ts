@@ -356,3 +356,14 @@ describe('fast scoring: the winner key works straight from GO', () => {
     expect(pts(e.getSnapshot()).Miller).toBe(1)
   })
 })
+
+describe('typed line-ups', () => {
+  it('a cut-off name still finds the right person; unknown names warn the host', () => {
+    const e = withFamilies(mk(bundledShow()).engine); jump(e, 'present-curling')
+    for (let i = 0; i < 8 && !e.getSnapshot().actions.some((a) => a.id === 'players'); i++) pressPrimary(e)
+    act(e, 'players', { text: 'Wal, Ava, Pastor Tim' })
+    const sc = e.getSnapshot().scene as { contestants?: { name: string; team: string }[] }
+    expect(sc.contestants?.find((x) => x.name === 'Wal')?.team, 'Wal = Walt Harper').toBe(L)
+    expect(e.getSnapshot().fx.some((f) => f.kind === 'toast' && /Pastor Tim/.test(String(f.text ?? ''))), 'host warned about the guess').toBe(true)
+  })
+})

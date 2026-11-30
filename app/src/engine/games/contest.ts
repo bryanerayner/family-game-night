@@ -26,7 +26,23 @@ function resolveTeam(token: string, c: Ctx): string | undefined {
 }
 /** Team for a person: their family's team, else roster team. */
 export function teamOfPerson(name: string, c: Ctx): string | undefined {
-  return teamOfFamily(c, familyOf(c, name)) ?? c.roster.find((p) => p.name.toLowerCase().startsWith(name.toLowerCase()))?.team
+  return teamOfFamily(c, familyOf(c, name)) ?? teamOfFamily(c, familyByPrefix(c, name)) ?? c.roster.find((p) => p.name.toLowerCase().startsWith(name.toLowerCase()))?.team
+}
+/** A cut-off or partial name ("Wal") matches tonight's people when only one family fits. */
+function familyByPrefix(c: Ctx, name: string): string | undefined {
+  const n = name.trim().toLowerCase(); if (n.length < 2) return undefined
+  const fams = new Set(c.people.filter((p) => p.name.toLowerCase().startsWith(n)).map((p) => p.family))
+  return fams.size === 1 ? [...fams][0] : undefined
+}
+/** Names in a typed line-up whose team had to be guessed (not in any family, no :R/:S). */
+export function guessedNames(text: string, d: Pick<ContestDef, 'format'>, c: Ctx): string[] {
+  if (d.format === 'team' || !c.people.length) return []
+  return text.split(/[,\n;]+/).map((s) => s.trim()).filter(Boolean).slice(0, 8).flatMap((tok) => {
+    const m = tok.match(/^(.*?)(?:\s*:\s*([^:]+))?$/); const name = (m?.[1] ?? tok).trim()
+    if (!name || /^\d+$/.test(name) || (m?.[2] && resolveTeam(m[2], c))) return []
+    const first = d.format === 'pair' ? splitPair(name)[0] : name
+    return teamOfPerson(first, c) ? [] : [name]
+  })
 }
 
 /** "Ava, Ben, Cal:R" | "Ana & Ben, Cy & Di" -> entries. Team from the family roster unless given. Never throws. */
@@ -58,7 +74,7 @@ export const contest: GameModule<ContestDef, ContestState> = {
         break
       case 'setup':
         out.push(primary('ready', st.entries.length || d.format === 'team' ? 'Ready… set… ▶' : 'Ready… set… (no names) ▶'))
-        if (d.format !== 'team') out.push({ id: 'players', label: st.entries.length ? '👥 Change players' : '👥 Add player names (optional)', keys: ['n'], tone: 'neutral', prompt: { title: d.format === 'pair' ? 'Pairs playing? (Ana & Ben, Cy & Di)' : 'Who’s playing? (names, comma separated)', placeholder: 'Ava, Ben, Cal…', suggestions: [...new Set([...c.recent, ...c.people.map((p) => p.name)])], optional: true } })
+        if (d.format !== 'team') out.push({ id: 'players', label: st.entries.length ? '👥 Change players' : '👥 Add player names (optional)', keys: ['n'], tone: 'neutral', prompt: { title: d.format === 'pair' ? 'Pairs playing? (Ana & Ben, Cy & Di)' : `Who’s playing? (names, comma separated · not in a family? add :${c.teams[0].name[0]} or :${c.teams[1]?.name[0] ?? ''})`, placeholder: 'Ava, Ben, Cal…', suggestions: [...new Set([...c.recent, ...c.people.map((p) => p.name)])], optional: true } })
         break
       case 'ready': out.push(primary('go', '🏁 GO! ▶')); break
       case 'live': case 'pick':
@@ -90,7 +106,10 @@ export const contest: GameModule<ContestDef, ContestState> = {
       case 'toSetup': case 'skipRules': if (st.phase === 'rules') return { state: { ...st, phase: 'setup', revealed: d.rules.length }, fx: [{ t: 'sfx', name: 'whoosh' }] }; break
       case 'players': {
         if (st.phase !== 'setup' || d.format === 'team') break
-        return { state: { ...st, entries: parseEntries(a.text ?? '', d, c) }, fx: [{ t: 'sfx', name: 'pop' }] }
+        const guessed = guessedNames(a.text ?? '', d, c)
+        const fx: GameFx[] = [{ t: 'sfx', name: 'pop' }]
+        if (guessed.length) fx.push({ t: 'toast', text: `Not on tonight’s family list, so I guessed a team for: ${guessed.join(', ')}. Wrong? Press N and type e.g. “${guessed[0]}:${c.teams[0].name[0]}”`, host: true })
+        return { state: { ...st, entries: parseEntries(a.text ?? '', d, c) }, fx }
       }
       case 'ready': if (st.phase === 'setup') return { state: { ...st, phase: 'ready' }, fx: [{ t: 'sfx', name: 'whoosh' }] }; break
       case 'go': if (st.phase === 'ready') return { state: { ...st, phase: 'live', endsAt: d.timerSeconds ? c.now + d.timerSeconds * 1000 : undefined }, fx: [{ t: 'sfx', name: 'horn' }] }; break
