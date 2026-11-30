@@ -191,3 +191,37 @@ write({
   },
   run: ['ask-easter', 'easter-welcome', 'teams', 'egg-grab', 'easter-story', remember(1), 'spoon-race', 'spring-trivia', remember(2), 'bunny-hop', 'board', 'egg-relay', 'awards', 'easter-prizes'],
 })
+
+/* ======================= BACKYARD FIELD DAY ======================= */
+write({
+  id: 'backyard-field-day', title: 'Field Day', subtitle: 'Church Picnic Field Day', theme: 'aurora', decor: ['🌞', '🍉', '🎈', '🥇', '🌭'],
+  teams: [{ id: 'watermelons', name: 'Watermelons', emoji: '🍉', color: '#e84a5f' }, { id: 'lemonades', name: 'Lemonades', emoji: '🍋', color: '#f2c14e' }],
+  mingle: [
+    { id: 'picnic', label: 'favorite picnic food', emoji: '🌭', prompt: 'What is your favorite picnic food?' },
+    { id: 'icecream', label: 'favorite ice cream flavor', emoji: '🍦', prompt: 'What is your favorite ice cream flavor?' },
+    { id: 'game', label: 'favorite backyard game', emoji: '🥏', prompt: 'What is your favorite backyard game?' },
+    { id: 'dream', label: 'dream vacation spot', emoji: '🏝️', prompt: 'Where would you go on a dream vacation?' },
+  ],
+  segments: {
+    'field-welcome': hero('Welcome', { kind: 'mingle', minutes: 15, eyebrow: 'Church Picnic', heading: 'Field Day!', lede: 'Watermelons vs. Lemonades', footnote: 'Grab a lemonade · ask everyone four questions' }),
+    'field-teams': { type: 'teams', kind: 'info', title: 'Teams', emoji: '🎈', minutes: 2, eyebrow: 'Find your wristband', heading: 'Your teams', blurbs: { watermelons: 'Red wristbands', lemonades: 'Yellow wristbands' } },
+    'water-balloon': contest('Water Balloon Toss', 'pair', ['Partners face each other and toss one balloon.', 'Every catch, both take one step back.', 'Last pair with an unbroken balloon wins it for their team.'], { emoji: '🎈', who: 'Pairs', eyebrow: 'Pairs · you will get wet', timerSeconds: 300, props: 'Water balloons · a towel' }),
+    'sack-race': contest('Sack Race', 'solo', ['Both feet in the sack.', 'Hop to the cone and back.', 'First one home wins it for their team.'], { emoji: '🥔', who: '6–8 players', eyebrow: 'Solo · 6–8 players', props: 'Burlap sacks or pillowcases · 2 cones' }),
+    'frisbee-golf': contest('Frisbee Golf', 'team', ['Each team throws in turn toward the hula hoop “hole”.', 'Count every throw.', 'Fewest throws to land in the hoop wins it for the team.'], { emoji: '🥏', who: 'Whole teams', eyebrow: 'Teams', minutes: 6, props: '2 frisbees · a hula hoop' }),
+    'musical-hula': { type: 'elimination', kind: 'active', title: 'Musical Hula Hoops', emoji: '⭕', minutes: 5, itemName: 'hoop', itemEmoji: '⭕', defaultPlayers: 8, teamWinPoints: 1, rules: ['Hoops on the grass, one fewer than players.', 'Dance around while the music plays.', 'Music stops: jump into a hoop. No hoop? You’re out.'] },
+    'summer-trivia': quiz('Summer trivia', [
+      ['What fruit is about 92% water?', 'Watermelon'], ['What is the longest day of the year called?', 'The summer solstice'],
+      ['Which insect lights up on summer nights?', 'A firefly (lightning bug)'], ['What do you call a frozen treat on a stick made from juice?', 'A popsicle (ice pop)'],
+      ['How many players are on a baseball team on the field?', '9'], ['What do bees make?', 'Honey'],
+      ['Which planet is closest to the sun?', 'Mercury'], ['What color do you get mixing blue and yellow?', 'Green'],
+    ], { emoji: '☀️', eyebrow: 'Family trivia' }),
+    'creation-trivia': quiz('In the beginning', [
+      ['On which day did God rest?', 'The seventh day'], ['What did God create on the first day?', 'Light'],
+      ['What was the first man called?', 'Adam'], ['What sign did God put in the sky after the flood?', 'A rainbow'],
+      ['How many of each animal did Noah bring (for most animals)?', 'Two'], ['What garden did Adam and Eve live in?', 'The Garden of Eden'],
+    ], { emoji: '🌈', eyebrow: 'Family trivia · Genesis' }),
+    'relay-finale': { type: 'race', kind: 'finale', title: 'Picnic Relay', emoji: '🏁', minutes: 8, layers: 10, treats: [5], prize: 'The Golden Spatula!', points: 3, eyebrow: 'Finale · +3 for every family on the winning team', rules: ['Ten legs: every leg is a different runner.', 'Tag your next teammate at the cone.', 'First team through all ten legs wins.'] },
+    'field-prizes': { type: 'ceremony', kind: 'finale', title: 'Ribbons', emoji: '🥇', minutes: 5, heading: 'Ribbon Time', closing: 'What a day. Thanks for coming!', strategy: 'everyone', prizes: [{ amount: 20, count: 1 }, { amount: 10, count: 2 }, { amount: 5, count: 4 }] },
+  },
+  run: ['field-welcome', 'field-teams', 'sack-race', 'summer-trivia', remember(1), 'water-balloon', 'creation-trivia', remember(2), 'musical-hula', 'frisbee-golf', 'board', 'relay-finale', 'awards', 'field-prizes'],
+})

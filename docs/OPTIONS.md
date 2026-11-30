@@ -98,6 +98,7 @@ Press **Ctrl+K**, type "Open show". Each show has its own teams, look, decoratio
 | `youth-bible-bowl` | Keynote | Lions vs Lambs: sword drill, books in order, Old/New Testament and "Who said it?" trivia, verse relay |
 | `new-years-eve` | Aurora | Sparklers vs Confetti: balloon keep-up, cup stack, year-in-review trivia, "Whose resolution?" memory round |
 | `easter-family-games` | Storybook | Lilies vs Lambs: Egg Grab (the Candy Cane Grab engine with eggs), egg & spoon, bunny-hop pairs, the Easter story, spring trivia, egg-hunt relay finale |
+| `backyard-field-day` | Aurora | Watermelons vs Lemonades (church picnic): sack race, water balloon toss, frisbee golf, musical hula hoops, summer and Genesis trivia, picnic relay |
 
 Switching between the three Christmas lineups keeps your family roster (scores start fresh), so you can change your mind on the day without retyping names. Every show is played start to finish and fuzzed with random key mashing in the automated tests, so a new show file that passes `npm test` is safe to use.
 

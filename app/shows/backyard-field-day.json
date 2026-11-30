@@ -1,0 +1,301 @@
+{
+  "id": "backyard-field-day",
+  "title": "Field Day",
+  "subtitle": "Church Picnic Field Day",
+  "theme": "aurora",
+  "decor": [
+    "🌞",
+    "🍉",
+    "🎈",
+    "🥇",
+    "🌭"
+  ],
+  "teams": [
+    {
+      "id": "watermelons",
+      "name": "Watermelons",
+      "emoji": "🍉",
+      "color": "#e84a5f"
+    },
+    {
+      "id": "lemonades",
+      "name": "Lemonades",
+      "emoji": "🍋",
+      "color": "#f2c14e"
+    }
+  ],
+  "mingle": [
+    {
+      "id": "picnic",
+      "label": "favorite picnic food",
+      "emoji": "🌭",
+      "prompt": "What is your favorite picnic food?"
+    },
+    {
+      "id": "icecream",
+      "label": "favorite ice cream flavor",
+      "emoji": "🍦",
+      "prompt": "What is your favorite ice cream flavor?"
+    },
+    {
+      "id": "game",
+      "label": "favorite backyard game",
+      "emoji": "🥏",
+      "prompt": "What is your favorite backyard game?"
+    },
+    {
+      "id": "dream",
+      "label": "dream vacation spot",
+      "emoji": "🏝️",
+      "prompt": "Where would you go on a dream vacation?"
+    }
+  ],
+  "segments": {
+    "field-welcome": {
+      "type": "hero",
+      "kind": "mingle",
+      "title": "Welcome",
+      "minutes": 15,
+      "eyebrow": "Church Picnic",
+      "heading": "Field Day!",
+      "lede": "Watermelons vs. Lemonades",
+      "footnote": "Grab a lemonade · ask everyone four questions"
+    },
+    "field-teams": {
+      "type": "teams",
+      "kind": "info",
+      "title": "Teams",
+      "emoji": "🎈",
+      "minutes": 2,
+      "eyebrow": "Find your wristband",
+      "heading": "Your teams",
+      "blurbs": {
+        "watermelons": "Red wristbands",
+        "lemonades": "Yellow wristbands"
+      }
+    },
+    "water-balloon": {
+      "type": "contest",
+      "kind": "active",
+      "title": "Water Balloon Toss",
+      "format": "pair",
+      "rules": [
+        "Partners face each other and toss one balloon.",
+        "Every catch, both take one step back.",
+        "Last pair with an unbroken balloon wins it for their team."
+      ],
+      "teamWinPoints": 1,
+      "timerSeconds": 300,
+      "minutes": 4,
+      "emoji": "🎈",
+      "who": "Pairs",
+      "eyebrow": "Pairs · you will get wet",
+      "props": "Water balloons · a towel"
+    },
+    "sack-race": {
+      "type": "contest",
+      "kind": "active",
+      "title": "Sack Race",
+      "format": "solo",
+      "rules": [
+        "Both feet in the sack.",
+        "Hop to the cone and back.",
+        "First one home wins it for their team."
+      ],
+      "teamWinPoints": 1,
+      "timerSeconds": 120,
+      "minutes": 4,
+      "emoji": "🥔",
+      "who": "6–8 players",
+      "eyebrow": "Solo · 6–8 players",
+      "props": "Burlap sacks or pillowcases · 2 cones"
+    },
+    "frisbee-golf": {
+      "type": "contest",
+      "kind": "active",
+      "title": "Frisbee Golf",
+      "format": "team",
+      "rules": [
+        "Each team throws in turn toward the hula hoop “hole”.",
+        "Count every throw.",
+        "Fewest throws to land in the hoop wins it for the team."
+      ],
+      "teamWinPoints": 1,
+      "timerSeconds": 120,
+      "minutes": 6,
+      "emoji": "🥏",
+      "who": "Whole teams",
+      "eyebrow": "Teams",
+      "props": "2 frisbees · a hula hoop"
+    },
+    "musical-hula": {
+      "type": "elimination",
+      "kind": "active",
+      "title": "Musical Hula Hoops",
+      "emoji": "⭕",
+      "minutes": 5,
+      "itemName": "hoop",
+      "itemEmoji": "⭕",
+      "defaultPlayers": 8,
+      "teamWinPoints": 1,
+      "rules": [
+        "Hoops on the grass, one fewer than players.",
+        "Dance around while the music plays.",
+        "Music stops: jump into a hoop. No hoop? You’re out."
+      ]
+    },
+    "summer-trivia": {
+      "type": "quiz",
+      "kind": "sit",
+      "title": "Summer trivia",
+      "mode": "rotate",
+      "perCorrect": 1,
+      "minutes": 3,
+      "rounds": [
+        {
+          "questions": [
+            {
+              "q": "What fruit is about 92% water?",
+              "a": "Watermelon"
+            },
+            {
+              "q": "What is the longest day of the year called?",
+              "a": "The summer solstice"
+            },
+            {
+              "q": "Which insect lights up on summer nights?",
+              "a": "A firefly (lightning bug)"
+            },
+            {
+              "q": "What do you call a frozen treat on a stick made from juice?",
+              "a": "A popsicle (ice pop)"
+            },
+            {
+              "q": "How many players are on a baseball team on the field?",
+              "a": "9"
+            },
+            {
+              "q": "What do bees make?",
+              "a": "Honey"
+            },
+            {
+              "q": "Which planet is closest to the sun?",
+              "a": "Mercury"
+            },
+            {
+              "q": "What color do you get mixing blue and yellow?",
+              "a": "Green"
+            }
+          ]
+        }
+      ],
+      "emoji": "☀️",
+      "eyebrow": "Family trivia"
+    },
+    "creation-trivia": {
+      "type": "quiz",
+      "kind": "sit",
+      "title": "In the beginning",
+      "mode": "rotate",
+      "perCorrect": 1,
+      "minutes": 3,
+      "rounds": [
+        {
+          "questions": [
+            {
+              "q": "On which day did God rest?",
+              "a": "The seventh day"
+            },
+            {
+              "q": "What did God create on the first day?",
+              "a": "Light"
+            },
+            {
+              "q": "What was the first man called?",
+              "a": "Adam"
+            },
+            {
+              "q": "What sign did God put in the sky after the flood?",
+              "a": "A rainbow"
+            },
+            {
+              "q": "How many of each animal did Noah bring (for most animals)?",
+              "a": "Two"
+            },
+            {
+              "q": "What garden did Adam and Eve live in?",
+              "a": "The Garden of Eden"
+            }
+          ]
+        }
+      ],
+      "emoji": "🌈",
+      "eyebrow": "Family trivia · Genesis"
+    },
+    "relay-finale": {
+      "type": "race",
+      "kind": "finale",
+      "title": "Picnic Relay",
+      "emoji": "🏁",
+      "minutes": 8,
+      "layers": 10,
+      "treats": [
+        5
+      ],
+      "prize": "The Golden Spatula!",
+      "points": 3,
+      "eyebrow": "Finale · +3 for every family on the winning team",
+      "rules": [
+        "Ten legs: every leg is a different runner.",
+        "Tag your next teammate at the cone.",
+        "First team through all ten legs wins."
+      ]
+    },
+    "field-prizes": {
+      "type": "ceremony",
+      "kind": "finale",
+      "title": "Ribbons",
+      "emoji": "🥇",
+      "minutes": 5,
+      "heading": "Ribbon Time",
+      "closing": "What a day. Thanks for coming!",
+      "strategy": "everyone",
+      "prizes": [
+        {
+          "amount": 20,
+          "count": 1
+        },
+        {
+          "amount": 10,
+          "count": 2
+        },
+        {
+          "amount": 5,
+          "count": 4
+        }
+      ]
+    }
+  },
+  "run": [
+    "field-welcome",
+    "field-teams",
+    "sack-race",
+    "summer-trivia",
+    {
+      "use": "remember",
+      "id": "remember-1"
+    },
+    "water-balloon",
+    "creation-trivia",
+    {
+      "use": "remember",
+      "id": "remember-2"
+    },
+    "musical-hula",
+    "frisbee-golf",
+    "board",
+    "relay-finale",
+    "awards",
+    "field-prizes"
+  ]
+}
