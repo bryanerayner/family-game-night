@@ -319,6 +319,16 @@ Object.assign(segments, {
     { q: 'What is the first gift of Christmas the boy asks Santa for?', a: 'A bell from Santa’s sleigh' }, { q: 'What happens to the bell on the ride home?', a: 'It falls through a hole in his pocket' },
     { q: 'Who wrote and illustrated the book?', a: 'Chris Van Allsburg' }, { q: 'Which famous actor voices the Conductor in the movie?', a: 'Tom Hanks' },
     { q: 'What does the Conductor punch into the boy’s ticket at the end of the movie?', a: '“BELIEVE”' }, { q: 'When they grow up, who can still hear the bell ring?', a: 'Only those who truly believe' } ] }] },
+  'elf-movie': { type: 'quiz', kind: 'sit', title: 'Elf: the movie', emoji: '🧝', minutes: 3, mode: 'rotate', optional: true, eyebrow: 'Family trivia · Buddy the Elf (2003)', heading: 'Elf Trivia', perCorrect: 1, notes: 'All from the 2003 movie Elf. Accept close answers.', rounds: [{ questions: [
+    { q: 'How does baby Buddy end up at the North Pole?', a: 'He crawls into Santa’s sack' }, { q: 'What city does Buddy travel to, to find his dad?', a: 'New York City' },
+    { q: 'What does Buddy pour on his spaghetti?', a: 'Maple syrup' }, { q: 'Name ONE of the elves’ four main food groups.', a: 'Candy, candy canes, candy corns, or syrup' },
+    { q: 'Finish it: “The best way to spread Christmas cheer is…”', a: '“…singing loud for all to hear!”' }, { q: 'Who plays Buddy?', a: 'Will Ferrell' },
+    { q: 'What does Buddy’s dad do for work?', a: 'He publishes children’s books' }, { q: 'What gets Santa’s sleigh flying again at the end?', a: 'Christmas spirit: everyone singing' } ] }] },
+  'song-characters': { type: 'quiz', kind: 'sit', title: 'Who’s in the song?', emoji: '🎶', minutes: 3, mode: 'rotate', optional: true, eyebrow: 'Family trivia · Christmas song lyrics', heading: 'Who’s in the Song?', perCorrect: 1, notes: 'Name the song or answer from the lyrics. Great for kids. Accept close answers.', rounds: [{ questions: [
+    { q: 'Who has “a button nose and two eyes made out of coal”?', a: 'Frosty the Snowman' }, { q: 'In “Jingle Bells”, how many horses pull the open sleigh?', a: 'One (a one-horse open sleigh)' },
+    { q: 'In “The Twelve Days of Christmas”, what is the gift on the first day?', a: 'A partridge in a pear tree' }, { q: '“Deck the halls with boughs of…” what?', a: 'Holly' },
+    { q: 'What does the Little Drummer Boy play for baby Jesus?', a: 'His drum' }, { q: 'Who did I see Mommy kissing?', a: 'Santa Claus' },
+    { q: '“Here comes Santa Claus, right down…” which lane?', a: 'Santa Claus Lane' }, { q: 'In “Up on the Housetop”, who “pause”?', a: 'The reindeer' } ] }] },
   'all-about-rudolph': { type: 'quiz', kind: 'sit', title: 'All about Rudolph', emoji: '🔴', minutes: 3, mode: 'rotate', optional: true, eyebrow: 'Family trivia · the song and the 1964 special', heading: 'All About Rudolph', perCorrect: 1, notes: 'From the song and the 1964 stop-motion TV special.', rounds: [{ questions: [
     { q: 'In the song, what did all of the other reindeer used to do?', a: 'Laugh and call him names' }, { q: 'On what kind of Christmas Eve did Santa need Rudolph?', a: 'A foggy one' },
     { q: 'Rudolph’s nose is so bright, you would even say it…?', a: '…glows' }, { q: 'At the end of the song, Rudolph will go down in…?', a: '…history' },

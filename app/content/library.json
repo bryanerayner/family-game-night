@@ -3150,6 +3150,108 @@
         }
       ]
     },
+    "elf-movie": {
+      "type": "quiz",
+      "kind": "sit",
+      "title": "Elf: the movie",
+      "emoji": "🧝",
+      "minutes": 3,
+      "mode": "rotate",
+      "optional": true,
+      "eyebrow": "Family trivia · Buddy the Elf (2003)",
+      "heading": "Elf Trivia",
+      "perCorrect": 1,
+      "notes": "All from the 2003 movie Elf. Accept close answers.",
+      "rounds": [
+        {
+          "questions": [
+            {
+              "q": "How does baby Buddy end up at the North Pole?",
+              "a": "He crawls into Santa’s sack"
+            },
+            {
+              "q": "What city does Buddy travel to, to find his dad?",
+              "a": "New York City"
+            },
+            {
+              "q": "What does Buddy pour on his spaghetti?",
+              "a": "Maple syrup"
+            },
+            {
+              "q": "Name ONE of the elves’ four main food groups.",
+              "a": "Candy, candy canes, candy corns, or syrup"
+            },
+            {
+              "q": "Finish it: “The best way to spread Christmas cheer is…”",
+              "a": "“…singing loud for all to hear!”"
+            },
+            {
+              "q": "Who plays Buddy?",
+              "a": "Will Ferrell"
+            },
+            {
+              "q": "What does Buddy’s dad do for work?",
+              "a": "He publishes children’s books"
+            },
+            {
+              "q": "What gets Santa’s sleigh flying again at the end?",
+              "a": "Christmas spirit: everyone singing"
+            }
+          ]
+        }
+      ]
+    },
+    "song-characters": {
+      "type": "quiz",
+      "kind": "sit",
+      "title": "Who’s in the song?",
+      "emoji": "🎶",
+      "minutes": 3,
+      "mode": "rotate",
+      "optional": true,
+      "eyebrow": "Family trivia · Christmas song lyrics",
+      "heading": "Who’s in the Song?",
+      "perCorrect": 1,
+      "notes": "Name the song or answer from the lyrics. Great for kids. Accept close answers.",
+      "rounds": [
+        {
+          "questions": [
+            {
+              "q": "Who has “a button nose and two eyes made out of coal”?",
+              "a": "Frosty the Snowman"
+            },
+            {
+              "q": "In “Jingle Bells”, how many horses pull the open sleigh?",
+              "a": "One (a one-horse open sleigh)"
+            },
+            {
+              "q": "In “The Twelve Days of Christmas”, what is the gift on the first day?",
+              "a": "A partridge in a pear tree"
+            },
+            {
+              "q": "“Deck the halls with boughs of…” what?",
+              "a": "Holly"
+            },
+            {
+              "q": "What does the Little Drummer Boy play for baby Jesus?",
+              "a": "His drum"
+            },
+            {
+              "q": "Who did I see Mommy kissing?",
+              "a": "Santa Claus"
+            },
+            {
+              "q": "“Here comes Santa Claus, right down…” which lane?",
+              "a": "Santa Claus Lane"
+            },
+            {
+              "q": "In “Up on the Housetop”, who “pause”?",
+              "a": "The reindeer"
+            }
+          ]
+        }
+      ]
+    },
     "all-about-rudolph": {
       "type": "quiz",
       "kind": "sit",
