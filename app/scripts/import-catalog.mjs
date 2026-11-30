@@ -308,6 +308,17 @@ Object.assign(segments, {
     { q: 'What white, icy coating covers the grass on a cold morning?', a: 'Frost' }, { q: 'What do you call a big pile of snow blown by the wind?', a: 'A snowdrift' },
     { q: 'Which tool tells you the temperature?', a: 'A thermometer' }, { q: 'What do you call slippery ice on a road that’s hard to see?', a: 'Black ice' },
     { q: 'Which is colder: 32°F or 0°F?', a: '0°F' }, { q: 'What do you use to clear snow off the sidewalk?', a: 'A shovel (or a snowblower)' } ] }] },
+  'charlie-brown-christmas': { type: 'quiz', kind: 'sit', title: 'A Charlie Brown Christmas', emoji: '🎄', minutes: 3, mode: 'rotate', optional: true, eyebrow: 'Family trivia · the 1965 special', heading: 'Charlie Brown Christmas', perCorrect: 1, notes: 'All from the 1965 TV special. Accept close answers.', rounds: [{ questions: [
+    { q: 'Which friend tells everyone what Christmas is all about, reading from the Bible?', a: 'Linus' }, { q: 'What kind of Christmas tree does Charlie Brown pick?', a: 'A tiny, scrawny real tree (not an aluminum one)' },
+    { q: 'What job does Charlie Brown get for the Christmas play?', a: 'Director' }, { q: 'How much does Lucy charge for her advice booth?', a: '5 cents' },
+    { q: 'What does Snoopy decorate for the lights and display contest?', a: 'His doghouse' }, { q: 'Which friend plays the piano?', a: 'Schroeder' },
+    { q: 'Which friend is always in a cloud of dust?', a: 'Pig-Pen' }, { q: 'What does Linus let go of when he says “Fear not”?', a: 'His security blanket' },
+    { q: 'What does Sally ask Santa for in her letter?', a: 'Money (“tens and twenties”)' } ] }] },
+  'polar-express': { type: 'quiz', kind: 'sit', title: 'The Polar Express', emoji: '🚂', minutes: 3, mode: 'rotate', optional: true, eyebrow: 'Family trivia · the book and the movie', heading: 'Polar Express Trivia', perCorrect: 1, notes: 'From Chris Van Allsburg’s book (1985) and the 2004 movie. Accept close answers.', rounds: [{ questions: [
+    { q: 'Where is the Polar Express train going?', a: 'The North Pole' }, { q: 'What hot drink is served on the train?', a: 'Hot chocolate' },
+    { q: 'What is the first gift of Christmas the boy asks Santa for?', a: 'A bell from Santa’s sleigh' }, { q: 'What happens to the bell on the ride home?', a: 'It falls through a hole in his pocket' },
+    { q: 'Who wrote and illustrated the book?', a: 'Chris Van Allsburg' }, { q: 'Which famous actor voices the Conductor in the movie?', a: 'Tom Hanks' },
+    { q: 'What does the Conductor punch into the boy’s ticket at the end of the movie?', a: '“BELIEVE”' }, { q: 'When they grow up, who can still hear the bell ring?', a: 'Only those who truly believe' } ] }] },
   'all-about-rudolph': { type: 'quiz', kind: 'sit', title: 'All about Rudolph', emoji: '🔴', minutes: 3, mode: 'rotate', optional: true, eyebrow: 'Family trivia · the song and the 1964 special', heading: 'All About Rudolph', perCorrect: 1, notes: 'From the song and the 1964 stop-motion TV special.', rounds: [{ questions: [
     { q: 'In the song, what did all of the other reindeer used to do?', a: 'Laugh and call him names' }, { q: 'On what kind of Christmas Eve did Santa need Rudolph?', a: 'A foggy one' },
     { q: 'Rudolph’s nose is so bright, you would even say it…?', a: '…glows' }, { q: 'At the end of the song, Rudolph will go down in…?', a: '…history' },
