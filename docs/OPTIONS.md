@@ -84,6 +84,7 @@ It never touches the show. Open it in the same browser as the host and it also s
   - a "Nobody remembered!" end state
 - **Pass the Present:** clickable team columns with 1 and 2 badges.
 - **Finish the Jingle:** the "Eggo" jingle, which gave itself away, is replaced.
+- **Pass the Present tie:** if both teams tear their last layer on the same stop, press 1 then 2 (or 2 then 1) within about 5 seconds and both teams win. Shift+V still works too.
 - **T timer:** during a game with its own clock, the T chip sits below that clock instead of on top of it. It says TIME! at zero, then leaves the screen after a few seconds. Team tiles show the team name once, not twice.
 - **Typed line-ups:** a cut-off name ("Wal") finds the right person. Anyone not on tonight's family list gets a host-only warning that their team was guessed, and the prompt says how to fix it ("Name:R").
 - **One-press scoring:** in every timed contest, press the winner's number (or click their tile) the moment it's decided. That stops the clock and scores in one press, with no Space first. The +1 badge now shows only on the actual winner's tile.

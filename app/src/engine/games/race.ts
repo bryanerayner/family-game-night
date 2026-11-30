@@ -1,10 +1,10 @@
 import type { HostAction, Scene } from '../../contract'
 import type { RaceDef } from '../schema'
-import type { GameFx, GameModule } from '../types'
+import type { Ctx, GameFx, GameModule } from '../types'
 import { nextAction, primary } from '../types'
 
 /** Pass the Present: first team to the center wins; every family on that team gets `points`. */
-export interface RaceState { phase: 'rules' | 'play' | 'done'; revealed: number; peeled: Record<string, number>; winner?: string; split?: boolean }
+export interface RaceState { phase: 'rules' | 'play' | 'done'; revealed: number; peeled: Record<string, number>; winner?: string; split?: boolean; wonAt?: number }
 
 export const race: GameModule<RaceDef, RaceState> = {
   type: 'race',
@@ -22,6 +22,8 @@ export const race: GameModule<RaceDef, RaceState> = {
       out.push({ id: 'split', label: '🤝 Both reached the center: both win', keys: ['shift+v'], tone: 'neutral' })
     }
     if (st.phase === 'done') out.push(nextAction('See the standings ▶'))
+    // Both teams reached the center on the same stop: the other team's key, pressed right after, makes it a tie.
+    if (lateTie(st, d, c)) c.teams.forEach((t, i) => { if (t.id !== st.winner && (st.peeled[t.id] ?? 0) === d.layers - 1) out.push({ id: 'peel', label: `🤝 ${t.emoji} ${t.name} tore their last layer too: both win`, keys: [String(i + 1)], tone: 'team', team: t.id, arg: t.id }) })
     return out
   },
 
@@ -32,6 +34,9 @@ export const race: GameModule<RaceDef, RaceState> = {
       case 'toPlay': if (st.phase === 'rules') return { state: { ...st, phase: 'play' }, fx: [{ t: 'sfx', name: 'jingle' }] }; break
       case 'peel': {
         const team = String(a.arg)
+        if (lateTie(st, d, c) && known(team) && team !== st.winner && (st.peeled[team] ?? 0) === d.layers - 1) {
+          return { state: { ...st, split: true, peeled: { ...st.peeled, [team]: d.layers } }, fx: [{ t: 'teamWin', team, points: d.points, reason: `${d.title} (tie)` }, { t: 'confetti' }, { t: 'sfx', name: 'win' }] }
+        }
         if (st.phase !== 'play' || !known(team)) break
         const n = Math.min(d.layers, (st.peeled[team] ?? 0) + 1)
         const peeled = { ...st.peeled, [team]: n }
@@ -39,7 +44,7 @@ export const race: GameModule<RaceDef, RaceState> = {
         if (d.treats.includes(n)) fx.push({ t: 'toast', text: '🍫 Chocolate! Keep it!' })
         if (n >= d.layers) {
           fx.push({ t: 'teamWin', team, points: d.points, reason: `${d.title} (finale)` }, { t: 'confetti', team }, { t: 'sfx', name: 'win' })
-          return { state: { ...st, peeled, phase: 'done', winner: team }, fx }
+          return { state: { ...st, peeled, phase: 'done', winner: team, wonAt: c.now }, fx }
         }
         return { state: { ...st, peeled }, fx }
       }
@@ -59,5 +64,10 @@ export const race: GameModule<RaceDef, RaceState> = {
     return { type: 'race', eyebrow: d.eyebrow ?? `+${d.points} for every family on the winning team`, title: d.heading ?? d.title, layers: d.layers, peeled: st.peeled, treats: d.treats, prize: d.prize, winner: st.winner, split: st.split, points: d.points }
   },
   done: (st) => st.phase === 'done',
-  hint: (st) => (st.phase === 'play' ? 'Press 1 or 2 each time that team tears a layer · Shift+1/2 puts one back · Shift+V if both reach the center together' : undefined),
+  hint: (st) => (st.phase === 'play' ? 'Press 1 or 2 each time that team tears a layer · Shift+1/2 puts one back · both reach the center on the same stop? press the other team too (or Shift+V)' : undefined),
+}
+
+/** A few seconds after a win, while the other team is one layer from the center. */
+function lateTie(st: RaceState, d: RaceDef, c: Ctx): boolean {
+  return st.phase === 'done' && !st.split && !!st.winner && st.wonAt !== undefined && c.now - st.wonAt < 5000 && c.teams.some((t) => t.id !== st.winner && (st.peeled[t.id] ?? 0) === d.layers - 1)
 }

@@ -367,3 +367,18 @@ describe('typed line-ups', () => {
     expect(e.getSnapshot().fx.some((f) => f.kind === 'toast' && /Pastor Tim/.test(String(f.text ?? ''))), 'host warned about the guess').toBe(true)
   })
 })
+
+describe('Pass the Present: same-stop tie', () => {
+  it('pressing the other team right after the win (both at the center) makes it a tie: both score', () => {
+    const m = mk(bundledShow()); const e = withFamilies(m.engine); jump(e, 'pass-the-present')
+    for (let i = 0; i < 8 && !e.getSnapshot().actions.some((a) => a.id === 'peel'); i++) pressPrimary(e)
+    for (let i = 0; i < 40 && e.getSnapshot().actions.some((a) => a.id === 'peel' && a.arg === R); i++) { act(e, 'peel', { arg: L }); if (!e.getSnapshot().actions.some((a) => a.id === 'peel')) break; act(e, 'peel', { arg: R }) }
+    // L reached the center first (it went first each round); R is one layer away
+    act(e, 'peel', { arg: R })
+    const p = pts(e.getSnapshot())
+    expect(p.Miller, 'Reindeer family scored the tie').toBeGreaterThan(0)
+    expect(p.Harper, 'Snow Leopards family scored the win').toBeGreaterThan(0)
+    m.clock.tick(6000); const before = pts(e.getSnapshot()).Miller
+    act(e, 'peel', { arg: R }); expect(pts(e.getSnapshot()).Miller, 'too late: no double score').toBe(before)
+  })
+})
