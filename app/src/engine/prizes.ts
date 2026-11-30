@@ -8,18 +8,21 @@
  *  podium              straight rank order: biggest card to the top family, down the list.
  *  spotlight           $50 Family of the Night; $25s go to the Trivia, Memory and Team
  *                      leaders; $10s guarantee every other family something.
+ *  lucky               $50 + two $25s to the top 3; the last $25 is a LUCKY DRAW among
+ *                      everyone else (stable for a given scoreboard), then $10s for the rest.
  */
 import type { LogEntry } from './types'
 
-export type PrizeStrategy = 'everyone' | 'podium' | 'spotlight'
+export type PrizeStrategy = 'everyone' | 'podium' | 'spotlight' | 'lucky'
 export const STRATEGIES: { id: PrizeStrategy; name: string; blurb: string }[] = [
   { id: 'everyone', name: 'Everybody Wins', blurb: 'Top 4 by points, then every family gets something for what they did best' },
   { id: 'podium', name: 'Podium', blurb: 'Straight ranking: biggest cards to the highest scores' },
   { id: 'spotlight', name: 'Spotlight', blurb: '$25s go to the Trivia, Memory and Team champions' },
+  { id: 'lucky', name: 'Lucky Draw', blurb: 'Top 3 by points, then one big card is a lucky draw among everyone else' },
 ]
 
 export interface FamilyStat { name: string; points: number; trivia: number; memory: number; team: number; emoji?: string; team_id?: string }
-export interface Award { amount: number; title: string; reason: string; family?: string; hostPick?: boolean; place?: number }
+export interface Award { amount: number; title: string; reason: string; family?: string; hostPick?: boolean; place?: number; /** won by the lucky draw, not by points */ lucky?: boolean }
 
 export function familyStats(families: { name: string; emoji?: string; team?: string }[], log: LogEntry[]): FamilyStat[] {
   const m = new Map<string, FamilyStat>(families.map((f) => [f.name, { name: f.name, emoji: f.emoji, team_id: f.team, points: 0, trivia: 0, memory: 0, team: 0 }]))
@@ -61,7 +64,7 @@ export function moneyTies(stats: FamilyStat[], prizes: { amount: number; count: 
   const plan = planPrizes(stats, prizes, strategy, order)
   const ranked = rankFamilies(stats, order)
   // A placing card if they have one, else their guaranteed card (the $10 for what they did best).
-  const placeAmt = (f: string) => plan.find((a) => a.family === f && a.place)?.amount ?? Math.max(0, ...plan.filter((a) => a.family === f).map((a) => a.amount))
+  const placeAmt = (f: string) => plan.find((a) => a.family === f && a.place)?.amount ?? Math.max(0, ...plan.filter((a) => a.family === f && !a.lucky).map((a) => a.amount))
   const out: Tie[] = []
   for (const f of ranked) {
     if (out.some((g) => g.names.includes(f.name))) continue
@@ -136,6 +139,16 @@ export function planPrizes(stats: FamilyStat[], prizes: { amount: number; count:
       const empty = stats.filter((x) => !count(x.name)).length
       if (count(lead.name) && cards.length - 1 < empty) continue
       awards.push({ amount: takeBiggest()!, title: lead[c.key] === topOf(c.key) ? c.title : c.star, reason: c.reason(lead[c.key]), family: lead.name })
+    }
+  } else if (strategy === 'lucky') {
+    ranked.slice(0, 3).forEach((f, i) => { const amt = takeBiggest(); if (amt !== undefined) awards.push(placed(f, i, amt)) })
+    const rest = ranked.slice(3)
+    if (rest.length && cards.length) {
+      // Stable "random": the same scoreboard always draws the same family (the plan must not change between reveals).
+      const seed = [...rest].map((f) => `${f.name}:${f.points}`).sort().join('|')
+      let h = 2166136261; for (let k = 0; k < seed.length; k++) { h ^= seed.charCodeAt(k); h = Math.imul(h, 16777619) >>> 0 }
+      const pick = rest[h % rest.length]
+      awards.push({ amount: takeBiggest()!, title: '🍀 Lucky Draw', reason: 'drawn from every family outside the top 3', family: pick.name, lucky: true })
     }
   } else {
     // everyone: top 4 by rank

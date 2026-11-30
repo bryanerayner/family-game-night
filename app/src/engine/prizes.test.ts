@@ -7,7 +7,7 @@ const five = [fam('Miller', 22, 8, 3, 11), fam('Harper', 18, 6, 0, 12), fam('Ngu
 const total = (a: { amount: number }[]) => a.reduce((n, x) => n + x.amount, 0)
 
 describe('prize plan', () => {
-  for (const strategy of ['everyone', 'podium', 'spotlight'] as const) {
+  for (const strategy of ['everyone', 'podium', 'spotlight', 'lucky'] as const) {
     it(`${strategy}: hands out every card exactly once and every family gets something`, () => {
       for (const fams of [five, five.slice(0, 3), [...five, fam('Okonkwo', 15), fam('Lee', 2), fam('Diaz', 0), fam('Kim', 1), fam('Shaw', 3)]]) {
         const plan = planPrizes(fams, PRIZES, strategy)
@@ -81,7 +81,7 @@ describe('prize plan', () => {
 describe('champion titles are earned', () => {
   it('“Trivia Titans” / “Memory Masters” / “Team Players” only go to a family that really led that stat', () => {
     const fams = [fam('A', 30, 10, 5, 15), fam('B', 25, 4, 9, 12), fam('C', 20, 9, 1, 10), fam('D', 12, 2, 0, 10), fam('E', 8, 3, 0, 5), fam('F', 6, 1, 2, 3), fam('G', 4, 0, 0, 4)]
-    for (const strategy of ['everyone', 'podium', 'spotlight'] as const) {
+    for (const strategy of ['everyone', 'podium', 'spotlight', 'lucky'] as const) {
       const plan = planPrizes(fams, PRIZES, strategy)
       for (const [title, key] of [['Trivia Titans', 'trivia'], ['Memory Masters', 'memory'], ['Team Players', 'team']] as const) {
         for (const a of plan.filter((x) => x.title === title)) {
@@ -90,5 +90,18 @@ describe('champion titles are earned', () => {
         }
       }
     }
+  })
+})
+
+describe('lucky draw', () => {
+  it('top 3 by points, one $25 drawn from everyone else, same draw every time', () => {
+    const plan = planPrizes(five, PRIZES, 'lucky')
+    const placed = plan.filter((a) => a.place)
+    expect(placed.map((a) => a.amount)).toEqual([50, 25, 25])
+    expect(new Set(placed.map((a) => a.family))).toEqual(new Set(['Miller', 'Harper', 'Nguyen']))
+    const lucky = plan.find((a) => a.lucky)!
+    expect(['Garcia', 'Patel']).toContain(lucky.family)
+    expect(lucky.amount).toBe(25)
+    expect(planPrizes(five, PRIZES, 'lucky')).toEqual(plan)
   })
 })

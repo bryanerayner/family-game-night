@@ -13,6 +13,7 @@ The **Prize Ceremony** slide comes right before Goodnight. Press **J** before th
 | **Everybody Wins** (default) | The top 4 by points get the $50 and the three $25s. Every other family gets a $10 named for what it did best ("Trivia Titans", "Memory Masters", "Team Players"). Last place gets "Never Give Up". Leftover $10s go to category champions, then to **Host's Choice** cards (Good Sport, Crowd Favorite), and you type a name for those with **N**. | You want every family to leave with a card and a reason. **Recommended.** |
 | **Podium** | A straight ranking: the biggest cards go to the highest scores. | It's a competitive crowd. |
 | **Spotlight** | The $50 goes to the overall winner. The $25s go to the Trivia, Memory and Team champions. $10s cover the rest. | You want different kinds of play rewarded. |
+| **Lucky Draw** (added after the event) | The top 3 by points get the $50 and two $25s. The last $25 is a 🍀 lucky draw among every other family, and the same scoreboard always draws the same family. $10s cover the rest. | You want a big surprise for a family that wasn't near the top. |
 
 With 5 families, every family gets at least one card under all three plans, and the 9 cards always cover up to 9 families. In the Thanksgiving, Camp and New Year's shows, the ceremony already uses different prize sets. You set those in the show file.
 
