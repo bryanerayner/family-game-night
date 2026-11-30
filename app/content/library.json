@@ -3354,6 +3354,108 @@
         }
       ]
     },
+    "bible-animals": {
+      "type": "quiz",
+      "kind": "sit",
+      "title": "Animals in the Bible",
+      "emoji": "🦁",
+      "minutes": 3,
+      "mode": "rotate",
+      "optional": true,
+      "eyebrow": "Family trivia · great for kids",
+      "heading": "Animals in the Bible",
+      "perCorrect": 1,
+      "notes": "Bible animals. Kids first; accept close answers.",
+      "rounds": [
+        {
+          "questions": [
+            {
+              "q": "What swallowed Jonah?",
+              "a": "A big fish (a great fish / whale)"
+            },
+            {
+              "q": "Which animal talked to Balaam?",
+              "a": "His donkey"
+            },
+            {
+              "q": "Which bird came back to Noah with an olive leaf?",
+              "a": "A dove"
+            },
+            {
+              "q": "Which animals shared a den with Daniel all night?",
+              "a": "Lions"
+            },
+            {
+              "q": "Which animal tricked Eve in the garden?",
+              "a": "A serpent (snake)"
+            },
+            {
+              "q": "Jesus fed 5,000 people with five loaves and two… what?",
+              "a": "Fish"
+            },
+            {
+              "q": "Young David protected his sheep from a lion and a…?",
+              "a": "Bear"
+            },
+            {
+              "q": "Which birds brought Elijah bread and meat?",
+              "a": "Ravens"
+            }
+          ]
+        }
+      ]
+    },
+    "parables": {
+      "type": "quiz",
+      "kind": "sit",
+      "title": "Stories Jesus told",
+      "emoji": "🌾",
+      "minutes": 3,
+      "mode": "rotate",
+      "optional": true,
+      "eyebrow": "Family trivia · the parables",
+      "heading": "Stories Jesus Told",
+      "perCorrect": 1,
+      "notes": "The parables in Matthew and Luke. Accept close answers.",
+      "rounds": [
+        {
+          "questions": [
+            {
+              "q": "The shepherd left how many sheep to find the one that was lost?",
+              "a": "99"
+            },
+            {
+              "q": "Who stopped to help the hurt man by the road?",
+              "a": "The Good Samaritan"
+            },
+            {
+              "q": "The lost son ended up feeding which animals?",
+              "a": "Pigs"
+            },
+            {
+              "q": "Which tiny seed grows into a big plant?",
+              "a": "A mustard seed"
+            },
+            {
+              "q": "The wise man built his house on the…?",
+              "a": "Rock"
+            },
+            {
+              "q": "What did the woman sweep the whole house to find?",
+              "a": "A lost coin"
+            },
+            {
+              "q": "What did the father do when the lost son came home?",
+              "a": "Ran to hug him and threw a party"
+            },
+            {
+              "q": "In the story of the sower, where did the seed grow best?",
+              "a": "In good soil"
+            }
+          ]
+        }
+      ]
+    },
     "all-about-rudolph": {
       "type": "quiz",
       "kind": "sit",

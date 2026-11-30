@@ -339,6 +339,16 @@ Object.assign(segments, {
     { q: 'A reindeer who doesn’t fit in teams up with an elf who wants to be a dentist.', a: 'Rudolph the Red-Nosed Reindeer (1964)' }, { q: 'A man in a courtroom says he really is Santa Claus.', a: 'Miracle on 34th Street' },
     { q: 'A dad puts on Santa’s coat after an accident and slowly turns into Santa.', a: 'The Santa Clause' }, { q: 'A queen with icy powers runs away and sings “Let It Go”.', a: 'Frozen' },
     { q: 'A snowman comes to life when a magic hat is put on his head.', a: 'Frosty the Snowman' }, { q: 'Santa’s son Arthur must deliver one forgotten present before morning.', a: 'Arthur Christmas' } ] }] },
+  'bible-animals': { type: 'quiz', kind: 'sit', title: 'Animals in the Bible', emoji: '🦁', minutes: 3, mode: 'rotate', optional: true, eyebrow: 'Family trivia · great for kids', heading: 'Animals in the Bible', perCorrect: 1, notes: 'Bible animals. Kids first; accept close answers.', rounds: [{ questions: [
+    { q: 'What swallowed Jonah?', a: 'A big fish (a great fish / whale)' }, { q: 'Which animal talked to Balaam?', a: 'His donkey' },
+    { q: 'Which bird came back to Noah with an olive leaf?', a: 'A dove' }, { q: 'Which animals shared a den with Daniel all night?', a: 'Lions' },
+    { q: 'Which animal tricked Eve in the garden?', a: 'A serpent (snake)' }, { q: 'Jesus fed 5,000 people with five loaves and two… what?', a: 'Fish' },
+    { q: 'Young David protected his sheep from a lion and a…?', a: 'Bear' }, { q: 'Which birds brought Elijah bread and meat?', a: 'Ravens' } ] }] },
+  'parables': { type: 'quiz', kind: 'sit', title: 'Stories Jesus told', emoji: '🌾', minutes: 3, mode: 'rotate', optional: true, eyebrow: 'Family trivia · the parables', heading: 'Stories Jesus Told', perCorrect: 1, notes: 'The parables in Matthew and Luke. Accept close answers.', rounds: [{ questions: [
+    { q: 'The shepherd left how many sheep to find the one that was lost?', a: '99' }, { q: 'Who stopped to help the hurt man by the road?', a: 'The Good Samaritan' },
+    { q: 'The lost son ended up feeding which animals?', a: 'Pigs' }, { q: 'Which tiny seed grows into a big plant?', a: 'A mustard seed' },
+    { q: 'The wise man built his house on the…?', a: 'Rock' }, { q: 'What did the woman sweep the whole house to find?', a: 'A lost coin' },
+    { q: 'What did the father do when the lost son came home?', a: 'Ran to hug him and threw a party' }, { q: 'In the story of the sower, where did the seed grow best?', a: 'In good soil' } ] }] },
   'all-about-rudolph': { type: 'quiz', kind: 'sit', title: 'All about Rudolph', emoji: '🔴', minutes: 3, mode: 'rotate', optional: true, eyebrow: 'Family trivia · the song and the 1964 special', heading: 'All About Rudolph', perCorrect: 1, notes: 'From the song and the 1964 stop-motion TV special.', rounds: [{ questions: [
     { q: 'In the song, what did all of the other reindeer used to do?', a: 'Laugh and call him names' }, { q: 'On what kind of Christmas Eve did Santa need Rudolph?', a: 'A foggy one' },
     { q: 'Rudolph’s nose is so bright, you would even say it…?', a: '…glows' }, { q: 'At the end of the song, Rudolph will go down in…?', a: '…history' },
