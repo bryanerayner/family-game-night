@@ -329,6 +329,16 @@ Object.assign(segments, {
     { q: 'In “The Twelve Days of Christmas”, what is the gift on the first day?', a: 'A partridge in a pear tree' }, { q: '“Deck the halls with boughs of…” what?', a: 'Holly' },
     { q: 'What does the Little Drummer Boy play for baby Jesus?', a: 'His drum' }, { q: 'Who did I see Mommy kissing?', a: 'Santa Claus' },
     { q: '“Here comes Santa Claus, right down…” which lane?', a: 'Santa Claus Lane' }, { q: 'In “Up on the Housetop”, who “pause”?', a: 'The reindeer' } ] }] },
+  'toy-box': { type: 'quiz', kind: 'sit', title: 'Toy box trivia', emoji: '🧸', minutes: 3, mode: 'rotate', optional: true, eyebrow: 'Family trivia · classic toys', heading: 'Toy Box Trivia', perCorrect: 1, notes: 'Classic toys, great for kids AND grandparents. Accept close answers.', rounds: [{ questions: [
+    { q: 'Which toy is a big spring that can “walk” down the stairs?', a: 'A Slinky' }, { q: 'Which famous building bricks come from Denmark?', a: 'LEGO' },
+    { q: 'Which toy bear is named after President Theodore Roosevelt?', a: 'The teddy bear' }, { q: 'Which famous doll has a friend named Ken?', a: 'Barbie' },
+    { q: 'How do you erase an Etch A Sketch?', a: 'Shake it' }, { q: 'Which toy goes up and down on a string?', a: 'A yo-yo' },
+    { q: 'Which twisty puzzle cube has six colors?', a: 'A Rubik’s Cube' }, { q: 'In which board game do you climb ladders and slide down chutes?', a: 'Chutes and Ladders (Snakes and Ladders)' } ] }] },
+  'name-the-movie': { type: 'quiz', kind: 'sit', title: 'Name that Christmas movie', emoji: '🎬', minutes: 3, mode: 'rotate', optional: true, eyebrow: 'Family trivia · from the story', heading: 'Name That Movie!', perCorrect: 1, notes: 'Read the plot; the family names the movie. Accept any version (cartoon or live action).', rounds: [{ questions: [
+    { q: 'An angel named Clarence shows George Bailey what life would be like without him.', a: 'It’s a Wonderful Life' }, { q: 'A grumpy man named Ebenezer is visited by three ghosts on Christmas Eve.', a: 'A Christmas Carol (any version)' },
+    { q: 'A reindeer who doesn’t fit in teams up with an elf who wants to be a dentist.', a: 'Rudolph the Red-Nosed Reindeer (1964)' }, { q: 'A man in a courtroom says he really is Santa Claus.', a: 'Miracle on 34th Street' },
+    { q: 'A dad puts on Santa’s coat after an accident and slowly turns into Santa.', a: 'The Santa Clause' }, { q: 'A queen with icy powers runs away and sings “Let It Go”.', a: 'Frozen' },
+    { q: 'A snowman comes to life when a magic hat is put on his head.', a: 'Frosty the Snowman' }, { q: 'Santa’s son Arthur must deliver one forgotten present before morning.', a: 'Arthur Christmas' } ] }] },
   'all-about-rudolph': { type: 'quiz', kind: 'sit', title: 'All about Rudolph', emoji: '🔴', minutes: 3, mode: 'rotate', optional: true, eyebrow: 'Family trivia · the song and the 1964 special', heading: 'All About Rudolph', perCorrect: 1, notes: 'From the song and the 1964 stop-motion TV special.', rounds: [{ questions: [
     { q: 'In the song, what did all of the other reindeer used to do?', a: 'Laugh and call him names' }, { q: 'On what kind of Christmas Eve did Santa need Rudolph?', a: 'A foggy one' },
     { q: 'Rudolph’s nose is so bright, you would even say it…?', a: '…glows' }, { q: 'At the end of the song, Rudolph will go down in…?', a: '…history' },
