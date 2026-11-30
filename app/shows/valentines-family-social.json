@@ -1,0 +1,293 @@
+{
+  "id": "valentines-family-social",
+  "title": "Sweetheart Social",
+  "subtitle": "Valentine’s Family Night",
+  "theme": "storybook",
+  "decor": [
+    "💝",
+    "💌",
+    "🌹",
+    "🍫",
+    "💘"
+  ],
+  "teams": [
+    {
+      "id": "hearts",
+      "name": "Sweethearts",
+      "emoji": "💖",
+      "color": "#e0457b"
+    },
+    {
+      "id": "cupids",
+      "name": "Cupids",
+      "emoji": "💘",
+      "color": "#8e44ad"
+    }
+  ],
+  "mingle": [
+    {
+      "id": "candy",
+      "label": "favorite candy",
+      "emoji": "🍬",
+      "prompt": "What is your favorite candy?"
+    },
+    {
+      "id": "kind",
+      "label": "kindest thing someone did for them",
+      "emoji": "🤝",
+      "prompt": "What is the kindest thing someone has done for you?"
+    },
+    {
+      "id": "date",
+      "label": "dream family outing",
+      "emoji": "🎡",
+      "prompt": "What is your dream family outing?"
+    },
+    {
+      "id": "love",
+      "label": "favorite thing about their family",
+      "emoji": "🏡",
+      "prompt": "What is your favorite thing about your family?"
+    }
+  ],
+  "segments": {
+    "val-welcome": {
+      "type": "hero",
+      "kind": "mingle",
+      "title": "Welcome",
+      "minutes": 15,
+      "eyebrow": "Valentine’s Family Night",
+      "heading": "Sweetheart Social",
+      "lede": "Sweethearts vs. Cupids",
+      "footnote": "Grab a cookie · ask everyone four questions"
+    },
+    "val-teams": {
+      "type": "teams",
+      "kind": "info",
+      "title": "Teams",
+      "emoji": "💝",
+      "minutes": 2,
+      "eyebrow": "Check your sticker",
+      "heading": "Your teams",
+      "blurbs": {
+        "hearts": "Pink heart stickers",
+        "cupids": "Purple arrow stickers"
+      }
+    },
+    "heart-stack": {
+      "type": "contest",
+      "kind": "active",
+      "title": "Candy Heart Tower",
+      "format": "solo",
+      "rules": [
+        "Stack conversation hearts one on top of another.",
+        "One hand only!",
+        "Tallest standing tower at the buzzer wins it for the team."
+      ],
+      "teamWinPoints": 1,
+      "timerSeconds": 60,
+      "minutes": 4,
+      "emoji": "🍬",
+      "who": "6–8 players",
+      "eyebrow": "Solo · 6–8 players",
+      "props": "Bags of candy conversation hearts · paper plates"
+    },
+    "cupid-toss": {
+      "type": "contest",
+      "kind": "active",
+      "title": "Cupid’s Arrow Toss",
+      "format": "team",
+      "rules": [
+        "Take turns tossing a paper-straw “arrow” at the heart target.",
+        "Inner heart 3, middle 2, outer 1.",
+        "Highest team total wins it for the team."
+      ],
+      "teamWinPoints": 1,
+      "timerSeconds": 120,
+      "minutes": 6,
+      "emoji": "🏹",
+      "who": "Whole teams",
+      "eyebrow": "Teams",
+      "props": "Paper-straw arrows · a 3-ring heart target on the wall"
+    },
+    "pass-the-heart": {
+      "type": "contest",
+      "kind": "active",
+      "title": "Pass the Heart",
+      "format": "team",
+      "rules": [
+        "Stand in a line.",
+        "Pass a paper heart along with just a straw (suck to hold it!).",
+        "Dropped it? Back to the start. First team to the end wins."
+      ],
+      "teamWinPoints": 1,
+      "timerSeconds": 120,
+      "minutes": 4,
+      "emoji": "💗",
+      "who": "Whole teams",
+      "eyebrow": "Teams",
+      "props": "Paper hearts · one straw per player"
+    },
+    "musical-hearts": {
+      "type": "elimination",
+      "kind": "active",
+      "title": "Musical Hearts",
+      "emoji": "❤️",
+      "minutes": 5,
+      "itemName": "heart",
+      "itemEmoji": "❤️",
+      "defaultPlayers": 8,
+      "teamWinPoints": 1,
+      "rules": [
+        "Paper hearts on the floor, one fewer than players.",
+        "Walk around while the music plays.",
+        "Music stops: step on a heart. No heart? You’re out."
+      ]
+    },
+    "love-trivia": {
+      "type": "quiz",
+      "kind": "sit",
+      "title": "Love one another",
+      "mode": "rotate",
+      "perCorrect": 1,
+      "minutes": 3,
+      "rounds": [
+        {
+          "questions": [
+            {
+              "q": "Finish 1 Corinthians 13: “Love is patient, love is…”",
+              "a": "Kind"
+            },
+            {
+              "q": "“For God so loved the world…” which book and chapter is that?",
+              "a": "John 3 (John 3:16)"
+            },
+            {
+              "q": "Who said, “Where you go I will go”?",
+              "a": "Ruth (to Naomi)"
+            },
+            {
+              "q": "King Saul’s son became David’s best friend. What was his name?",
+              "a": "Jonathan"
+            },
+            {
+              "q": "What is the greatest of “faith, hope and love”?",
+              "a": "Love"
+            },
+            {
+              "q": "Jesus said the second greatest commandment is to love your…?",
+              "a": "Neighbor (as yourself)"
+            }
+          ]
+        }
+      ],
+      "emoji": "📖",
+      "eyebrow": "Family trivia · the Bible on love"
+    },
+    "sweet-trivia": {
+      "type": "quiz",
+      "kind": "sit",
+      "title": "Sweet trivia",
+      "mode": "rotate",
+      "perCorrect": 1,
+      "minutes": 3,
+      "rounds": [
+        {
+          "questions": [
+            {
+              "q": "What color are most Valentine’s roses?",
+              "a": "Red"
+            },
+            {
+              "q": "Which winged baby with a bow is a Valentine’s symbol?",
+              "a": "Cupid"
+            },
+            {
+              "q": "What sweet treat comes in a heart-shaped box?",
+              "a": "Chocolates"
+            },
+            {
+              "q": "What month is Valentine’s Day in?",
+              "a": "February"
+            },
+            {
+              "q": "What day of the month is Valentine’s Day?",
+              "a": "The 14th"
+            },
+            {
+              "q": "What do X and O mean at the end of a note?",
+              "a": "Kisses and hugs"
+            }
+          ]
+        }
+      ],
+      "emoji": "🍫",
+      "eyebrow": "Family trivia"
+    },
+    "val-finale": {
+      "type": "race",
+      "kind": "finale",
+      "title": "Unwrap the Valentine",
+      "emoji": "💌",
+      "minutes": 8,
+      "layers": 10,
+      "treats": [
+        5
+      ],
+      "prize": "The Golden Heart!",
+      "points": 3,
+      "eyebrow": "Finale · +3 for every family on the winning team",
+      "rules": [
+        "Pass the wrapped heart box while the music plays.",
+        "Music stops: holder tears ONE layer.",
+        "Whoever opens the center wins it for their team."
+      ]
+    },
+    "val-prizes": {
+      "type": "ceremony",
+      "kind": "finale",
+      "title": "Prizes",
+      "emoji": "💝",
+      "minutes": 5,
+      "heading": "Sweet Rewards",
+      "closing": "Love one another. Goodnight!",
+      "strategy": "everyone",
+      "prizes": [
+        {
+          "amount": 20,
+          "count": 1
+        },
+        {
+          "amount": 10,
+          "count": 2
+        },
+        {
+          "amount": 5,
+          "count": 4
+        }
+      ]
+    }
+  },
+  "run": [
+    "val-welcome",
+    "val-teams",
+    "heart-stack",
+    "sweet-trivia",
+    {
+      "use": "remember",
+      "id": "remember-1"
+    },
+    "cupid-toss",
+    "love-trivia",
+    {
+      "use": "remember",
+      "id": "remember-2"
+    },
+    "musical-hearts",
+    "pass-the-heart",
+    "board",
+    "val-finale",
+    "awards",
+    "val-prizes"
+  ]
+}

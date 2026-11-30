@@ -225,3 +225,36 @@ write({
   },
   run: ['field-welcome', 'field-teams', 'sack-race', 'summer-trivia', remember(1), 'water-balloon', 'creation-trivia', remember(2), 'musical-hula', 'frisbee-golf', 'board', 'relay-finale', 'awards', 'field-prizes'],
 })
+
+/* ======================= VALENTINE'S FAMILY SOCIAL ======================= */
+write({
+  id: 'valentines-family-social', title: 'Sweetheart Social', subtitle: 'Valentine’s Family Night', theme: 'storybook', decor: ['💝', '💌', '🌹', '🍫', '💘'],
+  teams: [{ id: 'hearts', name: 'Sweethearts', emoji: '💖', color: '#e0457b' }, { id: 'cupids', name: 'Cupids', emoji: '💘', color: '#8e44ad' }],
+  mingle: [
+    { id: 'candy', label: 'favorite candy', emoji: '🍬', prompt: 'What is your favorite candy?' },
+    { id: 'kind', label: 'kindest thing someone did for them', emoji: '🤝', prompt: 'What is the kindest thing someone has done for you?' },
+    { id: 'date', label: 'dream family outing', emoji: '🎡', prompt: 'What is your dream family outing?' },
+    { id: 'love', label: 'favorite thing about their family', emoji: '🏡', prompt: 'What is your favorite thing about your family?' },
+  ],
+  segments: {
+    'val-welcome': hero('Welcome', { kind: 'mingle', minutes: 15, eyebrow: 'Valentine’s Family Night', heading: 'Sweetheart Social', lede: 'Sweethearts vs. Cupids', footnote: 'Grab a cookie · ask everyone four questions' }),
+    'val-teams': { type: 'teams', kind: 'info', title: 'Teams', emoji: '💝', minutes: 2, eyebrow: 'Check your sticker', heading: 'Your teams', blurbs: { hearts: 'Pink heart stickers', cupids: 'Purple arrow stickers' } },
+    'heart-stack': contest('Candy Heart Tower', 'solo', ['Stack conversation hearts one on top of another.', 'One hand only!', 'Tallest standing tower at the buzzer wins it for the team.'], { emoji: '🍬', who: '6–8 players', eyebrow: 'Solo · 6–8 players', timerSeconds: 60, props: 'Bags of candy conversation hearts · paper plates' }),
+    'cupid-toss': contest('Cupid’s Arrow Toss', 'team', ['Take turns tossing a paper-straw “arrow” at the heart target.', 'Inner heart 3, middle 2, outer 1.', 'Highest team total wins it for the team.'], { emoji: '🏹', who: 'Whole teams', eyebrow: 'Teams', minutes: 6, props: 'Paper-straw arrows · a 3-ring heart target on the wall' }),
+    'pass-the-heart': contest('Pass the Heart', 'team', ['Stand in a line.', 'Pass a paper heart along with just a straw (suck to hold it!).', 'Dropped it? Back to the start. First team to the end wins.'], { emoji: '💗', who: 'Whole teams', eyebrow: 'Teams', props: 'Paper hearts · one straw per player' }),
+    'musical-hearts': { type: 'elimination', kind: 'active', title: 'Musical Hearts', emoji: '❤️', minutes: 5, itemName: 'heart', itemEmoji: '❤️', defaultPlayers: 8, teamWinPoints: 1, rules: ['Paper hearts on the floor, one fewer than players.', 'Walk around while the music plays.', 'Music stops: step on a heart. No heart? You’re out.'] },
+    'love-trivia': quiz('Love one another', [
+      ['Finish 1 Corinthians 13: “Love is patient, love is…”', 'Kind'], ['“For God so loved the world…” which book and chapter is that?', 'John 3 (John 3:16)'],
+      ['Who said, “Where you go I will go”?', 'Ruth (to Naomi)'], ['King Saul’s son became David’s best friend. What was his name?', 'Jonathan'],
+      ['What is the greatest of “faith, hope and love”?', 'Love'], ['Jesus said the second greatest commandment is to love your…?', 'Neighbor (as yourself)'],
+    ], { emoji: '📖', eyebrow: 'Family trivia · the Bible on love' }),
+    'sweet-trivia': quiz('Sweet trivia', [
+      ['What color are most Valentine’s roses?', 'Red'], ['Which winged baby with a bow is a Valentine’s symbol?', 'Cupid'],
+      ['What sweet treat comes in a heart-shaped box?', 'Chocolates'], ['What month is Valentine’s Day in?', 'February'],
+      ['What day of the month is Valentine’s Day?', 'The 14th'], ['What do X and O mean at the end of a note?', 'Kisses and hugs'],
+    ], { emoji: '🍫', eyebrow: 'Family trivia' }),
+    'val-finale': { type: 'race', kind: 'finale', title: 'Unwrap the Valentine', emoji: '💌', minutes: 8, layers: 10, treats: [5], prize: 'The Golden Heart!', points: 3, eyebrow: 'Finale · +3 for every family on the winning team', rules: ['Pass the wrapped heart box while the music plays.', 'Music stops: holder tears ONE layer.', 'Whoever opens the center wins it for their team.'] },
+    'val-prizes': { type: 'ceremony', kind: 'finale', title: 'Prizes', emoji: '💝', minutes: 5, heading: 'Sweet Rewards', closing: 'Love one another. Goodnight!', strategy: 'everyone', prizes: [{ amount: 20, count: 1 }, { amount: 10, count: 2 }, { amount: 5, count: 4 }] },
+  },
+  run: ['val-welcome', 'val-teams', 'heart-stack', 'sweet-trivia', remember(1), 'cupid-toss', 'love-trivia', remember(2), 'musical-hearts', 'pass-the-heart', 'board', 'val-finale', 'awards', 'val-prizes'],
+})
